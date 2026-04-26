@@ -1,5 +1,6 @@
 #include "Player/DkPlayerControllerBase.h"
 #include "Character/DkPlayerCharacter.h"
+#include "Widgets/DkGameplayWidget.h"
 
 void ADkPlayerControllerBase::OnPossess(APawn* InPawn)
 {
@@ -20,5 +21,22 @@ void ADkPlayerControllerBase::AcknowledgePossession(APawn* NewPawn)
 	if (DkPlayerCharacter)
 	{
 		DkPlayerCharacter->Init_ClientSide();
+		SpawnGameplayWidget();
+	}
+}
+
+void ADkPlayerControllerBase::SpawnGameplayWidget()
+{
+	/// @note In Peer-to-peer model, one client will also be the listening server, thus this function
+	/// will be called twice on that specific machine.
+	if (!IsLocalPlayerController())
+	{
+		return; // Only proceed as a client
+	}
+
+	GameplayWidget = CreateWidget<UDkGameplayWidget>(this, GameplayWidgetClass);
+	if (GameplayWidget)
+	{
+		GameplayWidget->AddToViewport();
 	}
 }

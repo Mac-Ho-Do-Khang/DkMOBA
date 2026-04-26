@@ -20,7 +20,10 @@ public class DkMOBA : ModuleRules
             "EnhancedInput",
 			"GameplayAbilities",
 			"GameplayTags",
-			"GameplayTasks"
+			"GameplayTasks",
+			"Slate",
+            "SlateCore",
+			"UMG"
         });
 
 		// Uncomment if you are using Slate UI
