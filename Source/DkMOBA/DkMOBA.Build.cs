@@ -17,8 +17,11 @@ public class DkMOBA : ModuleRules
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {
-            "EnhancedInput"
-		});
+            "EnhancedInput",
+			"GameplayAbilities",
+			"GameplayTags",
+			"GameplayTasks"
+        });
 
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
