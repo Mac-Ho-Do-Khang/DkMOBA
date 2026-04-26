@@ -12,15 +12,15 @@ class ADkCharacterBase : public ACharacter
 	GENERATED_BODY()
 
 public:
-	/** Sets default values for this character's properties */
+	/** @brief Sets default values for this character's properties */
 	ADkCharacterBase();
 
 protected:
-	/** Called when the game starts or when spawned */
+	/** @brief Called when the game starts or when spawned */
 	virtual void BeginPlay() override;
 
-public:	
-	/** Called every frame */
+public:
+	/** @brief Called every frame */
 	virtual void Tick(float DeltaTime) override;
 
 };

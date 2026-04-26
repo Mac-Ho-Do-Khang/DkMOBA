@@ -36,7 +36,7 @@ void UDkAnimInstanceBase::NativeUpdateAnimation(float DeltaSeconds)
 
 	// Calculate the look-at rotation offset by comparing the owning player character's 
 	// base aim rotation with the current body rotation
-	/// @note APawn::GetBaseAimRotation() only replicates the pitch, not the yaw. Thus, other clients
+	/// @bug APawn::GetBaseAimRotation() only replicates the pitch, not the yaw. Thus, other clients
 	/// will not see the correct pitch for the look-at rotation when the owning player character is aiming left or right.
 	FRotator BaseAimRotation{ OwnerCharacter->GetBaseAimRotation() };
 	LookAtRotationOffset = UKismetMathLibrary::NormalizedDeltaRotator(BaseAimRotation, CurrentBodyRotation);
