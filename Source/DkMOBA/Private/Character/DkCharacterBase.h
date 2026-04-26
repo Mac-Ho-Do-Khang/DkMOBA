@@ -76,4 +76,22 @@ private:
 	/** @brief Configures the overhead stats widget to display the character's current attributes */
 	void ConfigureOverheadStatsWidget();
 
+	/** @brief The interval (in seconds) at which the overhead stats widget's visibility will be updated */
+	UPROPERTY(VisibleDefaultsOnly, Category = "UI")
+	float OverheadStatsWidgetVisibilityUpdateInterval{ 1.f };
+
+	/** 
+	 * @brief The distance squared at which the overhead stats widget will be visible to the player
+	 * 
+	 * Use squared distance for performance reasons to avoid costly square root calculations
+	 */
+	UPROPERTY(VisibleDefaultsOnly, Category = "UI")
+	float OverheadStatsWidgetVisibilityDistanceSquared{ 1000000.f };
+
+	/** @brief Timer handle for periodically updating the visibility of the overhead stats widget */
+	FTimerHandle OverheadStatsWidgetVisibilityUpdateTimerHandle;
+
+	/** @brief Updates the visibility of the overhead stats widget based on distance to the player and other factors */
+	void UpdateOverheadStatsWidgetVisibility();
+
 };

@@ -4,6 +4,7 @@
 #include "Components/WidgetComponent.h"
 #include "GAS/DkAbilitySystemComponent.h"
 #include "GAS/DkAttributeSet.h"
+#include "Kismet/GameplayStatics.h"
 #include "Widgets/DkOverHeadStatsGaugeWidget.h"
 
 ADkCharacterBase::ADkCharacterBase()
@@ -91,5 +92,25 @@ void ADkCharacterBase::ConfigureOverheadStatsWidget()
 	{
 		OverheadStatsWidgetComponent->SetHiddenInGame(false);
 		OverheadStatsWidget->ConfigureWithASC(DkAbilitySystemComponent);
+
+		GetWorldTimerManager().ClearTimer(OverheadStatsWidgetVisibilityUpdateTimerHandle);
+		GetWorldTimerManager().SetTimer(
+			OverheadStatsWidgetVisibilityUpdateTimerHandle,
+			this,
+			&ADkCharacterBase::UpdateOverheadStatsWidgetVisibility,
+			OverheadStatsWidgetVisibilityUpdateInterval,
+			true // Looping
+		);
+	}
+}
+
+void ADkCharacterBase::UpdateOverheadStatsWidgetVisibility()
+{
+	APawn* LocalPlayerPawn{ UGameplayStatics::GetPlayerPawn(this, 0)};
+	if (LocalPlayerPawn)
+	{
+		double DistanceSquared{ FVector::DistSquared(LocalPlayerPawn->GetActorLocation(), GetActorLocation()) };
+		bool bShouldBeHidden{ DistanceSquared > OverheadStatsWidgetVisibilityDistanceSquared };
+		OverheadStatsWidgetComponent->SetHiddenInGame(bShouldBeHidden);
 	}
 }
