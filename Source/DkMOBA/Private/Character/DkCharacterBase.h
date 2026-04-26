@@ -2,13 +2,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
-
 #include "AbilitySystemInterface.h"
 
 #include "DkCharacterBase.generated.h"
 
 class UDkAbilitySystemComponent;
 class UDkAttributeSet;
+class UWidgetComponent;
 
 UCLASS()
 class ADkCharacterBase : public ACharacter, public IAbilitySystemInterface
@@ -19,11 +19,17 @@ public:
 	/** @brief Sets default values for this character's properties */
 	ADkCharacterBase();
 
+	/** @brief Called only server-side when the character is possessed by a controller (player or AI) */
+	virtual void PossessedBy(AController* NewController) override;
+
 	/** @brief Initializes the character's ability system component and applies initial effects (server-side) */
 	void Init_ServerSide();
 
 	/** @brief Initializes the character's ability system component (client-side) */
 	void Init_ClientSide();
+
+	/** @brief Checks if this character is locally controlled by the player */
+	bool IsLocallyControlledByPlayer() const;
 
 protected:
 	/** @brief Called when the game starts or when spawned */
@@ -56,5 +62,18 @@ private:
 	/** @brief The attribute set that defines this character's attributes (e.g., health, mana, strength) */
 	UPROPERTY(VisibleDefaultsOnly, Category = "Gameplay Ability")
 	TObjectPtr<UDkAttributeSet> DkAttributeSet;
+
+// ----------------------------------------------------------------------------
+// UI
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief Widget component for displaying overhead stats (e.g., health bar, mana bar) above the character */
+	UPROPERTY(VisibleDefaultsOnly, Category = "UI")
+	TObjectPtr<UWidgetComponent> OverheadStatsWidgetComponent;
+
+	/** @brief Configures the overhead stats widget to display the character's current attributes */
+	void ConfigureOverheadStatsWidget();
 
 };

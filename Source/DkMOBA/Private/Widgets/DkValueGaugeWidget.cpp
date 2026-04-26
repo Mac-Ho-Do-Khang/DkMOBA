@@ -1,4 +1,6 @@
 #include "Widgets/DkValueGaugeWidget.h"
+
+#include "AbilitySystemComponent.h"
 #include "Components/ProgressBar.h"
 #include "Components/TextBlock.h"
 
@@ -10,10 +12,20 @@ void UDkValueGaugeWidget::NativePreConstruct()
 	{
 		GaugeBar->SetFillColorAndOpacity(BarColor);
 	}
+
+	if (ValueText)
+	{
+		FSlateFontInfo FontInfo{ ValueText->Font };
+		FontInfo.Size = TextSize;
+		ValueText->SetFont(FontInfo);
+	}
 }
 
 void UDkValueGaugeWidget::SetValue(float NewValue, float MaxValue)
 {
+	CachedValue = NewValue;
+	CachedMaxValue = MaxValue;
+
 	// Update the progress bar percentage
 	if (GaugeBar)
 	{
@@ -35,4 +47,43 @@ void UDkValueGaugeWidget::SetValue(float NewValue, float MaxValue)
 			)
 		);
 	}
+}
+
+void UDkValueGaugeWidget::SetValueAndBindToGameplayAttribute(
+	TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent,
+	const FGameplayAttribute&			Attribute,
+	const FGameplayAttribute&			MaxAttribute
+)
+{
+	if (!AbilitySystemComponent)
+	{
+		return;
+	}
+
+	bool bAttributeFound{ false };
+	float AttributeValue{ AbilitySystemComponent->GetGameplayAttributeValue(Attribute, bAttributeFound) };
+	float AttributeMaxValue{ AbilitySystemComponent->GetGameplayAttributeValue(MaxAttribute, bAttributeFound) };
+
+	if (bAttributeFound)
+	{
+		SetValue(AttributeValue, AttributeMaxValue);
+	}
+
+	// Bind callbacks to attribute changes
+	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(Attribute).AddUObject(
+		this, &UDkValueGaugeWidget::OnValueChanged
+	);
+	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(MaxAttribute).AddUObject(
+		this, &UDkValueGaugeWidget::OnMaxValueChanged
+	);
+}
+
+void UDkValueGaugeWidget::OnValueChanged(const FOnAttributeChangeData& ChangedData)
+{
+	SetValue(ChangedData.NewValue, CachedMaxValue);
+}
+
+void UDkValueGaugeWidget::OnMaxValueChanged(const FOnAttributeChangeData& ChangedData)
+{
+	SetValue(CachedValue, ChangedData.NewValue);
 }

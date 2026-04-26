@@ -2,8 +2,12 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "AttributeSet.h"
+#include "GameplayEffectTypes.h"
+
 #include "DkValueGaugeWidget.generated.h"
 
+class UAbilitySystemComponent;
 class UProgressBar;
 class UTextBlock;
 /**
@@ -25,17 +29,47 @@ public:
 	 * @param MaxValue The maximum value of the gauge
 	 */
 	void SetValue(float NewValue, float MaxValue);
-	
+
+	/** @brief Set the gauge value and bind callbacks to a specific attribute changes
+	 *
+	 * @param AbilitySystemComponent The ability system component to bind to
+	 * @param Attribute				 The attribute to bind to
+	 * @param AttributeMaxValue		 The attribute representing the maximum value (optional)
+	 */
+	void SetValueAndBindToGameplayAttribute(
+		TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent,
+		const FGameplayAttribute&			Attribute,
+		const FGameplayAttribute&			MaxAttribute
+	);
+
 private:
 
 	/** @brief The color of the gauge bar */
 	UPROPERTY(EditAnywhere, Category = "Visual")
 	FLinearColor BarColor;
 
+	/** @brief The size of the text displaying the value */
+	UPROPERTY(EditAnywhere, Category = "Visual")
+	float TextSize{ 20.0f };
+
+	/** @brief The progress bar widget representing the gauge */
 	UPROPERTY(VisibleAnywhere, meta = (BindWidget))
 	TObjectPtr<UProgressBar> GaugeBar;
 
+	/** @brief The text block widget displaying the current value and max value */
 	UPROPERTY(VisibleAnywhere, meta = (BindWidget))
 	TObjectPtr<UTextBlock> ValueText;
+
+	/** @brief Callback function for when the attribute value changes */
+	void OnValueChanged(const FOnAttributeChangeData& ChangedData);
+
+	/** @brief Callback function for when the attribute max value changes */
+	void OnMaxValueChanged(const FOnAttributeChangeData& ChangedData);
+
+	/** @brief Cached value of the attribute for comparison in callbacks */
+	float CachedValue{ 0.0f };
+
+	/** @brief Cached max value of the attribute for comparison in callbacks */
+	float CachedMaxValue{ 0.0f };
 
 };

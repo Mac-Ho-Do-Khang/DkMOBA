@@ -1,2 +1,28 @@
 #include "Widgets/DkGameplayWidget.h"
+#include "AbilitySystemBlueprintLibrary.h"
+#include "GAS/DkAttributeSet.h"
+#include "Widgets/DkValueGaugeWidget.h"
 
+void UDkGameplayWidget::NativeConstruct()
+{
+	Super::NativeConstruct();
+
+	OwnerAbilitySystemComponent = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetOwningPlayerPawn());
+
+	if (OwnerAbilitySystemComponent)
+	{
+		// Bind the health gauge to health-related attributes
+		HealthGauge->SetValueAndBindToGameplayAttribute(
+			OwnerAbilitySystemComponent,
+			FGameplayAttribute(UDkAttributeSet::GetHealthAttribute()),
+			FGameplayAttribute(UDkAttributeSet::GetMaxHealthAttribute())
+		);
+
+		// Bind the mana gauge to mana-related attributes
+		ManaGauge->SetValueAndBindToGameplayAttribute(
+			OwnerAbilitySystemComponent,
+			FGameplayAttribute(UDkAttributeSet::GetManaAttribute()),
+			FGameplayAttribute(UDkAttributeSet::GetMaxManaAttribute())
+		);
+	}
+}
