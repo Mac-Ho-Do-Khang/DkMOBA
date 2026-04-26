@@ -44,6 +44,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
 	FORCEINLINE float GetSmoothedYawSpeed() const { return SmoothedYawSpeed; }
 
+	/** Getter for the current look-at rotation yaw offset of the owning player character */
+	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
+	FORCEINLINE float GetLookAtRotationYawOffset() const { return LookAtRotationOffset.Yaw; }
+
+	/** Getter for the current look-at rotation pitch offset of the owning player character */
+	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
+	FORCEINLINE float GetLookAtRotationPitchOffset() const { return LookAtRotationOffset.Pitch; }
+
 	/** Whether the owning player character is currently moving */
 	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
 	FORCEINLINE bool IsMoving() const { return GroundSpeed != 0; }
@@ -104,6 +112,14 @@ private:
 	 * Used for calculating yawning speed 
 	 */
 	FRotator PreviousBodyRotation;
+
+	/** 
+	 * Look-at rotation offset between the owning player character's base aim rotation and current body rotation
+	 *
+	 * Used for calculating the look-at rotation for the head and upper body to make them look in the direction 
+	 * of the player's aim, which is then used in Aim Offset animations
+	 */
+	FRotator LookAtRotationOffset;
 
 	/** Whether the owning player character is currently jumping */
 	bool bIsJumping;
