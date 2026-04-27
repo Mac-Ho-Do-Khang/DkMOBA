@@ -9,17 +9,21 @@ void UDkAnimNotify_SendGameplayEvent::Notify(
 {
 	Super::Notify(MeshComp, Animation, EventReference);
 
-	if (MeshComp && MeshComp->GetOwner())
+	if (!MeshComp || !MeshComp->GetOwner())
 	{
-		if (UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(MeshComp->GetOwner()))
-		{
-			UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
-				MeshComp->GetOwner(),
-				GameplayEventTag,
-				FGameplayEventData{}
-			);
-		}
+		return;
 	}
+
+	if (!UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(MeshComp->GetOwner()))
+	{
+		return;
+	}
+
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+		MeshComp->GetOwner(),
+		GameplayEventTag,
+		FGameplayEventData{}
+	);
 }
 
 FString UDkAnimNotify_SendGameplayEvent::GetNotifyName_Implementation() const

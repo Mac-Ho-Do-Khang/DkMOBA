@@ -27,8 +27,35 @@ public:
 	ATTRIBUTE_ACCESSORS(UDkAttributeSet, Mana);
 	ATTRIBUTE_ACCESSORS(UDkAttributeSet, MaxMana);
 
-	/** @brief Overrides the base implementation to specify which attributes should be replicated to clients. */
+	/** @brief Specifies which attributes should be replicated to clients. */
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+	/** 
+	 * @brief Handles changes to attributes before they are applied.
+	 * 
+	 * Called just before any modification happens to an attribute.
+	 * Source of modification can be anything apart from Modifier and Execution.
+	 * 
+	 * These functions are called just before modifications to an Attribute. They are intended to enforce rules 
+	 * on the Attribute's value, such as "Health must be between 0 and MaxHealth", and should not trigger in-game 
+	 * reactions to Attribute changes.
+	 * 
+	 * @param Attribute The attribute that is being modified.
+	 * @param NewValue  The new value that is being applied to the attribute. 
+	 * This is a mutable reference, so we can clamp or modify the value as needed.
+	 */
+	virtual void PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue) override;
+
+	/**
+	 * @brief Handles changes to attributes after they are applied.
+	 * 
+	 * Immediately after modifying an Attribute's value (via Modifiers, Executions, etc.), this function can react 
+	 * to the change. This often includes clamping the final value of the Attribute or triggering an in-game reaction 
+	 * to the new value, like dying when the "health" Attribute falls to zero.
+	 *
+	 * @param Data The data associated with the gameplay effect modification.
+	 */
+	virtual void PostGameplayEffectExecute(const struct FGameplayEffectModCallbackData& Data) override;
 	
 private:
 

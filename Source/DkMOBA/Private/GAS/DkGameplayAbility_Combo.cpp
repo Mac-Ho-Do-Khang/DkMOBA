@@ -1,4 +1,5 @@
 #include "GAS/DkGameplayAbility_Combo.h"
+#include "AbilitySystemBlueprintLibrary.h"
 #include "Abilities/Tasks/AbilityTask_PlayMontageAndWait.h"
 #include "Abilities/Tasks/AbilityTask_WaitGameplayEvent.h"
 #include "Abilities/Tasks/AbilityTask_WaitInputPress.h"
@@ -39,11 +40,20 @@ void UDkGameplayAbility_Combo::ActivateAbility(
 
 		// Set up `WaitGameplayEvent` task to listen for combo change events to update the next attack combo name, 
 		// and combo end events to reset the combo state.
-		UAbilityTask_WaitGameplayEvent* WaitEventTask{
+		UAbilityTask_WaitGameplayEvent* WaitComboChangedEventTask{
 			UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, GetComboChangedEventTag(), nullptr, false, false)
 		};
-		WaitEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Combo::OnComboChangedEventReceived);
-		WaitEventTask->ReadyForActivation();
+		WaitComboChangedEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Combo::OnComboChangedEventReceived);
+		WaitComboChangedEventTask->ReadyForActivation();
+	}
+
+	if (K2_HasAuthority())
+	{
+		UAbilityTask_WaitGameplayEvent* WaitTargetLocationsEventTask {
+			UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, GetComboTargetLocationEventTag())
+		};
+		WaitTargetLocationsEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived);
+		WaitTargetLocationsEventTask->ReadyForActivation();
 	}
 
 	SetUpWaitInputPressTask();
@@ -57,6 +67,11 @@ FGameplayTag UDkGameplayAbility_Combo::GetComboChangedEventTag()
 FGameplayTag UDkGameplayAbility_Combo::GetComboEndedEventTag()
 {
 	return FGameplayTag::RequestGameplayTag("Ability.BasicAttack.Combo.Change.End");
+}
+
+FGameplayTag UDkGameplayAbility_Combo::GetComboTargetLocationEventTag()
+{
+	return FGameplayTag::RequestGameplayTag("Ability.BasicAttack.Combo.Damage");
 }
 
 void UDkGameplayAbility_Combo::SetUpWaitInputPressTask()
@@ -82,6 +97,21 @@ void UDkGameplayAbility_Combo::TryCommitCombo()
 	}
 }
 
+TSubclassOf<UGameplayEffect> UDkGameplayAbility_Combo::GetDamageEffectForCurrentCombo() const
+{
+	if (UAnimInstance * OwnerAnimInstance{ GetOwnerAnimInstance() })
+	{
+		FName CurrentAttackComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection() };
+		const TSubclassOf<UGameplayEffect>* FoundDamageEffect{ AttackComboNameDamageEffectMap.Find(CurrentAttackComboSectionName) };
+		if (FoundDamageEffect)
+		{
+			return *FoundDamageEffect;
+		}
+	}
+
+	return DefaultDamageEffect;
+}
+
 void UDkGameplayAbility_Combo::OnComboChangedEventReceived(FGameplayEventData EventData)
 {
 	FGameplayTag EventTag{ EventData.EventTag };
@@ -101,6 +131,37 @@ void UDkGameplayAbility_Combo::OnComboChangedEventReceived(FGameplayEventData Ev
 	if (TagNameParts.Num() > 0)
 	{
 		NextAttackComboName = TagNameParts.Last();
+	}
+}
+
+void UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived(FGameplayEventData EventData)
+{
+	TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(EventData.TargetData, SphereTraceRadius, true, true) };
+
+	// Traverse the hit results and apply the appropriate damage gameplay effect to each hit actor based on the current combo state.
+	for (const FHitResult& HitResult : HitResults)
+	{
+		TSubclassOf<UGameplayEffect> CurrentComboDamageEffect{ GetDamageEffectForCurrentCombo() };
+		FGameplayEffectSpecHandle DamageEffectSpecHandle{
+			MakeOutgoingGameplayEffectSpec(
+				CurrentComboDamageEffect, 
+				GetAbilityLevel(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo())
+			)
+		};
+
+		// Pass the hit result as context to the damage effect so that we can retrieve its location and direction
+		// for spawning hit impact particle effects
+		FGameplayEffectContextHandle EffectContextHandle{ MakeEffectContext(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo()) };
+		EffectContextHandle.AddHitResult(HitResult);
+		DamageEffectSpecHandle.Data->SetContext(EffectContextHandle);
+
+		ApplyGameplayEffectSpecToTarget(
+			GetCurrentAbilitySpecHandle(),
+			CurrentActorInfo,
+			CurrentActivationInfo,
+			DamageEffectSpecHandle,
+			UAbilitySystemBlueprintLibrary::AbilityTargetDataFromActor(HitResult.GetActor())
+		);
 	}
 }
 
