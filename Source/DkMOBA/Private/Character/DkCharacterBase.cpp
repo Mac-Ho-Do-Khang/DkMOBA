@@ -1,8 +1,12 @@
 #include "Character/DkCharacterBase.h"
 
+#include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/WidgetComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameplayTagContainer.h"
 #include "GAS/DkAbilitySystemComponent.h"
+#include "GAS/DkAbilitySystemStatics.h"
 #include "GAS/DkAttributeSet.h"
 #include "Kismet/GameplayStatics.h"
 #include "Widgets/DkOverHeadStatsGaugeWidget.h"
@@ -21,6 +25,8 @@ ADkCharacterBase::ADkCharacterBase()
 	// Create the widget component for displaying overhead stats (e.g., health bar, mana bar)
 	OverheadStatsWidgetComponent = CreateDefaultSubobject<UWidgetComponent>(TEXT("OverheadStatsWidgetComponent"));
 	OverheadStatsWidgetComponent->SetupAttachment(GetRootComponent());
+
+	BindGameplayAttributeChangeDelegates();
 }
 
 void ADkCharacterBase::PossessedBy(AController* NewController)
@@ -29,11 +35,11 @@ void ADkCharacterBase::PossessedBy(AController* NewController)
 
 	if (NewController && !NewController->IsPlayerController())
 	{
-		Init_ServerSide(); // Proceed here if being possessed by an AI controller
+		ServerInit(); // Proceed here if being possessed by an AI controller
 	}
 }
 
-void ADkCharacterBase::Init_ServerSide()
+void ADkCharacterBase::ServerInit()
 {
 	// Initialize the ability system component with the character as both the owner and avatar
 	DkAbilitySystemComponent->InitAbilityActorInfo(this, this);
@@ -45,7 +51,7 @@ void ADkCharacterBase::Init_ServerSide()
 	DkAbilitySystemComponent->GrantInitialAbilities();
 }
 
-void ADkCharacterBase::Init_ClientSide()
+void ADkCharacterBase::ClientInit()
 {
 	// Initialize the ability system component with the character as both the owner and avatar
 	DkAbilitySystemComponent->InitAbilityActorInfo(this, this);
@@ -61,6 +67,9 @@ void ADkCharacterBase::BeginPlay()
 	Super::BeginPlay();
 
 	ConfigureOverheadStatsWidget();
+
+	// Store the initial relative transform of the mesh to use when enabling ragdoll
+	RagdollMeshRelativeTransform = GetMesh()->GetRelativeTransform();
 }
 
 void ADkCharacterBase::Tick(float DeltaTime)
@@ -72,6 +81,97 @@ void ADkCharacterBase::Tick(float DeltaTime)
 UAbilitySystemComponent* ADkCharacterBase::GetAbilitySystemComponent() const
 {
 	return DkAbilitySystemComponent;
+}
+
+void ADkCharacterBase::BindGameplayAttributeChangeDelegates()
+{
+	if (DkAbilitySystemComponent)
+	{
+		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusDeadTag())
+			.AddUObject(this, &ADkCharacterBase::OnDeathStatusUpdated);
+	}
+}
+
+void ADkCharacterBase::OnDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
+{
+	if (NewCount > 0)
+	{
+		Die();
+	}
+	else
+	{
+		Respawn();
+	}
+}
+
+void ADkCharacterBase::OnDead()
+{
+}
+
+void ADkCharacterBase::OnRespawned()
+{
+}
+
+void ADkCharacterBase::Die()
+{
+	OnDead();
+	PlayDeathMontage();
+	SetOverheadStatsWidgetVisibility(false);
+	GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_None);
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+}
+
+void ADkCharacterBase::Respawn()
+{
+	OnRespawned();
+	SetRagdollEnabled(false);
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_Walking);
+	GetMesh()->GetAnimInstance()->StopAllMontages(0.f); // Stop the death montage if it's still playing
+	SetOverheadStatsWidgetVisibility(true);
+
+	// Reapply the full status effects to ensure the character's attributes are fully restored
+	if (DkAbilitySystemComponent)
+	{
+		DkAbilitySystemComponent->ApplyFullStatusEffects();
+	}
+}
+
+void ADkCharacterBase::PlayDeathMontage()
+{
+	if (DeathMontage)
+	{
+		float MontageDuration{ PlayAnimMontage(DeathMontage) };
+
+		GetWorldTimerManager().SetTimer(
+			DeathMontageTimerHandle,
+			this,
+			&ADkCharacterBase::OnDeathMontageFinished,
+			MontageDuration + DeathMontageFinishOffset
+		);
+	}
+}
+
+void ADkCharacterBase::OnDeathMontageFinished()
+{
+	SetRagdollEnabled(true);
+}
+
+void ADkCharacterBase::SetRagdollEnabled(bool bEnabled)
+{
+	if (bEnabled)
+	{
+		GetMesh()->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
+		GetMesh()->SetSimulatePhysics(true);
+		GetMesh()->SetCollisionEnabled(ECollisionEnabled::PhysicsOnly);
+	}
+	else
+	{
+		GetMesh()->SetSimulatePhysics(false);
+		GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		GetMesh()->AttachToComponent(GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
+		GetMesh()->SetRelativeTransform(RagdollMeshRelativeTransform);
+	}
 }
 
 void ADkCharacterBase::ConfigureOverheadStatsWidget()
@@ -115,5 +215,18 @@ void ADkCharacterBase::UpdateOverheadStatsWidgetVisibility()
 		double DistanceSquared{ FVector::DistSquared(LocalPlayerPawn->GetActorLocation(), GetActorLocation()) };
 		bool bShouldBeHidden{ DistanceSquared > OverheadStatsWidgetVisibilityDistanceSquared };
 		OverheadStatsWidgetComponent->SetHiddenInGame(bShouldBeHidden);
+	}
+}
+
+void ADkCharacterBase::SetOverheadStatsWidgetVisibility(bool bVisible)
+{
+	GetWorldTimerManager().ClearTimer(OverheadStatsWidgetVisibilityUpdateTimerHandle);
+	if (bVisible)
+	{
+		ConfigureOverheadStatsWidget();
+	}
+	else
+	{
+		OverheadStatsWidgetComponent->SetHiddenInGame(true);
 	}
 }

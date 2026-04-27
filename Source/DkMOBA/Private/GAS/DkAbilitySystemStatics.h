@@ -17,6 +17,10 @@ class UDkAbilitySystemStatics : public UBlueprintFunctionLibrary
 
 public:
 
+	/** @brief Gets the gameplay tag associated with basic attack abilities. */
 	static FGameplayTag GetBasicAttackAbilityTag();
+
+	/** @brief Gets the gameplay tag associated with status of being dead. */
+	static FGameplayTag GetStatusDeadTag();
 
 };

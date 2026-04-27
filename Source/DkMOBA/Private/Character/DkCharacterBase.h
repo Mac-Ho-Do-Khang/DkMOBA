@@ -23,10 +23,10 @@ public:
 	virtual void PossessedBy(AController* NewController) override;
 
 	/** @brief Initializes the character's ability system component and applies initial effects (server-side) */
-	void Init_ServerSide();
+	void ServerInit();
 
 	/** @brief Initializes the character's ability system component (client-side) */
-	void Init_ClientSide();
+	void ClientInit();
 
 	/** @brief Checks if this character is locally controlled by the player */
 	bool IsLocallyControlledByPlayer() const;
@@ -63,6 +63,67 @@ private:
 	UPROPERTY(VisibleDefaultsOnly, Category = "Gameplay Ability")
 	TObjectPtr<UDkAttributeSet> DkAttributeSet;
 
+	/** @brief Binds delegates to listen for changes in the character's gameplay attributes (e.g., health, mana) */
+	void BindGameplayAttributeChangeDelegates();
+
+	/** @brief Callback function that is called whenever the character's death status changes (e.g., when they die or respawn) */
+	UFUNCTION()
+	void OnDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
+
+// ----------------------------------------------------------------------------
+//								Die and Respawn Logic
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief Handles the character's death logic, such as playing death animation, disabling input, etc. */
+	void Die();
+
+	/** @brief Handles the character's respawn logic, such as resetting attributes, enabling input, etc. */
+	void Respawn();
+
+	/** @brief To be overridden by child classes to implement custom logic when the character dies */
+	virtual void OnDead();
+
+	/** @brief To be overridden by child classes to implement custom logic when the character respawns */
+	virtual void OnRespawned();
+
+	/** @brief Plays the death montage animation when the character dies */
+	void PlayDeathMontage();
+
+	/** 
+	 * @brief Callback function that is called when the death montage finishes playing
+	 * 
+	 * Used to handle any logic that should occur after the death animation 
+	 */
+	void OnDeathMontageFinished();
+
+	/** @brief Enables or disables ragdoll physics on the character's mesh */
+	void SetRagdollEnabled(bool bEnabled);
+
+	/** 
+	 * @brief The cached relative transform to apply to the character's mesh when enabling ragdoll physics, 
+	 * to ensure it stays in the correct position and orientation 
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Death and Respawn")
+	FTransform RagdollMeshRelativeTransform;
+
+	/** @brief The montage that will be played when the character dies */
+	UPROPERTY(EditDefaultsOnly, Category = "Death and Respawn")
+	TObjectPtr<UAnimMontage> DeathMontage;
+
+	/** @brief Timer handle for managing the death montage duration and callback */
+	FTimerHandle DeathMontageTimerHandle;
+
+	/** 
+	 * @brief The offset (in seconds) from the end of the death montage.
+	 * 
+	 * Negative values will trigger the callback before the montage actually finishes, allowing any necessary logic
+	 * that shall be done before the montage actually finishes (e.g., ragdoll)
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Death and Respawn")
+	float DeathMontageFinishOffset{ -0.8f };
+
 // ----------------------------------------------------------------------------
 //										UI
 // ----------------------------------------------------------------------------
@@ -93,5 +154,8 @@ private:
 
 	/** @brief Updates the visibility of the overhead stats widget based on distance to the player and other factors */
 	void UpdateOverheadStatsWidgetVisibility();
+
+	/** @brief Sets the visibility of the overhead stats widget (e.g., show or hide it) */
+	void SetOverheadStatsWidgetVisibility(bool bVisible);
 
 };

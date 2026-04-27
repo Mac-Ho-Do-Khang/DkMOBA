@@ -9,7 +9,7 @@ void ADkPlayerControllerBase::OnPossess(APawn* InPawn)
 	DkPlayerCharacter = Cast<ADkPlayerCharacter>(InPawn);
 	if (DkPlayerCharacter)
 	{
-		DkPlayerCharacter->Init_ServerSide();
+		DkPlayerCharacter->ServerInit();
 	}
 }
 
@@ -20,7 +20,7 @@ void ADkPlayerControllerBase::AcknowledgePossession(APawn* NewPawn)
 	DkPlayerCharacter = Cast<ADkPlayerCharacter>(NewPawn);
 	if (DkPlayerCharacter)
 	{
-		DkPlayerCharacter->Init_ClientSide();
+		DkPlayerCharacter->ClientInit();
 		SpawnGameplayWidget();
 	}
 }

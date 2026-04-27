@@ -113,6 +113,22 @@ void ADkPlayerCharacter::HandleAbilityInput(const FInputActionValue& Value, EDkA
 	}
 }
 
+void ADkPlayerCharacter::OnDead()
+{
+	if (APlayerController * PlayerController{ GetController<APlayerController>() })
+	{
+		DisableInput(PlayerController);
+	}
+}
+
+void ADkPlayerCharacter::OnRespawned()
+{
+	if (APlayerController * PlayerController{ GetController<APlayerController>() })
+	{
+		EnableInput(PlayerController);
+	}
+}
+
 FVector ADkPlayerCharacter::GetLookRightDirection() const
 {
 	return FollowCamera->GetRightVector();

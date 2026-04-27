@@ -16,12 +16,21 @@ class UDkAbilitySystemComponent : public UAbilitySystemComponent
 
 public:
 
+	UDkAbilitySystemComponent();
+
 	/** 
 	 * @brief Applies the initial gameplay effects to the owner. 
 	 * 
 	 * To be done server-side.
 	 */
 	void ApplyInitialEffects();
+
+	/** 
+	 * @brief Applies the full status effects to the owner after respawning.
+	 * 
+	 * To be done server-side.
+	 */
+	void ApplyFullStatusEffects();
 
 	/** 
 	 * @brief Grants the initial abilities to the owner. 
@@ -32,6 +41,9 @@ public:
 
 private:
 
+	/** @brief Applies the specified gameplay effect to the owner server-side */
+	void ServerApplyGameplayEffectToSelf(TSubclassOf<UGameplayEffect> GameplayEffectClass, int Level = 1);
+
 	/** 
 	 * @brief List of gameplay effects to apply to the owner when the ability system component is initialized.
 	 *
@@ -40,6 +52,15 @@ private:
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effects")
 	TArray<TSubclassOf<UGameplayEffect>> InitialEffects;
+
+	/** @brief Gameplay effect to apply to the owner when their health reaches zero. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effects")
+	TSubclassOf<UGameplayEffect> DeathEffect;
+
+	/** @brief Gameplay effect to apply to the owner when they are respawned. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effects")
+	TSubclassOf<UGameplayEffect> FullStatusEffect;
+
 
 	/** 
 	 * @brief List of basic abilities and their corresponding input bindings to grant to the 
@@ -61,5 +82,8 @@ private:
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
 	TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>> ActiveAbilitiesBindings;
+
+	/** @brief Callback function that is called whenever the owner's Health attribute changes. */
+	void OnHealthChanged(const FOnAttributeChangeData& ChangedData);
 
 };

@@ -91,4 +91,16 @@ private:
 	/** @brief Handles input for activating abilities */
 	void HandleAbilityInput(const FInputActionValue& Value, EDkAbilityInputID AbilityInputID);
 
+// ----------------------------------------------------------------------------
+//								Die and Respawn Logic
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief Implements custom logic when the character dies */
+	virtual void OnDead() override;
+
+	/** @brief Implements custom logic when the character respawns */
+	virtual void OnRespawned() override;
+
 };

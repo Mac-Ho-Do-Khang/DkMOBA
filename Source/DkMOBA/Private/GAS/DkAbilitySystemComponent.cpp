@@ -1,20 +1,27 @@
 #include "GAS/DkAbilitySystemComponent.h"
+#include "GAS/DkAttributeSet.h"
+#include "GameplayEffectTypes.h"
+
+UDkAbilitySystemComponent::UDkAbilitySystemComponent()
+{
+	GetGameplayAttributeValueChangeDelegate(UDkAttributeSet::GetHealthAttribute())
+		.AddUObject(this, &UDkAbilitySystemComponent::OnHealthChanged);
+}
 
 void UDkAbilitySystemComponent::ApplyInitialEffects()
 {
-	if (!GetOwner() || !GetOwner()->HasAuthority())
-	{
-		return; // Only server can proceed
-	}
-
 	for (const TSubclassOf<UGameplayEffect>& Effect : InitialEffects)
 	{
 		if (Effect)
 		{
-			FGameplayEffectSpecHandle EffectSpecHandle = MakeOutgoingSpec(Effect, 1, MakeEffectContext());
-			ApplyGameplayEffectSpecToSelf(*EffectSpecHandle.Data.Get());
+			ServerApplyGameplayEffectToSelf(Effect);
 		}
 	}
+}
+
+void UDkAbilitySystemComponent::ApplyFullStatusEffects()
+{
+	ServerApplyGameplayEffectToSelf(FullStatusEffect);
 }
 
 void UDkAbilitySystemComponent::GrantInitialAbilities()
@@ -38,5 +45,24 @@ void UDkAbilitySystemComponent::GrantInitialAbilities()
 		{
 			GiveAbility(FGameplayAbilitySpec(AbilityPair.Value, 1 /* already learned */, (int32)AbilityPair.Key, nullptr));
 		}
+	}
+}
+
+void UDkAbilitySystemComponent::ServerApplyGameplayEffectToSelf(TSubclassOf<UGameplayEffect> GameplayEffectClass, int Level)
+{
+	if (!GetOwner() || !GetOwner()->HasAuthority() || !GameplayEffectClass)
+	{
+		return; // Only server can proceed, and the gameplay effect class must be valid
+	}
+
+	FGameplayEffectSpecHandle EffectSpecHandle = MakeOutgoingSpec(GameplayEffectClass, Level, MakeEffectContext());
+	ApplyGameplayEffectSpecToSelf(*EffectSpecHandle.Data.Get());
+}
+
+void UDkAbilitySystemComponent::OnHealthChanged(const FOnAttributeChangeData& ChangedData)
+{
+	if (ChangedData.NewValue <= 0 && DeathEffect)
+	{
+		ServerApplyGameplayEffectToSelf(DeathEffect);
 	}
 }
