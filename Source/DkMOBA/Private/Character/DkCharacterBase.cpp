@@ -40,6 +40,9 @@ void ADkCharacterBase::Init_ServerSide()
 
 	// Apply the initial gameplay effects to set up the character's attributes and passive effects
 	DkAbilitySystemComponent->ApplyInitialEffects();
+
+	// Grant the initial abilities to the character
+	DkAbilitySystemComponent->GrantInitialAbilities();
 }
 
 void ADkCharacterBase::Init_ClientSide()

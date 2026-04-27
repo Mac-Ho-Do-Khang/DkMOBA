@@ -1,5 +1,3 @@
-
-
 #pragma once
 
 #include "CoreMinimal.h"
@@ -23,6 +21,13 @@ public:
 	 */
 	void ApplyInitialEffects();
 
+	/** 
+	 * @brief Grants the initial abilities to the owner. 
+	 * 
+	 * To be done server-side.
+	 */
+	void GrantInitialAbilities();
+
 private:
 
 	/** 
@@ -33,5 +38,24 @@ private:
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effects")
 	TArray<TSubclassOf<UGameplayEffect>> InitialEffects;
-	
+
+	/** 
+	 * @brief List of basic abilities to grant to the owner when the ability system component is initialized.
+	 *
+	 * These abilities are intended to be the core abilities that every character has access to (basic attacks, movement, etc.)
+	 * They can also be used to grant passive abilities that should be active from the start of the game.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
+	TArray<TSubclassOf<UGameplayAbility>> BasicAbilities;
+
+	/** 
+	 * @brief List of active abilities to grant to the owner when the ability system component is initialized.
+	 *
+	 * These abilities are intended to be the skills specific to the character.
+	 * The idea is to grant all of the character's skills right at the beginning, but not making them available 
+	 * until the player chooses to unlock them (e.g., by leveling up, learning).
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
+	TArray<TSubclassOf<UGameplayAbility>> ActiveAbilities;
+
 };
