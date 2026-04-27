@@ -1,5 +1,6 @@
 #include "Character/DkPlayerCharacter.h"
 
+#include "AbilitySystemComponent.h"
 #include "Camera/CameraComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
@@ -60,9 +61,25 @@ void ADkPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 
 	if (UEnhancedInputComponent* EnhancedInputComponent { Cast<UEnhancedInputComponent>(PlayerInputComponent) })
 	{
+		// Bind the input actions for normal movement
 		EnhancedInputComponent->BindAction(JumpInputAction, ETriggerEvent::Triggered, this, &ADkPlayerCharacter::Jump);
 		EnhancedInputComponent->BindAction(LookInputAction, ETriggerEvent::Triggered, this, &ADkPlayerCharacter::HandleLookInput);
 		EnhancedInputComponent->BindAction(MoveInputAction, ETriggerEvent::Triggered, this, &ADkPlayerCharacter::HandleMoveInput);
+
+		// Bind the input actions for activating abilities, passing the ability input ID to the handler
+		for (const TPair<EDkAbilityInputID, TObjectPtr<UInputAction>>& AbilityInputActionPair : AbilityInputActions)
+		{
+			if (AbilityInputActionPair.Value)
+			{
+				EnhancedInputComponent->BindAction(
+					AbilityInputActionPair.Value,
+					ETriggerEvent::Triggered, 
+					this, 
+					&ADkPlayerCharacter::HandleAbilityInput, 
+					AbilityInputActionPair.Key	// Pass the ability input ID as an additional argument to the handler (variadic)
+				);
+			}
+		}
 	}
 }
 
@@ -81,6 +98,19 @@ void ADkPlayerCharacter::HandleMoveInput(const FInputActionValue& Value)
 
 	AddMovementInput(GetMoveForwardDirection(), MoveAxisVector.Y);
 	AddMovementInput(GetLookRightDirection(), MoveAxisVector.X);
+}
+
+void ADkPlayerCharacter::HandleAbilityInput(const FInputActionValue& Value, EDkAbilityInputID AbilityInputID)
+{
+	bool bPressed{ Value.Get<bool>() };
+	if (bPressed)
+	{
+		GetAbilitySystemComponent()->AbilityLocalInputPressed((int32)AbilityInputID);
+	}
+	else
+	{
+		GetAbilitySystemComponent()->AbilityLocalInputReleased((int32)AbilityInputID);
+	}
 }
 
 FVector ADkPlayerCharacter::GetLookRightDirection() const

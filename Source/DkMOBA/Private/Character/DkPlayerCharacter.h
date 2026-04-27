@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Character/DkCharacterBase.h"
-
+#include "GAS/DkGameplayAbilityTypes.h"
 #include "InputActionValue.h"
 
 #include "DkPlayerCharacter.generated.h"
@@ -44,6 +44,24 @@ private:
 	UPROPERTY(VisibleDefaultsOnly, Category = "View")
 	TObjectPtr<UCameraComponent> FollowCamera;
 
+	/** @brief Gets the right direction of the camera's forward vector, used for movement input */
+	FVector GetLookRightDirection() const;
+
+	/** @brief Gets the forward direction of the camera's forward vector, used for movement input */
+	FVector GetLookForwardDirection() const;
+
+	/**
+	 * @brief Gets the forward direction of the camera's forward vector, projected onto the ground
+	 * plane, used for movement input
+	 */
+	FVector GetMoveForwardDirection() const;
+
+// ----------------------------------------------------------------------------
+//									Input
+// ----------------------------------------------------------------------------
+
+private:
+
 	/** @brief Input action for jumping */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> JumpInputAction;
@@ -60,21 +78,17 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> GameplayInputMappingContext;
 
+	/** @brief Input actions for activating abilities, mapped by ability input ID */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TMap<EDkAbilityInputID, TObjectPtr<UInputAction>> AbilityInputActions;
+
 	/** @brief Handles input for looking */
 	void HandleLookInput(const FInputActionValue& Value);
 
 	/** @brief Handles input for moving */
 	void HandleMoveInput(const FInputActionValue& Value);
 
-	/** @brief Gets the right direction of the camera's forward vector, used for movement input */
-	FVector GetLookRightDirection() const;
+	/** @brief Handles input for activating abilities */
+	void HandleAbilityInput(const FInputActionValue& Value, EDkAbilityInputID AbilityInputID);
 
-	/** @brief Gets the forward direction of the camera's forward vector, used for movement input */
-	FVector GetLookForwardDirection() const;
-
-	/**
-	 * @brief Gets the forward direction of the camera's forward vector, projected onto the ground
-	 * plane, used for movement input 
-	 */
-	FVector GetMoveForwardDirection() const;
 };

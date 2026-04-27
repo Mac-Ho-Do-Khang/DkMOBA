@@ -24,19 +24,19 @@ void UDkAbilitySystemComponent::GrantInitialAbilities()
 		return; // Only server can proceed
 	}
 
-	for (const TSubclassOf<UGameplayAbility>& Ability : ActiveAbilities)
+	for (const TPair<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& AbilityPair : BasicAbilitiesBindings)
 	{
-		if (Ability)
+		if (AbilityPair.Value)
 		{
-			GiveAbility(FGameplayAbilitySpec(Ability, 0 /* not learned yet */, -1, nullptr));
+			GiveAbility(FGameplayAbilitySpec(AbilityPair.Value, 0 /* not learned yet */, (int32)AbilityPair.Key, nullptr));
 		}
 	}
 
-	for (const TSubclassOf<UGameplayAbility>& Ability : BasicAbilities)
+	for (const TPair<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& AbilityPair : BasicAbilitiesBindings)
 	{
-		if (Ability)
+		if (AbilityPair.Value)
 		{
-			GiveAbility(FGameplayAbilitySpec(Ability, 1 /* already learned */, -1, nullptr));
+			GiveAbility(FGameplayAbilitySpec(AbilityPair.Value, 1 /* already learned */, (int32)AbilityPair.Key, nullptr));
 		}
 	}
 }
