@@ -1,5 +1,6 @@
 #include "Player/DkPlayerControllerBase.h"
 #include "Character/DkPlayerCharacter.h"
+#include "Net/UnrealNetwork.h"
 #include "Widgets/DkGameplayWidget.h"
 
 void ADkPlayerControllerBase::OnPossess(APawn* InPawn)
@@ -10,6 +11,7 @@ void ADkPlayerControllerBase::OnPossess(APawn* InPawn)
 	if (DkPlayerCharacter)
 	{
 		DkPlayerCharacter->ServerInit();
+		DkPlayerCharacter->SetGenericTeamId(TeamID); // Ensure the possessed character has the same team ID as the controller
 	}
 }
 
@@ -23,6 +25,13 @@ void ADkPlayerControllerBase::AcknowledgePossession(APawn* NewPawn)
 		DkPlayerCharacter->ClientInit();
 		SpawnGameplayWidget();
 	}
+}
+
+void ADkPlayerControllerBase::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME(ADkPlayerControllerBase, TeamID); // Replicate the team ID to all clients
 }
 
 void ADkPlayerControllerBase::SpawnGameplayWidget()
@@ -39,4 +48,14 @@ void ADkPlayerControllerBase::SpawnGameplayWidget()
 	{
 		GameplayWidget->AddToViewport();
 	}
+}
+
+FGenericTeamId ADkPlayerControllerBase::GetGenericTeamId() const
+{
+	return TeamID;
+}
+
+void ADkPlayerControllerBase::SetGenericTeamId(const FGenericTeamId& NewTeamID)
+{
+	TeamID = NewTeamID;
 }

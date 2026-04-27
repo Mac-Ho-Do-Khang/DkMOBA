@@ -17,6 +17,7 @@ public class DkMOBA : ModuleRules
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {
+			"AIModule",
             "EnhancedInput",
 			"GameplayAbilities",
 			"GameplayTags",

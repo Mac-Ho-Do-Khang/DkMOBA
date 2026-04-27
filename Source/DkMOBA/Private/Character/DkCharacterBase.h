@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "AbilitySystemInterface.h"
+#include "GenericTeamAgentInterface.h"
 
 #include "DkCharacterBase.generated.h"
 
@@ -11,7 +12,7 @@ class UDkAttributeSet;
 class UWidgetComponent;
 
 UCLASS()
-class ADkCharacterBase : public ACharacter, public IAbilitySystemInterface
+class ADkCharacterBase : public ACharacter, public IAbilitySystemInterface, public IGenericTeamAgentInterface
 {
 	GENERATED_BODY()
 
@@ -123,6 +124,32 @@ private:
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Death and Respawn")
 	float DeathMontageFinishOffset{ -0.8f };
+
+// ----------------------------------------------------------------------------
+//								Team-based Logic
+// ----------------------------------------------------------------------------
+
+public:
+	/** @brief Returns the team ID of this controller for AI perception and team-based logic */
+	virtual FGenericTeamId GetGenericTeamId() const override;
+
+	/** @brief Sets the team ID of this controller for AI perception and team-based logic */
+	virtual void SetGenericTeamId(const FGenericTeamId& NewTeamID) override;
+
+	/** @brief Replicates properties to clients */
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+private:
+
+	/** 
+	 * @brief The team ID of this controller for AI perception and team-based logic 
+	 * 
+	 * @note We re-implement the team ID here in the character class instead of relying on the controller's team ID because:
+	 * - In a multiplayer configuration, player controllers may not be available for all clients
+	 * - Once the team ID is set, it won't likely change throughout the game, so a little duplicating wouldn't hurt
+	 */
+	UPROPERTY(Replicated)
+	FGenericTeamId TeamID{};
 
 // ----------------------------------------------------------------------------
 //										UI

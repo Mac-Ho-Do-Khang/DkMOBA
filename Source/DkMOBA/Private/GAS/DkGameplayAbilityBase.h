@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "Abilities/GameplayAbility.h"
+#include "GenericTeamAgentInterface.h"
+
 #include "DkGameplayAbilityBase.generated.h"
 
 class UAnimInstance;
@@ -36,6 +38,7 @@ protected:
 	TArray<FHitResult> GetHitResultsFromAttackTargetLocationsData(
 		const FGameplayAbilityTargetDataHandle& TargetDataHandle,
 		float									SweepRadius = 30.f,
+		ETeamAttitude::Type						AttitudeToCheck = ETeamAttitude::Hostile,
 		bool									bDebugDraw = false,
 		bool									bIgnoreSelf = true) const;
 

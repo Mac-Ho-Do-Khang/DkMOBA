@@ -136,7 +136,7 @@ void UDkGameplayAbility_Combo::OnComboChangedEventReceived(FGameplayEventData Ev
 
 void UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived(FGameplayEventData EventData)
 {
-	TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(EventData.TargetData, SphereTraceRadius, true, true) };
+	TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(EventData.TargetData, SphereTraceRadius) };
 
 	// Traverse the hit results and apply the appropriate damage gameplay effect to each hit actor based on the current combo state.
 	for (const FHitResult& HitResult : HitResults)

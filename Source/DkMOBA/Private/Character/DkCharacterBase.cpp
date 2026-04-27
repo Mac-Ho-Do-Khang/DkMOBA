@@ -9,6 +9,7 @@
 #include "GAS/DkAbilitySystemStatics.h"
 #include "GAS/DkAttributeSet.h"
 #include "Kismet/GameplayStatics.h"
+#include "Net/UnrealNetwork.h"
 #include "Widgets/DkOverHeadStatsGaugeWidget.h"
 
 ADkCharacterBase::ADkCharacterBase()
@@ -130,7 +131,17 @@ void ADkCharacterBase::Respawn()
 	GetMesh()->GetAnimInstance()->StopAllMontages(0.f); // Stop the death montage if it's still playing
 	SetOverheadStatsWidgetVisibility(true);
 
-	// Reapply the full status effects to ensure the character's attributes are fully restored
+	// Move the character to the controller's start spot
+	if (HasAuthority() && GetController())
+	{
+		TWeakObjectPtr<AActor> StartSpot{ GetController()->StartSpot };
+		if (StartSpot.IsValid())
+		{
+			SetActorTransform(StartSpot->GetActorTransform());
+		}
+	}
+
+	// Restore all attributes
 	if (DkAbilitySystemComponent)
 	{
 		DkAbilitySystemComponent->ApplyFullStatusEffects();
@@ -172,6 +183,23 @@ void ADkCharacterBase::SetRagdollEnabled(bool bEnabled)
 		GetMesh()->AttachToComponent(GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
 		GetMesh()->SetRelativeTransform(RagdollMeshRelativeTransform);
 	}
+}
+
+FGenericTeamId ADkCharacterBase::GetGenericTeamId() const
+{
+	return TeamID;
+}
+
+void ADkCharacterBase::SetGenericTeamId(const FGenericTeamId& NewTeamID)
+{
+	TeamID = NewTeamID;
+}
+
+void ADkCharacterBase::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME(ADkCharacterBase, TeamID); // Replicate the team ID to all clients
 }
 
 void ADkCharacterBase::ConfigureOverheadStatsWidget()
