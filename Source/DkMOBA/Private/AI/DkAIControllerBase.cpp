@@ -2,6 +2,7 @@
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "BehaviorTree/BlackboardComponent.h"
+#include "BehaviorTree/BehaviorTreeComponent.h"
 #include "Character/DkCharacterBase.h"
 #include "GAS/DkAbilitySystemStatics.h"
 #include "Perception/AIPerceptionComponent.h"
@@ -38,6 +39,12 @@ void ADkAIControllerBase::OnPossess(APawn* NewPawn)
 	{
 		PawnAsTeamAgent->SetGenericTeamId(GetGenericTeamId());
 	}
+
+	UAbilitySystemComponent* PawnASC{ UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(NewPawn) };
+	if (PawnASC)
+	{
+		PawnASC->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusDeadTag()).AddUObject(this, &ADkAIControllerBase::OnPawnDeathStatusUpdated);
+	}
 }
 
 void ADkAIControllerBase::BeginPlay()
@@ -70,6 +77,20 @@ void ADkAIControllerBase::OnTargetPerceptionForgotten(AActor* ForgottenActor)
 	if (GetCurrentTarget() == ForgottenActor)
 	{
 		SetCurrentTarget(GetNextPerceivedActor());
+	}
+}
+
+void ADkAIControllerBase::OnPawnDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
+{
+	if (NewCount > 0)
+	{
+		GetBrainComponent()->StopLogic("Dead" /* String for reason */);
+		DisablePerception();
+	}
+	else
+	{
+		GetBrainComponent()->StartLogic();
+		EnablePerception();
 	}
 }
 
@@ -128,5 +149,30 @@ void ADkAIControllerBase::ForgetActorIfDead(AActor* ActorToForget)
 				Stimulus.SetStimulusAge(TNumericLimits<float>::Max());
 			}
 		}
+	}
+}
+
+void ADkAIControllerBase::DisablePerception()
+{
+	// Age all stimuli to force forgetting
+	AIPerceptionComponent->AgeStimuli(TNumericLimits<float>::Max());
+
+	// Disable all senses to prevent new stimuli from being registered
+	for (UAIPerceptionComponent::TAISenseConfigConstIterator Iter{ AIPerceptionComponent->GetSensesConfigIterator() }; Iter; ++Iter)
+	{
+		AIPerceptionComponent->SetSenseEnabled((*Iter)->GetSenseImplementation(), false);
+	}
+
+	if (GetBlackboardComponent())
+	{
+		GetBlackboardComponent()->ClearValue(TargetBlackboardKeyName);
+	}
+}
+
+void ADkAIControllerBase::EnablePerception()
+{
+	for (UAIPerceptionComponent::TAISenseConfigConstIterator Iter{ AIPerceptionComponent->GetSensesConfigIterator() }; Iter; ++Iter)
+	{
+		AIPerceptionComponent->SetSenseEnabled((*Iter)->GetSenseImplementation(), true);
 	}
 }

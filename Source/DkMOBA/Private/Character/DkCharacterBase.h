@@ -70,7 +70,7 @@ private:
 
 	/** @brief Callback function that is called whenever the character's death status changes (e.g., when they die or respawn) */
 	UFUNCTION()
-	void OnDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
+	void OnCharacterDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
 
 // ----------------------------------------------------------------------------
 //								Die and Respawn Logic

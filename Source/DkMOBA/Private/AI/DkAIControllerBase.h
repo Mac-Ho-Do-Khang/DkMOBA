@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "AIController.h"
+#include "GameplayTagContainer.h"
+
 #include "DkAIControllerBase.generated.h"
 
 class UAIPerceptionComponent;
@@ -61,6 +63,15 @@ private:
 	UFUNCTION()
 	void OnTargetPerceptionForgotten(AActor* ForgottenActor);
 
+	/** 
+	 * @brief Callback function that is called when the pawn's death status is updated, allowing the AI to react to the pawn's death.
+	 * 
+	 * @param CallbackTag The gameplay tag associated with the death status update.
+	 * @param NewCount The new count of the death status, which can be used to determine if the pawn is dead or alive.
+	 */
+	UFUNCTION()
+	void OnPawnDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
+
 	/** @brief Retrieves the current target actor from the blackboard. */
 	const TObjectPtr<UObject> GetCurrentTarget() const;
 
@@ -72,5 +83,11 @@ private:
 
 	/** @brief Forgets about the specified actor if it is dead, removing it from the AI's perception and blackboard. */
 	void ForgetActorIfDead(AActor* ActorToForget);
+
+	/** @brief Clears all perceived actors and disables the AI perception component, effectively resetting the AI's perception. */
+	void DisablePerception();
+
+	/** @brief Enables the AI perception component, allowing the AI to perceive actors in the environment again. */
+	void EnablePerception();
 
 };

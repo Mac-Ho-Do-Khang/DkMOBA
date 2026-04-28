@@ -95,11 +95,11 @@ void ADkCharacterBase::BindGameplayAttributeChangeDelegates()
 	if (DkAbilitySystemComponent)
 	{
 		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusDeadTag())
-			.AddUObject(this, &ADkCharacterBase::OnDeathStatusUpdated);
+			.AddUObject(this, &ADkCharacterBase::OnCharacterDeathStatusUpdated);
 	}
 }
 
-void ADkCharacterBase::OnDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
+void ADkCharacterBase::OnCharacterDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
 {
 	if (NewCount > 0)
 	{
@@ -122,6 +122,12 @@ void ADkCharacterBase::OnRespawned()
 void ADkCharacterBase::Die()
 {
 	OnDead();
+
+	if (DkAbilitySystemComponent)
+	{
+		DkAbilitySystemComponent->CancelAllAbilities();
+	}
+
 	PlayDeathMontage();
 	SetOverheadStatsWidgetVisibility(false);
 	GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_None);
