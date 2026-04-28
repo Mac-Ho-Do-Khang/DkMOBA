@@ -119,6 +119,26 @@ void ADkCharacterBase::OnRespawned()
 {
 }
 
+bool ADkCharacterBase::IsAlive() const
+{
+	return !GetAbilitySystemComponent()->HasMatchingGameplayTag(UDkAbilitySystemStatics::GetStatusDeadTag());
+}
+
+bool ADkCharacterBase::IsDead() const
+{
+	return GetAbilitySystemComponent()->HasMatchingGameplayTag(UDkAbilitySystemStatics::GetStatusDeadTag());
+}
+
+void ADkCharacterBase::ReviveCharacter()
+{
+	if (HasAuthority())
+	{
+		GetAbilitySystemComponent()->RemoveActiveEffectsWithGrantedTags(
+			FGameplayTagContainer{ UDkAbilitySystemStatics::GetStatusDeadTag() }
+		);
+	}
+}
+
 void ADkCharacterBase::Die()
 {
 	OnDead();
@@ -179,7 +199,12 @@ void ADkCharacterBase::PlayDeathMontage()
 
 void ADkCharacterBase::OnDeathMontageFinished()
 {
-	SetRagdollEnabled(true);
+	if (IsDead())
+	{
+		// Only enable ragdoll if the character is still dead after the montage finishes, 
+		// to avoid cases where the character might have been revived during the montage
+		SetRagdollEnabled(true);
+	}
 }
 
 void ADkCharacterBase::SetRagdollEnabled(bool bEnabled)

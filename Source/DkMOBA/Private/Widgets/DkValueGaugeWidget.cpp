@@ -11,13 +11,16 @@ void UDkValueGaugeWidget::NativePreConstruct()
 	if (GaugeBar)
 	{
 		GaugeBar->SetFillColorAndOpacity(BarColor);
+		GaugeBar->SetVisibility(bShowGaugeBar ? ESlateVisibility::Visible : ESlateVisibility::Hidden);
 	}
 
 	if (ValueText)
 	{
 		FSlateFontInfo FontInfo{ ValueText->Font };
-		FontInfo.Size = TextSize;
+		FontInfo.Size = ValueTextSize;
 		ValueText->SetFont(FontInfo);
+
+		ValueText->SetVisibility(bShowValueText ? ESlateVisibility::Visible : ESlateVisibility::Hidden);
 	}
 }
 

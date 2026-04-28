@@ -50,7 +50,15 @@ private:
 
 	/** @brief The size of the text displaying the value */
 	UPROPERTY(EditAnywhere, Category = "Visual")
-	float TextSize{ 20.0f };
+	float ValueTextSize{ 20.0f };
+
+	/** @brief Whether to show the text displaying the current value over max value */
+	UPROPERTY(EditAnywhere, Category = "Visual")
+	bool bShowValueText{ true };
+
+	/** @brief Whether to show the gauge bar */
+	UPROPERTY(EditAnywhere, Category = "Visual")
+	bool bShowGaugeBar{ true };
 
 	/** @brief The progress bar widget representing the gauge */
 	UPROPERTY(VisibleAnywhere, meta = (BindWidget))

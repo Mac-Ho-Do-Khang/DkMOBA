@@ -76,6 +76,17 @@ private:
 //								Die and Respawn Logic
 // ----------------------------------------------------------------------------
 
+public:
+
+	/** @brief Checks if the character is currently alive. */
+	bool IsAlive() const;
+
+	/** @brief Checks if the character is currently dead. */
+	bool IsDead() const;
+
+	/** @brief Revives the character immediately by removing dead gameplay tag */
+	void ReviveCharacter();
+
 private:
 
 	/** @brief Handles the character's death logic, such as playing death animation, disabling input, etc. */
@@ -149,8 +160,12 @@ private:
 	 * - In a multiplayer configuration, player controllers may not be available for all clients
 	 * - Once the team ID is set, it won't likely change throughout the game, so a little duplicating wouldn't hurt
 	 */
-	UPROPERTY(Replicated)
+	UPROPERTY(ReplicatedUsing = OnRep_TeamID)
 	FGenericTeamId TeamID{};
+
+	/** @brief Callback function that is called on clients when the team ID is replicated */
+	UFUNCTION()
+	virtual void OnRep_TeamID() {}
 
 // ----------------------------------------------------------------------------
 //										UI

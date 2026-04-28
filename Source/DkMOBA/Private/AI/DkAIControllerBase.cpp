@@ -17,8 +17,8 @@ ADkAIControllerBase::ADkAIControllerBase()
 	SightConfig->DetectionByAffiliation.bDetectFriendlies = false;
 	SightConfig->DetectionByAffiliation.bDetectNeutrals = false;
 
-	SightConfig->SightRadius = 1000.f;		// The distance at which the AI can see other actors
-	SightConfig->LoseSightRadius = 1200.f;	// The distance at which the AI will lose sight of actors it has already seen
+	SightConfig->SightRadius = 3000.f;		// The distance at which the AI can see other actors
+	SightConfig->LoseSightRadius = 3300.f;	// The distance at which the AI will lose sight of actors it has already seen
 	SightConfig->PeripheralVisionAngleDegrees = 180.f; // Full range vision (front and back)
 
 	SightConfig->SetMaxAge(5.f);			// The time after which the AI will forget about actors it has seen
@@ -32,12 +32,15 @@ ADkAIControllerBase::ADkAIControllerBase()
 void ADkAIControllerBase::OnPossess(APawn* NewPawn)
 {
 	Super::OnPossess(NewPawn);
-	SetGenericTeamId(FGenericTeamId(1));
 
 	IGenericTeamAgentInterface* PawnAsTeamAgent { Cast<IGenericTeamAgentInterface>(NewPawn) };
 	if (PawnAsTeamAgent)
 	{
-		PawnAsTeamAgent->SetGenericTeamId(GetGenericTeamId());
+		SetGenericTeamId(PawnAsTeamAgent->GetGenericTeamId());
+
+		// The AI pawn may already sensed stuffs and acted accordingly before being possessed, so we do a cleanup
+		DisablePerception();
+		EnablePerception();
 	}
 
 	UAbilitySystemComponent* PawnASC{ UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(NewPawn) };

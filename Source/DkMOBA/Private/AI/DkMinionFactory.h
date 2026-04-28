@@ -1,0 +1,74 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "GenericTeamAgentInterface.h"
+#include "DkMinionFactory.generated.h"
+
+class ADkAICharacterMinion;
+class APlayerState;
+
+UCLASS()
+class ADkMinionFactory : public AActor
+{
+	GENERATED_BODY()
+	
+public:	
+
+	ADkMinionFactory();
+
+	/** @brief Called when the game starts or when spawned */
+	virtual void BeginPlay() override;
+
+	/** @brief Called every frame */
+	virtual void Tick(float DeltaTime) override;
+
+private:	
+
+	/** @brief Spawns a number of minions at the factory's spawn spots */
+	void SpawnMinions(int SpawnAmount);
+
+	/** @brief The team ID for the minions spawned by this factory */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	FGenericTeamId FactoryTeamId;
+
+	/** @brief Class of minion to spawn */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	TSubclassOf<ADkAICharacterMinion> MinionClass;
+
+	/** @brief Spawn spots for the minions */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	TArray<TObjectPtr<APlayerStart>> SpawnSpots;
+	
+	/** @brief Time interval between spawning new groups of minions */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	float GroupSpawnInterval{ 5.f };
+
+	/** @brief Number of minions to spawn in each group */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	int MinionsPerGroup{ 3 };
+
+	/** @brief The goal actor that the spawned minions will move towards */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	TObjectPtr<AActor> GoalActor;
+
+	/** @brief Pool of minions that can be spawned by this factory */
+	UPROPERTY()
+	TArray<TObjectPtr<ADkAICharacterMinion>> MinionPool;
+
+	/** @brief Index of the next spawn spot to use when spawning minions */
+	int NextSpawnSpotIndex{ -1 };
+
+	/** @brief Gets the next spawn spot to use when spawning minions, and updates the index for the next call */
+	APlayerStart* GetNextSpawnSpot();
+
+	/** @brief Spawns a new group of minions at the factory's spawn spots */
+	void SpawnNewGroup();
+
+	/** @brief Timer handle for the interval spawn timer */
+	FTimerHandle IntervalSpawnTimerHandle;
+
+	/** @brief Gets the next available minion from the pool */
+	TObjectPtr<ADkAICharacterMinion> GetNextAvailableMinion();
+
+};
