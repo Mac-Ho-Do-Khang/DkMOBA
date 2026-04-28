@@ -1,0 +1,76 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "AIController.h"
+#include "DkAIControllerBase.generated.h"
+
+class UAIPerceptionComponent;
+class UAISenseConfig_Sight;
+class UBehaviorTree;
+
+/**
+ * 
+ */
+UCLASS()
+class ADkAIControllerBase : public AAIController
+{
+	GENERATED_BODY()
+
+public:
+
+	ADkAIControllerBase();
+
+	/** @brief Called when the controller possesses a new pawn. */
+	virtual void OnPossess(APawn* NewPawn) override;
+
+	/** @brief Called when the game starts or when spawned. */
+	virtual void BeginPlay() override;
+
+private:
+
+	/** @brief The AI perception component responsible for sensing the environment. */
+	UPROPERTY(VisibleDefaultsOnly, Category = "AI Perception")
+	TObjectPtr<UAIPerceptionComponent> AIPerceptionComponent;
+
+	/** @brief The sight configuration for the AI perception component. */
+	UPROPERTY(VisibleDefaultsOnly, Category = "AI Perception")
+	TObjectPtr<UAISenseConfig_Sight> SightConfig;
+
+	/** @brief The behavior tree asset that defines the AI's behavior. */
+	UPROPERTY(EditDefaultsOnly, Category = "AI Behavior")
+	TObjectPtr<UBehaviorTree> BehaviorTree;
+
+	/** @brief The name of the blackboard key used to store the target actor. */
+	UPROPERTY(EditDefaultsOnly, Category = "AI Behavior")
+	FName TargetBlackboardKeyName{ "Target" };
+
+	/** 
+	 * @brief Callback function that is called when the AI perception component updates its perception of a target.
+	 * 
+	 * @param TargetActor The actor that was perceived or lost perception of.
+	 * @param Stimulus The stimulus information related to the perception update, such as whether the target was sensed or lost.
+	 */
+	UFUNCTION()
+	void OnTargetPerceptionUpdated(AActor* TargetActor, FAIStimulus Stimulus);
+
+	/** 
+	 * @brief Callback function that is called when the AI perception component forgets about a target.
+	 * 
+	 * @param ForgottenActor The actor that was forgotten by the AI perception component
+	 */
+	UFUNCTION()
+	void OnTargetPerceptionForgotten(AActor* ForgottenActor);
+
+	/** @brief Retrieves the current target actor from the blackboard. */
+	const TObjectPtr<UObject> GetCurrentTarget() const;
+
+	/** @brief Retrieves the next hostile actor perceived by the AI perception component. */
+	TObjectPtr<AActor> GetNextPerceivedActor() const;
+
+	/** @brief Sets the current target actor in the blackboard. */
+	void SetCurrentTarget(AActor* NewTarget);
+
+	/** @brief Forgets about the specified actor if it is dead, removing it from the AI's perception and blackboard. */
+	void ForgetActorIfDead(AActor* ActorToForget);
+
+};

@@ -7,6 +7,7 @@
 
 #include "DkCharacterBase.generated.h"
 
+class UAIPerceptionStimuliSourceComponent;
 class UDkAbilitySystemComponent;
 class UDkAttributeSet;
 class UWidgetComponent;
@@ -184,5 +185,38 @@ private:
 
 	/** @brief Sets the visibility of the overhead stats widget (e.g., show or hide it) */
 	void SetOverheadStatsWidgetVisibility(bool bVisible);
+
+// ----------------------------------------------------------------------------
+//										AI
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** 
+	 * @brief The AI perception stimuli source component that allows this character to be sensed by AI using sight, hearing, etc.
+	 * 
+	 * By default, all pawns are configured to be sensed by AI. However, we only desire CharacterBase and its child classes to be sensed,
+	 * so we override default behavior in `AISense.h`:
+	 * 
+	 * @code
+	 *		UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AI Perception", config)
+	 *		uint32 bAutoRegisterAllPawnsAsSources : 1;
+	 * @endcode
+	 * 
+	 * by injecting this into `DefaultGame.ini`:
+	 * 
+	 * @code
+	 *		[/Script/AIModule.AISense_Sight]
+	 *		bAutoRegisterAllPawnsAsSources=False
+	 * @endcode
+	 * 
+	 * Then re-enable the default behavior by adding this component here and registering it as a stimuli source for the relevant senses.
+	 * This is for us to have better control over when characters are and aren't sensed by AI (e.g., disable being sensed when the character is dead or invisible)
+	 */
+	UPROPERTY()
+	TObjectPtr<UAIPerceptionStimuliSourceComponent> AIPerceptionStimuliSourceComponent;
+
+	/** @brief Set whether AI can sense this character */
+	void SetAIPerceptionStimuliSourceEnabled(bool bEnabled);
 
 };

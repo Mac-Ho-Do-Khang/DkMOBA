@@ -10,6 +10,8 @@
 #include "GAS/DkAttributeSet.h"
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
+#include "Perception/AIPerceptionStimuliSourceComponent.h"
+#include "Perception/AISense_Sight.h"
 #include "Widgets/DkOverHeadStatsGaugeWidget.h"
 
 ADkCharacterBase::ADkCharacterBase()
@@ -28,6 +30,8 @@ ADkCharacterBase::ADkCharacterBase()
 	OverheadStatsWidgetComponent->SetupAttachment(GetRootComponent());
 
 	BindGameplayAttributeChangeDelegates();
+
+	AIPerceptionStimuliSourceComponent = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("AIPerceptionStimuliSourceComponent"));
 }
 
 void ADkCharacterBase::PossessedBy(AController* NewController)
@@ -71,6 +75,8 @@ void ADkCharacterBase::BeginPlay()
 
 	// Store the initial relative transform of the mesh to use when enabling ragdoll
 	RagdollMeshRelativeTransform = GetMesh()->GetRelativeTransform();
+
+	AIPerceptionStimuliSourceComponent->RegisterForSense(UAISense_Sight::StaticClass());
 }
 
 void ADkCharacterBase::Tick(float DeltaTime)
@@ -120,6 +126,7 @@ void ADkCharacterBase::Die()
 	SetOverheadStatsWidgetVisibility(false);
 	GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_None);
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	SetAIPerceptionStimuliSourceEnabled(false);
 }
 
 void ADkCharacterBase::Respawn()
@@ -130,6 +137,7 @@ void ADkCharacterBase::Respawn()
 	GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_Walking);
 	GetMesh()->GetAnimInstance()->StopAllMontages(0.f); // Stop the death montage if it's still playing
 	SetOverheadStatsWidgetVisibility(true);
+	SetAIPerceptionStimuliSourceEnabled(true);
 
 	// Move the character to the controller's start spot
 	if (HasAuthority() && GetController())
@@ -256,5 +264,22 @@ void ADkCharacterBase::SetOverheadStatsWidgetVisibility(bool bVisible)
 	else
 	{
 		OverheadStatsWidgetComponent->SetHiddenInGame(true);
+	}
+}
+
+void ADkCharacterBase::SetAIPerceptionStimuliSourceEnabled(bool bEnabled)
+{
+	if (!AIPerceptionStimuliSourceComponent)
+	{
+		return;
+	}
+
+	if (bEnabled)
+	{
+		AIPerceptionStimuliSourceComponent->RegisterWithPerceptionSystem();
+	}
+	else
+	{
+		AIPerceptionStimuliSourceComponent->UnregisterFromPerceptionSystem();
 	}
 }
