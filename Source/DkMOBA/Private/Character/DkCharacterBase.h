@@ -55,6 +55,16 @@ public:
 	 */
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
+	/** 
+	 * @brief Sends a gameplay event with the specified tag and payload to this character's own ability system component.
+	 * 
+	 * @note The `Reliable` specifier requires 2 implementations of this function: 
+	 * - one with `_Implementation` suffix that contains the actual logic, and 
+	 * - one with `_Validate` suffix that contains the validation logic.
+	 */
+	UFUNCTION(Server, Reliable, WithValidation)
+	void ServerSendGameplayEventToSelf(const FGameplayTag& EventTag, const FGameplayEventData& Payload);
+
 private:
 
 	/** @brief The ability system component that manages this character's abilities and effects */
@@ -68,9 +78,38 @@ private:
 	/** @brief Binds delegates to listen for changes in the character's gameplay attributes (e.g., health, mana) */
 	void BindGameplayAttributeChangeDelegates();
 
-	/** @brief Callback function that is called whenever the character's death status changes (e.g., when they die or respawn) */
+// ----------------------------------------------------------------------------
+//									Stun Logic
+// ----------------------------------------------------------------------------
+
+public:
+
+	/** 
+	 * @brief Called when the character gets stunned
+	 * 
+	 * To be overridden by child classes to expand on the default stun behavior
+	 */
+	virtual void OnStunned() {}
+
+	/** 
+	 * @brief Called when the character is no longer stunned
+	 * 
+	 * To be overridden by child classes to expand on the default unstun behavior
+	 */
+	virtual void OnUnstunned() {}
+
+private:
+
+	/** @brief The montage that will be played when the character gets stunned */
+	UPROPERTY(EditDefaultsOnly, Category = "Stun")
+	TObjectPtr<UAnimMontage> StunMontage;
+
+	/** 
+	 * @brief Callback function that is called whenever the character's stun status changes 
+	 * (e.g., when they get stunned or the stun wears off) 
+	 */
 	UFUNCTION()
-	void OnCharacterDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
+	void OnCharacterStunStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
 
 // ----------------------------------------------------------------------------
 //								Die and Respawn Logic
@@ -136,6 +175,10 @@ private:
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Death and Respawn")
 	float DeathMontageFinishOffset{ -0.8f };
+
+	/** @brief Callback function that is called whenever the character's death status changes (e.g., when they die or respawn) */
+	UFUNCTION()
+	void OnCharacterDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
 
 // ----------------------------------------------------------------------------
 //								Team-based Logic

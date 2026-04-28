@@ -46,5 +46,7 @@ private:
 
 	/** @brief Called when the character's team ID changes to update the mesh accordingly. */
 	virtual void OnRep_TeamID() override;
+
+
 	
 };

@@ -15,6 +15,10 @@ UCLASS()
 class UDkGameplayAbilityBase : public UGameplayAbility
 {
 	GENERATED_BODY()
+
+public:
+
+	UDkGameplayAbilityBase();
 	
 protected:
 
@@ -29,11 +33,11 @@ protected:
 	 * @brief Helper function to perform a sphere trace for each pair of consecutive target locations 
 	 * in the given target data handle and return the hit results.
 	 *
-	 * @param TargetDataHandle The target data handle containing the target locations.
-	 * @param SweepRadius The radius of the sphere trace.
-	 * @param bDebugDraw Whether to draw debug visuals for the trace.
-	 * @param bIgnoreSelf Whether to ignore the owning actor in the trace.
-	 * @return An array of hit results from the sphere traces.
+	 * @param TargetDataHandle  The target data handle containing the target locations.
+	 * @param SweepRadius		The radius of the sphere trace.
+	 * @param bDebugDraw		Whether to draw debug visuals for the trace.
+	 * @param bIgnoreSelf		Whether to ignore the owning actor in the trace.
+	 * @return	An array of hit results from the sphere traces.
 	 */
 	TArray<FHitResult> GetHitResultsFromAttackTargetLocationsData(
 		const FGameplayAbilityTargetDataHandle& TargetDataHandle,
@@ -54,6 +58,12 @@ protected:
 
 	/** @brief Caches a pointer to the avatar character for quick access in ability logic. */
 	TObjectPtr<ACharacter> GetCachedAvatarCharacter();
+
+	/** @brief Applies a gameplay effect to the target specified in the given hit result. */
+	void ApplyGameplayEffectToTargetWithHitResult(
+		const FHitResult&			 HitResult, 
+		TSubclassOf<UGameplayEffect> GameplayEffectClass, 
+		int32						 GameplayEffectLevel = 1);
 
 private:
 

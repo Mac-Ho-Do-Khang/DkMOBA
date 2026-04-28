@@ -20,7 +20,13 @@ public:
 	/** @brief Gets the gameplay tag associated with basic attack abilities. */
 	static FGameplayTag GetBasicAttackAbilityTag();
 
+	/** @brief Gets the gameplay tag associated with the input action for pressing the basic attack button. */
+	static FGameplayTag GetBasicAttackInputPressedTag();
+
 	/** @brief Gets the gameplay tag associated with status of being dead. */
 	static FGameplayTag GetStatusDeadTag();
+
+	/** @brief Gets the gameplay tag associated with status of being stunned. */
+	static FGameplayTag GetStatusStunnedTag();
 
 };

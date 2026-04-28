@@ -46,7 +46,10 @@ void ADkAIControllerBase::OnPossess(APawn* NewPawn)
 	UAbilitySystemComponent* PawnASC{ UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(NewPawn) };
 	if (PawnASC)
 	{
-		PawnASC->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusDeadTag()).AddUObject(this, &ADkAIControllerBase::OnPawnDeathStatusUpdated);
+		PawnASC->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusDeadTag())
+			.AddUObject(this, &ADkAIControllerBase::OnPawnDeathStatusUpdated);
+		PawnASC->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusStunnedTag())
+			.AddUObject(this, &ADkAIControllerBase::OnPawnStunStatusUpdated);
 	}
 }
 
@@ -87,13 +90,32 @@ void ADkAIControllerBase::OnPawnDeathStatusUpdated(const FGameplayTag CallbackTa
 {
 	if (NewCount > 0)
 	{
+		bIsPawnDead = true;
 		GetBrainComponent()->StopLogic("Dead" /* String for reason */);
 		DisablePerception();
 	}
 	else
 	{
+		bIsPawnDead = false;
 		GetBrainComponent()->StartLogic();
 		EnablePerception();
+	}
+}
+
+void ADkAIControllerBase::OnPawnStunStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
+{
+	if (bIsPawnDead)
+	{
+		return;
+	}
+
+	if (NewCount > 0)
+	{
+		GetBrainComponent()->StopLogic("Stunned" /* String for reason */);
+	}
+	else
+	{
+		GetBrainComponent()->StartLogic();
 	}
 }
 

@@ -1,5 +1,6 @@
 #include "Character/DkCharacterBase.h"
 
+#include "AbilitySystemBlueprintLibrary.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/WidgetComponent.h"
@@ -90,12 +91,24 @@ UAbilitySystemComponent* ADkCharacterBase::GetAbilitySystemComponent() const
 	return DkAbilitySystemComponent;
 }
 
+void ADkCharacterBase::ServerSendGameplayEventToSelf_Implementation(const FGameplayTag& EventTag, const FGameplayEventData& Payload)
+{
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventTag, Payload);
+}
+
+bool ADkCharacterBase::ServerSendGameplayEventToSelf_Validate(const FGameplayTag& EventTag, const FGameplayEventData& Payload)
+{
+	return true; // No specific validation logic needed for this function
+}
+
 void ADkCharacterBase::BindGameplayAttributeChangeDelegates()
 {
 	if (DkAbilitySystemComponent)
 	{
 		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusDeadTag())
 			.AddUObject(this, &ADkCharacterBase::OnCharacterDeathStatusUpdated);
+		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusStunnedTag())
+			.AddUObject(this, &ADkCharacterBase::OnCharacterStunStatusUpdated);
 	}
 }
 
@@ -108,6 +121,27 @@ void ADkCharacterBase::OnCharacterDeathStatusUpdated(const FGameplayTag Callback
 	else
 	{
 		Respawn();
+	}
+}
+
+void ADkCharacterBase::OnCharacterStunStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
+{
+	if (IsDead())
+	{
+		return;
+	}
+
+	if (NewCount > 0)
+	{
+		OnStunned();
+		/// @remarks Ongoing montages will be automatically interrupted when the character gets stunned only when
+		/// those montages use the same slot as the stun montage. Such logic isn't explicitly implemented here.
+		PlayAnimMontage(StunMontage);
+	}
+	else
+	{
+		OnUnstunned();
+		StopAnimMontage(StunMontage);
 	}
 }
 

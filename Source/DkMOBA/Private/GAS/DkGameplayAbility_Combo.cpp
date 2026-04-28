@@ -25,6 +25,7 @@ void UDkGameplayAbility_Combo::ActivateAbility(
 		return;
 	}
 
+	/// @todo Whether to merge the 2 if blocks
 	if (HasAuthorityOrPredictionKey(ActorInfo, &ActivationInfo))
 	{
 		// Set up `WaitMontageAndWait` task to play the combo montage and listen for its completion, blend out, 
@@ -49,11 +50,11 @@ void UDkGameplayAbility_Combo::ActivateAbility(
 
 	if (K2_HasAuthority())
 	{
-		UAbilityTask_WaitGameplayEvent* WaitTargetLocationsEventTask {
+		UAbilityTask_WaitGameplayEvent* WaitTargetLocationsEventReceivedTask {
 			UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, GetComboTargetLocationEventTag())
 		};
-		WaitTargetLocationsEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived);
-		WaitTargetLocationsEventTask->ReadyForActivation();
+		WaitTargetLocationsEventReceivedTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived);
+		WaitTargetLocationsEventReceivedTask->ReadyForActivation();
 	}
 
 	SetUpWaitInputPressTask();
@@ -83,17 +84,17 @@ void UDkGameplayAbility_Combo::SetUpWaitInputPressTask()
 
 void UDkGameplayAbility_Combo::TryCommitCombo()
 {
-	if (NextAttackComboName == NAME_None)
+	if (NextBasicAttackComboName == NAME_None)
 	{
 		return;
 	}
 
 	if (UAnimInstance * OwnerAnimInstance{ GetOwnerAnimInstance() })
 	{
-		FName CurrentAttackComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection() };
+		FName CurrentBasicAttackComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection() };
 		/// @warning The tag is expected to be in the format "Ability.BasicAttack.Combo.Change.[ComboName]"
 		/// and sections in the combo montage are expected to be named "[ComboName]" for this to work correctly.
-		OwnerAnimInstance->Montage_SetNextSection(CurrentAttackComboSectionName, NextAttackComboName, ComboMontage);
+		OwnerAnimInstance->Montage_SetNextSection(CurrentBasicAttackComboSectionName, NextBasicAttackComboName, ComboMontage);
 	}
 }
 
@@ -120,7 +121,7 @@ void UDkGameplayAbility_Combo::OnComboChangedEventReceived(FGameplayEventData Ev
 	// any further combo changes until the next activation of this ability.
 	if (EventTag == GetComboEndedEventTag())
 	{
-		NextAttackComboName = NAME_None;
+		NextBasicAttackComboName = NAME_None;
 		return;
 	}
 
@@ -130,7 +131,7 @@ void UDkGameplayAbility_Combo::OnComboChangedEventReceived(FGameplayEventData Ev
 	UGameplayTagsManager::Get().SplitGameplayTagFName(EventTag, TagNameParts);
 	if (TagNameParts.Num() > 0)
 	{
-		NextAttackComboName = TagNameParts.Last();
+		NextBasicAttackComboName = TagNameParts.Last();
 	}
 }
 
@@ -142,25 +143,10 @@ void UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived(FGameplayEven
 	for (const FHitResult& HitResult : HitResults)
 	{
 		TSubclassOf<UGameplayEffect> CurrentComboDamageEffect{ GetDamageEffectForCurrentCombo() };
-		FGameplayEffectSpecHandle DamageEffectSpecHandle{
-			MakeOutgoingGameplayEffectSpec(
-				CurrentComboDamageEffect, 
-				GetAbilityLevel(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo())
-			)
-		};
-
-		// Pass the hit result as context to the damage effect so that we can retrieve its location and direction
-		// for spawning hit impact particle effects
-		FGameplayEffectContextHandle EffectContextHandle{ MakeEffectContext(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo()) };
-		EffectContextHandle.AddHitResult(HitResult);
-		DamageEffectSpecHandle.Data->SetContext(EffectContextHandle);
-
-		ApplyGameplayEffectSpecToTarget(
-			GetCurrentAbilitySpecHandle(),
-			CurrentActorInfo,
-			CurrentActivationInfo,
-			DamageEffectSpecHandle,
-			UAbilitySystemBlueprintLibrary::AbilityTargetDataFromActor(HitResult.GetActor())
+		ApplyGameplayEffectToTargetWithHitResult(
+			HitResult,
+			CurrentComboDamageEffect,
+			GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo)
 		);
 	}
 }

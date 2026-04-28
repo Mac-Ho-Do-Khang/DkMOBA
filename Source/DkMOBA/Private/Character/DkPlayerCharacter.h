@@ -91,6 +91,9 @@ private:
 	/** @brief Handles input for activating abilities */
 	void HandleAbilityInput(const FInputActionValue& Value, EDkAbilityInputID AbilityInputID);
 
+	/** @brief Enables or disables player input for this character */
+	void SetInputEnabledForPlayerController(bool bEnabled);
+
 // ----------------------------------------------------------------------------
 //								Die and Respawn Logic
 // ----------------------------------------------------------------------------
@@ -102,5 +105,17 @@ private:
 
 	/** @brief Implements custom logic when the character respawns */
 	virtual void OnRespawned() override;
+
+// ----------------------------------------------------------------------------
+//									Stun Logic
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief Implements custom logic when the character gets stunned */
+	virtual void OnStunned() override;
+
+	/** @brief Implements custom logic when the character is no longer stunned */
+	virtual void OnUnstunned() override;
 
 };

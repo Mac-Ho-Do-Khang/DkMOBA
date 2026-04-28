@@ -1,9 +1,11 @@
 #include "Character/DkPlayerCharacter.h"
 
+#include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "Camera/CameraComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "GAS/DkAbilitySystemStatics.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -111,21 +113,56 @@ void ADkPlayerCharacter::HandleAbilityInput(const FInputActionValue& Value, EDkA
 	{
 		GetAbilitySystemComponent()->AbilityLocalInputReleased((int32)AbilityInputID);
 	}
+
+	if (AbilityInputID == EDkAbilityInputID::BasicAttack)
+	{
+		// Client-side
+		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+			this,
+			UDkAbilitySystemStatics::GetBasicAttackInputPressedTag(),
+			FGameplayEventData{}
+		);
+
+		// Server-side
+		ServerSendGameplayEventToSelf(UDkAbilitySystemStatics::GetBasicAttackInputPressedTag(), FGameplayEventData{});
+	}
+}
+
+void ADkPlayerCharacter::SetInputEnabledForPlayerController(bool bEnabled)
+{
+	if (APlayerController * PlayerController{ GetController<APlayerController>() })
+	{
+		if (bEnabled)
+		{
+			EnableInput(PlayerController);
+		}
+		else
+		{
+			DisableInput(PlayerController);
+		}
+	}
 }
 
 void ADkPlayerCharacter::OnDead()
 {
-	if (APlayerController * PlayerController{ GetController<APlayerController>() })
-	{
-		DisableInput(PlayerController);
-	}
+	SetInputEnabledForPlayerController(false);
 }
 
 void ADkPlayerCharacter::OnRespawned()
 {
-	if (APlayerController * PlayerController{ GetController<APlayerController>() })
+	SetInputEnabledForPlayerController(true);
+}
+
+void ADkPlayerCharacter::OnStunned()
+{
+	SetInputEnabledForPlayerController(false);
+}
+
+void ADkPlayerCharacter::OnUnstunned()
+{
+	if (!IsDead())
 	{
-		EnableInput(PlayerController);
+		SetInputEnabledForPlayerController(true);
 	}
 }
 

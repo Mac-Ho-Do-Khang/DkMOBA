@@ -16,6 +16,8 @@ class UDkGameplayAbility_UpperCut : public UDkGameplayAbilityBase
 	
 public:
 
+	UDkGameplayAbility_UpperCut();
+
 	/** @brief Overrides the base implementation to define the logic for activating this combo ability. */
 	virtual void ActivateAbility(
 		const FGameplayAbilitySpecHandle	 Handle,
@@ -28,13 +30,28 @@ public:
 
 private:
 
+	/** @brief The damage gameplay effect class to apply to hit targets when the upper cut is launched. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effect")
+	TSubclassOf<UGameplayEffect> UpperCutDamageEffect;
+
 	/** @brief The animation montage to play when this ability is activated. */
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
 	TObjectPtr<UAnimMontage> UpperCutMontage;
 
-	/** @brief Called when the upper cut launch event is received to perform the sphere trace and apply damage effects to hit targets. */
+	/** @brief Called when the upper cut launch event is received. */
 	UFUNCTION()
 	void LaunchUpperCut(FGameplayEventData EventData);
+
+	/** @brief Callback function that is called when an upper cut combo change event is received. */
+	UFUNCTION()
+	void OnUpperCutComboChangedEventReceived(FGameplayEventData EventData);
+
+	/** @brief Callback function that is called when the input to continue the combo is pressed. */
+	UFUNCTION()
+	void OnBasicAttackInputPressedEventReceived(FGameplayEventData EventData);
+
+	/** @brief Cached name of the next attack combo to play. */
+	FName NextUpperCutComboName;
 
 	/** @brief The radius of the sphere trace used to detect hit targets for the combo attacks. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effect")
@@ -46,6 +63,6 @@ private:
 
 	/** @brief The upward launch speed to apply to self when performing the upper cut. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effect")
-	float UpperCutSelfLaunchSpeed{ 200.f };
+	float UpperCutSelfLaunchSpeed{ 600.f };
 
 };

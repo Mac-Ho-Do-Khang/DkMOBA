@@ -72,6 +72,16 @@ private:
 	UFUNCTION()
 	void OnPawnDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
 
+	/** 
+	 * @brief Callback function that is called when the pawn's stun status is updated, 
+	 * allowing the AI to react to the pawn being stunned or unstunned.
+	 * 
+	 * @param CallbackTag The gameplay tag associated with the stun status update.
+	 * @param NewCount The new count of the stun status, which can be used to determine if the pawn is currently stunned or not.
+	 */
+	UFUNCTION()
+	void OnPawnStunStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
+
 	/** @brief Retrieves the current target actor from the blackboard. */
 	const TObjectPtr<UObject> GetCurrentTarget() const;
 
@@ -89,5 +99,8 @@ private:
 
 	/** @brief Enables the AI perception component, allowing the AI to perceive actors in the environment again. */
 	void EnablePerception();
+
+	/** @brief Whether the pawn controlled by this AI controller is currently dead. */
+	bool bIsPawnDead{ false };
 
 };

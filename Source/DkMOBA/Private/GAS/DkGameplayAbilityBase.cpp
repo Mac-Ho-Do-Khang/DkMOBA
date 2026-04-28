@@ -2,8 +2,14 @@
 #include "AbilitySystemBlueprintLibrary.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
+#include "GAS/DkAbilitySystemStatics.h"
 #include "GAS/DkGameplayAbility_Passive_Launch.h"
 #include "Kismet/KismetSystemLibrary.h"
+
+UDkGameplayAbilityBase::UDkGameplayAbilityBase()
+{
+	ActivationBlockedTags.AddTag(UDkAbilitySystemStatics::GetStatusStunnedTag());
+}
 
 TObjectPtr<UAnimInstance> UDkGameplayAbilityBase::GetOwnerAnimInstance() const
 {
@@ -122,4 +128,28 @@ TObjectPtr<ACharacter> UDkGameplayAbilityBase::GetCachedAvatarCharacter()
 	}
 
 	return CachedAvatarCharacter;
+}
+
+void UDkGameplayAbilityBase::ApplyGameplayEffectToTargetWithHitResult(
+	const FHitResult&			 HitResult, 
+	TSubclassOf<UGameplayEffect> GameplayEffectClass, 
+	int32						 GameplayEffectLevel)
+{
+	FGameplayEffectSpecHandle DamageEffectSpecHandle{
+		MakeOutgoingGameplayEffectSpec(GameplayEffectClass, GameplayEffectLevel)
+	};
+
+	// Pass the hit result as context to the damage effect so that we can retrieve its location and direction
+	// for spawning hit impact particle effects
+	FGameplayEffectContextHandle EffectContextHandle{ MakeEffectContext(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo()) };
+	EffectContextHandle.AddHitResult(HitResult);
+	DamageEffectSpecHandle.Data->SetContext(EffectContextHandle);
+
+	ApplyGameplayEffectSpecToTarget(
+		GetCurrentAbilitySpecHandle(),
+		CurrentActorInfo,
+		CurrentActivationInfo,
+		DamageEffectSpecHandle,
+		UAbilitySystemBlueprintLibrary::AbilityTargetDataFromActor(HitResult.GetActor())
+	);
 }
