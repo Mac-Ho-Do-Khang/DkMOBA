@@ -6,7 +6,7 @@
 UENUM(BlueprintType)
 enum class EDkAbilityInputID : uint8
 {
-	None  		UMETA(DisplayName = "None"),
+	None  		UMETA(DisplayName = "None"),		// For passive ability
 	BasicAttack UMETA(DisplayName = "Basic Attack"),
 	Ability1	UMETA(DisplayName = "Ability 1"),
 	Ability2	UMETA(DisplayName = "Ability 2"),

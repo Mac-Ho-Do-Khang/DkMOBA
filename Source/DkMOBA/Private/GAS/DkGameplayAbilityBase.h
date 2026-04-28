@@ -42,4 +42,27 @@ protected:
 		bool									bDebugDraw = false,
 		bool									bIgnoreSelf = true) const;
 
+	/** @brief Whether debug visuals for traces should be drawn. */
+	UFUNCTION()
+	FORCEINLINE bool GetShouldDrawDebugTraces() const { return bShouldDrawDebugTraces; }
+
+	/** @brief Applies a push to the owning actor in the given direction and strength. */
+	void PushSelf(const FVector& PushVelocity);
+
+	/** @brief Applies a push to the given target actor in the given direction and strength. */
+	void PushTarget(AActor* TargetActor, const FVector& PushVelocity);
+
+	/** @brief Caches a pointer to the avatar character for quick access in ability logic. */
+	TObjectPtr<ACharacter> GetCachedAvatarCharacter();
+
+private:
+
+	/** @brief Whether to draw debug visuals for the traces performed during @ref GetHitResultsFromAttackTargetLocationsData. */
+	UPROPERTY(EditDefaultsOnly, Category = "Debug")
+	bool bShouldDrawDebugTraces{ false };
+
+	/** @brief Cached pointer to the avatar character for quick access in ability logic. */
+	UPROPERTY()
+	TObjectPtr<ACharacter> CachedAvatarCharacter;
+
 };

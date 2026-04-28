@@ -1,5 +1,8 @@
 #include "GAS/DkGameplayAbilityBase.h"
+#include "AbilitySystemBlueprintLibrary.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/Character.h"
+#include "GAS/DkGameplayAbility_Passive_Launch.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 TObjectPtr<UAnimInstance> UDkGameplayAbilityBase::GetOwnerAnimInstance() const
@@ -79,4 +82,44 @@ TArray<FHitResult> UDkGameplayAbilityBase::GetHitResultsFromAttackTargetLocation
 	}
 
 	return OutHitResults;
+}
+
+void UDkGameplayAbilityBase::PushSelf(const FVector& PushVelocity)
+{
+	if (ACharacter * OwningAvatarCharacter{ GetCachedAvatarCharacter() })
+	{
+		OwningAvatarCharacter->LaunchCharacter(PushVelocity, true, true);
+	}
+}
+
+void UDkGameplayAbilityBase::PushTarget(AActor* TargetActor, const FVector& PushVelocity)
+{
+	if (!TargetActor)
+	{
+		return;
+	}
+
+	FGameplayAbilityTargetData_SingleTargetHit* HitData{ new FGameplayAbilityTargetData_SingleTargetHit() };
+	FHitResult PushHitResult;
+	PushHitResult.ImpactNormal = PushVelocity;
+	HitData->HitResult = PushHitResult;
+
+	FGameplayEventData PushEventData;
+	PushEventData.TargetData.Add(HitData);
+
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+		TargetActor, 
+		UDkGameplayAbility_Passive_Launch::GetPassiveLaunchActivationTag(),
+		PushEventData
+	);
+}
+
+TObjectPtr<ACharacter> UDkGameplayAbilityBase::GetCachedAvatarCharacter()
+{
+	if (!CachedAvatarCharacter)
+	{
+		CachedAvatarCharacter = Cast<ACharacter>(GetAvatarActorFromActorInfo());
+	}
+
+	return CachedAvatarCharacter;
 }

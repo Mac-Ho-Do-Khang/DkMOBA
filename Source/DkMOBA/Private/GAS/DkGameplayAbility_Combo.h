@@ -64,7 +64,7 @@ private:
 
 	/** @brief The radius of the sphere trace used to detect hit targets for the combo attacks. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effect")
-	float SphereTraceRadius{ 60.f };
+	float SphereTraceRadius{ 50.f };
 
 	/** @brief Callback function that is called when a combo change event is received. */
 	UFUNCTION()
