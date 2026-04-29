@@ -39,6 +39,9 @@ public:
 	 */
 	void GrantInitialAbilities();
 
+	/** @brief Returns the map of active abilities and their corresponding input bindings. */
+	const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& GetActiveAbilitiesBindings() const;
+
 private:
 
 	/** @brief Applies the specified gameplay effect to the owner server-side */

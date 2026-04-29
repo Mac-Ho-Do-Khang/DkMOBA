@@ -31,7 +31,7 @@ void UDkAbilitySystemComponent::GrantInitialAbilities()
 		return; // Only server can proceed
 	}
 
-	for (const TPair<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& AbilityPair : BasicAbilitiesBindings)
+	for (const TPair<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& AbilityPair : ActiveAbilitiesBindings)
 	{
 		if (AbilityPair.Value)
 		{
@@ -46,6 +46,11 @@ void UDkAbilitySystemComponent::GrantInitialAbilities()
 			GiveAbility(FGameplayAbilitySpec(AbilityPair.Value, 1 /* already learned */, (int32)AbilityPair.Key, nullptr));
 		}
 	}
+}
+
+const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& UDkAbilitySystemComponent::GetActiveAbilitiesBindings() const
+{
+	return ActiveAbilitiesBindings;
 }
 
 void UDkAbilitySystemComponent::ServerApplyGameplayEffectToSelf(TSubclassOf<UGameplayEffect> GameplayEffectClass, int Level)

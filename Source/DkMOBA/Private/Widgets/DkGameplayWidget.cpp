@@ -1,6 +1,8 @@
 #include "Widgets/DkGameplayWidget.h"
 #include "AbilitySystemBlueprintLibrary.h"
+#include "GAS/DkAbilitySystemComponent.h"
 #include "GAS/DkAttributeSet.h"
+#include "Widgets/DkAbilityListView.h"
 #include "Widgets/DkValueGaugeWidget.h"
 
 void UDkGameplayWidget::NativeConstruct()
@@ -25,4 +27,9 @@ void UDkGameplayWidget::NativeConstruct()
 			FGameplayAttribute(UDkAttributeSet::GetMaxManaAttribute())
 		);
 	}
+}
+
+void UDkGameplayWidget::ConfigureAbilitiesDisplay(const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>> AbilitiesBindings)
+{
+	AbilityListView->ConfigureAbilitiesDisplay(AbilitiesBindings);
 }

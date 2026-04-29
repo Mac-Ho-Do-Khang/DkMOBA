@@ -7,6 +7,8 @@
 
 #include "DkAbilitySystemStatics.generated.h"
 
+class UGameplayAbility;
+
 /**
  * 
  */
@@ -28,5 +30,11 @@ public:
 
 	/** @brief Gets the gameplay tag associated with status of being stunned. */
 	static FGameplayTag GetStatusStunnedTag();
+
+	/** @brief Retrieves the raw cooldown duration for the specified ability. */
+	static float GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability);
+
+	/** @brief Retrieves the raw cost for the specified ability. */
+	static float GetStaticCostForAbility(const UGameplayAbility* Ability);
 
 };

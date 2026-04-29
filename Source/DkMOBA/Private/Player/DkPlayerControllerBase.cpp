@@ -47,6 +47,7 @@ void ADkPlayerControllerBase::SpawnGameplayWidget()
 	if (GameplayWidget)
 	{
 		GameplayWidget->AddToViewport();
+		GameplayWidget->ConfigureAbilitiesDisplay(DkPlayerCharacter->GetActiveAbilitiesBindings());
 	}
 }
 

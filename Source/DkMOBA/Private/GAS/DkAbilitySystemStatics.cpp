@@ -1,4 +1,5 @@
 #include "GAS/DkAbilitySystemStatics.h"
+#include "Abilities/GameplayAbility.h"
 
 FGameplayTag UDkAbilitySystemStatics::GetBasicAttackAbilityTag()
 {
@@ -18,4 +19,42 @@ FGameplayTag UDkAbilitySystemStatics::GetStatusDeadTag()
 FGameplayTag UDkAbilitySystemStatics::GetStatusStunnedTag()
 {
 	return FGameplayTag::RequestGameplayTag("Stats.Stunned");
+}
+
+float UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability)
+{
+	if (!Ability)
+	{
+		return 0.0f;
+	}
+
+	const UGameplayEffect* CooldownEffect{ Ability->GetCooldownGameplayEffect() };
+	if (!CooldownEffect)
+	{
+		return 0.0f;
+	}
+
+	float CooldownDuration{};
+	CooldownEffect->DurationMagnitude.GetStaticMagnitudeIfPossible(1, CooldownDuration);
+	return CooldownDuration;
+}
+
+float UDkAbilitySystemStatics::GetStaticCostForAbility(const UGameplayAbility* Ability)
+{
+	if (!Ability)
+	{
+		return 0.0f;
+	}
+
+	const UGameplayEffect* CostEffect{ Ability->GetCostGameplayEffect() };
+	if (!CostEffect || CostEffect->Modifiers.Num() == 0)
+	{
+		return 0.0f;
+	}
+
+	float Cost{};
+	/// @warning Assumes that the cost is defined only in the first modifier of the cost gameplay effect, 
+	/// which is a specific designed constraint. Consider iterating through all modifiers if multiple costs are possible.
+	CostEffect->Modifiers[0].ModifierMagnitude.GetStaticMagnitudeIfPossible(1, Cost);
+	return FMath::Abs(Cost);
 }

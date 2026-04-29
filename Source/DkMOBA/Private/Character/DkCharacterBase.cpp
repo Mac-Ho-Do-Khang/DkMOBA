@@ -113,6 +113,11 @@ void ADkCharacterBase::BindGameplayAttributeChangeDelegates()
 	}
 }
 
+const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& ADkCharacterBase::GetActiveAbilitiesBindings() const
+{
+	return DkAbilitySystemComponent->GetActiveAbilitiesBindings();
+}
+
 void ADkCharacterBase::OnCharacterDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
 {
 	if (NewCount > 0)

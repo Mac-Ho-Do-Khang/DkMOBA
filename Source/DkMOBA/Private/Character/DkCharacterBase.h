@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "AbilitySystemInterface.h"
+#include "GAS/DkGameplayAbilityTypes.h"
 #include "GenericTeamAgentInterface.h"
 
 #include "DkCharacterBase.generated.h"
@@ -10,6 +11,7 @@
 class UAIPerceptionStimuliSourceComponent;
 class UDkAbilitySystemComponent;
 class UDkAttributeSet;
+class UGameplayAbility;
 class UWidgetComponent;
 
 UCLASS()
@@ -64,6 +66,9 @@ public:
 	 */
 	UFUNCTION(Server, Reliable, WithValidation)
 	void ServerSendGameplayEventToSelf(const FGameplayTag& EventTag, const FGameplayEventData& Payload);
+
+	/** @brief Returns the map of active abilities and their corresponding input bindings from the ASC. */
+	const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& GetActiveAbilitiesBindings() const;
 
 private:
 
