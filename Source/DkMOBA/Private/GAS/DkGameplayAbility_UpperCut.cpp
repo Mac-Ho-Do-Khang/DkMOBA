@@ -22,7 +22,7 @@ void UDkGameplayAbility_UpperCut::ActivateAbility(
 		return;
 	}
 
-	if (K2_HasAuthority())
+	if (HasAuthorityOrPredictionKey(ActorInfo, &ActivationInfo))
 	{
 		UAbilityTask_PlayMontageAndWait* PlayUpperCutMontageTask{
 			UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(this, NAME_None, UpperCutMontage) 
@@ -39,6 +39,8 @@ void UDkGameplayAbility_UpperCut::ActivateAbility(
 		WaitUpperCutLaunchEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_UpperCut::LaunchUpperCut);
 		WaitUpperCutLaunchEventTask->ReadyForActivation();
 	}
+
+	NextUpperCutComboName = NAME_None;
 }
 
 FGameplayTag UDkGameplayAbility_UpperCut::GetUpperCutLaunchTag()
@@ -46,38 +48,44 @@ FGameplayTag UDkGameplayAbility_UpperCut::GetUpperCutLaunchTag()
 	return FGameplayTag::RequestGameplayTag(FName("Ability.UpperCut.Launch"));
 }
 
-void UDkGameplayAbility_UpperCut::LaunchUpperCut(FGameplayEventData EventData)
+const FDkGenericDamageEffectDef* UDkGameplayAbility_UpperCut::GetDamageEffectDefForCurrentCombo() const
 {
-	if (!K2_HasAuthority())
+	if (UAnimInstance * OwnerAnimInstance{ GetOwnerAnimInstance() })
 	{
-		return;
+		FName CurrentUpperCutComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection(UpperCutMontage) };
+		const FDkGenericDamageEffectDef* FoundDamageEffectDef{ UpperCutComboDamageMap.Find(CurrentUpperCutComboSectionName) };
+		return FoundDamageEffectDef;
 	}
 
-	TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(
-		EventData.TargetData, SphereTraceRadius, ETeamAttitude::Hostile, GetShouldDrawDebugTraces()
-	) };
+	return nullptr;
+}
 
-	// Push self upwards
-	PushTarget(GetAvatarActorFromActorInfo(), FVector::UpVector *UpperCutSelfLaunchSpeed);
-
-	// Push hit targets upwards and apply damage effect
-	for (const FHitResult& HitResult : HitResults)
+void UDkGameplayAbility_UpperCut::LaunchUpperCut(FGameplayEventData EventData)
+{
+	if (K2_HasAuthority())
 	{
-		PushTarget(HitResult.GetActor(), FVector::UpVector * UpperCutTargetLaunchSpeed);
-		ApplyGameplayEffectToTargetWithHitResult(
-			HitResult,
-			UpperCutDamageEffect,
-			GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo)
-		);
+		TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(
+			EventData.TargetData, SphereTraceRadius, ETeamAttitude::Hostile, GetShouldDrawDebugTraces()
+		) };
+
+		// Push self upwards
+		PushTarget(GetAvatarActorFromActorInfo(), FVector::UpVector * UpperCutSelfLaunchSpeed);
+
+		// Push hit targets upwards and apply damage effect
+		for (const FHitResult& HitResult : HitResults)
+		{
+			PushTarget(HitResult.GetActor(), FVector::UpVector * UpperCutTargetLaunchSpeed);
+			ApplyGameplayEffectToTargetWithHitResult(
+				HitResult,
+				UpperCutDamageEffect,
+				GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo)
+			);
+		}
 	}
 
 	// Listen for the player to press the basic attack input to continue the combo.
 	UAbilityTask_WaitGameplayEvent* WaitComboCommitedEventTask{
-		UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(
-			this,
-			UDkAbilitySystemStatics::GetBasicAttackInputPressedTag(),
-			nullptr, false, false
-		)
+		UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, UDkAbilitySystemStatics::GetBasicAttackInputPressedTag())
 	};
 	WaitComboCommitedEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_UpperCut::OnBasicAttackInputPressedEventReceived);
 	WaitComboCommitedEventTask->ReadyForActivation();
@@ -92,11 +100,22 @@ void UDkGameplayAbility_UpperCut::LaunchUpperCut(FGameplayEventData EventData)
 	};
 	WaitComboChangedEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_UpperCut::OnUpperCutComboChangedEventReceived);
 	WaitComboChangedEventTask->ReadyForActivation();
+
+	// Listen for combo target location events to apply damage and launch hit targets.
+	UAbilityTask_WaitGameplayEvent* WaitTargetLocationsEventReceivedTask{
+	UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(
+		this, 
+		UDkGameplayAbility_Combo::GetComboTargetLocationEventTag()) /// @note Reuse the same tag as basic attack combo target locations
+	};
+	WaitTargetLocationsEventReceivedTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_UpperCut::OnComboTargetLocationsEventReceived);
+	WaitTargetLocationsEventReceivedTask->ReadyForActivation();
 }
 
 void UDkGameplayAbility_UpperCut::OnUpperCutComboChangedEventReceived(FGameplayEventData EventData)
 {
 	FGameplayTag EventTag{ EventData.EventTag };
+
+	UE_LOG(LogTemp, Warning, TEXT("OnUpperCutComboChangedEventReceived: %s"), *EventTag.ToString());
 
 	// If the combo has ended, reset the next attack combo name and return early to prevent 
 	// any further combo changes until the next activation of this ability.
@@ -110,14 +129,13 @@ void UDkGameplayAbility_UpperCut::OnUpperCutComboChangedEventReceived(FGameplayE
 	// by splitting the tag into parts and take the last part as the combo name.
 	TArray<FName> TagNameParts;
 	UGameplayTagsManager::Get().SplitGameplayTagFName(EventTag, TagNameParts);
-	if (TagNameParts.Num() > 0)
-	{
-		NextUpperCutComboName = TagNameParts.Last();
-	}
+	NextUpperCutComboName = TagNameParts.Last();
 }
 
 void UDkGameplayAbility_UpperCut::OnBasicAttackInputPressedEventReceived(FGameplayEventData EventData)
 {
+	UE_LOG(LogTemp, Warning, TEXT("OnBasicAttackInputPressedEventReceived: %s"), *EventData.EventTag.ToString());
+
 	if (NextUpperCutComboName == NAME_None)
 	{
 		return;
@@ -125,9 +143,49 @@ void UDkGameplayAbility_UpperCut::OnBasicAttackInputPressedEventReceived(FGamepl
 
 	if (UAnimInstance * OwnerAnimInstance{ GetOwnerAnimInstance() })
 	{
-		FName CurrentUpperCutComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection() };
+		FName CurrentUpperCutComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection(UpperCutMontage) };
 		/// @warning The tag is expected to be in the format "Ability.BasicAttack.Combo.Change.[ComboName]"
 		/// and sections in the combo montage are expected to be named "[ComboName]" for this to work correctly.
 		OwnerAnimInstance->Montage_SetNextSection(CurrentUpperCutComboSectionName, NextUpperCutComboName, UpperCutMontage);
+	}
+}
+
+void UDkGameplayAbility_UpperCut::OnComboTargetLocationsEventReceived(FGameplayEventData EventData)
+{
+	if (!K2_HasAuthority())
+	{
+		return;
+	}
+
+	UE_LOG(LogTemp, Warning, TEXT("OnComboTargetLocationsEventReceived: %s"), *EventData.EventTag.ToString());
+
+	TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(
+		EventData.TargetData, SphereTraceRadius, ETeamAttitude::Hostile, GetShouldDrawDebugTraces()
+	) };
+
+	// Push self upwards
+	PushTarget(GetAvatarActorFromActorInfo(), FVector::UpVector * UpperCutComboHoldSpeed);
+
+	const FDkGenericDamageEffectDef* DamageEffectDefForCurrentCombo{ GetDamageEffectDefForCurrentCombo() };
+	if (!DamageEffectDefForCurrentCombo)
+	{
+		return;
+	}
+
+	// Push hit targets upwards and apply damage effect
+	for (const FHitResult& HitResult : HitResults)
+	{
+		// Create a push velocity relative to the owner's current rotation
+		FVector UpperCutPushVelocity{ 
+			GetAvatarActorFromActorInfo()->GetActorTransform().TransformVector(DamageEffectDefForCurrentCombo->PushVelocity) 
+		};
+
+		PushTarget(HitResult.GetActor(), UpperCutPushVelocity);
+
+		ApplyGameplayEffectToTargetWithHitResult(
+			HitResult,
+			DamageEffectDefForCurrentCombo->DamageEffectClass,
+			GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo)
+		);
 	}
 }

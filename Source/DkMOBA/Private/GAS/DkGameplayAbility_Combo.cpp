@@ -91,7 +91,7 @@ void UDkGameplayAbility_Combo::TryCommitCombo()
 
 	if (UAnimInstance * OwnerAnimInstance{ GetOwnerAnimInstance() })
 	{
-		FName CurrentBasicAttackComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection() };
+		FName CurrentBasicAttackComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection(ComboMontage) };
 		/// @warning The tag is expected to be in the format "Ability.BasicAttack.Combo.Change.[ComboName]"
 		/// and sections in the combo montage are expected to be named "[ComboName]" for this to work correctly.
 		OwnerAnimInstance->Montage_SetNextSection(CurrentBasicAttackComboSectionName, NextBasicAttackComboName, ComboMontage);
@@ -102,7 +102,7 @@ TSubclassOf<UGameplayEffect> UDkGameplayAbility_Combo::GetDamageEffectForCurrent
 {
 	if (UAnimInstance * OwnerAnimInstance{ GetOwnerAnimInstance() })
 	{
-		FName CurrentAttackComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection() };
+		FName CurrentAttackComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection(ComboMontage) };
 		const TSubclassOf<UGameplayEffect>* FoundDamageEffect{ AttackComboNameDamageEffectMap.Find(CurrentAttackComboSectionName) };
 		if (FoundDamageEffect)
 		{

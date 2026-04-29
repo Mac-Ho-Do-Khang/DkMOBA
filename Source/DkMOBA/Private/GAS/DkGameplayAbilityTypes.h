@@ -3,6 +3,8 @@
 #include "CoreMinimal.h"
 #include "DkGameplayAbilityTypes.generated.h"
 
+class UGameplayEffect;
+
 UENUM(BlueprintType)
 enum class EDkAbilityInputID : uint8
 {
@@ -16,4 +18,19 @@ enum class EDkAbilityInputID : uint8
 	Ability6	UMETA(DisplayName = "Ability 6"),
 	Confirm		UMETA(DisplayName = "Confirm"),
 	Cancel		UMETA(DisplayName = "Cancel"),
+};
+
+USTRUCT(BlueprintType)
+struct FDkGenericDamageEffectDef
+{
+	GENERATED_BODY()
+
+	/** @brief The damage gameplay effect class to apply to hit targets. */
+	UPROPERTY(EditAnywhere, Category = "Damage Effect")
+	TSubclassOf<UGameplayEffect> DamageEffectClass;
+
+	/** @brief The corresponding velocity to apply to hit targets when the damage effect is applied. */
+	UPROPERTY(EditAnywhere, Category = "Damage Effect")
+	FVector PushVelocity;
+
 };

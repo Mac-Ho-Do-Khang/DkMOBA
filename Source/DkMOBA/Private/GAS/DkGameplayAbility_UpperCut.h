@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkGameplayAbilityTypes.h"
 #include "DkGameplayAbility_UpperCut.generated.h"
 
 class UAnimMontage;
@@ -28,6 +29,9 @@ public:
 	/** @brief Gets the gameplay tag associated with upper cut launch events. */
 	static FGameplayTag GetUpperCutLaunchTag();
 
+	/** @brief Gets the damage effect definition for the current combo state based on the current combo name. */
+	const FDkGenericDamageEffectDef* GetDamageEffectDefForCurrentCombo() const;
+
 private:
 
 	/** @brief The damage gameplay effect class to apply to hit targets when the upper cut is launched. */
@@ -37,6 +41,15 @@ private:
 	/** @brief The animation montage to play when this ability is activated. */
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
 	TObjectPtr<UAnimMontage> UpperCutMontage;
+
+	/** 
+	 * @brief A mapping of upper cut combo section names to their corresponding damage effect definitions, 
+	 * which include the damage gameplay effect class and push velocity.
+	 * 
+	 * This is used to determine which damage effect to apply and how much to push hit targets based on the current combo state.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effect")
+	TMap<FName, FDkGenericDamageEffectDef> UpperCutComboDamageMap;
 
 	/** @brief Called when the upper cut launch event is received. */
 	UFUNCTION()
@@ -49,6 +62,17 @@ private:
 	/** @brief Callback function that is called when the input to continue the combo is pressed. */
 	UFUNCTION()
 	void OnBasicAttackInputPressedEventReceived(FGameplayEventData EventData);
+
+	/** 
+	 * @brief Callback function that is called when combo target location events are received to apply damage and launch hit targets.
+	 * 
+	 * Actual damage application is handled here.
+	 * 
+	 * Target locations are sockets of owner character's skeletal mesh taht are sent during the attack montage.
+	 * Their locations are then used to perform sphere traces to detect hit targets.
+	 */
+	UFUNCTION()
+	void OnComboTargetLocationsEventReceived(FGameplayEventData EventData);
 
 	/** @brief Cached name of the next attack combo to play. */
 	FName NextUpperCutComboName;
@@ -64,5 +88,13 @@ private:
 	/** @brief The upward launch speed to apply to self when performing the upper cut. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effect")
 	float UpperCutSelfLaunchSpeed{ 600.f };
+
+	/** 
+	 * @brief The upward launch speed to self and enemies when performing consecutive upper cuts in the combo. 
+	 * 
+	 * This is used to create a sense of increasing momentum as the player successfully continues the upper cut combo. 
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effect")
+	float UpperCutComboHoldSpeed{ 200.f };
 
 };

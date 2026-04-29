@@ -93,6 +93,7 @@ UAbilitySystemComponent* ADkCharacterBase::GetAbilitySystemComponent() const
 
 void ADkCharacterBase::ServerSendGameplayEventToSelf_Implementation(const FGameplayTag& EventTag, const FGameplayEventData& Payload)
 {
+	UE_LOG(LogTemp, Warning, TEXT("ServerSendGameplayEventToSelf_Implementation called with: %s"), *EventTag.ToString());
 	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventTag, Payload);
 }
 
@@ -184,7 +185,7 @@ void ADkCharacterBase::Die()
 
 	PlayDeathMontage();
 	SetOverheadStatsWidgetVisibility(false);
-	GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_None);
+	//GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_None);
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	SetAIPerceptionStimuliSourceEnabled(false);
 }
@@ -194,8 +195,8 @@ void ADkCharacterBase::Respawn()
 	OnRespawned();
 	SetRagdollEnabled(false);
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-	GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_Walking);
-	GetMesh()->GetAnimInstance()->StopAllMontages(0.f); // Stop the death montage if it's still playing
+	//GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_Walking);
+	GetMesh()->GetAnimInstance()->StopAllMontages(0.f);
 	SetOverheadStatsWidgetVisibility(true);
 	SetAIPerceptionStimuliSourceEnabled(true);
 

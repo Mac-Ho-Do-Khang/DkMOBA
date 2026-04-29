@@ -70,9 +70,13 @@ private:
 	UFUNCTION()
 	void OnComboChangedEventReceived(FGameplayEventData EventData);
 
-	/** 
-	 * @brief Callback function that is called when a combo target location event is received. 
-	 * Do the actual damage.
+	/**
+	 * @brief Callback function that is called when combo target location events are received to apply damage.
+	 * 
+	 * Actual damage application is handled here.
+	 *
+	 * Target locations are sockets of owner character's skeletal mesh taht are sent during the attack montage.
+	 * Their locations are then used to perform sphere traces to detect hit targets.
 	 */
 	UFUNCTION()
 	void OnComboTargetLocationsEventReceived(FGameplayEventData EventData);
