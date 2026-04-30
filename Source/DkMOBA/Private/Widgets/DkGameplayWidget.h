@@ -9,6 +9,7 @@
 class UAbilitySystemComponent;
 class UDkAbilityListView;
 class UDkValueGaugeWidget;
+class UDkStatsGaugeWidget;
 class UGameplayAbility;
 /**
  * 
@@ -35,6 +36,26 @@ private:
 	/** @brief Gauge widget for displaying mana */
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UDkValueGaugeWidget> ManaGauge;
+
+	/** @brief Gauge widget for displaying damage */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkStatsGaugeWidget> DamageGauge;
+
+	/** @brief Gauge widget for displaying armor */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkStatsGaugeWidget> ArmorGauge;
+
+	/** @brief Gauge widget for displaying movement speed */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkStatsGaugeWidget> MoveSpeedGauge;
+
+	/** @brief Gauge widget for displaying attack speed */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkStatsGaugeWidget> IntelligenceGauge;
+
+	/** @brief Gauge widget for displaying attack speed */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkStatsGaugeWidget> StrengthGauge;
 
 	/** @brief List view widget for displaying the player's abilities */
 	UPROPERTY(meta = (BindWidget))

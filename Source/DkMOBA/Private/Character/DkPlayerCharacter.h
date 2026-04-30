@@ -8,6 +8,7 @@
 #include "DkPlayerCharacter.generated.h"
 
 class UCameraComponent;
+class UDkPlayerAttributeSet;
 class UInputAction;
 class UInputMappingContext;
 class USpringArmComponent;
@@ -21,7 +22,7 @@ class ADkPlayerCharacter : public ADkCharacterBase
 	GENERATED_BODY()
 
 public:
-	/** @brief Default constructor, called when spawned */
+
 	ADkPlayerCharacter();
 
 	/**
@@ -35,6 +36,9 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 private:
+
+	UPROPERTY()
+	TObjectPtr<UDkPlayerAttributeSet> PlayerAttributeSet;
 
 	/** @brief Camera boom positioning the camera behind the character */
 	UPROPERTY(VisibleDefaultsOnly, Category = "View")

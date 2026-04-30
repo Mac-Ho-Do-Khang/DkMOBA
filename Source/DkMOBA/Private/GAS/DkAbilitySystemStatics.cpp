@@ -1,5 +1,15 @@
 #include "GAS/DkAbilitySystemStatics.h"
 #include "Abilities/GameplayAbility.h"
+#include "AbilitySystemBlueprintLibrary.h"
+#include "AbilitySystemComponent.h"
+#include "AbilitySystemInterface.h"
+
+bool UDkAbilitySystemStatics::IsPlayerCharacter(const AActor* Actor)
+{
+	const IAbilitySystemInterface* ActorASI{ Cast<IAbilitySystemInterface>(Actor) };
+	UAbilitySystemComponent* ActorASC{ ActorASI ? ActorASI->GetAbilitySystemComponent() : nullptr };
+	return ActorASC && ActorASC->HasMatchingGameplayTag(GetPlayerRoleTag());
+}
 
 FGameplayTag UDkAbilitySystemStatics::GetBasicAttackAbilityTag()
 {
@@ -29,6 +39,31 @@ FGameplayTag UDkAbilitySystemStatics::GetStatusAimingTag()
 FGameplayTag UDkAbilitySystemStatics::GetCameraShakeGameplayCueTag()
 {
 	return FGameplayTag::RequestGameplayTag("GameplayCue.CameraShake");
+}
+
+FGameplayTag UDkAbilitySystemStatics::GetStatusHealthFullTag()
+{
+	return FGameplayTag::RequestGameplayTag("Stats.Health.Full");
+}
+
+FGameplayTag UDkAbilitySystemStatics::GetStatusHealthEmptyTag()
+{
+	return FGameplayTag::RequestGameplayTag("Stats.Health.Empty");
+}
+
+FGameplayTag UDkAbilitySystemStatics::GetStatusManaFullTag()
+{
+	return FGameplayTag::RequestGameplayTag("Stats.Mana.Full");
+}
+
+FGameplayTag UDkAbilitySystemStatics::GetStatusManaEmptyTag()
+{
+	return FGameplayTag::RequestGameplayTag("Stats.Mana.Empty");
+}
+
+FGameplayTag UDkAbilitySystemStatics::GetPlayerRoleTag()
+{
+	return FGameplayTag::RequestGameplayTag("Role.Player");
 }
 
 float UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability)

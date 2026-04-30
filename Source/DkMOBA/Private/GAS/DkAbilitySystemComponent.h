@@ -18,6 +18,20 @@ public:
 
 	UDkAbilitySystemComponent();
 
+	/** @brief Applies the full status effects to the owner after respawning. */
+	void ApplyFullStatusEffects();
+
+	/** @brief Initializes the owner's base attributes using the specified data table. */
+	void InitializeBaseAttributes();
+
+	/** @brief Initializes the ability system component server-side. */
+	void ServerInitASC();
+
+	/** @brief Returns the map of active abilities and their corresponding input bindings. */
+	const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& GetActiveAbilitiesBindings() const;
+
+private:
+
 	/** 
 	 * @brief Applies the initial gameplay effects to the owner. 
 	 * 
@@ -26,23 +40,11 @@ public:
 	void ApplyInitialEffects();
 
 	/** 
-	 * @brief Applies the full status effects to the owner after respawning.
-	 * 
-	 * To be done server-side.
-	 */
-	void ApplyFullStatusEffects();
-
-	/** 
 	 * @brief Grants the initial abilities to the owner. 
 	 * 
 	 * To be done server-side.
 	 */
 	void GrantInitialAbilities();
-
-	/** @brief Returns the map of active abilities and their corresponding input bindings. */
-	const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& GetActiveAbilitiesBindings() const;
-
-private:
 
 	/** @brief Applies the specified gameplay effect to the owner server-side */
 	void ServerApplyGameplayEffectToSelf(TSubclassOf<UGameplayEffect> GameplayEffectClass, int Level = 1);
@@ -63,7 +65,6 @@ private:
 	/** @brief Gameplay effect to apply to the owner when they are respawned. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effects")
 	TSubclassOf<UGameplayEffect> FullStatusEffect;
-
 
 	/** 
 	 * @brief List of basic abilities and their corresponding input bindings to grant to the 
@@ -86,7 +87,23 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
 	TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>> ActiveAbilitiesBindings;
 
+	/** 
+	 * @brief List of passive abilities to grant to the owner when the ability system component is initialized.
+	 *
+	 * These abilities are intended to be inevitable passive abilities that every character has access to, 
+	 * such as the die ability that handles death logic.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
+	TArray<TSubclassOf<UGameplayAbility>> PassiveAbilities;
+
 	/** @brief Callback function that is called whenever the owner's Health attribute changes. */
 	void OnHealthChanged(const FOnAttributeChangeData& ChangedData);
+
+	/** @brief Callback function that is called whenever the owner's Mana attribute changes. */
+	void OnManaChanged(const FOnAttributeChangeData& ChangedData);
+
+	/** @brief Data table containing the base stats for each character class. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
+	TObjectPtr<UDataTable> BaseStatsDataTable;
 
 };

@@ -10,6 +10,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "GAS/DkPlayerAttributeSet.h"
 
 ADkPlayerCharacter::ADkPlayerCharacter()
 {
@@ -29,6 +30,9 @@ ADkPlayerCharacter::ADkPlayerCharacter()
 	bUseControllerRotationYaw = false;
 	GetCharacterMovement()->bOrientRotationToMovement = true; // Rotate character to moving direction
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, 720.0f, 0.0f);
+
+	// Setup the player attribute set
+	PlayerAttributeSet = CreateDefaultSubobject<UDkPlayerAttributeSet>(TEXT("PlayerAttributeSet"));
 }
 
 void ADkPlayerCharacter::PawnClientRestart()

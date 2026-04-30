@@ -50,14 +50,8 @@ void ADkCharacterBase::PossessedBy(AController* NewController)
 
 void ADkCharacterBase::ServerInit()
 {
-	// Initialize the ability system component with the character as both the owner and avatar
 	DkAbilitySystemComponent->InitAbilityActorInfo(this, this);
-
-	// Apply the initial gameplay effects to set up the character's attributes and passive effects
-	DkAbilitySystemComponent->ApplyInitialEffects();
-
-	// Grant the initial abilities to the character
-	DkAbilitySystemComponent->GrantInitialAbilities();
+	DkAbilitySystemComponent->ServerInitASC();
 }
 
 void ADkCharacterBase::ClientInit()
@@ -115,7 +109,15 @@ void ADkCharacterBase::BindGameplayAttributeChangeDelegates()
 			.AddUObject(this, &ADkCharacterBase::OnCharacterStunStatusUpdated);
 		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusAimingTag())
 			.AddUObject(this, &ADkCharacterBase::OnCharacterAimingStatusUpdated);
+
+		DkAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
+			UDkAttributeSet::GetMoveSpeedAttribute()).AddUObject(this, &ADkCharacterBase::OnMoveSpeedAttributeChanged);
 	}
+}
+
+void ADkCharacterBase::OnMoveSpeedAttributeChanged(const FOnAttributeChangeData& Data)
+{
+	GetCharacterMovement()->MaxWalkSpeed = Data.NewValue;
 }
 
 const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& ADkCharacterBase::GetActiveAbilitiesBindings() const

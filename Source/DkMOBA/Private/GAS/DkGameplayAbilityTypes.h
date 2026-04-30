@@ -34,3 +34,41 @@ struct FDkGenericDamageEffectDef
 	FVector PushVelocity;
 
 };
+
+USTRUCT(BlueprintType)
+struct FDkPlayerBaseStats : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	/** @brief The character class associated with these base stats. */
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<AActor> CharacterClass;
+
+	UPROPERTY(EditAnywhere)
+	float Strength;
+
+	UPROPERTY(EditAnywhere)
+	float Intelligence;
+
+	UPROPERTY(EditAnywhere)
+	float StrengthGrowthRate;
+
+	UPROPERTY(EditAnywhere)
+	float IntelligenceGrowthRate;
+
+	UPROPERTY(EditAnywhere)
+	float BaseMaxHealth;
+
+	UPROPERTY(EditAnywhere)
+	float BaseMaxMana;
+
+	UPROPERTY(EditAnywhere)
+	float BaseDamage;
+
+	UPROPERTY(EditAnywhere)
+	float BaseArmor;
+
+	UPROPERTY(EditAnywhere)
+	float BaseMoveSpeed;
+
+};

@@ -8,7 +8,7 @@
 
 void UDkAbilityGaugeWidget::NativeConstruct()
 {
-	Super::NativeConstruct();
+	Super::NativePreConstruct();
 
 	AbilityCooldownCounterText->SetVisibility(ESlateVisibility::Hidden);
 

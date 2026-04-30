@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "AbilitySystemInterface.h"
+#include "GameplayEffectTypes.h"
 #include "GAS/DkGameplayAbilityTypes.h"
 #include "GenericTeamAgentInterface.h"
 
@@ -82,6 +83,9 @@ private:
 
 	/** @brief Binds delegates to listen for changes in the character's gameplay attributes (e.g., health, mana) */
 	void BindGameplayAttributeChangeDelegates();
+
+	/** @brief Callback function that is called whenever the character's move speed attribute changes */
+	void OnMoveSpeedAttributeChanged(const FOnAttributeChangeData& Data);
 
 // ----------------------------------------------------------------------------
 //									Stun Logic

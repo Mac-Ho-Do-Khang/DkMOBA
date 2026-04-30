@@ -62,6 +62,10 @@ public:
 	
 private:
 
+// ----------------------------------------------------------------------------
+//							Attributes Declaration
+// ----------------------------------------------------------------------------
+
 	/** @brief The current health of the character */
 	UPROPERTY(ReplicatedUsing = OnRep_Health)
 	FGameplayAttributeData Health;
@@ -89,6 +93,10 @@ private:
 	/** @brief The move speed of the character */
 	UPROPERTY(ReplicatedUsing = OnRep_MoveSpeed)
 	FGameplayAttributeData MoveSpeed;
+
+// ----------------------------------------------------------------------------
+//					Attributes Replication Notification Callbacks
+// ----------------------------------------------------------------------------
 
 	/** @brief Called on clients when the `Health` attribute is replicated from the server */
 	UFUNCTION()

@@ -19,6 +19,9 @@ class UDkAbilitySystemStatics : public UBlueprintFunctionLibrary
 
 public:
 
+	/** @brief Checks if the specified actor is a player character. */
+	static bool IsPlayerCharacter(const AActor* Actor);
+
 	/** @brief Gets the gameplay tag associated with basic attack abilities. */
 	static FGameplayTag GetBasicAttackAbilityTag();
 
@@ -36,6 +39,21 @@ public:
 
 	/** @brief Gets the gameplay tag associated with the camera shake gameplay cue. */
 	static FGameplayTag GetCameraShakeGameplayCueTag();
+
+	/** @brief Gets the gameplay tag associated with the full health status. */
+	static FGameplayTag GetStatusHealthFullTag();
+	
+	/** @brief Gets the gameplay tag associated with the empty health status. */
+	static FGameplayTag GetStatusHealthEmptyTag();
+
+	/** @brief Gets the gameplay tag associated with the full mana status. */
+	static FGameplayTag GetStatusManaFullTag();
+
+	/** @brief Gets the gameplay tag associated with the empty mana status. */
+	static FGameplayTag GetStatusManaEmptyTag();
+
+	/** @brief Gets the gameplay tag associated with the player role, to distinguish from non-player characters. */
+	static FGameplayTag GetPlayerRoleTag();
 
 	/** @brief Retrieves the raw cooldown duration for the specified ability. */
 	static float GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability);

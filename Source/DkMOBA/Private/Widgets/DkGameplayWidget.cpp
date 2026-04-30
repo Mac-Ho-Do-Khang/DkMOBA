@@ -7,7 +7,7 @@
 
 void UDkGameplayWidget::NativeConstruct()
 {
-	Super::NativeConstruct();
+	Super::NativePreConstruct();
 
 	OwnerAbilitySystemComponent = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetOwningPlayerPawn());
 
