@@ -112,12 +112,32 @@ void ADkCharacterBase::BindGameplayAttributeChangeDelegates()
 
 		DkAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
 			UDkAttributeSet::GetMoveSpeedAttribute()).AddUObject(this, &ADkCharacterBase::OnMoveSpeedAttributeChanged);
+		DkAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
+			UDkAttributeSet::GetMaxHealthAttribute()).AddUObject(this, &ADkCharacterBase::OnMaxHealthAttributeChanged);
+		DkAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
+			UDkAttributeSet::GetMaxManaAttribute()).AddUObject(this, &ADkCharacterBase::OnMaxManaAttributeChanged);
 	}
 }
 
 void ADkCharacterBase::OnMoveSpeedAttributeChanged(const FOnAttributeChangeData& Data)
 {
 	GetCharacterMovement()->MaxWalkSpeed = Data.NewValue;
+}
+
+void ADkCharacterBase::OnMaxHealthAttributeChanged(const FOnAttributeChangeData& Data)
+{
+	if (IsValid(DkAttributeSet))
+	{
+		DkAttributeSet->RescaleHealthOnMaxHealthChanged();
+	}
+}
+
+void ADkCharacterBase::OnMaxManaAttributeChanged(const FOnAttributeChangeData& Data)
+{
+	if (IsValid(DkAttributeSet))
+	{
+		DkAttributeSet->RescaleManaOnMaxManaChanged();
+	}
 }
 
 const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& ADkCharacterBase::GetActiveAbilitiesBindings() const

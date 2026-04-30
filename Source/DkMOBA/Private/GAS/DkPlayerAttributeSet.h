@@ -29,7 +29,9 @@ public:
 	ATTRIBUTE_ACCESSORS(UDkPlayerAttributeSet, PrevLevelExperience);
 	ATTRIBUTE_ACCESSORS(UDkPlayerAttributeSet, NextLevelExperience);
 	ATTRIBUTE_ACCESSORS(UDkPlayerAttributeSet, Level);
+	ATTRIBUTE_ACCESSORS(UDkPlayerAttributeSet, UpgradePoints);
 	ATTRIBUTE_ACCESSORS(UDkPlayerAttributeSet, MaxLevel);
+	ATTRIBUTE_ACCESSORS(UDkPlayerAttributeSet, MaxLevelExperience);
 	ATTRIBUTE_ACCESSORS(UDkPlayerAttributeSet, Gold);
 
 	/** @brief Specifies which attributes should be replicated to clients. */
@@ -110,9 +112,17 @@ private:
 	UPROPERTY(ReplicatedUsing = OnRep_Level)
 	FGameplayAttributeData Level;
 
+	/** @brief The amount of upgrade points the player has, used for learning abilities */
+	UPROPERTY(ReplicatedUsing = OnRep_UpgradePoints)
+	FGameplayAttributeData UpgradePoints;
+
 	/** @brief The maximum level the player can reach */
 	UPROPERTY(ReplicatedUsing = OnRep_MaxLevel)
 	FGameplayAttributeData MaxLevel;
+
+	/** @brief The experience points required to reach the maximum level */
+	UPROPERTY(ReplicatedUsing = OnRep_MaxLevelExperience)
+	FGameplayAttributeData MaxLevelExperience;
 
 	/** @brief The amount of gold the player has */
 	UPROPERTY(ReplicatedUsing = OnRep_Gold)
@@ -146,9 +156,17 @@ private:
 	UFUNCTION()
 	void OnRep_Level(const FGameplayAttributeData& OldValue);
 
+	/** @brief Called on clients when the `UpgradePoints` attribute is replicated from the server */
+	UFUNCTION()
+	void OnRep_UpgradePoints(const FGameplayAttributeData& OldValue);
+
 	/** @brief Called on clients when the `MaxLevel` attribute is replicated from the server */
 	UFUNCTION()
 	void OnRep_MaxLevel(const FGameplayAttributeData& OldValue);
+
+	/** @brief Called on clients when the `MaxLevelExperience` attribute is replicated from the server */
+	UFUNCTION()
+	void OnRep_MaxLevelExperience(const FGameplayAttributeData& OldValue);
 
 	/** @brief Called on clients when the `Gold` attribute is replicated from the server */
 	UFUNCTION()

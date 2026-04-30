@@ -33,10 +33,38 @@ void UDkAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallback
 	if (Data.EvaluatedData.Attribute == GetHealthAttribute())
 	{
 		SetHealth(FMath::Clamp(GetHealth(), 0.f, GetMaxHealth()));
+		SetCachedHealthPercent(GetMaxHealth() > 0.f ? GetHealth() / GetMaxHealth() : 0.f);
 	}
 	else if (Data.EvaluatedData.Attribute == GetManaAttribute())
 	{
 		SetMana(FMath::Clamp(GetMana(), 0.f, GetMaxMana()));
+		SetCachedManaPercent(GetMaxMana() > 0.f ? GetMana() / GetMaxMana() : 0.f);
+	}
+}
+
+void UDkAttributeSet::RescaleHealthOnMaxHealthChanged()
+{
+	if (!GetOwningActor() || !GetOwningActor()->HasAuthority())
+	{
+		return;
+	}
+
+	if (GetCachedHealthPercent() != 0.f && GetHealth() != 0.f)
+	{
+		SetHealth(GetMaxHealth() * GetCachedHealthPercent());
+	}
+}
+
+void UDkAttributeSet::RescaleManaOnMaxManaChanged()
+{
+	if (!GetOwningActor() || !GetOwningActor()->HasAuthority())
+	{
+		return;
+	}
+
+	if (GetCachedManaPercent() != 0.f && GetMana() != 0.f)
+	{
+		SetMana(GetMaxMana() * GetCachedManaPercent());
 	}
 }
 

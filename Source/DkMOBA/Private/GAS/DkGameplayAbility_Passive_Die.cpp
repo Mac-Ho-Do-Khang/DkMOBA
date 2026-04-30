@@ -1,7 +1,11 @@
 #include "GAS/DkGameplayAbility_Passive_Die.h"
+#include "AbilitySystemBlueprintLibrary.h"
+#include "AbilitySystemComponent.h"
+#include "DkAttributeSet.h"
+#include "DkPlayerAttributeSet.h"
 #include "Engine/OverlapResult.h"
-#include "GenericTeamAgentInterface.h"
 #include "GAS/DkAbilitySystemStatics.h"
+#include "GenericTeamAgentInterface.h"
 
 UDkGameplayAbility_Passive_Die::UDkGameplayAbility_Passive_Die()
 {
@@ -24,20 +28,71 @@ void UDkGameplayAbility_Passive_Die::ActivateAbility(
 	if (K2_HasAuthority())
 	{
 		AActor* KillerActor{ TriggerEventData->ContextHandle.GetEffectCauser() };
+		if (!KillerActor || !UDkAbilitySystemStatics::IsPlayerCharacter(KillerActor))
+		{
+			KillerActor = nullptr;
+		}
+
+		TArray<AActor*> RewardedTargets{ GetRewardedTargets() };
+		if (RewardedTargets.Num() == 0 || !KillerActor)
+		{
+			K2_EndAbility();
+			return;
+		}
+
+		// Killer may be out of range of the reward targets (e.g. due to a long-range attack),
+		// but should still receive the rewards as they are the one who killed the character.
+		if (KillerActor && !RewardedTargets.Contains(KillerActor))
+		{
+			RewardedTargets.Add(KillerActor);
+		}
+
+		bool bVictimExperienceFound{ false };
+		float SelfExperience{ GetAbilitySystemComponentFromActorInfo_Ensured()->GetGameplayAttributeValue(
+			UDkPlayerAttributeSet::GetExperienceAttribute(), bVictimExperienceFound
+		) };
+		float TotalExperienceReward{ BaseExperienceReward + (SelfExperience * ExperienceRewardPerVictimExperienceLevel) };
+		float TotalGoldReward{ BaseGoldReward + (SelfExperience * GoldRewardPerVictimExperienceLevel) };
+
+		// Allocate reward specifically for the killer
 		if (KillerActor)
 		{
-			UE_LOG(LogTemp, Warning, TEXT("Die ability activated. Killer: %s"), *KillerActor->GetName());
-		}
-	}
+			float KillerExperienceReward{ TotalExperienceReward * RewardPortionForKiller };
+			float KillerGoldReward{ TotalGoldReward * RewardPortionForKiller };
 
-	TArray<AActor*> RewardTargets{ GetRewardTargets() };
-	for (AActor* RewardTarget : RewardTargets)
-	{
-		UE_LOG(LogTemp, Warning, TEXT("Applying reward to target: %s"), *RewardTarget->GetName());
+			FGameplayEffectSpecHandle EffectSpecHandle{ MakeOutgoingGameplayEffectSpec(RewardGameplayEffectClass) };
+			EffectSpecHandle.Data->SetSetByCallerMagnitude(
+				UDkAbilitySystemStatics::GetAttributeExperienceTag(), KillerExperienceReward
+			);
+			EffectSpecHandle.Data->SetSetByCallerMagnitude(
+				UDkAbilitySystemStatics::GetAttributeGoldTag(), KillerGoldReward
+			);
+			K2_ApplyGameplayEffectSpecToTarget(
+				EffectSpecHandle, UAbilitySystemBlueprintLibrary::AbilityTargetDataFromActor(KillerActor)
+			);
+		}
+
+		// Allocate remaining reward for allies and the killer as well
+		int32 NumAllies{ RewardedTargets.Num() };
+		float AllyExperienceReward{ TotalExperienceReward * (1.0f - RewardPortionForKiller) / NumAllies };
+		float AllyGoldReward{ TotalGoldReward * (1.0f - RewardPortionForKiller) / NumAllies };
+
+		FGameplayEffectSpecHandle EffectSpecHandle{ MakeOutgoingGameplayEffectSpec(RewardGameplayEffectClass) };
+		EffectSpecHandle.Data->SetSetByCallerMagnitude(
+			UDkAbilitySystemStatics::GetAttributeExperienceTag(), AllyExperienceReward
+		);
+		EffectSpecHandle.Data->SetSetByCallerMagnitude(
+			UDkAbilitySystemStatics::GetAttributeGoldTag(), AllyGoldReward
+		);
+		K2_ApplyGameplayEffectSpecToTarget(
+			EffectSpecHandle, UAbilitySystemBlueprintLibrary::AbilityTargetDataFromActorArray(RewardedTargets, true)
+		);
+
+		K2_EndAbility();
 	}
 }
 
-TArray<AActor*> UDkGameplayAbility_Passive_Die::GetRewardTargets() const
+TArray<AActor*> UDkGameplayAbility_Passive_Die::GetRewardedTargets() const
 {
 	TSet<AActor*> OutActors;
 

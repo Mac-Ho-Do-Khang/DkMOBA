@@ -13,7 +13,9 @@ void UDkPlayerAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
 	DOREPLIFETIME_CONDITION_NOTIFY(UDkPlayerAttributeSet, PrevLevelExperience,	COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UDkPlayerAttributeSet, NextLevelExperience,	COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UDkPlayerAttributeSet, Level,				COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UDkPlayerAttributeSet, UpgradePoints,		COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UDkPlayerAttributeSet, MaxLevel,				COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UDkPlayerAttributeSet, MaxLevelExperience,	COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UDkPlayerAttributeSet, Gold,					COND_None, REPNOTIFY_Always);
 }
 
@@ -83,9 +85,19 @@ void UDkPlayerAttributeSet::OnRep_Level(const FGameplayAttributeData& OldValue)
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UDkPlayerAttributeSet, Level, OldValue);
 }
 
+void UDkPlayerAttributeSet::OnRep_UpgradePoints(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UDkPlayerAttributeSet, UpgradePoints, OldValue);
+}
+
 void UDkPlayerAttributeSet::OnRep_MaxLevel(const FGameplayAttributeData& OldValue)
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UDkPlayerAttributeSet, MaxLevel, OldValue);
+}
+
+void UDkPlayerAttributeSet::OnRep_MaxLevelExperience(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UDkPlayerAttributeSet, MaxLevelExperience, OldValue);
 }
 
 void UDkPlayerAttributeSet::OnRep_Gold(const FGameplayAttributeData& OldValue)

@@ -6,6 +6,8 @@
 
 #include "DkAbilitySystemComponent.generated.h"
 
+class UDkPrimaryDA_AbilitySystemGenerics;
+
 /**
  * 
  */
@@ -30,7 +32,14 @@ public:
 	/** @brief Returns the map of active abilities and their corresponding input bindings. */
 	const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& GetActiveAbilitiesBindings() const;
 
+	/** @brief Checks if the owner has reached the maximum level. */
+	bool IsAtMaxLevel() const;
+
 private:
+
+	/** @brief Data asset containing the initial gameplay effects, passive abilities, and base stats data table. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
+	TObjectPtr<UDkPrimaryDA_AbilitySystemGenerics> AbilitySystemGenericsData;
 
 	/** 
 	 * @brief Applies the initial gameplay effects to the owner. 
@@ -48,23 +57,6 @@ private:
 
 	/** @brief Applies the specified gameplay effect to the owner server-side */
 	void ServerApplyGameplayEffectToSelf(TSubclassOf<UGameplayEffect> GameplayEffectClass, int Level = 1);
-
-	/** 
-	 * @brief List of gameplay effects to apply to the owner when the ability system component is initialized.
-	 *
-	 * These effects are used to initialize the character's attributes, such as health, mana, etc.
-	 * They can also be used to apply passive effects or buffs that should be active from the start of the game.
-	 */
-	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effects")
-	TArray<TSubclassOf<UGameplayEffect>> InitialEffects;
-
-	/** @brief Gameplay effect to apply to the owner when their health reaches zero. */
-	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effects")
-	TSubclassOf<UGameplayEffect> DeathEffect;
-
-	/** @brief Gameplay effect to apply to the owner when they are respawned. */
-	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Effects")
-	TSubclassOf<UGameplayEffect> FullStatusEffect;
 
 	/** 
 	 * @brief List of basic abilities and their corresponding input bindings to grant to the 
@@ -87,23 +79,12 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
 	TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>> ActiveAbilitiesBindings;
 
-	/** 
-	 * @brief List of passive abilities to grant to the owner when the ability system component is initialized.
-	 *
-	 * These abilities are intended to be inevitable passive abilities that every character has access to, 
-	 * such as the die ability that handles death logic.
-	 */
-	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
-	TArray<TSubclassOf<UGameplayAbility>> PassiveAbilities;
-
 	/** @brief Callback function that is called whenever the owner's Health attribute changes. */
 	void OnHealthChanged(const FOnAttributeChangeData& ChangedData);
 
 	/** @brief Callback function that is called whenever the owner's Mana attribute changes. */
 	void OnManaChanged(const FOnAttributeChangeData& ChangedData);
 
-	/** @brief Data table containing the base stats for each character class. */
-	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
-	TObjectPtr<UDataTable> BaseStatsDataTable;
-
+	/** @brief Callback function that is called whenever the owner's Experience attribute changes. */
+	void OnPlayerExperienceChanged(const FOnAttributeChangeData& ChangedData);
 };

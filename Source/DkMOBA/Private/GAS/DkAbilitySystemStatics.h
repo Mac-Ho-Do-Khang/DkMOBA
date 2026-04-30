@@ -55,6 +55,12 @@ public:
 	/** @brief Gets the gameplay tag associated with the player role, to distinguish from non-player characters. */
 	static FGameplayTag GetPlayerRoleTag();
 
+	/** @brief Gets the gameplay tag associated with experience attribute, to be used for set-by-caller values in gameplay effects. */
+	static FGameplayTag GetAttributeExperienceTag();
+
+	/** @brief Gets the gameplay tag associated with gold attribute, to be used for set-by-caller values in gameplay effects. */
+	static FGameplayTag GetAttributeGoldTag();
+
 	/** @brief Retrieves the raw cooldown duration for the specified ability. */
 	static float GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability);
 

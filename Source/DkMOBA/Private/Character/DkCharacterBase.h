@@ -87,6 +87,12 @@ private:
 	/** @brief Callback function that is called whenever the character's move speed attribute changes */
 	void OnMoveSpeedAttributeChanged(const FOnAttributeChangeData& Data);
 
+	/** @brief Callback function that is called whenever the character's max health attribute changes */
+	void OnMaxHealthAttributeChanged(const FOnAttributeChangeData& Data);
+
+	/** @brief Callback function that is called whenever the character's max mana attribute changes */
+	void OnMaxManaAttributeChanged(const FOnAttributeChangeData& Data);
+
 // ----------------------------------------------------------------------------
 //									Stun Logic
 // ----------------------------------------------------------------------------

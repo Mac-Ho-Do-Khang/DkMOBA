@@ -29,6 +29,8 @@ public:
 	ATTRIBUTE_ACCESSORS(UDkAttributeSet, Damage);
 	ATTRIBUTE_ACCESSORS(UDkAttributeSet, Armor);
 	ATTRIBUTE_ACCESSORS(UDkAttributeSet, MoveSpeed);
+	ATTRIBUTE_ACCESSORS(UDkAttributeSet, CachedHealthPercent);
+	ATTRIBUTE_ACCESSORS(UDkAttributeSet, CachedManaPercent);
 
 	/** @brief Specifies which attributes should be replicated to clients. */
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
@@ -59,6 +61,18 @@ public:
 	 * @param Data The data associated with the gameplay effect modification.
 	 */
 	virtual void PostGameplayEffectExecute(const struct FGameplayEffectModCallbackData& Data) override;
+
+	/** 
+	 * @brief Rescales the current health of the character based on the new max health, 
+	 * to maintain the same health percentage upon levelling up.
+	 */
+	void RescaleHealthOnMaxHealthChanged();
+
+	/** 
+	 * @brief Rescales the current mana of the character based on the new max mana, 
+	 * to maintain the same mana percentage upon levelling up.
+	 */
+	void RescaleManaOnMaxManaChanged();
 	
 private:
 
@@ -93,6 +107,24 @@ private:
 	/** @brief The move speed of the character */
 	UPROPERTY(ReplicatedUsing = OnRep_MoveSpeed)
 	FGameplayAttributeData MoveSpeed;
+
+	/**
+	 * @brief The cached health percentage of the character, to be applied when the character levels up, 
+	 * so that the health increases relative to max health increases.
+	 *
+	 * Need not be replicated since it is only used for server-side calculations only
+	 */
+	UPROPERTY()
+	FGameplayAttributeData CachedHealthPercent;
+
+	/**
+	 * @brief The cached mana percentage of the character, to be applied when the character levels up, 
+	 * so that the mana increases relative to max mana increases.
+	 *
+	 * Need not be replicated since it is only used for server-side calculations only
+	 */
+	UPROPERTY()
+	FGameplayAttributeData CachedManaPercent;
 
 // ----------------------------------------------------------------------------
 //					Attributes Replication Notification Callbacks

@@ -66,6 +66,16 @@ FGameplayTag UDkAbilitySystemStatics::GetPlayerRoleTag()
 	return FGameplayTag::RequestGameplayTag("Role.Player");
 }
 
+FGameplayTag UDkAbilitySystemStatics::GetAttributeExperienceTag()
+{
+	return FGameplayTag::RequestGameplayTag("Attribute.Experience");
+}
+
+FGameplayTag UDkAbilitySystemStatics::GetAttributeGoldTag()
+{
+	return FGameplayTag::RequestGameplayTag("Attribute.Gold");
+}
+
 float UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability)
 {
 	if (!Ability)
