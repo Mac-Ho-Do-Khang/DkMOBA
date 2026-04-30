@@ -1,7 +1,9 @@
 #include "Animation/DkAnimInstanceBase.h"
-
+#include "AbilitySystemBlueprintLibrary.h"
+#include "AbilitySystemComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GAS/DkAbilitySystemStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 
 void UDkAnimInstanceBase::NativeInitializeAnimation()
@@ -9,6 +11,13 @@ void UDkAnimInstanceBase::NativeInitializeAnimation()
 	if (OwnerCharacter = Cast<ACharacter>(TryGetPawnOwner()))
 	{
 		OwnerPlayerMovementComponent = OwnerCharacter->GetCharacterMovement();
+	}
+
+	UAbilitySystemComponent* OwnerASC{ UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(TryGetPawnOwner()) };
+	if (OwnerASC)
+	{
+		OwnerASC->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusAimingTag())
+			.AddUObject(this, &UDkAnimInstanceBase::OnOwnerAimingStatusUpdated);
 	}
 }
 
@@ -18,9 +27,6 @@ void UDkAnimInstanceBase::NativeUpdateAnimation(float DeltaSeconds)
 	{
 		return;
 	}
-
-	// Calculate the current ground speed 
-	GroundSpeed = OwnerPlayerMovementComponent->Velocity.Length();
 
 	// Calculate the current yaw speed by comparing the current body rotation with the previous body rotation
 	FRotator CurrentBodyRotation{ OwnerCharacter->GetActorRotation() };
@@ -38,10 +44,26 @@ void UDkAnimInstanceBase::NativeUpdateAnimation(float DeltaSeconds)
 	// base aim rotation with the current body rotation
 	/// @bug APawn::GetBaseAimRotation() only replicates the pitch, not the yaw. Thus, other clients
 	/// will not see the correct pitch for the look-at rotation when the owning player character is aiming left or right.
-	FRotator BaseAimRotation{ OwnerCharacter->GetBaseAimRotation() };
-	LookAtRotationOffset = UKismetMathLibrary::NormalizedDeltaRotator(BaseAimRotation, CurrentBodyRotation);
+	FRotator ControlRotation{ OwnerCharacter->GetBaseAimRotation() };
+	LookAtRotationOffset = UKismetMathLibrary::NormalizedDeltaRotator(ControlRotation, CurrentBodyRotation);
+
+	// Calculate the current speeds
+	FVector Velocity{ OwnerPlayerMovementComponent->Velocity };
+	GroundSpeed = Velocity.Length();
+	ForwardSpeed = Velocity.Dot(ControlRotation.Vector());
+	RightSpeed = Velocity.Dot(ControlRotation.Vector().Cross(FVector::DownVector));
 }
 
 void UDkAnimInstanceBase::NativeThreadSafeUpdateAnimation(float DeltaSeconds)
 {
+}
+
+bool UDkAnimInstanceBase::ShouldDoFullBodyAnimation() const
+{
+	return GroundSpeed <= 0.f && !bIsAiming;
+}
+
+void UDkAnimInstanceBase::OnOwnerAimingStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
+{
+	bIsAiming = NewCount != 0;
 }

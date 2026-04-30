@@ -3,6 +3,7 @@
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "Camera/CameraComponent.h"
+#include "DkMOBA/DkMOBA.h"			// Get custom channel for tracing
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "GAS/DkAbilitySystemStatics.h"
@@ -12,26 +13,18 @@
 
 ADkPlayerCharacter::ADkPlayerCharacter()
 {
-	// ------------------------------------------------------------------------
 	// Setup the camera boom
-	// ------------------------------------------------------------------------
-
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(GetRootComponent());
 	CameraBoom->TargetArmLength = 800.0f;
 	CameraBoom->bUsePawnControlRotation = true; // Rotate the arm based on the controller
+	CameraBoom->ProbeChannel = ECC_DkSpringArm;
 
-	// ------------------------------------------------------------------------
 	// Setup the follow camera
-	// ------------------------------------------------------------------------
-
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 
-	// ------------------------------------------------------------------------
 	// Setup character movement
-	// ------------------------------------------------------------------------
-
 	// Don't rotate the character when the controller rotates. Let that just affect the camera.
 	bUseControllerRotationYaw = false;
 	GetCharacterMovement()->bOrientRotationToMovement = true; // Rotate character to moving direction
@@ -166,6 +159,32 @@ void ADkPlayerCharacter::OnUnstunned()
 	}
 }
 
+void ADkPlayerCharacter::LerpCameraToLocalOffset(const FVector& TargetLocalOffset)
+{
+	GetWorldTimerManager().ClearTimer(CameraLerpTimerHandle);
+	GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(
+		this, &ADkPlayerCharacter::LerpCameraToLocalOffsetTick, TargetLocalOffset)
+	);
+}
+
+void ADkPlayerCharacter::LerpCameraToLocalOffsetTick(FVector TargetLocalOffset)
+{
+	FVector CurrentLocalOffset{ FollowCamera->GetRelativeLocation() };
+	
+	if (FVector::DistSquared(CurrentLocalOffset, TargetLocalOffset) < 1.f)
+	{
+		FollowCamera->SetRelativeLocation(TargetLocalOffset);
+		return;
+	}
+
+	float LerpAlpha{ FMath::Clamp(GetWorld()->GetDeltaSeconds() * CameraLerpSpeed, 0.f, 1.f) };
+	FVector NewLocalOffset{ FMath::Lerp(CurrentLocalOffset, TargetLocalOffset, LerpAlpha) };
+	FollowCamera->SetRelativeLocation(NewLocalOffset);
+	GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(
+		this, &ADkPlayerCharacter::LerpCameraToLocalOffsetTick, TargetLocalOffset)
+	);
+}
+
 FVector ADkPlayerCharacter::GetLookRightDirection() const
 {
 	return FollowCamera->GetRightVector();
@@ -179,4 +198,9 @@ FVector ADkPlayerCharacter::GetLookForwardDirection() const
 FVector ADkPlayerCharacter::GetMoveForwardDirection() const
 {
 	return FVector::CrossProduct(GetLookRightDirection(), FVector::UpVector);
+}
+
+void ADkPlayerCharacter::OnCharacterAimingStatusChanged(bool bIsAiming)
+{
+	LerpCameraToLocalOffset(bIsAiming ? CameraAimLocalOffset : FVector::ZeroVector);
 }

@@ -117,6 +117,28 @@ private:
 	void OnCharacterStunStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
 
 // ----------------------------------------------------------------------------
+//									Aim Logic
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief Updates the character's aiming state by adjusting the relevant camera and movement properties. */
+	void UpdateAimingState(bool bIsAiming);
+
+	/** 
+	 * @brief Callback function that is called whenever the character's aiming status changes 
+	 * (e.g., when they start or stop aiming) 
+	 */
+	UFUNCTION()
+	void OnCharacterAimingStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
+
+	/** 
+	 * @brief To be overridden by child classes to implement custom logic when the character's aiming status 
+	 * changes (e.g., update animation blueprint) 
+	 */
+	virtual void OnCharacterAimingStatusChanged(bool bIsAiming) {}
+
+// ----------------------------------------------------------------------------
 //								Die and Respawn Logic
 // ----------------------------------------------------------------------------
 
@@ -140,10 +162,10 @@ private:
 	void Respawn();
 
 	/** @brief To be overridden by child classes to implement custom logic when the character dies */
-	virtual void OnDead();
+	virtual void OnDead() {}
 
 	/** @brief To be overridden by child classes to implement custom logic when the character respawns */
-	virtual void OnRespawned();
+	virtual void OnRespawned() {}
 
 	/** @brief Plays the death montage animation when the character dies */
 	void PlayDeathMontage();

@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
+#include "GameplayTagContainer.h"
+
 #include "DkAnimInstanceBase.generated.h"
 
 class ACharacter;
@@ -36,6 +38,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
 	FORCEINLINE float GetGroundSpeed() const { return GroundSpeed; }
 
+	/** @brief Getter for the current forward speed of the owning player character. Negative values indicate moving backward. */
+	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
+	FORCEINLINE float GetForwardSpeed() const { return ForwardSpeed; }
+
+	/** @brief Getter for the current right speed of the owning player character. Negative values indicate moving left. */
+	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
+	FORCEINLINE float GetRightSpeed() const { return RightSpeed; }
+
 	/** @brief Getter for the current yawning speed of the owning player character */
 	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
 	FORCEINLINE float GetYawSpeed() const { return YawSpeed; }
@@ -63,10 +73,21 @@ public:
 	/** @brief Whether the owning player character is currently jumping */
 	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
 	FORCEINLINE bool IsJumping() const { return bIsJumping; }
+
 	/** @brief Whether the owning player character is currently on the ground */
 	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
 	FORCEINLINE bool IsNotJumping() const { return !bIsJumping; }
 
+	/** @brief Whether the owning player character is currently aiming */
+	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
+	FORCEINLINE bool IsAiming() const { return bIsAiming; }
+
+	/** 
+	 * @brief Whether the animation instance should use full-body animations (e.g., for idle or jumping) 
+	 * instead of upper-body-only animations (e.g., for aiming) 
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Animation", meta = (BlueprintThreadSafe))
+	bool ShouldDoFullBodyAnimation() const;
 
 private:
 
@@ -78,12 +99,33 @@ private:
 	UPROPERTY()
 	TObjectPtr<UCharacterMovementComponent> OwnerPlayerMovementComponent;
 
+	/** 
+	 * @brief Callback function that is called when the owning player character's aiming status changes 
+	 * (e.g., when they start or stop aiming) 
+	 */
+	UFUNCTION()
+	void OnOwnerAimingStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
+
 	/**
 	 * @brief Current ground speed of the owning player character
 	 *
 	 * Used for locomotion animation blending
 	 */
 	float GroundSpeed;
+
+	/**
+	 * @brief Current forward speed of the owning player character. Negative values indicate moving backward.
+	 *
+	 * Used for aiming animation blending
+	 */
+	float ForwardSpeed;
+
+	/**
+	 * @brief Current right speed of the owning player character. Negative values indicate moving left.
+	 *
+	 * Used for aiming animation blending
+	 */
+	float RightSpeed;
 
 	/**
 	 * @brief Current yawning speed of the owning player character
@@ -123,4 +165,7 @@ private:
 
 	/** @brief Whether the owning player character is currently jumping */
 	bool bIsJumping;
+
+	/** @brief Whether the owning player character is currently aiming */
+	bool bIsAiming;
 };

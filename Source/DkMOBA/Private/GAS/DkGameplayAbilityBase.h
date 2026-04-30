@@ -56,6 +56,12 @@ protected:
 	/** @brief Applies a push to the given target actor in the given direction and strength. */
 	void PushTarget(AActor* TargetActor, const FVector& PushVelocity);
 
+	/** @brief Applies a push to each of the given target actors in the given direction and strength. */
+	void PushTargets(const TArray<AActor*>& TargetActors, const FVector& PushVelocity);
+
+	/** @brief Applies a push to each of the targets specified in the given target data handle in the given direction and strength. */
+	void PushTargets(const FGameplayAbilityTargetDataHandle& TargetDataHandle, const FVector& PushVelocity);
+
 	/** @brief Caches a pointer to the avatar character for quick access in ability logic. */
 	TObjectPtr<ACharacter> GetCachedAvatarCharacter();
 
@@ -67,7 +73,13 @@ protected:
 
 private:
 
-	/** @brief Whether to draw debug visuals for the traces performed during @ref GetHitResultsFromAttackTargetLocationsData. */
+	/** 
+	 * @brief Whether to draw debug visuals for the traces.
+	 * 
+	 * The traces can be performed within either:
+	 * - the ability itself, or 
+	 * - separate target actors used for targeting (e.g. ground pick target actor).
+	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Debug")
 	bool bShouldDrawDebugTraces{ false };
 

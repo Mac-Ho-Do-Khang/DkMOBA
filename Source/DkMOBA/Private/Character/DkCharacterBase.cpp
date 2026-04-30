@@ -4,6 +4,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/WidgetComponent.h"
+#include "DkMOBA/DkMOBA.h"			// Get custom channel for tracing
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameplayTagContainer.h"
 #include "GAS/DkAbilitySystemComponent.h"
@@ -21,6 +22,8 @@ ADkCharacterBase::ADkCharacterBase()
 
 	// Disable collision for the character's mesh to prevent unintended interactions
 	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_DkSpringArm, ECR_Ignore);
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_DkTarget, ECR_Ignore);
 
 	// Initialize the ability system component and attribute set for this character
 	DkAbilitySystemComponent = CreateDefaultSubobject<UDkAbilitySystemComponent>(TEXT("DkAbilitySystemComponent"));
@@ -110,6 +113,8 @@ void ADkCharacterBase::BindGameplayAttributeChangeDelegates()
 			.AddUObject(this, &ADkCharacterBase::OnCharacterDeathStatusUpdated);
 		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusStunnedTag())
 			.AddUObject(this, &ADkCharacterBase::OnCharacterStunStatusUpdated);
+		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusAimingTag())
+			.AddUObject(this, &ADkCharacterBase::OnCharacterAimingStatusUpdated);
 	}
 }
 
@@ -151,12 +156,16 @@ void ADkCharacterBase::OnCharacterStunStatusUpdated(const FGameplayTag CallbackT
 	}
 }
 
-void ADkCharacterBase::OnDead()
+void ADkCharacterBase::UpdateAimingState(bool bIsAiming)
 {
+	bUseControllerRotationYaw = bIsAiming;
+	GetCharacterMovement()->bOrientRotationToMovement = !bIsAiming;
+	OnCharacterAimingStatusChanged(bIsAiming);
 }
 
-void ADkCharacterBase::OnRespawned()
+void ADkCharacterBase::OnCharacterAimingStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
 {
+	UpdateAimingState(NewCount != 0);
 }
 
 bool ADkCharacterBase::IsAlive() const

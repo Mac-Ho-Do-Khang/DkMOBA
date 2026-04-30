@@ -31,6 +31,12 @@ public:
 	/** @brief Gets the gameplay tag associated with status of being stunned. */
 	static FGameplayTag GetStatusStunnedTag();
 
+	/** @brief Gets the gameplay tag associated with status of aiming. */
+	static FGameplayTag GetStatusAimingTag();
+
+	/** @brief Gets the gameplay tag associated with the camera shake gameplay cue. */
+	static FGameplayTag GetCameraShakeGameplayCueTag();
+
 	/** @brief Retrieves the raw cooldown duration for the specified ability. */
 	static float GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability);
 

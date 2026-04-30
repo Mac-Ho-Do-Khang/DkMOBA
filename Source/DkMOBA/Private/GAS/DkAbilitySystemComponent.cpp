@@ -6,6 +6,9 @@ UDkAbilitySystemComponent::UDkAbilitySystemComponent()
 {
 	GetGameplayAttributeValueChangeDelegate(UDkAttributeSet::GetHealthAttribute())
 		.AddUObject(this, &UDkAbilitySystemComponent::OnHealthChanged);
+
+	GenericConfirmInputID = (int32)EDkAbilityInputID::Confirm;
+	GenericCancelInputID = (int32)EDkAbilityInputID::Cancel;
 }
 
 void UDkAbilitySystemComponent::ApplyInitialEffects()

@@ -21,6 +21,16 @@ FGameplayTag UDkAbilitySystemStatics::GetStatusStunnedTag()
 	return FGameplayTag::RequestGameplayTag("Stats.Stunned");
 }
 
+FGameplayTag UDkAbilitySystemStatics::GetStatusAimingTag()
+{
+	return FGameplayTag::RequestGameplayTag("Stats.Aiming");
+}
+
+FGameplayTag UDkAbilitySystemStatics::GetCameraShakeGameplayCueTag()
+{
+	return FGameplayTag::RequestGameplayTag("GameplayCue.CameraShake");
+}
+
 float UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability)
 {
 	if (!Ability)

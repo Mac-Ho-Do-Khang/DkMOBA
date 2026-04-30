@@ -120,6 +120,20 @@ void UDkGameplayAbilityBase::PushTarget(AActor* TargetActor, const FVector& Push
 	);
 }
 
+void UDkGameplayAbilityBase::PushTargets(const TArray<AActor*>& TargetActors, const FVector& PushVelocity)
+{
+	for (AActor* TargetActor : TargetActors)
+	{
+		PushTarget(TargetActor, PushVelocity);
+	}
+}
+
+void UDkGameplayAbilityBase::PushTargets(const FGameplayAbilityTargetDataHandle& TargetDataHandle, const FVector& PushVelocity)
+{
+	TArray<AActor*> TargetActors{ UAbilitySystemBlueprintLibrary::GetAllActorsFromTargetData(TargetDataHandle) };
+	PushTargets(TargetActors, PushVelocity);
+}
+
 TObjectPtr<ACharacter> UDkGameplayAbilityBase::GetCachedAvatarCharacter()
 {
 	if (!CachedAvatarCharacter)

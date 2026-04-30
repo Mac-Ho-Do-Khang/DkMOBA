@@ -57,6 +57,15 @@ private:
 	FVector GetMoveForwardDirection() const;
 
 // ----------------------------------------------------------------------------
+//							Gameplay Ability System
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief Called when the character's aiming status changes (e.g., when they start or stop aiming) */
+	virtual void OnCharacterAimingStatusChanged(bool bIsAiming) override;
+
+// ----------------------------------------------------------------------------
 //									Input
 // ----------------------------------------------------------------------------
 
@@ -117,5 +126,26 @@ private:
 
 	/** @brief Implements custom logic when the character is no longer stunned */
 	virtual void OnUnstunned() override;
+
+// ----------------------------------------------------------------------------
+//								Camera View Logic
+// ----------------------------------------------------------------------------
+
+	/** @brief The local offset to apply to the camera when the character is aiming, relative to the camera boom's socket location */
+	UPROPERTY(EditDefaultsOnly, Category = "Camera")
+	FVector CameraAimLocalOffset;
+
+	/** @brief The speed at which the camera will lerp to the target local offset when the character starts or stops aiming */
+	UPROPERTY(EditDefaultsOnly, Category = "Camera")
+	float CameraLerpSpeed{ 15.f };
+
+	/** @brief Timer handle for managing the camera local offset lerp */
+	FTimerHandle CameraLerpTimerHandle;
+
+	/** @brief Lerps the camera to the target local offset over time */
+	void LerpCameraToLocalOffset(const FVector& TargetLocalOffset);
+
+	/** @brief Tick function for lerping the camera to the target local offset */
+	void LerpCameraToLocalOffsetTick(FVector TargetLocalOffset);
 
 };
