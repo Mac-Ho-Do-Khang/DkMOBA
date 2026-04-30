@@ -26,6 +26,9 @@ public:
 	ATTRIBUTE_ACCESSORS(UDkAttributeSet, MaxHealth);
 	ATTRIBUTE_ACCESSORS(UDkAttributeSet, Mana);
 	ATTRIBUTE_ACCESSORS(UDkAttributeSet, MaxMana);
+	ATTRIBUTE_ACCESSORS(UDkAttributeSet, Damage);
+	ATTRIBUTE_ACCESSORS(UDkAttributeSet, Armor);
+	ATTRIBUTE_ACCESSORS(UDkAttributeSet, MoveSpeed);
 
 	/** @brief Specifies which attributes should be replicated to clients. */
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
@@ -75,19 +78,43 @@ private:
 	UPROPERTY(ReplicatedUsing = OnRep_MaxMana)
 	FGameplayAttributeData MaxMana;
 
-	/** @brief Called on clients when the Health attribute is replicated from the server */
+	/** @brief The damage of the character attack */
+	UPROPERTY(ReplicatedUsing = OnRep_Damage)
+	FGameplayAttributeData Damage;
+
+	/** @brief The armor of the character */
+	UPROPERTY(ReplicatedUsing = OnRep_Armor)
+	FGameplayAttributeData Armor;
+
+	/** @brief The move speed of the character */
+	UPROPERTY(ReplicatedUsing = OnRep_MoveSpeed)
+	FGameplayAttributeData MoveSpeed;
+
+	/** @brief Called on clients when the `Health` attribute is replicated from the server */
 	UFUNCTION()
 	void OnRep_Health(const FGameplayAttributeData& OldValue);
 
-	/** @brief Called on clients when the MaxHealth attribute is replicated from the server */
+	/** @brief Called on clients when the `MaxHealth` attribute is replicated from the server */
 	UFUNCTION()
 	void OnRep_MaxHealth(const FGameplayAttributeData& OldValue);
 
-	/** @brief Called on clients when the Mana attribute is replicated from the server */
+	/** @brief Called on clients when the `Mana` attribute is replicated from the server */
 	UFUNCTION()
 	void OnRep_Mana(const FGameplayAttributeData& OldValue);
 
-	/** @brief Called on clients when the MaxMana attribute is replicated from the server */
+	/** @brief Called on clients when the `MaxMana` attribute is replicated from the server */
 	UFUNCTION()
 	void OnRep_MaxMana(const FGameplayAttributeData& OldValue);
+
+	/** @brief Called on clients when the `Damage` attribute is replicated from the server */
+	UFUNCTION()
+	void OnRep_Damage(const FGameplayAttributeData& OldValue);
+
+	/** @brief Called on clients when the `Armor` attribute is replicated from the server */
+	UFUNCTION()
+	void OnRep_Armor(const FGameplayAttributeData& OldValue);
+
+	/** @brief Called on clients when the `MoveSpeed` attribute is replicated from the server */
+	UFUNCTION()
+	void OnRep_MoveSpeed(const FGameplayAttributeData& OldValue);
 };

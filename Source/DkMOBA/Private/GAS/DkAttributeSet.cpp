@@ -11,6 +11,9 @@ void UDkAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
 	DOREPLIFETIME_CONDITION_NOTIFY(UDkAttributeSet, MaxHealth,	COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UDkAttributeSet, Mana,		COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UDkAttributeSet, MaxMana,	COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UDkAttributeSet, Damage,		COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UDkAttributeSet, Armor,		COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UDkAttributeSet, MoveSpeed,	COND_None, REPNOTIFY_Always);
 }
 
 void UDkAttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue)
@@ -55,4 +58,19 @@ void UDkAttributeSet::OnRep_Mana(const FGameplayAttributeData& OldValue)
 void UDkAttributeSet::OnRep_MaxMana(const FGameplayAttributeData& OldValue)
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UDkAttributeSet, MaxMana, OldValue);
+}
+
+void UDkAttributeSet::OnRep_Damage(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UDkAttributeSet, Damage, OldValue);
+}
+
+void UDkAttributeSet::OnRep_Armor(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UDkAttributeSet, Armor, OldValue);
+}
+
+void UDkAttributeSet::OnRep_MoveSpeed(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UDkAttributeSet, MoveSpeed, OldValue);
 }
