@@ -145,6 +145,14 @@ const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& ADkCharacterBase::
 	return DkAbilitySystemComponent->GetActiveAbilitiesBindings();
 }
 
+void ADkCharacterBase::UpgradeAbilityWithInputID(EDkAbilityInputID AbilityInputID)
+{
+	if (DkAbilitySystemComponent)
+	{
+		DkAbilitySystemComponent->ServerUpgradeAbilityWithInputID(AbilityInputID);
+	}
+}
+
 void ADkCharacterBase::OnCharacterDeathStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
 {
 	if (NewCount > 0)

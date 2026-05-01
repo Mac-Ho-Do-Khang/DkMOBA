@@ -41,7 +41,7 @@ private:
 	FNumberFormattingOptions LevelFormattingOptions;
 
 	/** @brief The ability system component of the owning player, used to access the level gauge attributes. */
-	const UAbilitySystemComponent* OwnerASC{};
+	const UAbilitySystemComponent* OwnerAbilitySystemComponent{};
 
 	/** @brief Callback function that is called when the level gauge attribute changes. */
 	void OnLevelGaugeChanged(const FOnAttributeChangeData& Data);

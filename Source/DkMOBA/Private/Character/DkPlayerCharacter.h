@@ -32,9 +32,6 @@ public:
 	 */
 	virtual void PawnClientRestart() override;
 
-	/** @brief Called to bind functionality to input */
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
 private:
 
 	UPROPERTY()
@@ -87,6 +84,10 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> MoveInputAction;
 
+	/** @brief Chorded input action for learning an ability */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> AbilityLearnChordedAction;
+
 	/** @brief Input mapping context for gameplay controls */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> GameplayInputMappingContext;
@@ -94,6 +95,12 @@ private:
 	/** @brief Input actions for activating abilities, mapped by ability input ID */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TMap<EDkAbilityInputID, TObjectPtr<UInputAction>> AbilityInputActions;
+
+	/** @brief Called to bind functionality to input */
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+	/** @brief Enables or disables player input for this character */
+	void SetInputEnabledForPlayerController(bool bEnabled);
 
 	/** @brief Handles input for looking */
 	void HandleLookInput(const FInputActionValue& Value);
@@ -104,8 +111,14 @@ private:
 	/** @brief Handles input for activating abilities */
 	void HandleAbilityInput(const FInputActionValue& Value, EDkAbilityInputID AbilityInputID);
 
-	/** @brief Enables or disables player input for this character */
-	void SetInputEnabledForPlayerController(bool bEnabled);
+	/** @brief Handles input for the ability learn chorded action when the input is pressed */
+	void HandleAbilityLearnChordedInputDown(const FInputActionValue& Value);
+
+	/** @brief Handles input for the ability learn chorded action when the input is released */
+	void HandleAbilityLearnChordedInputUp(const FInputActionValue& Value);
+
+	/** @brief Whether the ability learn chorded input is currently held down */
+	bool bAbilityLearnChordedInputDown{ false };
 
 // ----------------------------------------------------------------------------
 //								Die and Respawn Logic

@@ -5,6 +5,8 @@
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
 #include "GAS/DkAbilitySystemStatics.h"
+#include "GAS/DkAttributeSet.h"
+#include "GAS/DkPlayerAttributeSet.h"
 
 void UDkAbilityGaugeWidget::NativeConstruct()
 {
@@ -16,10 +18,33 @@ void UDkAbilityGaugeWidget::NativeConstruct()
 	if (OwnerASC)
 	{
 		OwnerASC->AbilityCommittedCallbacks.AddUObject(this, &UDkAbilityGaugeWidget::OnAbilityCommitted);
+		OwnerASC->AbilitySpecDirtiedCallbacks.AddUObject(this, &UDkAbilityGaugeWidget::OnAbilitySpecDirtied);
+		OwnerASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetUpgradePointsAttribute())
+			.AddUObject(this, &UDkAbilityGaugeWidget::OnUpgradePointsChanged);
+		OwnerASC->GetGameplayAttributeValueChangeDelegate(UDkAttributeSet::GetManaAttribute())
+			.AddUObject(this, &UDkAbilityGaugeWidget::OnManaChanged);
+
+		// Set the initial state of the upgrade points display based on the current value of the attribute
+		bool bUpgradePointsAttributeFound{ false };
+		float CurrentUpgradePoints{ 
+			OwnerASC->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetUpgradePointsAttribute(), bUpgradePointsAttributeFound) 
+		};
+
+		if (bUpgradePointsAttributeFound)
+		{
+			FOnAttributeChangeData InitialUpgradePointsChangeData;
+			InitialUpgradePointsChangeData.NewValue = CurrentUpgradePoints;
+			OnUpgradePointsChanged(InitialUpgradePointsChangeData);
+		}
 	}
+
+	OwnerAbilitySystemComponent = OwnerASC;
 
 	CooldownWholeFormattingOptions.MaximumFractionalDigits = 0;
 	CooldownOneDecimalsFormattingOptions.MaximumFractionalDigits = 1;
+
+	// Set the initial level of the ability to 0 (unlearnt)
+	AbilityLevelGauge->GetDynamicMaterial()->SetScalarParameterValue(AbilityLevelParameterName, 0);
 }
 
 void UDkAbilityGaugeWidget::NativeOnListItemObjectSet(UObject* ListItemObject)
@@ -27,11 +52,11 @@ void UDkAbilityGaugeWidget::NativeOnListItemObjectSet(UObject* ListItemObject)
 	IUserObjectListEntry::NativeOnListItemObjectSet(ListItemObject);
 	AbilityCDO = Cast<UGameplayAbility>(ListItemObject);
 
-	float AbilityCooldownDuration{ UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility(AbilityCDO) };
-	float AbilityCost{ UDkAbilitySystemStatics::GetStaticCostForAbility(AbilityCDO) };
+	float AbilityRawCooldownDuration{ UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility(AbilityCDO) };
+	float AbilityRawManaCost{ UDkAbilitySystemStatics::GetStaticManaCostForAbility(AbilityCDO) };
 
-	AbilityCostText->SetText(FText::AsNumber(AbilityCost));
-	AbilityCooldownDurationText->SetText(FText::AsNumber(AbilityCooldownDuration));
+	AbilityCostText->SetText(FText::AsNumber(AbilityRawManaCost));
+	AbilityCooldownDurationText->SetText(FText::AsNumber(AbilityRawCooldownDuration));
 }
 
 void UDkAbilityGaugeWidget::ConfigureWithWidgetData(const FDkAbilityWidgetData* WidgetData)
@@ -59,6 +84,69 @@ void UDkAbilityGaugeWidget::OnAbilityCommitted(UGameplayAbility* CommittedAbilit
 
 		StartCooldownDisplay(AbilityCooldownTimeRemaining, AbilityCooldownDuration);
 	}
+}
+
+void UDkAbilityGaugeWidget::OnAbilitySpecDirtied(const FGameplayAbilitySpec& DirtiedSpec)
+{
+	if (DirtiedSpec.Ability != AbilityCDO)
+	{
+		return;
+	}
+
+	AbilityLevelGauge->GetDynamicMaterial()->SetScalarParameterValue(AbilityLevelParameterName, DirtiedSpec.Level);
+
+	bIsAbilityLearnt = DirtiedSpec.Level > 0;
+	UpdateCanAbilityBeCasted();
+
+	float NewAbilityCooldownDuration{
+		UDkAbilitySystemStatics::GetCooldownDurationForAbility(AbilityCDO, *OwnerAbilitySystemComponent, DirtiedSpec.Level)
+	};
+	float NewAbilityCost{
+		UDkAbilitySystemStatics::GetManaCostForAbility(AbilityCDO, *OwnerAbilitySystemComponent, DirtiedSpec.Level)
+	};
+	AbilityCooldownDurationText->SetText(FText::AsNumber(NewAbilityCooldownDuration));
+	AbilityCostText->SetText(FText::AsNumber(NewAbilityCost));
+}
+
+void UDkAbilityGaugeWidget::OnUpgradePointsChanged(const FOnAttributeChangeData& ChangedData)
+{
+	bool bHasUpgradePoints{ ChangedData.NewValue > 0 };
+	const FGameplayAbilitySpec* AbilitySpec{ GetAbilitySpec() };
+
+	if (AbilitySpec)
+	{
+		if (UDkAbilitySystemStatics::IsAbilityAtMaxLevel(*AbilitySpec))
+		{
+			AbilityIcon->GetDynamicMaterial()->SetScalarParameterValue(AbilityUpgradePointsAvailableParameterName, 0);
+			return;
+		}
+	}
+
+	AbilityIcon->GetDynamicMaterial()->SetScalarParameterValue(
+		AbilityUpgradePointsAvailableParameterName, bHasUpgradePoints ? 1 : 0
+	);
+}
+
+void UDkAbilityGaugeWidget::OnManaChanged(const FOnAttributeChangeData& ChangedData)
+{
+	UpdateCanAbilityBeCasted();
+}
+
+void UDkAbilityGaugeWidget::UpdateCanAbilityBeCasted()
+{
+	bool bCanAbilityBeCasted{ bIsAbilityLearnt };
+
+	const FGameplayAbilitySpec* AbilitySpec{ GetAbilitySpec() };
+	if (AbilitySpec)
+	{
+		if (OwnerAbilitySystemComponent 
+			&& !UDkAbilitySystemStatics::CheckCostForAbility(*AbilitySpec, *OwnerAbilitySystemComponent))
+		{
+			bCanAbilityBeCasted = false;
+		}
+	}
+
+	AbilityIcon->GetDynamicMaterial()->SetScalarParameterValue(AbilityCastableParameterName, bCanAbilityBeCasted ? 1 : 0);
 }
 
 void UDkAbilityGaugeWidget::StartCooldownDisplay(float CooldownTimeRemaining, float CooldownDuration)
@@ -102,4 +190,17 @@ void UDkAbilityGaugeWidget::UpdateCooldownDisplay()
 	AbilityIcon->GetDynamicMaterial()->SetScalarParameterValue(
 		CooldownProgressMaterialParameterName, 1.f - CachedAbilityCooldownTimeRemaining / CachedAbilityCooldownDuration
 	);
+}
+
+const FGameplayAbilitySpec* UDkAbilityGaugeWidget::GetAbilitySpec()
+{
+	if (!CachedAbilitySpec)
+	{
+		if (AbilityCDO && OwnerAbilitySystemComponent)
+		{
+			CachedAbilitySpec = OwnerAbilitySystemComponent->FindAbilitySpecFromClass(AbilityCDO->GetClass());
+		}
+	}
+
+	return CachedAbilitySpec;
 }

@@ -19,6 +19,21 @@ class UDkGameplayAbilityBase : public UGameplayAbility
 public:
 
 	UDkGameplayAbilityBase();
+
+	/** 
+	 * @brief Allows the ability to be activated only if its level is greater than 0.
+	 * 
+	 * This allows the ability learning mechanic to be implemented by simply granting the active ability with a level 
+	 * of 0 and then increasing its level when the player learns it.
+	 * 
+	 * Passive abilities (e.g., basic movement, die) are granted with default level of 0
+	 */
+	virtual bool CanActivateAbility(
+		const FGameplayAbilitySpecHandle Handle, 
+		const FGameplayAbilityActorInfo* ActorInfo, 
+		const FGameplayTagContainer*	 SourceTags = nullptr, 
+		const FGameplayTagContainer*	 TargetTags = nullptr, 
+		OUT   FGameplayTagContainer*	 OptionalRelevantTags = nullptr) const override;
 	
 protected:
 

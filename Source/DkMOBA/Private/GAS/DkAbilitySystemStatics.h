@@ -4,9 +4,11 @@
 
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
+#include "GameplayEffectTypes.h"
 
 #include "DkAbilitySystemStatics.generated.h"
 
+struct FGameplayAbilitySpec;
 class UGameplayAbility;
 
 /**
@@ -21,6 +23,15 @@ public:
 
 	/** @brief Checks if the specified actor is a player character. */
 	static bool IsPlayerCharacter(const AActor* Actor);
+
+	/** @brief Checks if the specified ability has reached its maximum level. */
+	static bool IsAbilityAtMaxLevel(const FGameplayAbilitySpec& AbilitySpec);
+
+	/** @brief Returns `true` if the specified ability can be activated based on its cost, `false` otherwise. */
+	static bool CheckCostForAbility(
+		const FGameplayAbilitySpec&		AbilitySpec, 
+		const UAbilitySystemComponent&  AbilitySystemComponent
+	);
 
 	/** @brief Gets the gameplay tag associated with basic attack abilities. */
 	static FGameplayTag GetBasicAttackAbilityTag();
@@ -61,10 +72,42 @@ public:
 	/** @brief Gets the gameplay tag associated with gold attribute, to be used for set-by-caller values in gameplay effects. */
 	static FGameplayTag GetAttributeGoldTag();
 
-	/** @brief Retrieves the raw cooldown duration for the specified ability. */
+	/** 
+	 * @brief Retrieves the raw cooldown duration for the specified ability, which is solely defined 
+	 * in the ability's cooldown gameplay effect.
+	 * 
+	 * This does not take into account any dynamic modifications, thus independent from the current 
+	 * state of the ability or the owning character
+	 */
 	static float GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability);
 
-	/** @brief Retrieves the raw cost for the specified ability. */
-	static float GetStaticCostForAbility(const UGameplayAbility* Ability);
+	/** 
+	 * @brief Retrieves the raw mana cost for the specified ability, which is solely defined in the 
+	 * ability's cost gameplay effect.
+	 * 
+	 * This does not take into account any dynamic modifications, thus independent from the current 
+	 * state of the ability or the owning character
+	 */
+	static float GetStaticManaCostForAbility(const UGameplayAbility* Ability);
+
+	/** @brief Retrieves the cooldown duration for the specified ability. */
+	static float GetManaCostForAbility(
+		const UGameplayAbility*			AbilityCDO,
+		const UAbilitySystemComponent&  AbilitySystemComponent,
+		int								AbilityLevel
+	);
+
+	/** @brief Retrieves the cooldown duration for the specified ability. */
+	static float GetCooldownDurationForAbility(
+		const UGameplayAbility*			AbilityCDO,
+		const UAbilitySystemComponent&  AbilitySystemComponent,
+		int								AbilityLevel
+	);
+
+	/** @brief Retrieves the remaining cooldown time for the specified ability. */
+	static float GetCooldownRemainingForAbility(
+		const UGameplayAbility*			AbilityCDO,
+		const UAbilitySystemComponent&  AbilitySystemComponent
+	);
 
 };

@@ -64,6 +64,12 @@ void ADkPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 		EnhancedInputComponent->BindAction(JumpInputAction, ETriggerEvent::Triggered, this, &ADkPlayerCharacter::Jump);
 		EnhancedInputComponent->BindAction(LookInputAction, ETriggerEvent::Triggered, this, &ADkPlayerCharacter::HandleLookInput);
 		EnhancedInputComponent->BindAction(MoveInputAction, ETriggerEvent::Triggered, this, &ADkPlayerCharacter::HandleMoveInput);
+		EnhancedInputComponent->BindAction(
+			AbilityLearnChordedAction, ETriggerEvent::Started, this, &ADkPlayerCharacter::HandleAbilityLearnChordedInputDown
+		);
+		EnhancedInputComponent->BindAction(
+			AbilityLearnChordedAction, ETriggerEvent::Completed, this, &ADkPlayerCharacter::HandleAbilityLearnChordedInputUp
+		);
 
 		// Bind the input actions for activating abilities, passing the ability input ID to the handler
 		for (const TPair<EDkAbilityInputID, TObjectPtr<UInputAction>>& AbilityInputActionPair : AbilityInputActions)
@@ -102,6 +108,14 @@ void ADkPlayerCharacter::HandleMoveInput(const FInputActionValue& Value)
 void ADkPlayerCharacter::HandleAbilityInput(const FInputActionValue& Value, EDkAbilityInputID AbilityInputID)
 {
 	bool bPressed{ Value.Get<bool>() };
+
+	if (bPressed && bAbilityLearnChordedInputDown)
+	{
+		// If the ability learn chorded input is currently held down, we learn that ability instead of activating it
+		UpgradeAbilityWithInputID(AbilityInputID);
+		return;
+	}
+
 	if (bPressed)
 	{
 		GetAbilitySystemComponent()->AbilityLocalInputPressed((int32)AbilityInputID);
@@ -123,6 +137,16 @@ void ADkPlayerCharacter::HandleAbilityInput(const FInputActionValue& Value, EDkA
 		// Server-side
 		ServerSendGameplayEventToSelf(UDkAbilitySystemStatics::GetBasicAttackInputPressedTag(), FGameplayEventData{});
 	}
+}
+
+void ADkPlayerCharacter::HandleAbilityLearnChordedInputDown(const FInputActionValue& Value)
+{
+	bAbilityLearnChordedInputDown = true;
+}
+
+void ADkPlayerCharacter::HandleAbilityLearnChordedInputUp(const FInputActionValue& Value)
+{
+	bAbilityLearnChordedInputDown = false;
 }
 
 void ADkPlayerCharacter::SetInputEnabledForPlayerController(bool bEnabled)

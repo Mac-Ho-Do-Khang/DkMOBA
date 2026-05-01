@@ -71,6 +71,11 @@ public:
 	/** @brief Returns the map of active abilities and their corresponding input bindings from the ASC. */
 	const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& GetActiveAbilitiesBindings() const;
 
+protected:
+
+	/** @brief Upgrades the ability associated with the specified input ID by granting the next level of that ability to the character. */
+	void UpgradeAbilityWithInputID(EDkAbilityInputID AbilityInputID);
+
 private:
 
 	/** @brief The ability system component that manages this character's abilities and effects */

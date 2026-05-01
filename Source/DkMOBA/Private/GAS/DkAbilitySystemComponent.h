@@ -35,6 +35,20 @@ public:
 	/** @brief Checks if the owner has reached the maximum level. */
 	bool IsAtMaxLevel() const;
 
+	/** 
+	 * @brief Upgrades the ability associated with the specified input ID by granting the next level of that ability to the owner.
+	 * 
+	 * To be called by the owning character when the player chooses to upgrade an ability (e.g., by leveling up, learning).
+	 * The actual logic for determining which ability to grant and at what level will be handled server-side in the 
+	 * implementation of this function.
+	 */
+	UFUNCTION(Server, Reliable, WithValidation)
+	void ServerUpgradeAbilityWithInputID(EDkAbilityInputID AbilityInputID);
+
+	/** @brief Callback function that is called whenever an ability's level is upgraded */
+	UFUNCTION(Client, Reliable)
+	void ClientAbilitySpecLevelUpgraded(FGameplayAbilitySpecHandle UpdatedAbilitySpecHandle, int NewLevel);
+
 private:
 
 	/** @brief Data asset containing the initial gameplay effects, passive abilities, and base stats data table. */

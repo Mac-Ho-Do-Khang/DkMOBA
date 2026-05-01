@@ -154,6 +154,48 @@ bool UDkAbilitySystemComponent::IsAtMaxLevel() const
 	return CurrentLevel >= MaxLevel;
 }
 
+void UDkAbilitySystemComponent::ServerUpgradeAbilityWithInputID_Implementation(EDkAbilityInputID AbilityInputID)
+{
+	bool bUpgradePointsFound{};
+
+	float UpgradePoints{ GetGameplayAttributeValue(UDkPlayerAttributeSet::GetUpgradePointsAttribute(), bUpgradePointsFound) };
+	if (!bUpgradePointsFound || UpgradePoints <= 0)
+	{
+		return;
+	}
+
+	FGameplayAbilitySpec* AbilitySpec{ FindAbilitySpecFromInputID((int32)AbilityInputID) };
+	if (!AbilitySpec || !AbilitySpec->Ability || UDkAbilitySystemStatics::IsAbilityAtMaxLevel(*AbilitySpec))
+	{
+		return;
+	}
+
+	SetNumericAttributeBase(UDkPlayerAttributeSet::GetUpgradePointsAttribute(), UpgradePoints - 1); // Spend 1 upgrade point
+	AbilitySpec->Level += 1; // Upgrade the ability by increasing its level by 1
+
+	// Mark the ability spec as dirty to ensure the changes are replicated to clients
+	MarkAbilitySpecDirty(*AbilitySpec);
+	// Notify the owning client about the ability level upgrade so it can update any relevant UI or logic
+	ClientAbilitySpecLevelUpgraded(AbilitySpec->Handle, AbilitySpec->Level);
+}
+
+bool UDkAbilitySystemComponent::ServerUpgradeAbilityWithInputID_Validate(EDkAbilityInputID AbilityInputID)
+{
+	return true; // No specific validation logic needed for this function
+}
+
+void UDkAbilitySystemComponent::ClientAbilitySpecLevelUpgraded_Implementation(FGameplayAbilitySpecHandle UpdatedAbilitySpecHandle, int NewLevel)
+{
+	FGameplayAbilitySpec* AbilitySpec{ FindAbilitySpecFromHandle(UpdatedAbilitySpecHandle) };
+	if (AbilitySpec)
+	{
+		AbilitySpec->Level = NewLevel;
+
+		// Broadcast the ability spec dirty event to update any relevant UI or logic on the client
+		AbilitySpecDirtiedCallbacks.Broadcast(*AbilitySpec);
+	}
+}
+
 void UDkAbilitySystemComponent::ServerApplyGameplayEffectToSelf(TSubclassOf<UGameplayEffect> GameplayEffectClass, int Level)
 {
 	if (!GetOwner() || !GetOwner()->HasAuthority() || !GameplayEffectClass)

@@ -17,20 +17,20 @@ void UDkLevelGaugeWidget::NativeConstruct()
 		return;
 	}
 
-	UAbilitySystemComponent* ASC{ UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(OwnerPawn) };
-	if (!ASC)
+	UAbilitySystemComponent* OwnerASC{ UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(OwnerPawn) };
+	if (!OwnerASC)
 	{
 		return;
 	}
-	OwnerASC = ASC;
+	OwnerAbilitySystemComponent = OwnerASC;
 
-	ASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetExperienceAttribute())
+	OwnerASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetExperienceAttribute())
 		.AddUObject(this, &UDkLevelGaugeWidget::OnLevelGaugeChanged);
-	ASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetNextLevelExperienceAttribute())
+	OwnerASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetNextLevelExperienceAttribute())
 		.AddUObject(this, &UDkLevelGaugeWidget::OnLevelGaugeChanged);
-	ASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetPrevLevelExperienceAttribute())
+	OwnerASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetPrevLevelExperienceAttribute())
 		.AddUObject(this, &UDkLevelGaugeWidget::OnLevelGaugeChanged);
-	ASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetLevelAttribute())
+	OwnerASC->GetGameplayAttributeValueChangeDelegate(UDkPlayerAttributeSet::GetLevelAttribute())
 		.AddUObject(this, &UDkLevelGaugeWidget::OnLevelGaugeChanged);
 
 	OnLevelGaugeChanged(FOnAttributeChangeData{}); // Initialize the level gauge display with the current attribute values.
@@ -39,10 +39,10 @@ void UDkLevelGaugeWidget::NativeConstruct()
 void UDkLevelGaugeWidget::OnLevelGaugeChanged(const FOnAttributeChangeData& Data)
 {
 	bool bAttributesFound{};
-	float CurrentExperience{ OwnerASC->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetExperienceAttribute(), bAttributesFound) };
-	float NextLevelExperience{ OwnerASC->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetNextLevelExperienceAttribute(), bAttributesFound) };
-	float PrevLevelExperience{ OwnerASC->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetPrevLevelExperienceAttribute(), bAttributesFound) };
-	float CurrentLevel{ OwnerASC->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetLevelAttribute(), bAttributesFound) };
+	float CurrentExperience{ OwnerAbilitySystemComponent->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetExperienceAttribute(), bAttributesFound) };
+	float NextLevelExperience{ OwnerAbilitySystemComponent->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetNextLevelExperienceAttribute(), bAttributesFound) };
+	float PrevLevelExperience{ OwnerAbilitySystemComponent->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetPrevLevelExperienceAttribute(), bAttributesFound) };
+	float CurrentLevel{ OwnerAbilitySystemComponent->GetGameplayAttributeValue(UDkPlayerAttributeSet::GetLevelAttribute(), bAttributesFound) };
 	if (!bAttributesFound)
 	{
 		return;

@@ -3,12 +3,15 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "Blueprint/IUserObjectListEntry.h" // To be used as the entry widget of `UDkAbilityListView`
+#include "GameplayEffectTypes.h"
 
 #include "DkAbilityGaugeWidget.generated.h"
 
+class UAbilitySystemComponent;
 class UGameplayAbility;
 class UImage;
 class UTextBlock;
+struct FGameplayAbilitySpec;
 
 /**
  * @brief Defines the data structure for configuring the display of an ability in the ability gauge widget. 
@@ -62,6 +65,23 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Visual")
 	FName IconMaterialParameterName{ "AbilityIcon" };
 
+	/** @brief The name of the material parameter used to set the ability level. */
+	UPROPERTY(EditDefaultsOnly, Category = "Visual")
+	FName AbilityLevelParameterName{ "AbilityLevel" };
+
+	/** 
+	 * @brief The name of the material parameter used to indicate whether the ability is currently 
+	 * castable (e.g., learnt or not, enough resources to cast, etc.). 
+	 *
+	 * Pass as a value of 1 for true and 0 for false.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Visual")
+	FName AbilityCastableParameterName{ "AbilityCastable" };
+
+	/** @brief The name of the material parameter used to show how many upgrade points are available. */
+	UPROPERTY(EditDefaultsOnly, Category = "Visual")
+	FName AbilityUpgradePointsAvailableParameterName{ "AbilityUpgradePointsAvailable" };
+
 	/** 
 	 * @brief The name of the material parameter used to set the cooldown progress of the ability icon.
 	 *
@@ -86,6 +106,10 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> AbilityCostText;
 
+	/** @brief The image widget that displays the ability level gauge (current level / max level). */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UImage> AbilityLevelGauge;
+
 	/** 
 	 * @brief Cached pointer to the class default object of the ability associated with this widget
 	 * 
@@ -97,6 +121,25 @@ private:
 	/** @brief Callback function that is called when an ability is committed by the owning player. */
 	UFUNCTION()
 	void OnAbilityCommitted(UGameplayAbility* CommittedAbility);
+
+	/** @brief Callback function that is called when an ability spec associated with this widget is marked dirty due to level up */
+	UFUNCTION()
+	void OnAbilitySpecDirtied(const FGameplayAbilitySpec& DirtiedSpec);
+
+	/** 
+	 * @brief Callback function that is called when the upgrade points attribute changes, 
+	 * used to update the display of available upgrade points for the ability. 
+	 */
+	void OnUpgradePointsChanged(const FOnAttributeChangeData& ChangedData);
+
+	/** 
+	 * @brief Callback function that is called when the mana attribute changes, 
+	 * used to update the display of whether the ability can currently be casted based on available mana. 
+	 */
+	void OnManaChanged(const FOnAttributeChangeData& ChangedData);
+
+	/** @brief Updates the display of whether the ability can currently be casted. */
+	void UpdateCanAbilityBeCasted();
 
 	/** @brief The interval at which the cooldown display is updated while an ability is on cooldown. */
 	UPROPERTY(EditDefaultsOnly, Category = "Visual")
@@ -128,5 +171,25 @@ private:
 
 	/** @brief Number formatting options for displaying cooldown time remaining with one decimal place. */
 	FNumberFormattingOptions CooldownOneDecimalsFormattingOptions;
+
+	/** 
+	 * @brief Cached pointer to the ability system component of the owning player
+	 * 
+	 * Used for retrieving cooldown information and binding to ability events. 
+	 */
+	const UAbilitySystemComponent* OwnerAbilitySystemComponent;
+
+	/** 
+	 * @brief Cached pointer to the gameplay ability spec associated with the currently displayed ability, 
+	 * 
+	 * Used for retrieving cooldown information and binding to ability events. 
+	 */
+	const FGameplayAbilitySpec* CachedAbilitySpec;
+
+	/** @brief Retrieves the gameplay ability spec from based on the currently displayed ability. */
+	const FGameplayAbilitySpec* GetAbilitySpec();
+
+	/** @brief Whether the ability associated with this widget has been learnt by the owning player. */
+	bool bIsAbilityLearnt{ false };
 
 };
