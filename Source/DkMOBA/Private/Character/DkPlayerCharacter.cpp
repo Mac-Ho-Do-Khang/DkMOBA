@@ -190,7 +190,7 @@ void ADkPlayerCharacter::OnUnstunned()
 void ADkPlayerCharacter::LerpCameraToLocalOffset(const FVector& TargetLocalOffset)
 {
 	GetWorldTimerManager().ClearTimer(CameraLerpTimerHandle);
-	GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(
+	CameraLerpTimerHandle = GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(
 		this, &ADkPlayerCharacter::LerpCameraToLocalOffsetTick, TargetLocalOffset)
 	);
 }
@@ -208,7 +208,7 @@ void ADkPlayerCharacter::LerpCameraToLocalOffsetTick(FVector TargetLocalOffset)
 	float LerpAlpha{ FMath::Clamp(GetWorld()->GetDeltaSeconds() * CameraLerpSpeed, 0.f, 1.f) };
 	FVector NewLocalOffset{ FMath::Lerp(CurrentLocalOffset, TargetLocalOffset, LerpAlpha) };
 	FollowCamera->SetRelativeLocation(NewLocalOffset);
-	GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(
+	CameraLerpTimerHandle = GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(
 		this, &ADkPlayerCharacter::LerpCameraToLocalOffsetTick, TargetLocalOffset)
 	);
 }
@@ -230,5 +230,8 @@ FVector ADkPlayerCharacter::GetMoveForwardDirection() const
 
 void ADkPlayerCharacter::OnCharacterAimingStatusChanged(bool bIsAiming)
 {
-	LerpCameraToLocalOffset(bIsAiming ? CameraAimLocalOffset : FVector::ZeroVector);
+	if (IsLocallyControlledByPlayer())
+	{
+		LerpCameraToLocalOffset(bIsAiming ? CameraAimLocalOffset : FVector::ZeroVector);
+	}
 }

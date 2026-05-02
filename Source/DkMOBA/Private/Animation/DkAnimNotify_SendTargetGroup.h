@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Animation/AnimNotifies/AnimNotify.h"
 #include "GameplayTagContainer.h"
+#include "GenericTeamAgentInterface.h"
 
 #include "DkAnimNotify_SendTargetGroup.generated.h"
 
@@ -40,5 +41,28 @@ private:
 	 */
 	UPROPERTY(EditAnywhere, Category = "Gameplay Ability")
 	TArray<FName> TargetSocketNames;
+
+	/** @brief The gameplay cue tags to send with the event. */
+	UPROPERTY(EditAnywhere, Category = "Gameplay Ability")
+	FGameplayTagContainer TriggerGameplayCueTags;
+
+	/** @brief The radius of the sphere trace to perform between each pair of consecutive sockets. */
+	UPROPERTY(EditAnywhere, Category = "Gameplay Ability")
+	float SphereTraceRadius{ 60.f };
+
+	/** @brief Whether to ignore the owner of the mesh component when performing traces. */
+	UPROPERTY(EditAnywhere, Category = "Gameplay Ability")
+	bool bIgnoreOwner{ true };
+
+	/** @brief The team attitude to check for when determining whether hit actors should be included in the target data. */
+	UPROPERTY(EditAnywhere, Category = "Gameplay Ability")
+	TEnumAsByte<ETeamAttitude::Type> TargetTeamAttitudeToCheck{ ETeamAttitude::Hostile };
+
+	/** @brief Whether to draw debug traces for the sphere traces performed between each pair of consecutive sockets. */
+	UPROPERTY(EditAnywhere, Category = "Gameplay Ability")
+	bool bDrawDebugTraces{ false };
+
+	/** @brief Performs sphere traces between pairs of consecutive sockets and send a gameplay event with target data for hit actors. */
+	void SendLocalGameplayCue(const FHitResult& HitResult) const;
 
 };

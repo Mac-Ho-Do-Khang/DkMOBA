@@ -1,6 +1,7 @@
 #include "GAS/DkGameplayAbility_UpperCut.h"
 #include "Abilities/Tasks/AbilityTask_PlayMontageAndWait.h"
 #include "Abilities/Tasks/AbilityTask_WaitGameplayEvent.h"
+#include "AbilitySystemBlueprintLibrary.h"
 #include "GAS/DkAbilitySystemStatics.h"
 #include "GAS/DkGameplayAbility_Combo.h"
 #include "GameplayTagsManager.h"
@@ -64,16 +65,16 @@ void UDkGameplayAbility_UpperCut::LaunchUpperCut(FGameplayEventData EventData)
 {
 	if (K2_HasAuthority())
 	{
-		TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(
-			EventData.TargetData, SphereTraceRadius, ETeamAttitude::Hostile, GetShouldDrawDebugTraces()
-		) };
-
 		// Push self upwards
 		PushTarget(GetAvatarActorFromActorInfo(), FVector::UpVector * UpperCutSelfLaunchSpeed);
 
-		// Push hit targets upwards and apply damage effect
-		for (const FHitResult& HitResult : HitResults)
+		// Traverse the hit results and apply the appropriate damage gameplay effect to each hit actor based on the current combo state.
+		int HitResultsCount{ UAbilitySystemBlueprintLibrary::GetDataCountFromTargetData(EventData.TargetData) };
+		for (int i{}; i < HitResultsCount; ++i)
 		{
+			FHitResult HitResult{ UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(EventData.TargetData, i) };
+			
+			// Push hit targets upwards and apply damage effect
 			PushTarget(HitResult.GetActor(), FVector::UpVector * UpperCutTargetLaunchSpeed);
 			ApplyGameplayEffectToTargetWithHitResult(
 				HitResult,
@@ -115,8 +116,6 @@ void UDkGameplayAbility_UpperCut::OnUpperCutComboChangedEventReceived(FGameplayE
 {
 	FGameplayTag EventTag{ EventData.EventTag };
 
-	UE_LOG(LogTemp, Warning, TEXT("OnUpperCutComboChangedEventReceived: %s"), *EventTag.ToString());
-
 	// If the combo has ended, reset the next attack combo name and return early to prevent 
 	// any further combo changes until the next activation of this ability.
 	if (EventTag == UDkGameplayAbility_Combo::GetComboEndedEventTag())
@@ -134,8 +133,6 @@ void UDkGameplayAbility_UpperCut::OnUpperCutComboChangedEventReceived(FGameplayE
 
 void UDkGameplayAbility_UpperCut::OnBasicAttackInputPressedEventReceived(FGameplayEventData EventData)
 {
-	UE_LOG(LogTemp, Warning, TEXT("OnBasicAttackInputPressedEventReceived: %s"), *EventData.EventTag.ToString());
-
 	if (NextUpperCutComboName == NAME_None)
 	{
 		return;
@@ -157,8 +154,6 @@ void UDkGameplayAbility_UpperCut::OnComboTargetLocationsEventReceived(FGameplayE
 		return;
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("OnComboTargetLocationsEventReceived: %s"), *EventData.EventTag.ToString());
-
 	TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(
 		EventData.TargetData, SphereTraceRadius, ETeamAttitude::Hostile, GetShouldDrawDebugTraces()
 	) };
@@ -173,8 +168,11 @@ void UDkGameplayAbility_UpperCut::OnComboTargetLocationsEventReceived(FGameplayE
 	}
 
 	// Push hit targets upwards and apply damage effect
-	for (const FHitResult& HitResult : HitResults)
+	int HitResultsCount{ UAbilitySystemBlueprintLibrary::GetDataCountFromTargetData(EventData.TargetData) };
+	for (int i{}; i < HitResultsCount; ++i)
 	{
+		FHitResult HitResult{ UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(EventData.TargetData, i) };
+
 		// Create a push velocity relative to the owner's current rotation
 		FVector UpperCutPushVelocity{ 
 			GetAvatarActorFromActorInfo()->GetActorTransform().TransformVector(DamageEffectDefForCurrentCombo->PushVelocity) 

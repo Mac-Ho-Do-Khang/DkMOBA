@@ -137,11 +137,12 @@ void UDkGameplayAbility_Combo::OnComboChangedEventReceived(FGameplayEventData Ev
 
 void UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived(FGameplayEventData EventData)
 {
-	TArray<FHitResult> HitResults{ GetHitResultsFromAttackTargetLocationsData(EventData.TargetData, SphereTraceRadius) };
+	int HitResultsCount{ UAbilitySystemBlueprintLibrary::GetDataCountFromTargetData(EventData.TargetData) };
 
 	// Traverse the hit results and apply the appropriate damage gameplay effect to each hit actor based on the current combo state.
-	for (const FHitResult& HitResult : HitResults)
+	for (int i{}; i < HitResultsCount; ++i)
 	{
+		FHitResult HitResult{ UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(EventData.TargetData, i) };
 		TSubclassOf<UGameplayEffect> CurrentComboDamageEffect{ GetDamageEffectForCurrentCombo() };
 		ApplyGameplayEffectToTargetWithHitResult(
 			HitResult,

@@ -25,6 +25,8 @@ struct FDkGenericDamageEffectDef
 {
 	GENERATED_BODY()
 
+	FDkGenericDamageEffectDef();
+
 	/** @brief The damage gameplay effect class to apply to hit targets. */
 	UPROPERTY(EditAnywhere, Category = "Damage Effect")
 	TSubclassOf<UGameplayEffect> DamageEffectClass;
@@ -39,6 +41,8 @@ USTRUCT(BlueprintType)
 struct FDkPlayerBaseStats : public FTableRowBase
 {
 	GENERATED_BODY()
+
+	FDkPlayerBaseStats();
 
 	/** @brief The character class associated with these base stats. */
 	UPROPERTY(EditAnywhere)

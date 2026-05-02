@@ -125,8 +125,6 @@ void UDkAbilitySystemComponent::InitializeBaseAttributes()
 
 		float MaxLevelExperience{ ExperienceCurve->GetKeyValue(ExperienceCurve->GetLastKeyHandle()) };
 		SetNumericAttributeBase(UDkPlayerAttributeSet::GetMaxLevelExperienceAttribute(), MaxLevelExperience);
-
-		UE_LOG(LogTemp, Warning, TEXT("Initialized base attributes for %s. MaxLevel: %d, MaxLevelExperience: %f"), *GetOwner()->GetName(), MaxLevel, MaxLevelExperience);
 	}
 
 	OnPlayerExperienceChanged(FOnAttributeChangeData{}); // Initialize experience (and thus level) to 0

@@ -90,7 +90,6 @@ UAbilitySystemComponent* ADkCharacterBase::GetAbilitySystemComponent() const
 
 void ADkCharacterBase::ServerSendGameplayEventToSelf_Implementation(const FGameplayTag& EventTag, const FGameplayEventData& Payload)
 {
-	UE_LOG(LogTemp, Warning, TEXT("ServerSendGameplayEventToSelf_Implementation called with: %s"), *EventTag.ToString());
 	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventTag, Payload);
 }
 

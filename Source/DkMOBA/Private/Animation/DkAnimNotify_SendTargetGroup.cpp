@@ -1,5 +1,10 @@
 #include "Animation/DkAnimNotify_SendTargetGroup.h"
+#include "Abilities/GameplayAbilityTargetTypes.h"
 #include "AbilitySystemBlueprintLibrary.h"
+#include "AbilitySystemGlobals.h"
+#include "GameplayCueManager.h"
+#include "GameplayEffectTypes.h"
+#include "Kismet/KismetSystemLibrary.h"
 
 void UDkAnimNotify_SendTargetGroup::Notify(
 	USkeletalMeshComponent*			 MeshComp, 
@@ -25,17 +30,62 @@ void UDkAnimNotify_SendTargetGroup::Notify(
 	}
 
 	FGameplayEventData EventData;
+	TSet<AActor*> HitActors;
+	AActor* OwnerActor{ MeshComp->GetOwner() };
+	const IGenericTeamAgentInterface* OwnerTeamAgentInterface{ Cast<IGenericTeamAgentInterface>(OwnerActor) };
 
 	for (int i{ 1 }; i < TargetSocketNames.Num(); ++i)
 	{
-		FGameplayAbilityTargetData_LocationInfo* LocationInfo{ new FGameplayAbilityTargetData_LocationInfo{} };
 		FVector StartLocation{ MeshComp->GetSocketLocation(TargetSocketNames[i - 1]) };
 		FVector EndLocation{ MeshComp->GetSocketLocation(TargetSocketNames[i]) };
 
-		LocationInfo->SourceLocation.LiteralTransform.SetLocation(StartLocation);
-		LocationInfo->TargetLocation.LiteralTransform.SetLocation(EndLocation);
+		TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
+		ObjectTypes.Add(UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_Pawn));
 
-		EventData.TargetData.Add(LocationInfo);
+		TArray<AActor*> ActorsToIgnore;
+		if (bIgnoreOwner)
+		{
+			ActorsToIgnore.Add(OwnerActor);
+		}
+		EDrawDebugTrace::Type DebugDrawType{ bDrawDebugTraces ? EDrawDebugTrace::ForDuration : EDrawDebugTrace::None };
+
+		TArray<FHitResult> HitResults;
+
+		// Perform a sphere trace for each pair of consecutive sockets and gather hit results.
+		UKismetSystemLibrary::SphereTraceMultiForObjects(
+			MeshComp,
+			StartLocation,
+			EndLocation,
+			SphereTraceRadius,
+			ObjectTypes,
+			false,
+			ActorsToIgnore,
+			DebugDrawType,
+			HitResults,
+			false
+		);
+
+		// Process hit results and send gameplay event for each valid hit.
+		for (const FHitResult& HitResult : HitResults)
+		{
+			AActor* HitActor{ HitResult.GetActor() };
+			if (HitActors.Contains(HitActor))
+			{
+				continue;
+			}
+
+			if (OwnerTeamAgentInterface)
+			{
+				if (OwnerTeamAgentInterface->GetTeamAttitudeTowards(*HitResult.GetActor()) != TargetTeamAttitudeToCheck)
+				{
+					continue;
+				}
+
+				FGameplayAbilityTargetData_SingleTargetHit* TargetHitData{ new FGameplayAbilityTargetData_SingleTargetHit{ HitResult } };
+				EventData.TargetData.Add(TargetHitData);
+				SendLocalGameplayCue(HitResult);
+			}
+		}
 	}
 
 	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
@@ -43,4 +93,21 @@ void UDkAnimNotify_SendTargetGroup::Notify(
 		GameplayEventTag,
 		EventData
 	);
+}
+
+void UDkAnimNotify_SendTargetGroup::SendLocalGameplayCue(const FHitResult& HitResult) const
+{
+	FGameplayCueParameters CueParameters;
+	CueParameters.Location = HitResult.ImpactPoint;
+	CueParameters.Normal = HitResult.ImpactNormal;
+
+	for (const FGameplayTag& GameplayCueTag : TriggerGameplayCueTags)
+	{
+		UAbilitySystemGlobals::Get().GetGameplayCueManager()->HandleGameplayCue(
+			HitResult.GetActor(),
+			GameplayCueTag,
+			EGameplayCueEvent::Executed,
+			CueParameters
+		);
+	}
 }
