@@ -8,9 +8,12 @@
 
 class UAbilitySystemComponent;
 class UDkAbilityListView;
-class UDkValueGaugeWidget;
+class UDkShopWidget;
 class UDkStatsGaugeWidget;
+class UDkValueGaugeWidget;
 class UGameplayAbility;
+class UWidgetAnimation;
+
 /**
  * 
  */
@@ -26,6 +29,9 @@ public:
 
 	/** @brief Configures the widget to display the specified abilities' information. */
 	void ConfigureAbilitiesDisplay(const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>> AbilitiesBindings);
+
+	/** @brief Toggles the visibility of the shop widget and plays the corresponding pop-up animation. */
+	void ToggleShopWidget();
 	
 private:
 
@@ -61,8 +67,29 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UDkAbilityListView> AbilityListView;
 
+	/** @brief Widget for displaying the in-game shop */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkShopWidget> ShopWidget;
+
 	/** @brief Cached reference to the owning pawn's ability system component */
 	UPROPERTY()
 	TObjectPtr<UAbilitySystemComponent> OwnerAbilitySystemComponent;
+
+	/** @brief Cached reference to the shop widget pop-up animation */
+	UPROPERTY(Transient, meta=(BindWidgetAnim))
+	TObjectPtr<UWidgetAnimation> ShopWidgetPopUpAnimation;
+
+	/** @brief Plays the shop widget pop-up animation in the specified direction. */
+	void PlayShopWidgetPopUpAnimation(bool bPlayForward);
+
+	/** @brief Enables or disables input for the owning pawn. */
+	void SetOwningPawnInputEnabled(bool bPawnInputEnabled);
+
+	/** @brief Shows or hides the mouse cursor. */
+	void SetMouseCursorVisibility(bool bShowMouseCursor);
+
+	void FocusInputToGameAndUI();
+
+	void FocusInputToGameOnly();
 
 };

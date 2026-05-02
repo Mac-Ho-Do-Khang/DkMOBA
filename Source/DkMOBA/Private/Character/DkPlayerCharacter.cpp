@@ -11,6 +11,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GAS/DkPlayerAttributeSet.h"
+#include "Inventory/DkInventoryComponent.h"
 
 ADkPlayerCharacter::ADkPlayerCharacter()
 {
@@ -33,6 +34,9 @@ ADkPlayerCharacter::ADkPlayerCharacter()
 
 	// Setup the player attribute set
 	PlayerAttributeSet = CreateDefaultSubobject<UDkPlayerAttributeSet>(TEXT("PlayerAttributeSet"));
+
+	// Setup the inventory component
+	InventoryComponent = CreateDefaultSubobject<UDkInventoryComponent>(TEXT("InventoryComponent"));
 }
 
 void ADkPlayerCharacter::PawnClientRestart()

@@ -9,6 +9,7 @@
 
 class UCameraComponent;
 class UDkPlayerAttributeSet;
+class UDkInventoryComponent;
 class UInputAction;
 class UInputMappingContext;
 class USpringArmComponent;
@@ -148,6 +149,8 @@ private:
 //								Camera View Logic
 // ----------------------------------------------------------------------------
 
+private:
+
 	/** @brief The local offset to apply to the camera when the character is aiming, relative to the camera boom's socket location */
 	UPROPERTY(EditDefaultsOnly, Category = "Camera")
 	FVector CameraAimLocalOffset;
@@ -164,5 +167,14 @@ private:
 
 	/** @brief Tick function for lerping the camera to the target local offset */
 	void LerpCameraToLocalOffsetTick(FVector TargetLocalOffset);
+
+// ----------------------------------------------------------------------------
+//									Inventory
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief The inventory component of this character, used to manage purchases and gold */
+	TObjectPtr<UDkInventoryComponent> InventoryComponent;
 
 };

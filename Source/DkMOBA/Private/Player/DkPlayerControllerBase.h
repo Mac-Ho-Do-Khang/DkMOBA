@@ -7,6 +7,8 @@
 
 class ADkPlayerCharacter;
 class UDkGameplayWidget;
+class UInputAction;
+class UInputMappingContext;
 
 /**
  * 
@@ -64,5 +66,28 @@ private:
 	/** @brief The team ID of this controller for AI perception and team-based logic */
 	UPROPERTY(Replicated)
 	FGenericTeamId TeamID{};
+
+// ----------------------------------------------------------------------------
+//									Input
+// ----------------------------------------------------------------------------
+
+public:
+
+	/** @brief Sets up input bindings for this controller */
+	virtual void SetupInputComponent() override;
+
+private:
+
+	/** @brief Cached reference to the input mapping context for UI interactions */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputMappingContext> UIInputMappingContext;
+
+	/** @brief Cached reference to the input action for toggling the shop widget */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> ShopWidgetToggleInputAction;
+
+	/** @brief Handler for toggling the shop widget when the corresponding input action is triggered */
+	UFUNCTION()
+	void ToggleShopWidget();
 
 };

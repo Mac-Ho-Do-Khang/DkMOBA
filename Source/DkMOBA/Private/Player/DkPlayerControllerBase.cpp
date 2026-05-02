@@ -1,6 +1,8 @@
 #include "Player/DkPlayerControllerBase.h"
 #include "Character/DkPlayerCharacter.h"
 #include "Net/UnrealNetwork.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
 #include "Widgets/DkGameplayWidget.h"
 
 void ADkPlayerControllerBase::OnPossess(APawn* InPawn)
@@ -59,4 +61,32 @@ FGenericTeamId ADkPlayerControllerBase::GetGenericTeamId() const
 void ADkPlayerControllerBase::SetGenericTeamId(const FGenericTeamId& NewTeamID)
 {
 	TeamID = NewTeamID;
+}
+
+void ADkPlayerControllerBase::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+
+	UEnhancedInputLocalPlayerSubsystem* InputSubsystem{ GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>() };
+	if (InputSubsystem)
+	{
+		InputSubsystem->RemoveMappingContext(UIInputMappingContext); // Ensure only one instance of the mapping context
+		InputSubsystem->AddMappingContext(UIInputMappingContext, 1);
+	}
+
+	UEnhancedInputComponent* EnhancedInputComponent{ Cast<UEnhancedInputComponent>(InputComponent) };
+	if (EnhancedInputComponent)
+	{
+		EnhancedInputComponent->BindAction(
+			ShopWidgetToggleInputAction, ETriggerEvent::Triggered, this, &ADkPlayerControllerBase::ToggleShopWidget
+		);
+	}
+}
+
+void ADkPlayerControllerBase::ToggleShopWidget()
+{
+	if (GameplayWidget)
+	{
+		GameplayWidget->ToggleShopWidget();
+	}
 }
