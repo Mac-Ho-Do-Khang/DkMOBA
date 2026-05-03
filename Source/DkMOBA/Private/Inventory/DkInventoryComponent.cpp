@@ -38,6 +38,64 @@ float UDkInventoryComponent::GetGoldAmount() const
 	return 0.f;
 }
 
+int UDkInventoryComponent::GetCapacity() const
+{
+	return Capacity;
+}
+
+bool UDkInventoryComponent::IsAllSlotsOccupied() const
+{
+	return InventoryMap.Num() >= Capacity;
+}
+
+bool UDkInventoryComponent::IsInventoryFullForShopItem(const UDkPrimaryDA_ShopItem* ShopItem) const
+{
+	if (!ShopItem)
+	{
+		return false;
+	}
+
+	if (IsAllSlotsOccupied())
+	{
+		return GetAvailableStackForShopItem(ShopItem) == nullptr;
+	}
+
+	return false;
+}
+
+void UDkInventoryComponent::ItemSlotChanged(const FDkInventoryItemHandle& Handle, int NewSlotNumber)
+{
+	if (UDkInventoryItem* FoundInventoryItem{ GetInventoryItemByHandle(Handle) })
+	{
+		FoundInventoryItem->SetSlotNumber(NewSlotNumber);
+	}
+}
+
+UDkInventoryItem* UDkInventoryComponent::GetInventoryItemByHandle(const FDkInventoryItemHandle& Handle) const
+{
+	UDkInventoryItem* const* FoundItemPtr{ InventoryMap.Find(Handle) };
+	return FoundItemPtr ? *FoundItemPtr : nullptr;
+}
+
+UDkInventoryItem* UDkInventoryComponent::GetAvailableStackForShopItem(const UDkPrimaryDA_ShopItem* ShopItem) const
+{
+	if (!ShopItem->IsStackable())
+	{
+		return nullptr;
+	}
+
+	for (const TPair<FDkInventoryItemHandle, UDkInventoryItem*>& InventoryEntry : InventoryMap)
+	{
+		UDkInventoryItem* InventoryItem{ InventoryEntry.Value };
+		if (InventoryItem->IsForShopItem(ShopItem) && !InventoryItem->IsStackFull())
+		{
+			return InventoryItem;
+		}
+	}
+
+	return nullptr;
+}
+
 void UDkInventoryComponent::BeginPlay()
 {
 	Super::BeginPlay();
@@ -45,25 +103,91 @@ void UDkInventoryComponent::BeginPlay()
 	OwnerAbilitySystemComponent = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetOwner());
 }
 
-void UDkInventoryComponent::ServerPurchaseShopItem_Implementation(const UDkPrimaryDA_ShopItem* ShopItem)
+void UDkInventoryComponent::ServerGrantShopItemToOwner(const UDkPrimaryDA_ShopItem* NewShopItem)
 {
-	if (!ShopItem)
+	if (!GetOwner()->HasAuthority())
 	{
 		return;
-	}	
-	
-	if (GetGoldAmount() < ShopItem->GetShopItemPrice())
+	}
+
+	if (UDkInventoryItem* AvailableStackItem{ GetAvailableStackForShopItem(NewShopItem) })
+	{
+		AvailableStackItem->IncrementStackCount();
+		OnInventoryItemStackCountChanged.Broadcast(AvailableStackItem->GetHandle(), AvailableStackItem->GetStackCount());
+		ClientInventoryItemStackCountChanged(AvailableStackItem->GetHandle(), AvailableStackItem->GetStackCount());
+	}
+	else
+	{
+		UDkInventoryItem* NewInventoryItem{ NewObject<UDkInventoryItem>() };
+		FDkInventoryItemHandle NewInventoryItemHandle{ FDkInventoryItemHandle::CreateNewHandle() };
+		NewInventoryItem->InitializeItem(NewInventoryItemHandle, NewShopItem);
+		InventoryMap.Add(NewInventoryItemHandle, NewInventoryItem);
+		OnInventoryItemAdded.Broadcast(NewInventoryItem);
+
+		UE_LOG(LogTemp, Warning, TEXT("Server granted new inventory item: %s with handle ID: %d"),
+			*(NewInventoryItem->GetShopItem()->GetShopItemName().ToString()),
+			NewInventoryItemHandle.GetHandleId());
+
+		ClientInventoryItemAdded(NewInventoryItemHandle, NewShopItem);
+
+		NewInventoryItem->ApplyGASModifications(OwnerAbilitySystemComponent);
+	}
+}
+
+void UDkInventoryComponent::ClientInventoryItemStackCountChanged_Implementation(FDkInventoryItemHandle Handle, int NewStackCount)
+{
+	if (GetOwner()->HasAuthority())
+	{
+		return;
+	}
+
+	UDkInventoryItem* FoundInventoryItem{ GetInventoryItemByHandle(Handle) };
+	if (FoundInventoryItem)
+	{
+		FoundInventoryItem->SetStackCount(NewStackCount);
+		OnInventoryItemStackCountChanged.Broadcast(Handle, NewStackCount);
+		UE_LOG(LogTemp, Warning, TEXT("Client updated stack count for inventory item with handle ID: %d to new stack count: %d"),
+			Handle.GetHandleId(), NewStackCount);
+	}
+}
+
+void UDkInventoryComponent::ServerPurchaseShopItem_Implementation(const UDkPrimaryDA_ShopItem* ShopItemToPurchase)
+{
+	if (!ShopItemToPurchase
+		|| GetGoldAmount() < ShopItemToPurchase->GetShopItemPrice()
+		|| IsInventoryFullForShopItem(ShopItemToPurchase))
 	{
 		return;
 	}
 
 	OwnerAbilitySystemComponent->ApplyModToAttribute(
-		UDkPlayerAttributeSet::GetGoldAttribute(), EGameplayModOp::Additive, -ShopItem->GetShopItemPrice()
-	); // Subtract the gold cost of the item 
-	UE_LOG(LogTemp, Warning, TEXT("Purchased shop item: %s for %f gold"), *ShopItem->GetShopItemName().ToString(), ShopItem->GetShopItemPrice());
+		UDkPlayerAttributeSet::GetGoldAttribute(), EGameplayModOp::Additive, -ShopItemToPurchase->GetShopItemPrice()
+	); // Subtract the gold cost of the item
+
+	UE_LOG(LogTemp, Warning, TEXT("Server processed purchase of shop item: %s for price: %f"), 
+		*(ShopItemToPurchase->GetShopItemName().ToString()), ShopItemToPurchase->GetShopItemPrice());
+
+	ServerGrantShopItemToOwner(ShopItemToPurchase);
 }
 
 bool UDkInventoryComponent::ServerPurchaseShopItem_Validate(const UDkPrimaryDA_ShopItem* ShopItem)
 {
 	return true;
+}
+
+void UDkInventoryComponent::ClientInventoryItemAdded_Implementation(FDkInventoryItemHandle Handle, const UDkPrimaryDA_ShopItem* ShopItem)
+{
+	if (GetOwner()->HasAuthority())
+	{
+		return;
+	}
+
+	UDkInventoryItem* NewInventoryItem{ NewObject<UDkInventoryItem>() };
+	NewInventoryItem->InitializeItem(Handle, ShopItem);
+	InventoryMap.Add(Handle, NewInventoryItem);
+	OnInventoryItemAdded.Broadcast(NewInventoryItem);
+
+	UE_LOG(LogTemp, Warning, TEXT("Client received new inventory item: %s with handle ID: %d"), 
+		*(NewInventoryItem->GetShopItem()->GetShopItemName().ToString())
+		, Handle.GetHandleId());
 }

@@ -8,6 +8,7 @@
 
 class UAbilitySystemComponent;
 class UDkAbilityListView;
+class UDkInventoryWidget;
 class UDkShopWidget;
 class UDkStatsGaugeWidget;
 class UDkValueGaugeWidget;
@@ -70,6 +71,9 @@ private:
 	/** @brief Widget for displaying the in-game shop */
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UDkShopWidget> ShopWidget;
+	/** @brief Widget for displaying the in-game inventory */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkInventoryWidget> InventoryWidget;
 
 	/** @brief Cached reference to the owning pawn's ability system component */
 	UPROPERTY()
@@ -88,8 +92,10 @@ private:
 	/** @brief Shows or hides the mouse cursor. */
 	void SetMouseCursorVisibility(bool bShowMouseCursor);
 
+	/** @brief Configures the input mode to focus on both the game and UI. */
 	void FocusInputToGameAndUI();
 
+	/** @brief Configures the input mode to focus on the game only. */
 	void FocusInputToGameOnly();
 
 };

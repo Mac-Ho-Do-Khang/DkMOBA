@@ -9,8 +9,8 @@
 class UDkPrimaryDA_ShopItem;
 class UDkShopItemWidget;
 
-DECLARE_MULTICAST_DELEGATE_OneParam(FOnShopItemPurchaseIssuedDelegate, const UDkPrimaryDA_ShopItem*);
-DECLARE_MULTICAST_DELEGATE_OneParam(FOnShopItemSelectedDelegate, const UDkShopItemWidget*);
+DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnShopItemPurchaseIssuedDelegate, const UDkPrimaryDA_ShopItem*);
+DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnShopItemSelectedDelegate, const UDkShopItemWidget*);
 
 /**
  * 
@@ -23,10 +23,10 @@ class UDkShopItemWidget : public UDkItemWidget, public IUserObjectListEntry
 public:
 
 	/** @brief Broadcasts when a purchase of the shop item is issued */
-	FOnShopItemPurchaseIssuedDelegate OnShopItemPurchaseIssued;
+	FDkOnShopItemPurchaseIssuedDelegate OnShopItemPurchaseIssued;
 
 	/** @brief Broadcasts when this shop item widget is selected in the UI */
-	FOnShopItemSelectedDelegate OnShopItemClicked;
+	FDkOnShopItemSelectedDelegate OnShopItemClicked;
 
 	/** @brief Called when the list item object is set. */
 	virtual void NativeOnListItemObjectSet(UObject* ListItemObject) override;

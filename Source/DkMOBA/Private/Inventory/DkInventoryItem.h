@@ -1,0 +1,145 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
+#include "GameplayAbilitySpecHandle.h"
+#include "GameplayEffectTypes.h"
+
+#include "DkInventoryItem.generated.h"
+
+class UAbilitySystemComponent;
+class UDkPrimaryDA_ShopItem;
+
+/**
+ * 
+ */
+USTRUCT()
+struct FDkInventoryItemHandle
+{
+	GENERATED_BODY()
+
+public:
+
+	FDkInventoryItemHandle();
+
+	/** @brief Creates a new inventory item handle with a unique identifier */
+	static FDkInventoryItemHandle CreateNewHandle();
+
+	/** @brief Retrieves an invalid inventory item handle */
+	static FDkInventoryItemHandle InvalidHandle();
+
+	/** @brief Checks if the inventory item handle is valid */
+	bool IsValid() const;
+
+	/** @brief Retrieves the unique identifier of the inventory item handle */
+	uint32 GetHandleId() const { return HandleId; }
+
+private:
+
+	explicit FDkInventoryItemHandle(uint32 InHandleId);
+
+	/** @brief Unique identifier for the inventory item handle */
+	UPROPERTY()
+	uint32 HandleId;
+
+	/** @brief Generates the next unique handle ID */
+	static uint32 GenerateNextHandleId();
+
+	/** @brief Retrieves the invalid handle ID */
+	static uint32 GetInvalidHandleId();
+
+};
+
+/** @brief Overload equality operator for `FDkInventoryItemHandle` to compare two handles */
+bool operator==(const FDkInventoryItemHandle& Lhs, const FDkInventoryItemHandle& Rhs);
+
+/** @brief Overload hash function for `FDkInventoryItemHandle` to be used in `TMap` or `TSet` */
+uint32 GetTypeHash(const FDkInventoryItemHandle& KeyHandle);
+
+/**
+ * 
+ */
+UCLASS()
+class UDkInventoryItem : public UObject
+{
+	GENERATED_BODY()
+
+public:
+
+	UDkInventoryItem();
+
+	/** @brief Initializes the inventory item with the given handle and associated shop item data asset */
+	void InitializeItem(const FDkInventoryItemHandle& NewHandle, const UDkPrimaryDA_ShopItem* NewShopItem);
+
+	/** @brief Retrieves the shop item data asset associated with this inventory item */
+	const UDkPrimaryDA_ShopItem* GetShopItem() const { return ShopItem; }
+
+	/** @brief Retrieves the unique handle for this inventory item */
+	FDkInventoryItemHandle GetHandle() const { return Handle; }
+
+	/** @brief Checks if the inventory item is valid by verifying its handle and associated shop item */
+	bool IsValid() const;
+
+	/** @brief Applies the gameplay effect and grants the ability associated with this inventory item when equipped */
+	void ApplyGASModifications(UAbilitySystemComponent* AbilitySystemComponent);
+
+	/** @brief Removes the gameplay effect and revokes the granted ability associated with this inventory item when unequipped */
+	void RemoveGASModifications(UAbilitySystemComponent* AbilitySystemComponent);
+
+	/** @brief Attempts to activate the granted ability associated with this inventory item */
+	bool TryActivateGrantedAbility(UAbilitySystemComponent* AbilitySystemComponent);
+
+	/** @brief Applies the gameplay effect associated with consuming this inventory item, if any */
+	void ApplyConsumeEffects(UAbilitySystemComponent* AbilitySystemComponent);
+
+	/** @brief Gets the number of items in the stack, if this item is stackable */
+	int GetStackCount() const;
+
+	/** @brief Sets the stack count for this item. */
+	bool SetStackCount(int NewStackCount);
+
+	/** 
+	 * @brief Increments the stack count by one, if this item is stackable. 
+	 * 
+	 * @return `true` if stack count was successfully incremented.
+	 */
+	bool IncrementStackCount();
+
+	/** 
+	 * @brief Decrements the stack count by one. 
+	 * 
+	 * @return `false` if stack count <= 0 after decrementing, indicating the item should be removed from inventory. 
+	 */
+	bool DecrementStackCount();
+
+	/** @brief Sets the slot number in the inventory where this item is located */
+	void SetSlotNumber(int NewSlotNumber);
+
+	/** @brief Whether this item has reached the maximum stack count defined in the shop item data asset */
+	bool IsStackFull() const;
+
+	/** @brief Checks if this inventory item corresponds to the specified shop item data asset */
+	bool IsForShopItem(const UDkPrimaryDA_ShopItem* ShopItemToCheck) const;
+
+private:
+
+	/** @brief The unique handle for this inventory item */
+	FDkInventoryItemHandle Handle;
+
+	/** @brief The number of items in the stack, if this item is stackable */
+	int StackCount;
+
+	/** @brief The slot number in the inventory where this item is located, used for UI display and management */
+	int SlotNumber;
+
+	/** @brief The shop item data asset associated with this inventory item */
+	UPROPERTY()
+	const UDkPrimaryDA_ShopItem* ShopItem;
+
+	/** @brief Cached handle for the gameplay effect applied when this item is equipped, used for later removal */
+	FActiveGameplayEffectHandle AppliedEquipEffectHandle;
+
+	/** @brief Cached handle for the gameplay ability granted when this item is equipped, used for later removal */
+	FGameplayAbilitySpecHandle GrantedAbilitySpecHandle;
+	
+};
