@@ -7,6 +7,7 @@
 #include "DkInventoryWidget.generated.h"
 
 class UDkInventoryComponent;
+class UDkInventoryContextMenuWidget;
 class UDkInventoryItemWidget;
 class UWrapBox;
 
@@ -33,6 +34,12 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Inventory")
 	TSubclassOf<UDkInventoryItemWidget> InventoryItemWidgetClass;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Inventory")
+	TSubclassOf<UDkInventoryContextMenuWidget> InventoryContextMenuWidgetClass;
+
+	UPROPERTY()
+	TObjectPtr<UDkInventoryContextMenuWidget> InventoryContextMenuWidget;
+
 	/** @brief The inventory component that this widget is displaying. */
 	UPROPERTY()
 	TObjectPtr<UDkInventoryComponent> InventoryComponent;
@@ -43,8 +50,14 @@ private:
 	/** @brief A map of inventory item handles to their corresponding inventory item widgets. */
 	TMap<FDkInventoryItemHandle, UDkInventoryItemWidget*> PopulatedItemEntryWidgets;
 
+	/** @brief Spawns the context menu widget for the inventory item. */
+	void SpawnContextMenuWidget();
+
 	/** @brief Callback function for when an inventory item is added from the inventory. */
 	void OnInventoryItemAdded(const UDkInventoryItem* NewInventoryItem);
+
+	/** @brief Callback function for when an inventory item is removed from the inventory. */
+	void OnInventoryItemRemoved(const FDkInventoryItemHandle& AssignedItemHandle);
 
 	/** @brief Callback function for when the stack count of an inventory item changes. */
 	void OnInventoryItemStackCountChanged(const FDkInventoryItemHandle& Handle, int NewStackCount);
@@ -54,5 +67,19 @@ private:
 
 	/** @brief Handles the drag and drop operation when an inventory item is dropped onto another inventory item widget. */
 	void HandleItemDragDropOperation(UDkInventoryItemWidget* DestinationWidget, UDkInventoryItemWidget* SourceWidget);
+
+	/** @brief Sells the currently focused inventory item. */
+	UFUNCTION()
+	void SellFocusedItem();
+
+	/** @brief Uses the currently focused inventory item. */
+	UFUNCTION()
+	void UseFocusedItem();
+
+	/** @brief Sets the visibility of the context menu widget. */
+	void SetContextMenuWidgetVisibility(bool bIsVisible);
+
+	/** @brief Toggles the visibility of the context menu widget. */
+	void ToggleContextMenuWidgetVisibility(const FDkInventoryItemHandle& FocusedItemHandle);
 
 };

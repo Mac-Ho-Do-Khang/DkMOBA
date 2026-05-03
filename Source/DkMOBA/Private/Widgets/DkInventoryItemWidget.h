@@ -13,7 +13,7 @@ class UImage;
 class UTextBlock;
 
 DECLARE_MULTICAST_DELEGATE_TwoParams(FDkOnInventoryItemDropped, UDkInventoryItemWidget* /*DestinationWidget*/, UDkInventoryItemWidget* /*SourceWidget*/);
-DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnButtonClicked, FDkInventoryItemHandle /*ClickedItemHandle*/);
+DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnButtonClicked, const FDkInventoryItemHandle& /*ClickedItemHandle*/);
 
 /**
  * 

@@ -9,6 +9,17 @@ UDkInventoryComponent::UDkInventoryComponent()
 	PrimaryComponentTick.bCanEverTick = true;
 }
 
+void UDkInventoryComponent::TryActivateInventoryItem(const FDkInventoryItemHandle& ItemHandle)
+{
+	UDkInventoryItem* InventoryItem{ GetInventoryItemByHandle(ItemHandle) };
+	if (!InventoryItem)
+	{
+		return;
+	}
+
+	ServerActivateInventoryItem(ItemHandle);
+}
+
 void UDkInventoryComponent::TryPurchaseShopItem(const UDkPrimaryDA_ShopItem* ShopItem)
 {
 	if (!OwnerAbilitySystemComponent)
@@ -132,6 +143,78 @@ void UDkInventoryComponent::ServerGrantShopItemToOwner(const UDkPrimaryDA_ShopIt
 
 		NewInventoryItem->ApplyGASModifications(OwnerAbilitySystemComponent);
 	}
+}
+
+void UDkInventoryComponent::ServerActivateInventoryItem_Implementation(FDkInventoryItemHandle ItemHandle)
+{
+	UDkInventoryItem* InventoryItem{ GetInventoryItemByHandle(ItemHandle) };
+	if (!InventoryItem)
+	{
+		return;
+	}
+
+	InventoryItem->TryActivateGrantedAbility(OwnerAbilitySystemComponent);
+
+	const UDkPrimaryDA_ShopItem* ShopItem{ InventoryItem->GetShopItem() };
+	if (ShopItem->IsConsumable())
+	{
+		ServerConsumeInventoryItem(InventoryItem);
+	}
+}
+
+bool UDkInventoryComponent::ServerActivateInventoryItem_Validate(FDkInventoryItemHandle ItemHandle)
+{
+	return true;
+}
+
+void UDkInventoryComponent::ServerConsumeInventoryItem(UDkInventoryItem* InventoryItem)
+{
+	if (!GetOwner()->HasAuthority() || !InventoryItem)
+	{
+		return;
+	}
+
+	InventoryItem->ApplyConsumeEffects(OwnerAbilitySystemComponent);
+
+	if (!InventoryItem->DecrementStackCount())
+	{
+		ServerRemoveInventoryItem(InventoryItem);
+	}
+	else
+	{
+		OnInventoryItemStackCountChanged.Broadcast(InventoryItem->GetHandle(), InventoryItem->GetStackCount());
+		ClientInventoryItemStackCountChanged(InventoryItem->GetHandle(), InventoryItem->GetStackCount());
+	}
+}
+
+void UDkInventoryComponent::ServerRemoveInventoryItem(UDkInventoryItem* InventoryItem)
+{
+	if (!GetOwner()->HasAuthority() || !InventoryItem)
+	{
+		return;
+	}
+
+	InventoryItem->RemoveGASModifications(OwnerAbilitySystemComponent);
+	OnInventoryItemRemoved.Broadcast(InventoryItem->GetHandle());
+	InventoryMap.Remove(InventoryItem->GetHandle());
+	ClientInventoryItemRemoved(InventoryItem->GetHandle());
+}
+
+void UDkInventoryComponent::ClientInventoryItemRemoved_Implementation(FDkInventoryItemHandle AssignedItemHandle)
+{
+	if (GetOwner()->HasAuthority())
+	{
+		return;
+	}
+
+	UDkInventoryItem* RemovedItem{ GetInventoryItemByHandle(AssignedItemHandle) };
+	if (!RemovedItem)
+	{
+		return;
+	}
+
+	OnInventoryItemRemoved.Broadcast(AssignedItemHandle);
+	InventoryMap.Remove(AssignedItemHandle);
 }
 
 void UDkInventoryComponent::ClientInventoryItemStackCountChanged_Implementation(FDkInventoryItemHandle Handle, int NewStackCount)

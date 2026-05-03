@@ -10,6 +10,7 @@ class UAbilitySystemComponent;
 class UDkPrimaryDA_ShopItem;
 
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnInventoryItemAddedDelegate, const UDkInventoryItem* /*NewItem*/);
+DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnInventoryItemRemovedDelegate, const FDkInventoryItemHandle& /*RemovedItemHandle*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FDkOnInventoryItemStackCountChangedDelegate, const FDkInventoryItemHandle& /*AssignedItemHandle*/, int /*NewCount*/);
 
 
@@ -25,8 +26,14 @@ public:
 	/** @brief Broadcasts when a new inventory item has been added. */
 	FDkOnInventoryItemAddedDelegate OnInventoryItemAdded;
 
+	/** @brief Broadcasts when an inventory item has been removed, providing the handle of the removed item. */
+	FDkOnInventoryItemRemovedDelegate OnInventoryItemRemoved;
+
 	/** @brief Broadcasts when the stack count of an inventory item has changed, providing the item's handle and new stack count. */
 	FDkOnInventoryItemStackCountChangedDelegate OnInventoryItemStackCountChanged;
+
+	/** @brief Attempts to activate the inventory item associated with the given handle, applying its effects if activation is successful. */
+	void TryActivateInventoryItem(const FDkInventoryItemHandle& ItemHandle);
 
 	/** @brief Attempts to purchase the specified shop item by checking if the owner has enough gold and then applying the item's effects if the purchase is successful. */
 	void TryPurchaseShopItem(const UDkPrimaryDA_ShopItem* ShopItem);
@@ -87,8 +94,18 @@ private:
 	UFUNCTION(Server, Reliable, WithValidation)
 	void ServerPurchaseShopItem(const UDkPrimaryDA_ShopItem* ShopItem);
 
-	/** @brief Grants the purchased shop item to the owner and applies its effects */
+	/** @brief Grants the purchased shop item to the owner, adding it to the inventory and applying its effects */
 	void ServerGrantShopItemToOwner(const UDkPrimaryDA_ShopItem* NewShopItem);
+
+	/** @brief Validates the activation of the inventory item and applies its effects if valid */
+	UFUNCTION(Server, Reliable, WithValidation)
+	void ServerActivateInventoryItem(FDkInventoryItemHandle ItemHandle);
+
+	/** @brief Validates the consumption of the inventory item and applies its consume effects if valid */
+	void ServerConsumeInventoryItem(UDkInventoryItem* InventoryItem);
+
+	/** @brief Validates the removal of the inventory item and removes its effects if valid */
+	void ServerRemoveInventoryItem(UDkInventoryItem* InventoryItem);
 
 // ----------------------------------------------------------------------------
 //								Client-side logic
@@ -101,5 +118,8 @@ private:
 	/** @brief Callback when the stack count of an inventory item has changed. */
 	UFUNCTION(Client, Reliable)
 	void ClientInventoryItemStackCountChanged(FDkInventoryItemHandle AssignedItemHandle, int NewStackCount);
+
+	UFUNCTION(Client, Reliable)
+	void ClientInventoryItemRemoved(FDkInventoryItemHandle AssignedItemHandle);
 
 };
