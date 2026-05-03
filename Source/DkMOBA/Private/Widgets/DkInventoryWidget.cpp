@@ -25,6 +25,9 @@ void UDkInventoryWidget::NativeConstruct()
 			InventoryComponent->OnInventoryItemStackCountChanged.AddUObject(
 				this, &UDkInventoryWidget::OnInventoryItemStackCountChanged
 			);
+			InventoryComponent->OnInventoryItemAbilityCommited.AddUObject(
+				this, &UDkInventoryWidget::OnInventoryItemAbilityCommited
+			);
 
 			int InventoryCapacity{ InventoryComponent->GetCapacity() };
 			ItemList->ClearChildren();
@@ -119,6 +122,18 @@ void UDkInventoryWidget::OnInventoryItemStackCountChanged(const FDkInventoryItem
 	if (UDkInventoryItemWidget** FoundWidgetPtrPtr{ PopulatedItemEntryWidgets.Find(Handle) })
 	{
 		(*FoundWidgetPtrPtr)->UpdateStackCount();
+	}
+}
+
+void UDkInventoryWidget::OnInventoryItemAbilityCommited(
+	const FDkInventoryItemHandle& ItemHandle, 
+	float						  CooldownDuration, 
+	float						  CooldownRemaining)
+{
+	UDkInventoryItemWidget** FoundWidgetPtrPtr{ PopulatedItemEntryWidgets.Find(ItemHandle) };
+	if (FoundWidgetPtrPtr && *FoundWidgetPtrPtr)
+	{
+		(*FoundWidgetPtrPtr)->StartCooldown(CooldownDuration, CooldownRemaining);
 	}
 }
 

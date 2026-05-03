@@ -205,3 +205,25 @@ bool UDkInventoryItem::IsForShopItem(const UDkPrimaryDA_ShopItem* ShopItemToChec
 {
 	return ShopItemToCheck && ShopItem == ShopItemToCheck;
 }
+
+bool UDkInventoryItem::IsGrantingAbility(TSubclassOf<UGameplayAbility> AbilityToCheck) const
+{
+	if (!ShopItem || !AbilityToCheck)
+	{
+		return false;
+	}
+
+	TSubclassOf<UGameplayAbility> GrantedAbilityClass{ ShopItem->GetAbilityGrantedUponUse() };
+	return GrantedAbilityClass && GrantedAbilityClass == AbilityToCheck;
+}
+
+bool UDkInventoryItem::IsGrantingAnyAbility() const
+{
+	if (!ShopItem)
+	{
+		return false;
+	}
+	
+	TSubclassOf<UGameplayAbility> GrantedAbilityClass{ ShopItem->GetAbilityGrantedUponUse() };
+	return GrantedAbilityClass != nullptr;
+}

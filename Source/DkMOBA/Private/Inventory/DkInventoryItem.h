@@ -121,6 +121,12 @@ public:
 	/** @brief Checks if this inventory item corresponds to the specified shop item data asset */
 	bool IsForShopItem(const UDkPrimaryDA_ShopItem* ShopItemToCheck) const;
 
+	/** @brief Checks if an ability is the same as the one granted by this inventory item. */
+	bool IsGrantingAbility(TSubclassOf<UGameplayAbility> AbilityToCheck) const;
+
+	/** @brief Checks if this inventory item grants any ability. */
+	bool IsGrantingAnyAbility() const;
+
 private:
 
 	/** @brief The unique handle for this inventory item */

@@ -8,12 +8,16 @@
 
 class UAbilitySystemComponent;
 class UDkPrimaryDA_ShopItem;
+class UGameplayAbility;
 
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnInventoryItemAddedDelegate, const UDkInventoryItem* /*NewItem*/);
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnInventoryItemRemovedDelegate, const FDkInventoryItemHandle& /*RemovedItemHandle*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FDkOnInventoryItemStackCountChangedDelegate, const FDkInventoryItemHandle& /*AssignedItemHandle*/, int /*NewCount*/);
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FDkOnInventoryItemAbilityCommitedDelegate, const FDkInventoryItemHandle& /*AssignedItemHandle*/, float /*CooldownDuration*/, float /*CooldownRemaining*/);
 
-
+/**
+ * 
+ */
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class UDkInventoryComponent : public UActorComponent
 {
@@ -23,14 +27,10 @@ public:
 
 	UDkInventoryComponent();
 
-	/** @brief Broadcasts when a new inventory item has been added. */
 	FDkOnInventoryItemAddedDelegate OnInventoryItemAdded;
-
-	/** @brief Broadcasts when an inventory item has been removed, providing the handle of the removed item. */
 	FDkOnInventoryItemRemovedDelegate OnInventoryItemRemoved;
-
-	/** @brief Broadcasts when the stack count of an inventory item has changed, providing the item's handle and new stack count. */
 	FDkOnInventoryItemStackCountChangedDelegate OnInventoryItemStackCountChanged;
+	FDkOnInventoryItemAbilityCommitedDelegate OnInventoryItemAbilityCommited;
 
 	/** @brief Attempts to activate the inventory item associated with the given handle, applying its effects if activation is successful. */
 	void TryActivateInventoryItem(const FDkInventoryItemHandle& ItemHandle);
@@ -55,7 +55,11 @@ public:
 
 	void ItemSlotChanged(const FDkInventoryItemHandle& Handle, int NewSlotNumber);
 
-	bool FoundIngredientForItem(const UDkPrimaryDA_ShopItem* ShopItem, TArray<UDkInventoryItem*>& OutFoundIngredientItems) const;
+	bool FindIngredientForItem(
+		const UDkPrimaryDA_ShopItem*				ShopItem, 
+		TArray<UDkInventoryItem*>&					OutFoundIngredientItems,
+		const TArray<const UDkPrimaryDA_ShopItem*>& ExcludedIngredientItems = TArray<const UDkPrimaryDA_ShopItem*>()
+	) const;
 
 	UDkInventoryItem* TryGetInventoryItemForItem(const UDkPrimaryDA_ShopItem* ShopItem) const;
 
@@ -91,6 +95,9 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Inventory")
 	int Capacity{ 6 };
 
+	/** @brief Callback for when an ability is committed, used to handle inventory item activations that are triggered by abilities. */
+	void OnAbilityCommitted(UGameplayAbility* CommitedAbility);
+
 // ----------------------------------------------------------------------------
 //								Server-side logic
 // ----------------------------------------------------------------------------
@@ -118,7 +125,11 @@ private:
 	/** @brief Validates the removal of the inventory item and removes its effects if valid */
 	void ServerRemoveInventoryItem(UDkInventoryItem* InventoryItem);
 
-	void CheckInventoryItemCombination(UDkInventoryItem* InventoryItem);
+	/** 
+	 * @brief Checks if the new shop item can be combined with any existing items in the inventory, and if so, 
+	 * performs the combination by removing the ingredient items and granting the new combination item to the owner. 
+	 */
+	bool TryInventoryItemCombination(const UDkPrimaryDA_ShopItem* NewShopItem);
 
 // ----------------------------------------------------------------------------
 //								Client-side logic

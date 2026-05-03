@@ -88,9 +88,10 @@ void UDkInventoryComponent::ItemSlotChanged(const FDkInventoryItemHandle& Handle
 	}
 }
 
-bool UDkInventoryComponent::FoundIngredientForItem(
-	const UDkPrimaryDA_ShopItem* ShopItem, 
-	TArray<UDkInventoryItem*>&   OutFoundIngredientItems) const
+bool UDkInventoryComponent::FindIngredientForItem(
+	const UDkPrimaryDA_ShopItem*				ShopItem,
+	TArray<UDkInventoryItem*>&					OutFoundIngredientItems,
+	const TArray<const UDkPrimaryDA_ShopItem*>& ExcludedIngredientItems) const
 {
 	const FDkShopItemCollection* IngredientCollection{ UDkAssetManager::Get().GetIngredientsForShopItem(ShopItem) };
 	if (!IngredientCollection)
@@ -102,6 +103,11 @@ bool UDkInventoryComponent::FoundIngredientForItem(
 
 	for (const UDkPrimaryDA_ShopItem* IngredientItem : IngredientCollection->GetShopItems())
 	{
+		if (ExcludedIngredientItems.Contains(IngredientItem))
+		{
+			continue;
+		}
+
 		UDkInventoryItem* FoundItem{ TryGetInventoryItemForItem(IngredientItem) };
 		if (!FoundItem)
 		{
@@ -165,6 +171,10 @@ void UDkInventoryComponent::BeginPlay()
 	Super::BeginPlay();
 
 	OwnerAbilitySystemComponent = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetOwner());
+	if (OwnerAbilitySystemComponent)
+	{
+		OwnerAbilitySystemComponent->AbilityCommittedCallbacks.AddUObject(this, &UDkInventoryComponent::OnAbilityCommitted);
+	}
 }
 
 void UDkInventoryComponent::ServerGrantShopItemToOwner(const UDkPrimaryDA_ShopItem* NewShopItem)
@@ -176,26 +186,30 @@ void UDkInventoryComponent::ServerGrantShopItemToOwner(const UDkPrimaryDA_ShopIt
 
 	if (UDkInventoryItem* AvailableStackItem{ GetAvailableStackForShopItem(NewShopItem) })
 	{
+		// Increment the stack count for the new shop item
 		AvailableStackItem->IncrementStackCount();
 		OnInventoryItemStackCountChanged.Broadcast(AvailableStackItem->GetHandle(), AvailableStackItem->GetStackCount());
 		ClientInventoryItemStackCountChanged(AvailableStackItem->GetHandle(), AvailableStackItem->GetStackCount());
 	}
 	else
 	{
+		if (TryInventoryItemCombination(NewShopItem))
+		{
+			// If the new shop item can be combined with existing inventory items to create a new item, 
+			// we process the combination and do not add the new shop item directly to the inventory
+			return;
+		}
+
+		// Create a new inventory item for it and add it to the inventory
 		UDkInventoryItem* NewInventoryItem{ NewObject<UDkInventoryItem>() };
 		FDkInventoryItemHandle NewInventoryItemHandle{ FDkInventoryItemHandle::CreateNewHandle() };
 		NewInventoryItem->InitializeItem(NewInventoryItemHandle, NewShopItem);
 		InventoryMap.Add(NewInventoryItemHandle, NewInventoryItem);
 		OnInventoryItemAdded.Broadcast(NewInventoryItem);
 
-		UE_LOG(LogTemp, Warning, TEXT("Server granted new inventory item: %s with handle ID: %d"),
-			*(NewInventoryItem->GetShopItem()->GetShopItemName().ToString()),
-			NewInventoryItemHandle.GetHandleId());
-
 		ClientInventoryItemAdded(NewInventoryItemHandle, NewShopItem);
 
 		NewInventoryItem->ApplyGASModifications(OwnerAbilitySystemComponent);
-		CheckInventoryItemCombination(NewInventoryItem);
 	}
 }
 
@@ -276,25 +290,25 @@ void UDkInventoryComponent::ServerRemoveInventoryItem(UDkInventoryItem* Inventor
 	ClientInventoryItemRemoved(InventoryItem->GetHandle());
 }
 
-void UDkInventoryComponent::CheckInventoryItemCombination(UDkInventoryItem* InventoryItem)
+bool UDkInventoryComponent::TryInventoryItemCombination(const UDkPrimaryDA_ShopItem* NewShopItem)
 {
-	if (!GetOwner()->HasAuthority() || !InventoryItem)
+	if (!GetOwner()->HasAuthority() || !NewShopItem)
 	{
-		return;
+		return false;
 	}
 
 	const FDkShopItemCollection* CombinationItems{ 
-		UDkAssetManager::Get().GetCombinationsForShopItem(InventoryItem->GetShopItem()) 
+		UDkAssetManager::Get().GetCombinationsForShopItem(NewShopItem) 
 	};
 	if (!CombinationItems)
 	{
-		return;
+		return false;
 	}
 
 	for (const UDkPrimaryDA_ShopItem* CombinationItem : CombinationItems->GetShopItems())
 	{
 		TArray<UDkInventoryItem*> FoundIngredientItems;
-		if (!FoundIngredientForItem(CombinationItem, FoundIngredientItems))
+		if (!FindIngredientForItem(CombinationItem, FoundIngredientItems, TArray<const UDkPrimaryDA_ShopItem*>{ NewShopItem }))
 		{
 			continue;
 		}
@@ -305,8 +319,10 @@ void UDkInventoryComponent::CheckInventoryItemCombination(UDkInventoryItem* Inve
 		}
 
 		ServerGrantShopItemToOwner(CombinationItem);
-		return; // Only allow one combination to be processed at a time, so we break after the first successful combination
+		return true; // Only allow one combination to be processed at a time, so we break after the first successful combination
 	}
+
+	return false;
 }
 
 void UDkInventoryComponent::ClientInventoryItemRemoved_Implementation(FDkInventoryItemHandle AssignedItemHandle)
@@ -346,20 +362,26 @@ void UDkInventoryComponent::ClientInventoryItemStackCountChanged_Implementation(
 void UDkInventoryComponent::ServerPurchaseShopItem_Implementation(const UDkPrimaryDA_ShopItem* ShopItemToPurchase)
 {
 	if (!ShopItemToPurchase
-		|| GetGoldAmount() < ShopItemToPurchase->GetShopItemPrice()
-		|| IsInventoryFullForShopItem(ShopItemToPurchase))
+		|| GetGoldAmount() < ShopItemToPurchase->GetShopItemPrice())
 	{
 		return;
 	}
 
-	OwnerAbilitySystemComponent->ApplyModToAttribute(
-		UDkPlayerAttributeSet::GetGoldAttribute(), EGameplayModOp::Additive, -ShopItemToPurchase->GetShopItemPrice()
-	); // Subtract the gold cost of the item
-
-	UE_LOG(LogTemp, Warning, TEXT("Server processed purchase of shop item: %s for price: %f"), 
-		*(ShopItemToPurchase->GetShopItemName().ToString()), ShopItemToPurchase->GetShopItemPrice());
-
-	ServerGrantShopItemToOwner(ShopItemToPurchase);
+	if (!IsInventoryFullForShopItem(ShopItemToPurchase))
+	{
+		OwnerAbilitySystemComponent->ApplyModToAttribute(
+			UDkPlayerAttributeSet::GetGoldAttribute(), EGameplayModOp::Additive, -ShopItemToPurchase->GetShopItemPrice()
+		);
+		ServerGrantShopItemToOwner(ShopItemToPurchase);
+	}
+	else if (TryInventoryItemCombination(ShopItemToPurchase))
+	{
+		// If the item can be combined with existing items in the inventory to create a new item, we still allow the purchase 
+		// even if the inventory is technically full, since the combination will free up space by consuming ingredient items.
+		OwnerAbilitySystemComponent->ApplyModToAttribute(
+			UDkPlayerAttributeSet::GetGoldAttribute(), EGameplayModOp::Additive, -ShopItemToPurchase->GetShopItemPrice()
+		);
+	}
 }
 
 bool UDkInventoryComponent::ServerPurchaseShopItem_Validate(const UDkPrimaryDA_ShopItem* ShopItem)
@@ -378,8 +400,32 @@ void UDkInventoryComponent::ClientInventoryItemAdded_Implementation(FDkInventory
 	NewInventoryItem->InitializeItem(Handle, ShopItem);
 	InventoryMap.Add(Handle, NewInventoryItem);
 	OnInventoryItemAdded.Broadcast(NewInventoryItem);
+}
 
-	UE_LOG(LogTemp, Warning, TEXT("Client received new inventory item: %s with handle ID: %d"), 
-		*(NewInventoryItem->GetShopItem()->GetShopItemName().ToString())
-		, Handle.GetHandleId());
+void UDkInventoryComponent::OnAbilityCommitted(UGameplayAbility* CommitedAbility)
+{
+	if (!CommitedAbility)
+	{
+		return;
+	}
+
+	float CooldownRemaining, CooldownDuration;
+	CommitedAbility->GetCooldownTimeRemainingAndDuration(
+		CommitedAbility->GetCurrentAbilitySpecHandle(), CommitedAbility->GetCurrentActorInfo(), CooldownRemaining, CooldownDuration
+	);
+
+	for (const TPair<FDkInventoryItemHandle, UDkInventoryItem*>& InventoryEntry : InventoryMap)
+	{
+		UDkInventoryItem* InventoryItem{ InventoryEntry.Value };
+		FDkInventoryItemHandle InventoryItemHandle{ InventoryEntry.Key };
+		if (!InventoryItem)
+		{
+			continue;
+		}
+
+		if (InventoryItem->IsGrantingAbility(CommitedAbility->GetClass()))
+		{
+			OnInventoryItemAbilityCommited.Broadcast(InventoryItemHandle, CooldownDuration, CooldownRemaining);
+		}
+	}
 }

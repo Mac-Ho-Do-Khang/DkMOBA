@@ -24,10 +24,7 @@ class UDkShopItemWidget : public UDkItemWidget, public IUserObjectListEntry, pub
 
 public:
 
-	/** @brief Broadcasts when a purchase of the shop item is issued */
 	FDkOnShopItemPurchaseIssuedDelegate OnShopItemPurchaseIssued;
-
-	/** @brief Broadcasts when this shop item widget is selected in the UI */
 	FDkOnShopItemSelectedDelegate OnShopItemClicked;
 
 	/** @brief Called when the list item object is set. */

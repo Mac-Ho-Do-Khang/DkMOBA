@@ -67,6 +67,12 @@ private:
 	/** @brief Callback function for when the stack count of an inventory item changes. */
 	void OnInventoryItemStackCountChanged(const FDkInventoryItemHandle& Handle, int NewStackCount);
 
+	/** @brief Callback function for when an ability is committed from the inventory item. */
+	void OnInventoryItemAbilityCommited(
+		const FDkInventoryItemHandle& ItemHandle, 
+		float						  CooldownDuration, 
+		float						  CooldownRemaining);
+
 	/** @brief Retrieves the next available slot in the inventory item list. */
 	UDkInventoryItemWidget* GetNextAvailableSlot();
 
@@ -87,6 +93,7 @@ private:
 	/** @brief Toggles the visibility of the context menu widget. */
 	void ToggleContextMenuWidgetVisibility(const FDkInventoryItemHandle& SelectedItemHandle);
 
+	/** @brief Clears the context menu widget from the viewport and resets the pointer. */
 	void ClearContextMenuWidget();
 
 	/** @brief The handle of the currently focused inventory item. */

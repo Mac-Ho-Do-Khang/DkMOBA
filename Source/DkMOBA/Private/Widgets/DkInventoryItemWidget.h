@@ -54,13 +54,8 @@ public:
 	/** @brief Gets a handle to the inventory item currently associated with this widget. */
 	FDkInventoryItemHandle GetInventoryItemHandle() const;
 
-	/** @brief Delegate called when an inventory item is dropped onto this widget. */
 	FDkOnInventoryItemDropped OnInventoryItemDropped;
-
-	/** @brief Delegate called when the left mouse button is clicked on this inventory item. */
 	FDkOnButtonClicked OnLeftButtonClicked;
-
-	/** @brief Delegate called when the right mouse button is clicked on this inventory item. */
 	FDkOnButtonClicked OnRightButtonClicked;
 
 private:
@@ -103,8 +98,6 @@ private:
 //								Drag and Drop
 // ----------------------------------------------------------------------------
 
-public:
-
 private:
 
 	/** @brief Called when a drag operation is detected on this widget. */
@@ -122,5 +115,14 @@ private:
 	/** @brief The class of the drag and drop operation to create when dragging this inventory item. */
 	UPROPERTY(EditDefaultsOnly, Category = "Drag and Drop")
 	TSubclassOf<UDkInventoryItemDragDropOperation> DragDropOperationClass;
+
+// ----------------------------------------------------------------------------
+//							Gameplay Ability System
+// ----------------------------------------------------------------------------
+
+public:
+
+	/** @brief Starts the cooldown display for the inventory item. */
+	void StartCooldown(float CooldownDuration, float CooldownRemaining);
 
 };

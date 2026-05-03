@@ -5,6 +5,7 @@
 #include "DkShopWidget.generated.h"
 
 class UDkInventoryComponent;
+class UDkItemTreeWidget;
 class UDkPrimaryDA_ShopItem;
 class UDkShopItemWidget;
 class UTileView;
@@ -28,6 +29,10 @@ private:
 	UPROPERTY(meta=(BindWidget))
 	TObjectPtr<UTileView> ShopItemList;
 
+	/** @brief The item tree widget used to display the combinations for the selected shop item. */
+	UPROPERTY(meta=(BindWidget))
+	UDkItemTreeWidget* ShopItemCombinationTree;
+
 	/** @brief Loads the shop items and populates the tile view. */
 	void LoadShopItems();
 
@@ -36,6 +41,9 @@ private:
 
 	/** @brief Called when a shop item widget is generated for an item in the tile view. */
 	void OnShopItemWidgetGenerated(UUserWidget& GeneratedWidget);
+
+	/** @brief Displays the possible combinations for the selected shop item in the UI. */
+	void ShowShopItemCombinationTree(const UDkShopItemWidget* SelectedShopItemWidget);
 
 	/** @brief A map that associates shop items with their corresponding widgets in the tile view. */
 	UPROPERTY()

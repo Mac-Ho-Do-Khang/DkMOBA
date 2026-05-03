@@ -3,6 +3,7 @@
 #include "Framework/DkAssetManager.h"
 #include "Inventory/DkInventoryComponent.h"
 #include "Widgets/DkShopItemWidget.h"
+#include "Widgets/DkItemTreeWidget.h"
 
 void UDkShopWidget::NativeConstruct()
 {
@@ -43,6 +44,16 @@ void UDkShopWidget::OnShopItemWidgetGenerated(UUserWidget& GeneratedWidget)
 			ShopItemWidget->OnShopItemPurchaseIssued.AddUObject(OwnerInventoryComponent, &UDkInventoryComponent::TryPurchaseShopItem);
 		}
 
+		ShopItemWidget->OnShopItemClicked.AddUObject(this, &UDkShopWidget::ShowShopItemCombinationTree);
+
 		ShopItemToWidgetMap.Add(ShopItemWidget->GetShopItem(), ShopItemWidget);
+	}
+}
+
+void UDkShopWidget::ShowShopItemCombinationTree(const UDkShopItemWidget* SelectedShopItemWidget)
+{
+	if (ShopItemCombinationTree)
+	{
+		ShopItemCombinationTree->DrawTreeFromNode(SelectedShopItemWidget);
 	}
 }

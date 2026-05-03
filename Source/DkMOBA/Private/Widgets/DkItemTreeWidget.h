@@ -8,6 +8,7 @@
 
 class UCanvasPanel;
 class UCanvasPanelSlot;
+class UUserWidget;
 
 /**
  * 
@@ -18,6 +19,9 @@ class UDkItemTreeWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
+
+	/** @brief Draws the tree of nodes connected to the specified start node interface. */
+	void DrawTreeFromNode(const IDkTreeNodeInterface* StartNodeInterface);
 
 private:
 
@@ -69,10 +73,42 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Tree")
 	FVector2D DestinationNodeDirection{ FVector2D{0.f, 90.f} };
 
+	/** @brief The item object of the currently drawn tree, used to avoid redrawing the same tree multiple times. */
+	const UObject* CurrentCenterItem;
+
+	/** @brief Clears all the nodes and connections from the tree. */
 	void ClearTree();
 
+	/** 
+	 * @brief Creates a widget for the given node interface and adds it to the tree.
+	 * 
+	 * @param NodeInterface The node interface for which to create the widget.
+	 * @param OutCanvasSlot An output parameter that will hold the canvas slot of the created widget, 
+	 *        which can be used to set its position in the tree.
+	 */
 	UUserWidget* CreateWidgetForNode(const IDkTreeNodeInterface* NodeInterface, UCanvasPanelSlot*& OutCanvasSlot) const;
 
+	/** @brief Creates a connection line between the source and destination widgets. */
 	void CreateConnectionLine(UUserWidget* SourceWidget, UUserWidget* DestinationWidget) const;
+
+	/**
+	 * @brief Draws the stream of nodes connected to the start node in either the upper or lower direction.
+	 *
+	 * @param bUpperStream Whether to draw the upper or lower stream.
+	 * @param StartNodeInterface The interface of the start node.
+	 * @param StartNodeWidget The widget representing the start node.
+	 * @param StartNodeDepth The depth of the start node.
+	 * @param NextLeafXPosition The X position for the next leaf node.
+	 * @param OutStreamSlots The array to hold the canvas slots of the drawn nodes.
+	 */
+	void DrawStream(
+		bool						bUpperStream,
+		const IDkTreeNodeInterface* StartNodeInterface,
+		UUserWidget*				StartNodeWidget,
+		UCanvasPanelSlot*			StartNodeCanvasSlot,
+		int							StartNodeDepth,
+		float&						NextLeafXPosition,
+		TArray<UCanvasPanelSlot*>&	OutStreamSlots
+	);
 
 };

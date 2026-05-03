@@ -3,6 +3,47 @@
 #include "Components/CanvasPanelSlot.h"
 #include "Widgets/DkSplineWidget.h"
 
+void UDkItemTreeWidget::DrawTreeFromNode(const IDkTreeNodeInterface* StartNodeInterface)
+{
+	if (!StartNodeInterface)
+	{
+		return;
+	}
+	
+	if (CurrentCenterItem == StartNodeInterface->GetItemObject())
+	{
+		return;
+	}
+
+	ClearTree();
+	CurrentCenterItem = StartNodeInterface->GetItemObject();
+
+	float NextLeafXPosition{ 0.f };
+	UCanvasPanelSlot* CenterNodeWidgetSlot{ nullptr };
+	UUserWidget* CenterNodeWidget{ CreateWidgetForNode(StartNodeInterface, CenterNodeWidgetSlot) };
+	TArray<UCanvasPanelSlot*> LowerStreamSlots, UpperStreamSlots;
+
+	DrawStream(false, StartNodeInterface, CenterNodeWidget, CenterNodeWidgetSlot, 0, NextLeafXPosition, LowerStreamSlots);
+	double LowerStreamMaxXPosition{ NextLeafXPosition - NodeSize.X - NodeGap.X }; // Subtract the gap added after the last leaf node
+	double LowerMoveAmount{ 0.f - LowerStreamMaxXPosition / 2.f };
+	for (UCanvasPanelSlot* LowerStreamSlot : LowerStreamSlots)
+	{
+		LowerStreamSlot->SetPosition(LowerStreamSlot->GetPosition() + FVector2D{ LowerMoveAmount, 0.f });
+	}
+
+	NextLeafXPosition = 0.f; // Reset the next leaf X position for the upper stream to start from the leftmost position
+
+	DrawStream(true, StartNodeInterface, CenterNodeWidget, CenterNodeWidgetSlot, 0, NextLeafXPosition, UpperStreamSlots);
+	double UpperStreamMaxXPosition{ NextLeafXPosition - NodeSize.X - NodeGap.X }; // Subtract the gap added after the last leaf node
+	double UpperMoveAmount{ 0.f - UpperStreamMaxXPosition / 2.f };
+	for (UCanvasPanelSlot* UpperStreamSlot : UpperStreamSlots)
+	{
+		UpperStreamSlot->SetPosition(UpperStreamSlot->GetPosition() + FVector2D{ UpperMoveAmount, 0.f });
+	}
+
+	CenterNodeWidgetSlot->SetPosition(FVector2D::Zero());
+}
+
 void UDkItemTreeWidget::ClearTree()
 {
 	RootCanvasPanel->ClearChildren();
@@ -62,4 +103,55 @@ void UDkItemTreeWidget::CreateConnectionLine(UUserWidget* SourceWidget, UUserWid
 		DestinationNodeDirection
 	);
 	ConnectionLine->SetSplineStyle(ConnectionLineColor, ConnectionLineThickness);
+}
+
+void UDkItemTreeWidget::DrawStream(
+	bool						bUpperStream, 
+	const IDkTreeNodeInterface* StartNodeInterface, 
+	UUserWidget*				StartNodeWidget, 
+	UCanvasPanelSlot*			StartNodeSlot,
+	int							StartNodeDepth, 
+	float&						NextLeafXPosition, 
+	TArray<UCanvasPanelSlot*>&	OutStreamSlots)
+{
+	TArray<const IDkTreeNodeInterface*> NextNodeInterfaces{ 
+		bUpperStream ? StartNodeInterface->GetInputs() : StartNodeInterface->GetOutputs()
+	};
+
+	double StartNodeYPosition{ (NodeSize.Y + NodeGap.Y) * StartNodeDepth * (bUpperStream ? -1 : 1) };
+	
+	// If there are no child nodes (i.e., at leaf node), position the current node at the next available leaf position
+	if (NextNodeInterfaces.Num() == 0)
+	{
+		StartNodeSlot->SetPosition(FVector2D{ NextLeafXPosition, StartNodeYPosition });
+		NextLeafXPosition += NodeSize.X + NodeGap.X;
+		return;
+	}
+
+	// Used to calculate the average X position of the child nodes for positioning the current node
+	float NextNodeXPositionSum{ 0.f };
+
+	// If there are child nodes, position them accordingly
+	for (const IDkTreeNodeInterface* ChildNodeInterface : NextNodeInterfaces)
+	{
+		UCanvasPanelSlot* ChildNodeWidgetSlot;
+		UUserWidget* ChildNodeWidget{ CreateWidgetForNode(ChildNodeInterface, ChildNodeWidgetSlot) };
+		OutStreamSlots.Add(ChildNodeWidgetSlot);
+
+		if (bUpperStream)
+		{
+			CreateConnectionLine(ChildNodeWidget, StartNodeWidget);
+		}
+		else
+		{
+			CreateConnectionLine(StartNodeWidget, ChildNodeWidget);
+		}
+
+		DrawStream(bUpperStream, ChildNodeInterface, ChildNodeWidget, ChildNodeWidgetSlot, StartNodeDepth + 1, NextLeafXPosition, OutStreamSlots);
+		NextNodeXPositionSum += ChildNodeWidgetSlot->GetPosition().X;
+	}
+
+	// Position the current node at the average X position of its child nodes
+	float StartNodeXPosition{ NextNodeXPositionSum / NextNodeInterfaces.Num() };
+	StartNodeSlot->SetPosition(FVector2D{ StartNodeXPosition, StartNodeYPosition });
 }

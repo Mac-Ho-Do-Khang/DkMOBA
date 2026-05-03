@@ -140,3 +140,9 @@ bool UDkInventoryItemWidget::NativeOnDrop(
 
 	return Super::NativeOnDrop(InGeometry, InDragDropEvent, InOperation);
 }
+
+void UDkInventoryItemWidget::StartCooldown(float CooldownDuration, float CooldownRemaining)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Starting cooldown for inventory item with handle ID: %d. Cooldown duration: %f, Cooldown remaining: %f"),
+		GetInventoryItemHandle().GetHandleId(), CooldownDuration, CooldownRemaining);
+}
