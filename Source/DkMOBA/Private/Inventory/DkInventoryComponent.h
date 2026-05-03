@@ -38,6 +38,9 @@ public:
 	/** @brief Attempts to purchase the specified shop item by checking if the owner has enough gold and then applying the item's effects if the purchase is successful. */
 	void TryPurchaseShopItem(const UDkPrimaryDA_ShopItem* ShopItem);
 
+	/** @brief Attempts to sell the inventory item associated with the given handle. */
+	void SellInventoryItem(const FDkInventoryItemHandle& ItemHandle);
+
 	/** @brief Returns the current amount of gold the owner of this inventory component has. */
 	float GetGoldAmount() const;
 
@@ -51,6 +54,10 @@ public:
 	bool IsInventoryFullForShopItem(const UDkPrimaryDA_ShopItem* ShopItem) const;
 
 	void ItemSlotChanged(const FDkInventoryItemHandle& Handle, int NewSlotNumber);
+
+	bool FoundIngredientForItem(const UDkPrimaryDA_ShopItem* ShopItem, TArray<UDkInventoryItem*>& OutFoundIngredientItems) const;
+
+	UDkInventoryItem* TryGetInventoryItemForItem(const UDkPrimaryDA_ShopItem* ShopItem) const;
 
 	/** @brief Retrieves the inventory item instance associated with the given handle */
 	UDkInventoryItem* GetInventoryItemByHandle(const FDkInventoryItemHandle& Handle) const;
@@ -101,11 +108,17 @@ private:
 	UFUNCTION(Server, Reliable, WithValidation)
 	void ServerActivateInventoryItem(FDkInventoryItemHandle ItemHandle);
 
+	/** @brief Validates the sale of the inventory item and adds gold to the owner if valid */
+	UFUNCTION(Server, Reliable, WithValidation)
+	void ServerSellInventoryItem(FDkInventoryItemHandle ItemHandle);
+
 	/** @brief Validates the consumption of the inventory item and applies its consume effects if valid */
 	void ServerConsumeInventoryItem(UDkInventoryItem* InventoryItem);
 
 	/** @brief Validates the removal of the inventory item and removes its effects if valid */
 	void ServerRemoveInventoryItem(UDkInventoryItem* InventoryItem);
+
+	void CheckInventoryItemCombination(UDkInventoryItem* InventoryItem);
 
 // ----------------------------------------------------------------------------
 //								Client-side logic

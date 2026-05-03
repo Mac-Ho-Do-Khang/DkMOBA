@@ -41,6 +41,16 @@ bool UDkAssetManager::GetLoadedShopItems(TArray<const UDkPrimaryDA_ShopItem*>& O
 	return bShopItemsLoaded;
 }
 
+const FDkShopItemCollection* UDkAssetManager::GetCombinationsForShopItem(const UDkPrimaryDA_ShopItem* IngredientItem) const
+{
+	return ShopItemCombinationMap.Find(IngredientItem);
+}
+
+const FDkShopItemCollection* UDkAssetManager::GetIngredientsForShopItem(const UDkPrimaryDA_ShopItem* ShopItem) const
+{
+	return ShopItemIngredientMap.Find(ShopItem);
+}
+
 void UDkAssetManager::OnShopItemsLoadFinished(FStreamableDelegate LoadFinishedCallback)
 {
 	LoadFinishedCallback.ExecuteIfBound();

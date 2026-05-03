@@ -2,6 +2,7 @@
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "GAS/DkPlayerAttributeSet.h"
+#include "Framework/DkAssetManager.h"
 #include "Inventory/DkPrimaryDA_ShopItem.h"
 
 UDkInventoryComponent::UDkInventoryComponent()
@@ -28,6 +29,11 @@ void UDkInventoryComponent::TryPurchaseShopItem(const UDkPrimaryDA_ShopItem* Sho
 	}
 
 	ServerPurchaseShopItem(ShopItem);
+}
+
+void UDkInventoryComponent::SellInventoryItem(const FDkInventoryItemHandle& ItemHandle)
+{
+	ServerSellInventoryItem(ItemHandle);
 }
 
 float UDkInventoryComponent::GetGoldAmount() const
@@ -80,6 +86,53 @@ void UDkInventoryComponent::ItemSlotChanged(const FDkInventoryItemHandle& Handle
 	{
 		FoundInventoryItem->SetSlotNumber(NewSlotNumber);
 	}
+}
+
+bool UDkInventoryComponent::FoundIngredientForItem(
+	const UDkPrimaryDA_ShopItem* ShopItem, 
+	TArray<UDkInventoryItem*>&   OutFoundIngredientItems) const
+{
+	const FDkShopItemCollection* IngredientCollection{ UDkAssetManager::Get().GetIngredientsForShopItem(ShopItem) };
+	if (!IngredientCollection)
+	{
+		return false;
+	}
+
+	bool bAllIngredientsFound{ true };
+
+	for (const UDkPrimaryDA_ShopItem* IngredientItem : IngredientCollection->GetShopItems())
+	{
+		UDkInventoryItem* FoundItem{ TryGetInventoryItemForItem(IngredientItem) };
+		if (!FoundItem)
+		{
+			bAllIngredientsFound = false;
+		}
+		else
+		{
+			OutFoundIngredientItems.Add(FoundItem);
+		}
+	}
+
+	return bAllIngredientsFound;
+}
+
+UDkInventoryItem* UDkInventoryComponent::TryGetInventoryItemForItem(const UDkPrimaryDA_ShopItem* ShopItem) const
+{
+	if (!ShopItem)
+	{
+		return nullptr;
+	}
+
+	for (const TPair<FDkInventoryItemHandle, UDkInventoryItem*>& InventoryEntry : InventoryMap)
+	{
+		UDkInventoryItem* InventoryItem{ InventoryEntry.Value };
+		if (InventoryItem && InventoryItem->GetShopItem() == ShopItem)
+		{
+			return InventoryItem;
+		}
+	}
+
+	return nullptr;
 }
 
 UDkInventoryItem* UDkInventoryComponent::GetInventoryItemByHandle(const FDkInventoryItemHandle& Handle) const
@@ -142,6 +195,7 @@ void UDkInventoryComponent::ServerGrantShopItemToOwner(const UDkPrimaryDA_ShopIt
 		ClientInventoryItemAdded(NewInventoryItemHandle, NewShopItem);
 
 		NewInventoryItem->ApplyGASModifications(OwnerAbilitySystemComponent);
+		CheckInventoryItemCombination(NewInventoryItem);
 	}
 }
 
@@ -163,6 +217,28 @@ void UDkInventoryComponent::ServerActivateInventoryItem_Implementation(FDkInvent
 }
 
 bool UDkInventoryComponent::ServerActivateInventoryItem_Validate(FDkInventoryItemHandle ItemHandle)
+{
+	return true;
+}
+
+void UDkInventoryComponent::ServerSellInventoryItem_Implementation(FDkInventoryItemHandle ItemHandle)
+{
+	UDkInventoryItem* InventoryItem{ GetInventoryItemByHandle(ItemHandle) };
+	if (!InventoryItem || !InventoryItem->IsValid()) 
+	{
+		return;
+	}
+
+	float ItemSellPrice{ InventoryItem->GetShopItem()->GetShopItemSellPrice() };
+	
+	OwnerAbilitySystemComponent->ApplyModToAttribute(
+		UDkPlayerAttributeSet::GetGoldAttribute(), EGameplayModOp::Additive, ItemSellPrice * InventoryItem->GetStackCount()
+	); // Sell all stacks of the item for their total sell price
+
+	ServerRemoveInventoryItem(InventoryItem);
+}
+
+bool UDkInventoryComponent::ServerSellInventoryItem_Validate(FDkInventoryItemHandle ItemHandle)
 {
 	return true;
 }
@@ -198,6 +274,39 @@ void UDkInventoryComponent::ServerRemoveInventoryItem(UDkInventoryItem* Inventor
 	OnInventoryItemRemoved.Broadcast(InventoryItem->GetHandle());
 	InventoryMap.Remove(InventoryItem->GetHandle());
 	ClientInventoryItemRemoved(InventoryItem->GetHandle());
+}
+
+void UDkInventoryComponent::CheckInventoryItemCombination(UDkInventoryItem* InventoryItem)
+{
+	if (!GetOwner()->HasAuthority() || !InventoryItem)
+	{
+		return;
+	}
+
+	const FDkShopItemCollection* CombinationItems{ 
+		UDkAssetManager::Get().GetCombinationsForShopItem(InventoryItem->GetShopItem()) 
+	};
+	if (!CombinationItems)
+	{
+		return;
+	}
+
+	for (const UDkPrimaryDA_ShopItem* CombinationItem : CombinationItems->GetShopItems())
+	{
+		TArray<UDkInventoryItem*> FoundIngredientItems;
+		if (!FoundIngredientForItem(CombinationItem, FoundIngredientItems))
+		{
+			continue;
+		}
+
+		for (UDkInventoryItem* IngredientItem : FoundIngredientItems)
+		{
+			ServerRemoveInventoryItem(IngredientItem);
+		}
+
+		ServerGrantShopItemToOwner(CombinationItem);
+		return; // Only allow one combination to be processed at a time, so we break after the first successful combination
+	}
 }
 
 void UDkInventoryComponent::ClientInventoryItemRemoved_Implementation(FDkInventoryItemHandle AssignedItemHandle)

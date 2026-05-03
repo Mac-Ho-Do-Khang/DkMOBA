@@ -24,6 +24,11 @@ public:
 	/** @brief Called when the widget is constructed */
 	virtual void NativeConstruct() override;
 
+	virtual void NativeOnFocusChanging(
+		const FWeakWidgetPath& PreviousFocusPath, 
+		const FWidgetPath&     NewWidgetPath, 
+		const FFocusEvent&     InFocusEvent) override;
+
 private:
 
 	/** @brief The wrap box that contains the inventory item widgets. */
@@ -80,6 +85,11 @@ private:
 	void SetContextMenuWidgetVisibility(bool bIsVisible);
 
 	/** @brief Toggles the visibility of the context menu widget. */
-	void ToggleContextMenuWidgetVisibility(const FDkInventoryItemHandle& FocusedItemHandle);
+	void ToggleContextMenuWidgetVisibility(const FDkInventoryItemHandle& SelectedItemHandle);
+
+	void ClearContextMenuWidget();
+
+	/** @brief The handle of the currently focused inventory item. */
+	FDkInventoryItemHandle FocusedItemHandle;
 
 };

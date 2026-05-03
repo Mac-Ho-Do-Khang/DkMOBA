@@ -26,6 +26,12 @@ public:
 	/** @brief Get all the loaded shop items. Returns `false` if the shop items haven't been loaded yet */
 	bool GetLoadedShopItems(TArray<const UDkPrimaryDA_ShopItem*>& OutLoadedShopItems) const;
 
+	/** @brief Get the possible combinations (i.e., which items can be created using this item as an ingredient) for the specified shop item. */
+	const FDkShopItemCollection* GetCombinationsForShopItem(const UDkPrimaryDA_ShopItem* IngredientItem) const;
+
+	/** @brief Get the ingredients required to create the specified shop item. */
+	const FDkShopItemCollection* GetIngredientsForShopItem(const UDkPrimaryDA_ShopItem* ShopItem) const;
+
 private:
 
 	/** @brief Callback for when the shop items have finished loading */

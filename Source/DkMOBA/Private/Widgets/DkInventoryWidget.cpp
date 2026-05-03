@@ -1,4 +1,6 @@
 #include "Widgets/DkInventoryWidget.h"
+#include "Blueprint/SlateBlueprintLibrary.h"
+#include "Blueprint/WidgetLayoutLibrary.h"
 #include "Components/WrapBox.h"
 #include "Components/WrapBoxSlot.h"
 #include "Inventory/DkInventoryComponent.h"
@@ -51,6 +53,19 @@ void UDkInventoryWidget::NativeConstruct()
 	}
 }
 
+void UDkInventoryWidget::NativeOnFocusChanging(
+	const FWeakWidgetPath& PreviousFocusPath, 
+	const FWidgetPath&     NewWidgetPath, 
+	const FFocusEvent&     InFocusEvent)
+{
+	Super::NativeOnFocusChanging(PreviousFocusPath, NewWidgetPath, InFocusEvent);
+	
+	if (!NewWidgetPath.ContainsWidget(InventoryContextMenuWidget->GetCachedWidget().Get()))
+	{
+		ClearContextMenuWidget();
+	}
+}
+
 void UDkInventoryWidget::SpawnContextMenuWidget()
 {
 	if (!InventoryContextMenuWidgetClass)
@@ -89,11 +104,11 @@ void UDkInventoryWidget::OnInventoryItemAdded(const UDkInventoryItem* NewInvento
 
 void UDkInventoryWidget::OnInventoryItemRemoved(const FDkInventoryItemHandle& AssignedItemHandle)
 {
-	if (UDkInventoryItemWidget** FoundWidgetPtr{ PopulatedItemEntryWidgets.Find(AssignedItemHandle) })
+	if (UDkInventoryItemWidget** FoundWidgetPtrPtr{ PopulatedItemEntryWidgets.Find(AssignedItemHandle) })
 	{
-		if (*FoundWidgetPtr)
+		if (*FoundWidgetPtrPtr)
 		{
-			(*FoundWidgetPtr)->UpdateInventoryItem(nullptr);
+			(*FoundWidgetPtrPtr)->UpdateInventoryItem(nullptr);
 			PopulatedItemEntryWidgets.Remove(AssignedItemHandle);
 		}
 	}
@@ -101,9 +116,9 @@ void UDkInventoryWidget::OnInventoryItemRemoved(const FDkInventoryItemHandle& As
 
 void UDkInventoryWidget::OnInventoryItemStackCountChanged(const FDkInventoryItemHandle& Handle, int NewStackCount)
 {
-	if (UDkInventoryItemWidget** FoundWidgetPtr{ PopulatedItemEntryWidgets.Find(Handle) })
+	if (UDkInventoryItemWidget** FoundWidgetPtrPtr{ PopulatedItemEntryWidgets.Find(Handle) })
 	{
-		(*FoundWidgetPtr)->UpdateStackCount();
+		(*FoundWidgetPtrPtr)->UpdateStackCount();
 	}
 }
 
@@ -146,12 +161,14 @@ void UDkInventoryWidget::HandleItemDragDropOperation(UDkInventoryItemWidget* Des
 
 void UDkInventoryWidget::SellFocusedItem()
 {
-	UE_LOG(LogTemp, Warning, TEXT("SellFocusedItem called"));
+	InventoryComponent->SellInventoryItem(FocusedItemHandle);
+	SetContextMenuWidgetVisibility(false);
 }
 
 void UDkInventoryWidget::UseFocusedItem()
 {
-	UE_LOG(LogTemp, Warning, TEXT("UseFocusedItem called"));
+	InventoryComponent->TryActivateInventoryItem(FocusedItemHandle);
+	SetContextMenuWidgetVisibility(false);
 }
 
 void UDkInventoryWidget::SetContextMenuWidgetVisibility(bool bIsVisible)
@@ -162,7 +179,56 @@ void UDkInventoryWidget::SetContextMenuWidgetVisibility(bool bIsVisible)
 	}
 }
 
-void UDkInventoryWidget::ToggleContextMenuWidgetVisibility(const FDkInventoryItemHandle& FocusedItemHandle)
+void UDkInventoryWidget::ToggleContextMenuWidgetVisibility(const FDkInventoryItemHandle& SelectedItemHandle)
 {
-	UE_LOG(LogTemp, Warning, TEXT("ToggleContextMenuWidgetVisibility called"));
+	if (FocusedItemHandle == SelectedItemHandle)
+	{
+		ClearContextMenuWidget();
+		return;
+	}
+
+	FocusedItemHandle = SelectedItemHandle;
+
+	UDkInventoryItemWidget** FoundWidgetPtrPtr{ PopulatedItemEntryWidgets.Find(SelectedItemHandle) };
+	if (!FoundWidgetPtrPtr)
+	{
+		return;
+	}
+
+	UDkInventoryItemWidget* FoundWidgetPtr{ *FoundWidgetPtrPtr };
+	if (!FoundWidgetPtr)
+	{
+		return;
+	}
+
+	SetContextMenuWidgetVisibility(true);
+
+	FVector2D SelectedItemAbsolutePosition{ 
+		FoundWidgetPtr->GetCachedGeometry().GetAbsolutePositionAtCoordinates(FVector2D{ 1.f, 0.5f }) 
+	};
+	FVector2D ItemWidgetPixelPosition, ItemWidgetViewportPosition;
+	USlateBlueprintLibrary::AbsoluteToViewport(
+		this, SelectedItemAbsolutePosition, ItemWidgetPixelPosition, ItemWidgetViewportPosition
+	);
+
+	APlayerController* OwningPlayerController{ GetOwningPlayer() };
+	if (OwningPlayerController)
+	{
+		int ViewportSizeX, ViewportSizeY;
+		OwningPlayerController->GetViewportSize(ViewportSizeX, ViewportSizeY);
+		float Scale{ UWidgetLayoutLibrary::GetViewportScale(this) };
+		double Overshoot{ ItemWidgetPixelPosition.Y + InventoryContextMenuWidget->GetDesiredSize().Y * Scale - ViewportSizeY };
+		if (Overshoot > 0)
+		{
+			ItemWidgetPixelPosition.Y -= Overshoot;
+		}
+	}
+
+	InventoryContextMenuWidget->SetPositionInViewport(ItemWidgetPixelPosition);
+}
+
+void UDkInventoryWidget::ClearContextMenuWidget()
+{
+	InventoryContextMenuWidget->SetVisibility(ESlateVisibility::Hidden);
+	FocusedItemHandle = FDkInventoryItemHandle::InvalidHandle();
 }
