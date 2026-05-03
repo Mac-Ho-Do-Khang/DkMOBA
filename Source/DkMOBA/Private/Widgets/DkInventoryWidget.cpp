@@ -10,50 +10,47 @@
 void UDkInventoryWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-	
-	if (APawn* OwningPawn{ GetOwningPlayerPawn() })
+
+	APawn* OwningPawn{ GetOwningPlayerPawn() };
+	if (!OwningPawn)
 	{
-		InventoryComponent = OwningPawn->GetComponentByClass<UDkInventoryComponent>();
-		if (InventoryComponent)
+		return;
+	}
+
+	InventoryComponent = OwningPawn->GetComponentByClass<UDkInventoryComponent>();
+	if (!InventoryComponent)
+	{
+		return;
+	}
+
+	InventoryComponent->OnInventoryItemAdded.AddUObject(this, &UDkInventoryWidget::OnInventoryItemAdded);
+	InventoryComponent->OnInventoryItemRemoved.AddUObject(this, &UDkInventoryWidget::OnInventoryItemRemoved);
+	InventoryComponent->OnInventoryItemStackCountChanged.AddUObject(this, &UDkInventoryWidget::OnInventoryItemStackCountChanged);
+	InventoryComponent->OnInventoryItemAbilityCommited.AddUObject(this, &UDkInventoryWidget::OnInventoryItemAbilityCommited);
+
+	int InventoryCapacity{ InventoryComponent->GetCapacity() };
+	ItemList->ClearChildren();
+
+	for (int i{};i<InventoryCapacity;++i)
+	{
+		UDkInventoryItemWidget* NewEmptyWidget{ 
+			CreateWidget<UDkInventoryItemWidget>(GetOwningPlayer(), InventoryItemWidgetClass) 
+		};
+
+		if (NewEmptyWidget)
 		{
-			InventoryComponent->OnInventoryItemAdded.AddUObject(
-				this, &UDkInventoryWidget::OnInventoryItemAdded
-			);
-			InventoryComponent->OnInventoryItemRemoved.AddUObject(
-				this, &UDkInventoryWidget::OnInventoryItemRemoved
-			);
-			InventoryComponent->OnInventoryItemStackCountChanged.AddUObject(
-				this, &UDkInventoryWidget::OnInventoryItemStackCountChanged
-			);
-			InventoryComponent->OnInventoryItemAbilityCommited.AddUObject(
-				this, &UDkInventoryWidget::OnInventoryItemAbilityCommited
-			);
+			NewEmptyWidget->SetInventoryItemSlotNumber(i);
+			UWrapBoxSlot* NewItemSlot{ ItemList->AddChildToWrapBox(NewEmptyWidget) };
+			NewItemSlot->SetPadding(FMargin{ 2.f });
+			InventoryItemWidgets.Add(NewEmptyWidget);
 
-			int InventoryCapacity{ InventoryComponent->GetCapacity() };
-			ItemList->ClearChildren();
-
-			for (int i{};i<InventoryCapacity;++i)
-			{
-				UDkInventoryItemWidget* NewEmptyWidget{ 
-					CreateWidget<UDkInventoryItemWidget>(GetOwningPlayer(), InventoryItemWidgetClass) 
-				};
-
-				if (NewEmptyWidget)
-				{
-					NewEmptyWidget->SetInventoryItemSlotNumber(i);
-					UWrapBoxSlot* NewItemSlot{ ItemList->AddChildToWrapBox(NewEmptyWidget) };
-					NewItemSlot->SetPadding(FMargin{ 2.f });
-					InventoryItemWidgets.Add(NewEmptyWidget);
-
-					NewEmptyWidget->OnInventoryItemDropped.AddUObject(this, &UDkInventoryWidget::HandleItemDragDropOperation);
-					NewEmptyWidget->OnLeftButtonClicked.AddUObject(InventoryComponent, &UDkInventoryComponent::TryActivateInventoryItem);
-					NewEmptyWidget->OnRightButtonClicked.AddUObject(this, &UDkInventoryWidget::ToggleContextMenuWidgetVisibility);
-				}
-			}
-
-			SpawnContextMenuWidget();
+			NewEmptyWidget->OnInventoryItemDropped.AddUObject(this, &UDkInventoryWidget::HandleItemDragDropOperation);
+			NewEmptyWidget->OnLeftButtonClicked.AddUObject(InventoryComponent, &UDkInventoryComponent::TryActivateInventoryItem);
+			NewEmptyWidget->OnRightButtonClicked.AddUObject(this, &UDkInventoryWidget::ToggleContextMenuWidgetVisibility);
 		}
 	}
+
+	SpawnContextMenuWidget();
 }
 
 void UDkInventoryWidget::NativeOnFocusChanging(
