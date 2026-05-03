@@ -1,4 +1,5 @@
 #include "Inventory/DkPrimaryDA_ShopItem.h"
+#include "Abilities/GameplayAbility.h"
 
 FPrimaryAssetId UDkPrimaryDA_ShopItem::GetPrimaryAssetId() const
 {
@@ -13,6 +14,16 @@ FPrimaryAssetType UDkPrimaryDA_ShopItem::GetShopItemAssetType()
 UTexture2D* UDkPrimaryDA_ShopItem::GetShopItemIcon() const
 {
 	return ShopItemIcon.LoadSynchronous();
+}
+
+UGameplayAbility* UDkPrimaryDA_ShopItem::GetGrantedAbilityCDO() const
+{
+	if (AbilityGrantedUponUse)
+	{
+		return Cast<UGameplayAbility>(AbilityGrantedUponUse->GetDefaultObject());
+	}
+
+	return nullptr;
 }
 
 FDkShopItemCollection::FDkShopItemCollection()

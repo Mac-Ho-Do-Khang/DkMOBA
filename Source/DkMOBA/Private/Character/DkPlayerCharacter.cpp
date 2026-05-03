@@ -89,6 +89,10 @@ void ADkPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 				);
 			}
 		}
+
+		EnhancedInputComponent->BindAction(
+			UseInventoryAction, ETriggerEvent::Triggered, this, &ADkPlayerCharacter::HandleUseInventoryInput
+		);
 	}
 }
 
@@ -151,6 +155,12 @@ void ADkPlayerCharacter::HandleAbilityLearnChordedInputDown(const FInputActionVa
 void ADkPlayerCharacter::HandleAbilityLearnChordedInputUp(const FInputActionValue& Value)
 {
 	bAbilityLearnChordedInputDown = false;
+}
+
+void ADkPlayerCharacter::HandleUseInventoryInput(const FInputActionValue& Value)
+{
+	int IntValue{ FMath::RoundToInt(Value.Get<float>()) };
+	InventoryComponent->TryActivateInventoryItemInSlot(IntValue - 1);
 }
 
 void ADkPlayerCharacter::SetInputEnabledForPlayerController(bool bEnabled)

@@ -1,8 +1,9 @@
 #include "Inventory/DkInventoryItem.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
-#include "GAS/DkAbilitySystemStatics.h"
 #include "GameplayEffect.h"
+#include "GAS/DkAbilitySystemStatics.h"
+#include "GAS/DkAttributeSet.h"
 #include "Inventory/DkPrimaryDA_ShopItem.h"
 
 FDkInventoryItemHandle::FDkInventoryItemHandle()
@@ -62,20 +63,32 @@ UDkInventoryItem::UDkInventoryItem()
 	StackCount = 1;
 }
 
-void UDkInventoryItem::InitializeItem(const FDkInventoryItemHandle& NewHandle, const UDkPrimaryDA_ShopItem* NewShopItem)
+void UDkInventoryItem::InitializeItem(
+	const FDkInventoryItemHandle& NewHandle,
+	const UDkPrimaryDA_ShopItem*  NewShopItem,
+	UAbilitySystemComponent*	  AbilitySystemComponent)
 {
 	Handle = NewHandle;
 	ShopItem = NewShopItem;
+	OwnerAbilitySystemComponent = AbilitySystemComponent;
+
+	if (OwnerAbilitySystemComponent)
+	{
+		OwnerAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(UDkAttributeSet::GetManaAttribute())
+			.AddUObject(this, &UDkInventoryItem::OnManaUpdated);
+	}
+
+	ApplyGASModifications();
 }
 
-void UDkInventoryItem::ApplyGASModifications(UAbilitySystemComponent* AbilitySystemComponent)
+void UDkInventoryItem::ApplyGASModifications()
 {
-	if (!ShopItem || !AbilitySystemComponent)
+	if (!ShopItem || !OwnerAbilitySystemComponent)
 	{
 		return;
 	}
 
-	if (!AbilitySystemComponent->GetOwner() || !AbilitySystemComponent->GetOwner()->HasAuthority())
+	if (!OwnerAbilitySystemComponent->GetOwner() || !OwnerAbilitySystemComponent->GetOwner()->HasAuthority())
 	{
 		return;
 	}
@@ -83,52 +96,55 @@ void UDkInventoryItem::ApplyGASModifications(UAbilitySystemComponent* AbilitySys
 	TSubclassOf<UGameplayEffect> EquipEffectClass{ ShopItem->GetEffectUponEquip() };
 	if (EquipEffectClass)
 	{
-		AppliedEquipEffectHandle = AbilitySystemComponent->BP_ApplyGameplayEffectToSelf(
-			EquipEffectClass, 1, AbilitySystemComponent->MakeEffectContext()
+		AppliedEquipEffectHandle = OwnerAbilitySystemComponent->BP_ApplyGameplayEffectToSelf(
+			EquipEffectClass, 1, OwnerAbilitySystemComponent->MakeEffectContext()
 		);
 	}
 
 	TSubclassOf<UGameplayAbility> GrantedAbilityClass{ ShopItem->GetAbilityGrantedUponUse() };
 	if (GrantedAbilityClass)
 	{
-		const FGameplayAbilitySpec* FoundAbilitySpec{ AbilitySystemComponent->FindAbilitySpecFromClass(GrantedAbilityClass) };
-		if (FoundAbilitySpec)
-		{
-			GrantedAbilitySpecHandle = FoundAbilitySpec->Handle;
-		}
-		else
-		{
-			GrantedAbilitySpecHandle = AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec{ GrantedAbilityClass });
-		}
+		GrantedAbilitySpecHandle = OwnerAbilitySystemComponent->GiveAbility(FGameplayAbilitySpec{ GrantedAbilityClass });
 	}
 }
 
-void UDkInventoryItem::RemoveGASModifications(UAbilitySystemComponent* AbilitySystemComponent)
+void UDkInventoryItem::OnManaUpdated(const FOnAttributeChangeData& Data)
 {
-	if (!ShopItem || !AbilitySystemComponent)
+	OnAbilityCanCastStateUpdated.Broadcast(CanCastGrantedAbility());
+}
+
+void UDkInventoryItem::RemoveGASModifications()
+{
+	if (!ShopItem || !OwnerAbilitySystemComponent)
 	{
 		return;
 	}
 
-	if (AppliedEquipEffectHandle.IsValid())
-	{
-		AbilitySystemComponent->RemoveActiveGameplayEffect(AppliedEquipEffectHandle);
-	}
+	OwnerAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(UDkAttributeSet::GetManaAttribute())
+		.RemoveAll(this);
 
-	if (GrantedAbilitySpecHandle.IsValid())
+	if (OwnerAbilitySystemComponent->GetOwner()->HasAuthority())
 	{
-		AbilitySystemComponent->SetRemoveAbilityOnEnd(GrantedAbilitySpecHandle);
+		if (AppliedEquipEffectHandle.IsValid())
+		{
+			OwnerAbilitySystemComponent->RemoveActiveGameplayEffect(AppliedEquipEffectHandle);
+		}
+
+		if (GrantedAbilitySpecHandle.IsValid())
+		{
+			OwnerAbilitySystemComponent->SetRemoveAbilityOnEnd(GrantedAbilitySpecHandle);
+		}
 	}
 }
 
-bool UDkInventoryItem::TryActivateGrantedAbility(UAbilitySystemComponent* AbilitySystemComponent)
+bool UDkInventoryItem::TryActivateGrantedAbility()
 {
-	if (!GrantedAbilitySpecHandle.IsValid() || !AbilitySystemComponent)
+	if (!GrantedAbilitySpecHandle.IsValid() || !OwnerAbilitySystemComponent)
 	{
 		return false;
 	}
 
-	if (AbilitySystemComponent->TryActivateAbility(GrantedAbilitySpecHandle))
+	if (OwnerAbilitySystemComponent->TryActivateAbility(GrantedAbilitySpecHandle))
 	{
 		return true;
 	}
@@ -136,17 +152,17 @@ bool UDkInventoryItem::TryActivateGrantedAbility(UAbilitySystemComponent* Abilit
 	return false;
 }
 
-void UDkInventoryItem::ApplyConsumeEffects(UAbilitySystemComponent* AbilitySystemComponent)
+void UDkInventoryItem::ApplyConsumeEffects()
 {
-	if (!ShopItem || !AbilitySystemComponent)
+	if (!ShopItem || !OwnerAbilitySystemComponent)
 	{
 		return;
 	}
 
 	if (TSubclassOf<UGameplayEffect> ConsumeEffectClass{ ShopItem->GetEffectUponConsume() })
 	{
-		AbilitySystemComponent->BP_ApplyGameplayEffectToSelf(
-			ConsumeEffectClass, 1, AbilitySystemComponent->MakeEffectContext()
+		OwnerAbilitySystemComponent->BP_ApplyGameplayEffectToSelf(
+			ConsumeEffectClass, 1, OwnerAbilitySystemComponent->MakeEffectContext()
 		);
 	}
 }
@@ -226,4 +242,66 @@ bool UDkInventoryItem::IsGrantingAnyAbility() const
 	
 	TSubclassOf<UGameplayAbility> GrantedAbilityClass{ ShopItem->GetAbilityGrantedUponUse() };
 	return GrantedAbilityClass != nullptr;
+}
+
+float UDkInventoryItem::GetAbilityCooldownRemaining() const
+{
+	if (!IsGrantingAnyAbility())
+	{
+		return 0.f;
+	}
+
+	return UDkAbilitySystemStatics::GetCooldownRemainingForAbility(
+		GetShopItem()->GetGrantedAbilityCDO(), *OwnerAbilitySystemComponent
+	);
+}
+
+float UDkInventoryItem::GetAbilityCooldownDuration() const
+{
+	if (!IsGrantingAnyAbility())
+	{
+		return 0.f;
+	}
+
+	return UDkAbilitySystemStatics::GetCooldownDurationForAbility(
+		GetShopItem()->GetGrantedAbilityCDO(), *OwnerAbilitySystemComponent, 1
+	);
+}
+
+float UDkInventoryItem::GetAbilityCooldownManaCost() const
+{
+	if (!IsGrantingAnyAbility())
+	{
+		return 0.f;
+	}
+
+	return UDkAbilitySystemStatics::GetManaCostForAbility(
+		GetShopItem()->GetGrantedAbilityCDO(), *OwnerAbilitySystemComponent, 1
+	);
+}
+
+bool UDkInventoryItem::CanCastGrantedAbility() const
+{
+	if (!IsGrantingAnyAbility() || !OwnerAbilitySystemComponent)
+	{
+		return false;
+	}
+
+	FGameplayAbilitySpec* GrantedAbilitySpec{ OwnerAbilitySystemComponent->FindAbilitySpecFromHandle(GrantedAbilitySpecHandle) };
+	if (GrantedAbilitySpec)
+	{
+		return UDkAbilitySystemStatics::CheckCostForAbility(*GrantedAbilitySpec, *OwnerAbilitySystemComponent);
+	}
+
+	return UDkAbilitySystemStatics::CheckStaticCostForAbility(GetShopItem()->GetGrantedAbilityCDO(), *OwnerAbilitySystemComponent);
+}
+
+FGameplayAbilitySpecHandle UDkInventoryItem::GetGrantedAbilitySpecHandle()
+{
+	return GrantedAbilitySpecHandle;
+}
+
+void UDkInventoryItem::SetGrantedAbilitySpecHandle(FGameplayAbilitySpecHandle NewGrantedAbilitySpecHandle)
+{
+	GrantedAbilitySpecHandle = NewGrantedAbilitySpecHandle;
 }

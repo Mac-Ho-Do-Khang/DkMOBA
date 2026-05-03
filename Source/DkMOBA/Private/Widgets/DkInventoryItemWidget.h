@@ -28,6 +28,7 @@ public:
 	/** @brief Called when the widget is constructed. */
 	virtual void NativeConstruct() override;
 
+	/** @brief Updates the widget to display the given inventory item. */
 	void UpdateInventoryItem(const UDkInventoryItem* NewInventoryItem);
 
 	/** @brief Whether the widget is currently displaying an item or is empty. */
@@ -124,5 +125,73 @@ public:
 
 	/** @brief Starts the cooldown display for the inventory item. */
 	void StartCooldown(float CooldownDuration, float CooldownRemaining);
+
+private:
+
+	/** @brief Sets the item icon texture. */
+	virtual void SetItemIcon(UTexture2D* NewIcon) override;
+
+	/** @brief Updates the display of whether the granted ability can currently be cast. */
+	void UpdateCanAbilityCastDisplay(bool bCanCast);
+
+	/** @brief Binds the delegate to listen for changes in whether the granted ability can be cast. */
+	void BindCanCastAbilityDelegate();
+
+	/** 
+	 * @brief Unbinds the delegate for changes in whether the granted ability can be cast.
+	 * 
+	 * @note Must be done before updating the InventoryItem reference, 
+	 * otherwise we might be unbinding from the delegate of a different inventory item than the one we are intending to update
+	 */
+	void UnbindCanCastAbilityDelegate();
+
+	/**
+	 * @brief The name of the material parameter used to set the cooldown progress of the ability icon.
+	 *
+	 * Pass as a value between 0 (just used) and 1 (fully available).
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Cooldown")
+	FName CooldownAmountMaterialParameterName{ "AbilityCooldownPercent" };
+
+	/** @brief The name of the material parameter used to display the item icon texture. */
+	UPROPERTY(EditDefaultsOnly, Category = "Cooldown")
+	FName IconTextureParameterName{ "AbilityIcon" };
+
+	/**
+	 * @brief The name of the material parameter used to indicate whether the ability is currently
+	 * castable (e.g., learnt or not, enough resources to cast, etc.).
+	 *
+	 * Pass as a value of 1 for true and 0 for false.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Cooldown")
+	FName AbilityCastableMaterialParameterName{ "AbilityCastable" };
+
+	/** @brief The interval at which to update the cooldown display while an item is on cooldown. */
+	UPROPERTY(EditDefaultsOnly, Category = "Cooldown")
+	float CooldownUpdateInterval{ .1f };
+
+	/** @brief Timer handle for managing the cooldown duration. */
+	FTimerHandle CooldownTimerHandle;
+
+	/** @brief Timer handle for managing the cooldown update interval. */
+	FTimerHandle CooldownUpdateTimerHandle;
+
+	/** @brief Called when the cooldown duration has finished. */
+	void OnCooldownFinished();
+
+	/** @brief Called at regular intervals while the item is on cooldown to update the displayed cooldown time. */
+	void UpdateCooldown();
+
+	/** @brief Resets the cooldown display. */
+	void ClearCooldown();
+
+	/** @brief The total duration of the cooldown for the inventory item. */
+	float CooldownTimeDuration{ 0.f };
+
+	/** @brief The remaining time on the cooldown for the inventory item. */
+	float CooldownTimeRemaining{ 0.f };
+
+	/** @brief The number of decimal places to display for cooldown times. */
+	FNumberFormattingOptions CooldownNumberFormatOptions;
 
 };

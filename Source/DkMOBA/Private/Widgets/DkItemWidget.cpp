@@ -87,3 +87,8 @@ UDkItemTooltipWidget* UDkItemWidget::SetTooltipWidget(const UDkPrimaryDA_ShopIte
 
 	return nullptr;
 }
+
+UImage* UDkItemWidget::GetItemIcon()
+{
+	return ItemIcon;
+}

@@ -88,6 +88,9 @@ private:
 	/** @brief Chorded input action for learning an ability */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> AbilityLearnChordedAction;
+	/** @brief Input action for using inventory an item */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> UseInventoryAction;
 
 	/** @brief Input mapping context for gameplay controls */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
@@ -117,6 +120,9 @@ private:
 
 	/** @brief Handles input for the ability learn chorded action when the input is released */
 	void HandleAbilityLearnChordedInputUp(const FInputActionValue& Value);
+
+	/** @brief Handles input for using an inventory item */
+	void HandleUseInventoryInput(const FInputActionValue& Value);
 
 	/** @brief Whether the ability learn chorded input is currently held down */
 	bool bAbilityLearnChordedInputDown{ false };

@@ -166,6 +166,19 @@ UDkInventoryItem* UDkInventoryComponent::GetAvailableStackForShopItem(const UDkP
 	return nullptr;
 }
 
+void UDkInventoryComponent::TryActivateInventoryItemInSlot(int SlotNumber)
+{
+	for (const TPair<FDkInventoryItemHandle, UDkInventoryItem*>& InventoryEntry : InventoryMap)
+	{
+		UDkInventoryItem* InventoryItem{ InventoryEntry.Value };
+		if (InventoryItem && InventoryItem->GetSlotNumber() == SlotNumber)
+		{
+			ServerActivateInventoryItem(InventoryItem->GetHandle());
+			return;
+		}
+	}
+}
+
 void UDkInventoryComponent::BeginPlay()
 {
 	Super::BeginPlay();
@@ -203,13 +216,12 @@ void UDkInventoryComponent::ServerGrantShopItemToOwner(const UDkPrimaryDA_ShopIt
 		// Create a new inventory item for it and add it to the inventory
 		UDkInventoryItem* NewInventoryItem{ NewObject<UDkInventoryItem>() };
 		FDkInventoryItemHandle NewInventoryItemHandle{ FDkInventoryItemHandle::CreateNewHandle() };
-		NewInventoryItem->InitializeItem(NewInventoryItemHandle, NewShopItem);
+		NewInventoryItem->InitializeItem(NewInventoryItemHandle, NewShopItem, OwnerAbilitySystemComponent);
 		InventoryMap.Add(NewInventoryItemHandle, NewInventoryItem);
 		OnInventoryItemAdded.Broadcast(NewInventoryItem);
+		FGameplayAbilitySpecHandle GrantedAbilityHandle{ NewInventoryItem->GetGrantedAbilitySpecHandle() };
 
-		ClientInventoryItemAdded(NewInventoryItemHandle, NewShopItem);
-
-		NewInventoryItem->ApplyGASModifications(OwnerAbilitySystemComponent);
+		ClientInventoryItemAdded(NewInventoryItemHandle, NewShopItem, GrantedAbilityHandle);
 	}
 }
 
@@ -221,7 +233,7 @@ void UDkInventoryComponent::ServerActivateInventoryItem_Implementation(FDkInvent
 		return;
 	}
 
-	InventoryItem->TryActivateGrantedAbility(OwnerAbilitySystemComponent);
+	InventoryItem->TryActivateGrantedAbility();
 
 	const UDkPrimaryDA_ShopItem* ShopItem{ InventoryItem->GetShopItem() };
 	if (ShopItem->IsConsumable())
@@ -264,7 +276,7 @@ void UDkInventoryComponent::ServerConsumeInventoryItem(UDkInventoryItem* Invento
 		return;
 	}
 
-	InventoryItem->ApplyConsumeEffects(OwnerAbilitySystemComponent);
+	InventoryItem->ApplyConsumeEffects();
 
 	if (!InventoryItem->DecrementStackCount())
 	{
@@ -284,7 +296,7 @@ void UDkInventoryComponent::ServerRemoveInventoryItem(UDkInventoryItem* Inventor
 		return;
 	}
 
-	InventoryItem->RemoveGASModifications(OwnerAbilitySystemComponent);
+	InventoryItem->RemoveGASModifications();
 	OnInventoryItemRemoved.Broadcast(InventoryItem->GetHandle());
 	InventoryMap.Remove(InventoryItem->GetHandle());
 	ClientInventoryItemRemoved(InventoryItem->GetHandle());
@@ -337,6 +349,7 @@ void UDkInventoryComponent::ClientInventoryItemRemoved_Implementation(FDkInvento
 	{
 		return;
 	}
+	RemovedItem->RemoveGASModifications();
 
 	OnInventoryItemRemoved.Broadcast(AssignedItemHandle);
 	InventoryMap.Remove(AssignedItemHandle);
@@ -389,7 +402,11 @@ bool UDkInventoryComponent::ServerPurchaseShopItem_Validate(const UDkPrimaryDA_S
 	return true;
 }
 
-void UDkInventoryComponent::ClientInventoryItemAdded_Implementation(FDkInventoryItemHandle Handle, const UDkPrimaryDA_ShopItem* ShopItem)
+void UDkInventoryComponent::ClientInventoryItemAdded_Implementation(
+	FDkInventoryItemHandle	      AssignedItemHandle,
+	const UDkPrimaryDA_ShopItem*  ShopItem,
+	FGameplayAbilitySpecHandle	  GrantedAbilityHandle
+)
 {
 	if (GetOwner()->HasAuthority())
 	{
@@ -397,8 +414,9 @@ void UDkInventoryComponent::ClientInventoryItemAdded_Implementation(FDkInventory
 	}
 
 	UDkInventoryItem* NewInventoryItem{ NewObject<UDkInventoryItem>() };
-	NewInventoryItem->InitializeItem(Handle, ShopItem);
-	InventoryMap.Add(Handle, NewInventoryItem);
+	NewInventoryItem->InitializeItem(AssignedItemHandle, ShopItem, OwnerAbilitySystemComponent);
+	NewInventoryItem->SetGrantedAbilitySpecHandle(GrantedAbilityHandle);
+	InventoryMap.Add(AssignedItemHandle, NewInventoryItem);
 	OnInventoryItemAdded.Broadcast(NewInventoryItem);
 }
 

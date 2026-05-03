@@ -55,12 +55,22 @@ public:
 
 	void ItemSlotChanged(const FDkInventoryItemHandle& Handle, int NewSlotNumber);
 
+	/** 
+	 * @brief Retrieves the inventory item instances that can be used as ingredients for the specified shop item.
+	 * 
+	 * @param ShopItem				  The shop item for which to find ingredient items in the inventory.
+	 * @param OutFoundIngredientItems An array that will be populated with pointers to the inventory items that can 
+	 *								  be used as ingredients for the specified shop item.
+	 * @param ExcludedIngredientItems An optional array of shop items to exclude from consideration as ingredients, 
+	 *								  used to prevent infinite recursion when checking for item combinations.
+	 */
 	bool FindIngredientForItem(
 		const UDkPrimaryDA_ShopItem*				ShopItem, 
 		TArray<UDkInventoryItem*>&					OutFoundIngredientItems,
 		const TArray<const UDkPrimaryDA_ShopItem*>& ExcludedIngredientItems = TArray<const UDkPrimaryDA_ShopItem*>()
 	) const;
 
+	/** @brief Retrieves the inventory item instance associated with the given shop item. */
 	UDkInventoryItem* TryGetInventoryItemForItem(const UDkPrimaryDA_ShopItem* ShopItem) const;
 
 	/** @brief Retrieves the inventory item instance associated with the given handle */
@@ -71,6 +81,9 @@ public:
 	 * or `nullptr` if no such stack exists. 
 	 */
 	UDkInventoryItem* GetAvailableStackForShopItem(const UDkPrimaryDA_ShopItem* ShopItem) const;
+
+	/** @brief Attempts to activate the inventory item located in the specified slot number, if any. */
+	void TryActivateInventoryItemInSlot(int SlotNumber);
 
 protected:
 
@@ -137,7 +150,11 @@ private:
 
 	/** @brief Callback when a new inventory item has been added. */
 	UFUNCTION(Client, Reliable)
-	void ClientInventoryItemAdded(FDkInventoryItemHandle AssignedItemHandle, const UDkPrimaryDA_ShopItem* ShopItem);
+	void ClientInventoryItemAdded(
+		FDkInventoryItemHandle	      AssignedItemHandle, 
+		const UDkPrimaryDA_ShopItem*  ShopItem,
+		FGameplayAbilitySpecHandle	  GrantedAbilityHandle
+	);
 	
 	/** @brief Callback when the stack count of an inventory item has changed. */
 	UFUNCTION(Client, Reliable)

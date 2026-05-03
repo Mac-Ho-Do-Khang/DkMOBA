@@ -10,6 +10,8 @@
 class UAbilitySystemComponent;
 class UDkPrimaryDA_ShopItem;
 
+DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnAbilityCanCastStateUpdated, bool /*bCanCast*/);
+
 /**
  * 
  */
@@ -69,7 +71,13 @@ public:
 	UDkInventoryItem();
 
 	/** @brief Initializes the inventory item with the given handle and associated shop item data asset */
-	void InitializeItem(const FDkInventoryItemHandle& NewHandle, const UDkPrimaryDA_ShopItem* NewShopItem);
+	void InitializeItem(
+		const FDkInventoryItemHandle& NewHandle, 
+		const UDkPrimaryDA_ShopItem*  NewShopItem,
+		UAbilitySystemComponent*	  AbilitySystemComponent
+	);
+
+	FDkOnAbilityCanCastStateUpdated OnAbilityCanCastStateUpdated;
 
 	/** @brief Retrieves the shop item data asset associated with this inventory item */
 	const UDkPrimaryDA_ShopItem* GetShopItem() const { return ShopItem; }
@@ -80,17 +88,14 @@ public:
 	/** @brief Checks if the inventory item is valid by verifying its handle and associated shop item */
 	bool IsValid() const;
 
-	/** @brief Applies the gameplay effect and grants the ability associated with this inventory item when equipped */
-	void ApplyGASModifications(UAbilitySystemComponent* AbilitySystemComponent);
-
 	/** @brief Removes the gameplay effect and revokes the granted ability associated with this inventory item when unequipped */
-	void RemoveGASModifications(UAbilitySystemComponent* AbilitySystemComponent);
+	void RemoveGASModifications();
 
 	/** @brief Attempts to activate the granted ability associated with this inventory item */
-	bool TryActivateGrantedAbility(UAbilitySystemComponent* AbilitySystemComponent);
+	bool TryActivateGrantedAbility();
 
 	/** @brief Applies the gameplay effect associated with consuming this inventory item, if any */
-	void ApplyConsumeEffects(UAbilitySystemComponent* AbilitySystemComponent);
+	void ApplyConsumeEffects();
 
 	/** @brief Gets the number of items in the stack, if this item is stackable */
 	int GetStackCount() const;
@@ -115,6 +120,9 @@ public:
 	/** @brief Sets the slot number in the inventory where this item is located */
 	void SetSlotNumber(int NewSlotNumber);
 
+	/** @brief Gets the slot number in the inventory where this item is located */
+	int GetSlotNumber() const { return SlotNumber; }
+
 	/** @brief Whether this item has reached the maximum stack count defined in the shop item data asset */
 	bool IsStackFull() const;
 
@@ -127,7 +135,31 @@ public:
 	/** @brief Checks if this inventory item grants any ability. */
 	bool IsGrantingAnyAbility() const;
 
+	/** @brief Gets the remaining cooldown time for the granted ability, if any. */
+	float GetAbilityCooldownRemaining() const;
+
+	/** @brief Gets the total cooldown duration for the granted ability, if any. */
+	float GetAbilityCooldownDuration() const;
+	
+	/** @brief Gets the mana cost for activating the granted ability, if any. */
+	float GetAbilityCooldownManaCost() const;
+
+	/** @brief Checks if the granted ability associated with this inventory item can currently be activated. */
+	bool CanCastGrantedAbility() const;
+
+	/** @brief Gets the handle for the granted ability associated with this inventory item, if any. */
+	FGameplayAbilitySpecHandle GetGrantedAbilitySpecHandle();
+
+	/** @brief Sets the handle for the granted ability associated with this inventory item. */
+	void SetGrantedAbilitySpecHandle(FGameplayAbilitySpecHandle NewGrantedAbilitySpecHandle);
+
 private:
+
+	/** @brief Cached ability system component of the owner character. */
+	UAbilitySystemComponent* OwnerAbilitySystemComponent;
+
+	/** @brief Applies the gameplay effect and grants the ability associated with this inventory item when equipped */
+	void ApplyGASModifications();
 
 	/** @brief The unique handle for this inventory item */
 	FDkInventoryItemHandle Handle;
@@ -147,5 +179,8 @@ private:
 
 	/** @brief Cached handle for the gameplay ability granted when this item is equipped, used for later removal */
 	FGameplayAbilitySpecHandle GrantedAbilitySpecHandle;
+
+	/** @brief Callback function that is triggered when the mana attribute is updated. */
+	void OnManaUpdated(const FOnAttributeChangeData& Data);
 	
 };

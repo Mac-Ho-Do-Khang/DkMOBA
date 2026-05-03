@@ -67,6 +67,9 @@ public:
 	/** @brief Returns the sell price of this shop item, which is typically a fraction of the original price. */
 	float GetShopItemSellPrice() const { return ShopItemPrice * 0.5f; }
 
+	/** @brief Retrieves the class of the gameplay ability granted by this inventory item, if any */
+	UGameplayAbility* GetGrantedAbilityCDO() const;
+
 	/** @brief Returns the gameplay effect that is applied when this shop item is consumed. */
 	TSubclassOf<UGameplayEffect> GetEffectUponConsume() const { return EffectUponConsume; }
 

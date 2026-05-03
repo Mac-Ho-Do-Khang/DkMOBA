@@ -30,6 +30,9 @@ protected:
 	/** @brief Creates and sets the tooltip widget for the given shop item. */
 	UDkItemTooltipWidget* SetTooltipWidget(const UDkPrimaryDA_ShopItem* ShopItem);
 
+	/** @brief Gets the image widget representing the item icon. */
+	UImage* GetItemIcon();
+
 private:
 
 	/** @brief The image widget representing the item icon. */

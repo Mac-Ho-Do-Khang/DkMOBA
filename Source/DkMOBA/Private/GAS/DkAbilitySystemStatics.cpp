@@ -29,6 +29,18 @@ bool UDkAbilitySystemStatics::CheckCostForAbility(
 	return false;
 }
 
+bool UDkAbilitySystemStatics::CheckStaticCostForAbility(
+	const UGameplayAbility*		   AbilityCDO, 
+	const UAbilitySystemComponent& AbilitySystemComponent)
+{
+	if (AbilityCDO)
+	{
+		return AbilityCDO->CheckCost(FGameplayAbilitySpecHandle{}, AbilitySystemComponent.AbilityActorInfo.Get());
+	}
+
+	return false;
+}
+
 FGameplayTag UDkAbilitySystemStatics::GetBasicAttackAbilityTag()
 {
 	return FGameplayTag::RequestGameplayTag("Ability.BasicAttack");

@@ -33,6 +33,12 @@ public:
 		const UAbilitySystemComponent&  AbilitySystemComponent
 	);
 
+	/** @brief Returns `true` if the specified ability can be activated based on its cooldown, `false` otherwise. */
+	static bool CheckStaticCostForAbility(
+		const UGameplayAbility*			AbilityCDO,
+		const UAbilitySystemComponent&  AbilitySystemComponent
+	);
+
 	/** @brief Gets the gameplay tag associated with basic attack abilities. */
 	static FGameplayTag GetBasicAttackAbilityTag();
 
