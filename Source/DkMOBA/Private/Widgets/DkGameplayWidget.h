@@ -10,6 +10,7 @@ class UAbilitySystemComponent;
 class UDkAbilityListView;
 class UDkInventoryWidget;
 class UDkShopWidget;
+class UDkSkeletalMeshActorRendererWidget;
 class UDkStatsGaugeWidget;
 class UDkValueGaugeWidget;
 class UGameplayAbility;
@@ -74,6 +75,10 @@ private:
 	/** @brief Widget for displaying the in-game inventory */
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UDkInventoryWidget> InventoryWidget;
+
+	/** @brief Widget for rendering the player's character model */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkSkeletalMeshActorRendererWidget> CharacterRendererWidget;
 
 	/** @brief Cached reference to the owning pawn's ability system component */
 	UPROPERTY()
