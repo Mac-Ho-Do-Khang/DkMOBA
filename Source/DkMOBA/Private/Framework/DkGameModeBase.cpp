@@ -1,6 +1,8 @@
 #include "Framework/DkGameModeBase.h"
 #include "EngineUtils.h"
+#include "Framework/DkStormCore.h"
 #include "GameFramework/PlayerStart.h"
+#include "Player/DkPlayerControllerBase.h"
 
 APlayerController* ADkGameModeBase::SpawnPlayerController(ENetRole InRemoteRole, const FString& Options)
 {
@@ -16,6 +18,17 @@ APlayerController* ADkGameModeBase::SpawnPlayerController(ENetRole InRemoteRole,
 	NewPlayerController->StartSpot = FindNextStartSpotForTeam(TeamIDForPlayer);
 
 	return NewPlayerController;
+}
+
+void ADkGameModeBase::StartPlay()
+{
+	Super::StartPlay();
+
+	ADkStormCore* StormCore{ GetStormCore() };
+	if (StormCore)
+	{
+		StormCore->OnGoalReached.AddUObject(this, &ADkGameModeBase::OnGameOver);
+	}
 }
 
 FGenericTeamId ADkGameModeBase::GetTeamIDForPlayer(const APlayerController* PlayerController) const
@@ -46,4 +59,30 @@ TObjectPtr<AActor> ADkGameModeBase::FindNextStartSpotForTeam(const FGenericTeamI
 	}
 
 	return nullptr; // No available start spot found for the team
+}
+
+ADkStormCore* ADkGameModeBase::GetStormCore() const
+{
+	UWorld* World{ GetWorld() };
+	if (World)
+	{
+		for (TActorIterator<ADkStormCore> Iter(World); Iter; ++Iter)
+		{
+			return *Iter;
+		}
+	}
+
+	return nullptr;
+}
+
+void ADkGameModeBase::OnGameOver(AActor* FocusedTarget, int WinningTeamId)
+{
+	UWorld* World{ GetWorld() };
+	if (World)
+	{
+		for (TActorIterator<ADkPlayerControllerBase> Iter(World); Iter; ++Iter)
+		{
+			Iter->OnMatchFinished(FocusedTarget, WinningTeamId);
+		}
+	}
 }

@@ -29,6 +29,40 @@ void ADkPlayerControllerBase::AcknowledgePossession(APawn* NewPawn)
 	}
 }
 
+void ADkPlayerControllerBase::OnMatchFinished(AActor* FocusedTarget, int WinningTeamId)
+{
+	if (!HasAuthority())
+	{
+		return;
+	}
+
+	DkPlayerCharacter->DisableInput(this);
+
+	Client_MatchFinished(FocusedTarget, WinningTeamId);
+}
+
+void ADkPlayerControllerBase::ShowMatchResult()
+{
+	if (GameplayWidget)
+	{
+		GameplayWidget->ShowGameplayMenuWidget();
+	}
+}
+
+void ADkPlayerControllerBase::Client_MatchFinished_Implementation(AActor* FocusedTarget, int WinningTeamId)
+{
+	SetViewTargetWithBlend(FocusedTarget, MatchFinishCameraBlendTime);
+
+	GameplayWidget->SetGameplayMenuWidgetTitle(
+		(WinningTeamId == TeamID.GetId()) ? TEXT("Victory!") : TEXT("Defeat!")
+	);
+
+	FTimerHandle ShowMatchResultTimerHandle;
+	GetWorldTimerManager().SetTimer(
+		ShowMatchResultTimerHandle, this, &ADkPlayerControllerBase::ShowMatchResult, MatchResultDisplayDelay
+	);
+}
+
 void ADkPlayerControllerBase::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
@@ -80,6 +114,9 @@ void ADkPlayerControllerBase::SetupInputComponent()
 		EnhancedInputComponent->BindAction(
 			ShopWidgetToggleInputAction, ETriggerEvent::Triggered, this, &ADkPlayerControllerBase::ToggleShopWidget
 		);
+		EnhancedInputComponent->BindAction(
+			GameplayMenuToggleInputAction, ETriggerEvent::Triggered, this, &ADkPlayerControllerBase::ToggleGameplayMenuWidget
+		);
 	}
 }
 
@@ -88,5 +125,13 @@ void ADkPlayerControllerBase::ToggleShopWidget()
 	if (GameplayWidget)
 	{
 		GameplayWidget->ToggleShopWidget();
+	}
+}
+
+void ADkPlayerControllerBase::ToggleGameplayMenuWidget()
+{
+	if (GameplayWidget)
+	{
+		GameplayWidget->ToggleGameplayMenuWidget();
 	}
 }

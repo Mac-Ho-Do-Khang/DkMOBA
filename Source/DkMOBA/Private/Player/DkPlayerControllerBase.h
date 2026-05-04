@@ -86,8 +86,41 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> ShopWidgetToggleInputAction;
 
+	/** @brief Cached reference to the input action for toggling the gameplay menu widget */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> GameplayMenuToggleInputAction;
+
 	/** @brief Handler for toggling the shop widget when the corresponding input action is triggered */
 	UFUNCTION()
 	void ToggleShopWidget();
+
+	/** @brief Handler for toggling the gameplay menu widget when the corresponding input action is triggered */
+	UFUNCTION()
+	void ToggleGameplayMenuWidget();
+
+// ----------------------------------------------------------------------------
+//									Game Flow
+// ----------------------------------------------------------------------------
+
+public:
+
+	/** @brief Handler for when the match finishes, called server-side only by the game mode */
+	void OnMatchFinished(AActor* FocusedTarget, int WinningTeamId);
+
+private:
+
+	/** @brief The time it takes for the camera to blend to the match finish view when the match ends */
+	UPROPERTY(EditDefaultsOnly, Category = "View")
+	float MatchFinishCameraBlendTime{ 1.5f };
+
+	UPROPERTY(EditDefaultsOnly, Category = "View")
+	float MatchResultDisplayDelay{ 3.5f };
+
+	/** @brief Client-side handler for when the match finishes, called by the server via RPC */
+	UFUNCTION(Client, Reliable)
+	void Client_MatchFinished(AActor* FocusedTarget, int WinningTeamId);
+
+	/** @brief Displays the match result (victory or defeat) on the gameplay widget. */
+	void ShowMatchResult();
 
 };

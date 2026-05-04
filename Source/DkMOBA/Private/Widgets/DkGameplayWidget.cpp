@@ -1,8 +1,11 @@
 #include "Widgets/DkGameplayWidget.h"
 #include "AbilitySystemBlueprintLibrary.h"
+#include "Components/CanvasPanel.h"
+#include "Components/WidgetSwitcher.h"
 #include "GAS/DkAbilitySystemComponent.h"
 #include "GAS/DkAttributeSet.h"
 #include "Widgets/DkAbilityListView.h"
+#include "Widgets/DkGameplayMenuWidget.h"
 #include "Widgets/DkShopWidget.h"
 #include "Widgets/DkValueGaugeWidget.h"
 
@@ -27,6 +30,14 @@ void UDkGameplayWidget::NativeConstruct()
 			FGameplayAttribute(UDkAttributeSet::GetManaAttribute()),
 			FGameplayAttribute(UDkAttributeSet::GetMaxManaAttribute())
 		);
+	}
+
+	SetMouseCursorVisibility(false);
+	FocusInputToGameOnly();
+
+	if (GameplayMenuWidget)
+	{
+		GameplayMenuWidget->GetOnResumeButtonClickedEventDelegate().AddDynamic(this, &UDkGameplayWidget::ToggleGameplayMenuWidget);
 	}
 }
 
@@ -54,6 +65,34 @@ void UDkGameplayWidget::ToggleShopWidget()
 		SetMouseCursorVisibility(false);
 		FocusInputToGameOnly();
 	}
+}
+
+void UDkGameplayWidget::ToggleGameplayMenuWidget()
+{
+	if (MainWidgetSwitcher->GetActiveWidget() == GameplayMenuWidgetRootPanel)
+	{
+		MainWidgetSwitcher->SetActiveWidget(GameplayWidgetRootPanel);
+		SetOwningPawnInputEnabled(true);
+		SetMouseCursorVisibility(false);
+		FocusInputToGameOnly();
+	}
+	else
+	{
+		ShowGameplayMenuWidget();
+	}
+}
+
+void UDkGameplayWidget::ShowGameplayMenuWidget()
+{
+	MainWidgetSwitcher->SetActiveWidget(GameplayMenuWidgetRootPanel);
+	SetOwningPawnInputEnabled(false);
+	SetMouseCursorVisibility(true);
+	FocusInputToGameAndUI();
+}
+
+void UDkGameplayWidget::SetGameplayMenuWidgetTitle(const FString& NewTitle)
+{
+	GameplayMenuWidget->SetMenuTitleText(NewTitle);
 }
 
 void UDkGameplayWidget::PlayShopWidgetPopUpAnimation(bool bPlayForward)

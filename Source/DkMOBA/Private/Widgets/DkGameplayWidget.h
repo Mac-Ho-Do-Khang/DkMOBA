@@ -7,14 +7,18 @@
 #include "DkGameplayWidget.generated.h"
 
 class UAbilitySystemComponent;
+class UCanvasPanel;
 class UDkAbilityListView;
+class UDkGameplayMenuWidget;
 class UDkInventoryWidget;
+class UDkMatchStatWidget;
 class UDkShopWidget;
 class UDkSkeletalMeshActorRendererWidget;
 class UDkStatsGaugeWidget;
 class UDkValueGaugeWidget;
 class UGameplayAbility;
 class UWidgetAnimation;
+class UWidgetSwitcher;
 
 /**
  * 
@@ -34,6 +38,16 @@ public:
 
 	/** @brief Toggles the visibility of the shop widget and plays the corresponding pop-up animation. */
 	void ToggleShopWidget();
+
+	/** @brief Toggles the visibility of the inventory widget. */
+	UFUNCTION()
+	void ToggleGameplayMenuWidget();
+	
+	/** @brief Shows the gameplay menu widget and sets the input mode to focus on both the game and UI. */
+	void ShowGameplayMenuWidget();
+
+	/** @brief Sets the title text of the gameplay menu widget. */
+	void SetGameplayMenuWidgetTitle(const FString& NewTitle);
 	
 private:
 
@@ -79,6 +93,27 @@ private:
 	/** @brief Widget for rendering the player's character model */
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UDkSkeletalMeshActorRendererWidget> CharacterRendererWidget;
+
+	/** @brief Widget for displaying match statistics */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkMatchStatWidget> MatchStatWidget;
+
+	/** @brief Widget for displaying the gameplay menu */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkGameplayMenuWidget> GameplayMenuWidget;
+
+	/** @brief Widget switcher for managing the visibility of different UI panels */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UWidgetSwitcher> MainWidgetSwitcher;
+
+	/** @brief Root canvas panel for the entire gameplay widget */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UCanvasPanel> GameplayWidgetRootPanel;
+
+	/** Root canvas panel for the gameplay menu widget. */
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UCanvasPanel> GameplayMenuWidgetRootPanel;
+
 
 	/** @brief Cached reference to the owning pawn's ability system component */
 	UPROPERTY()

@@ -31,6 +31,11 @@ void ADkStormCore::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	FVector TeamOneGoalLocation{ TeamOneGoal ? TeamOneGoal->GetActorLocation() : FVector::ZeroVector };
+	FVector TeamTwoGoalLocation{ TeamTwoGoal ? TeamTwoGoal->GetActorLocation() : FVector::ZeroVector };
+	FVector DistanceBetweenGoals{ TeamOneGoalLocation - TeamTwoGoalLocation };
+	DistanceBetweenGoals.Z = 0.f; // Ignore vertical distance as the core only moves in the horizontal plane.
+	TravelLength = DistanceBetweenGoals.Length();
 }
 
 void ADkStormCore::Tick(float DeltaTime)
@@ -69,6 +74,15 @@ void ADkStormCore::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME_CONDITION_NOTIFY(ADkStormCore, CoreToCapture, COND_None, REPNOTIFY_Always);
+}
+
+float ADkStormCore::GetProgress() const
+{
+	FVector TeamOneGoalLocation{ TeamOneGoal ? TeamOneGoal->GetActorLocation() : FVector::ZeroVector };
+	FVector VectorFromTeamOneToSelf{ GetActorLocation() - TeamOneGoalLocation };
+	VectorFromTeamOneToSelf.Z = 0.f; // Ignore vertical distance as the core only moves in the horizontal plane.
+
+	return VectorFromTeamOneToSelf.Length() / TravelLength;
 }
 
 void ADkStormCore::OnNewInfluenceInRange(

@@ -35,6 +35,13 @@ public:
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
+	/** 
+	 * @brief Returns the current progress of the match
+	 *
+	 * Represented as a value between 0 and 1 indicating how close the core is to team two's goal.
+	 */
+	float GetProgress() const;
+
 	FDkOnGoalReachedDelegate OnGoalReached;
 	FDkOnTeamInfluencerCountChangedDelegate OnTeamInfluencerCountChanged;
 
@@ -56,12 +63,15 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Visual")
 	UCameraComponent* CameraComponent;
 
+	/** @brief Core expansion animation montage. */
 	UPROPERTY(EditDefaultsOnly, Category = "Visual")
 	UAnimMontage* ExpandMontage;
 
+	/** @brief Core captured animation montage. */
 	UPROPERTY(EditDefaultsOnly, Category = "Visual")
 	UAnimMontage* CaptureMontage;
 
+	/** @brief Maximum movement speed of the core. */
 	UPROPERTY(EditDefaultsOnly, Category = "Movement")
 	float MaxMoveSpeed{ 1000.f };
 
@@ -91,8 +101,10 @@ private:
 
 	void CaptureCore();
 
+	/** @brief Callback for when when the core expansion animation montage finishes playing. */
 	void OnCoreExpandFinished();
 
+	/** @brief Called when the core reaches a goal. */
 	void GoalReached(int WinningTeamId);
 
 	/** @brief The goal actors to move to when team one is dominant. */
@@ -103,15 +115,19 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Team")
 	AActor* TeamTwoGoal;
 
+	/** @brief The core actors to capture from team one. */
 	UPROPERTY(EditAnywhere, Category = "Team")
 	AActor* TeamOneCore;
 
+	/** @brief The core actors to capture from team two. */
 	UPROPERTY(EditAnywhere, Category = "Team")
 	AActor* TeamTwoCore;
 
+	/** @brief The core to be captured, belonging to the losing team. */
 	UPROPERTY(ReplicatedUsing = OnRep_CoreToCapture)
 	AActor* CoreToCapture;
 
+	/** @brief Rep notify function for when the core to capture is replicated. */
 	UFUNCTION()
 	void OnRep_CoreToCapture();
 
@@ -124,7 +140,11 @@ private:
 	/** @brief Determines the core's weight based on the number of actors from each team in its influence range. */
 	float TeamWeight;
 
+	/** @brief Speed at which the core should move towards the goal. */
 	float CoreCapturedSpeed{ 0.f };
+
+	/** @brief Distance between the two goals. */
+	float TravelLength{ 0.f };
 
 	/** @brief Reference to the core's AI controller. */
 	UPROPERTY()
