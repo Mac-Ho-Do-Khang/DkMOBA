@@ -8,7 +8,7 @@
 
 UDkGameplayAbility_Shoot::UDkGameplayAbility_Shoot()
 {
-	ActivationOwnedTags.AddTag(UDkAbilitySystemStatics::GetAimingStatusTag());
+	ActivationOwnedTags.AddTag(UDkAbilitySystemStatics::GetStatusAimingTag());
 }
 
 void UDkGameplayAbility_Shoot::ActivateAbility(
@@ -31,16 +31,19 @@ void UDkGameplayAbility_Shoot::ActivateAbility(
 			UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, UDkAbilitySystemStatics::GetBasicAttackInputPressedTag())
 		};
 		WaitStartShootingEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Shoot::OnStartShootingEventReceived);
+		WaitStartShootingEventTask->ReadyForActivation();
 
 		UAbilityTask_WaitGameplayEvent* WaitEndShootingEventTask{
 			UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, UDkAbilitySystemStatics::GetBasicAttackInputReleasedTag())
 		};
 		WaitEndShootingEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Shoot::OnStopShootingEventReceived);
+		WaitEndShootingEventTask->ReadyForActivation();
 
 		UAbilityTask_WaitGameplayEvent* WaitShootingEventTask{
-			UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, &UDkGameplayAbility_Shoot::GetShootingEventTag())
+			UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, UDkGameplayAbility_Shoot::GetShootingEventTag(), nullptr, false, false)
 		};
 		WaitShootingEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Shoot::OnShootingEventReceived);
+		WaitShootingEventTask->ReadyForActivation();
 	}
 }
 

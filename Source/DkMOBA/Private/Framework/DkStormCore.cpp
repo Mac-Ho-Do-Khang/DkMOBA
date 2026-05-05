@@ -172,10 +172,6 @@ void ADkStormCore::UpdateTeamWeight()
 	}
 
 	UpdateGoal();
-
-	UE_LOG(LogTemp, Log, TEXT("Team 1 Influence Count: %d"), TeamOneInfluenceCount);
-	UE_LOG(LogTemp, Log, TEXT("Team 2 Influence Count: %d"), TeamTwoInfluenceCount);
-	UE_LOG(LogTemp, Log, TEXT("Team Weight: %f"), TeamWeight);
 }
 
 void ADkStormCore::UpdateGoal()

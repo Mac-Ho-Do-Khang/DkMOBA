@@ -135,15 +135,15 @@ void ADkPlayerCharacter::HandleAbilityInput(const FInputActionValue& Value, EDkA
 
 	if (AbilityInputID == EDkAbilityInputID::BasicAttack)
 	{
+		FGameplayTag BasicAttackTag{ 
+			bPressed ? UDkAbilitySystemStatics::GetBasicAttackInputPressedTag() : UDkAbilitySystemStatics::GetBasicAttackInputReleasedTag() 
+		};
+
 		// Client-side
-		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
-			this,
-			UDkAbilitySystemStatics::GetBasicAttackInputPressedTag(),
-			FGameplayEventData{}
-		);
+		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, BasicAttackTag, FGameplayEventData{});
 
 		// Server-side
-		ServerSendGameplayEventToSelf(UDkAbilitySystemStatics::GetBasicAttackInputPressedTag(), FGameplayEventData{});
+		ServerSendGameplayEventToSelf(BasicAttackTag, FGameplayEventData{});
 	}
 }
 
