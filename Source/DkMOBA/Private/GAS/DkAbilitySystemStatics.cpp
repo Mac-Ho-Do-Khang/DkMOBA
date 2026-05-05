@@ -51,6 +51,11 @@ FGameplayTag UDkAbilitySystemStatics::GetBasicAttackInputPressedTag()
 	return FGameplayTag::RequestGameplayTag("Ability.BasicAttack.InputPressed");
 }
 
+FGameplayTag UDkAbilitySystemStatics::GetBasicAttackInputReleasedTag()
+{
+	return FGameplayTag::RequestGameplayTag("Ability.BasicAttack.InputReleased");
+}
+
 FGameplayTag UDkAbilitySystemStatics::GetStatusDeadTag()
 {
 	return FGameplayTag::RequestGameplayTag("Stats.Dead");

@@ -45,6 +45,9 @@ public:
 	/** @brief Gets the gameplay tag associated with the input action for pressing the basic attack button. */
 	static FGameplayTag GetBasicAttackInputPressedTag();
 
+	/** @brief Gets the gameplay tag associated with the input action for releasing the basic attack button. */
+	static FGameplayTag GetBasicAttackInputReleasedTag();
+
 	/** @brief Gets the gameplay tag associated with status of being dead. */
 	static FGameplayTag GetStatusDeadTag();
 
