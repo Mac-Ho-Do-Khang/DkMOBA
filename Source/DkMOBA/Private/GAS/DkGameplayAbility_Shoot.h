@@ -21,7 +21,7 @@ public:
 
 	UDkGameplayAbility_Shoot();
 
-	/** @brief Overrides the base implementation to define the logic for activating this combo ability. */
+	/** @brief Overrides the base implementation to define the logic for activating this ability. */
 	virtual void ActivateAbility(
 		const FGameplayAbilitySpecHandle	 Handle,
 		const FGameplayAbilityActorInfo*     ActorInfo,

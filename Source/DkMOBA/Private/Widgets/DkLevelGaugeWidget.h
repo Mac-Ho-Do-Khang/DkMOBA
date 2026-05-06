@@ -45,4 +45,5 @@ private:
 
 	/** @brief Callback function that is called when the level gauge attribute changes. */
 	void OnLevelGaugeChanged(const FOnAttributeChangeData& Data);
+
 };
