@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "Blueprint/IUserObjectListEntry.h" // To be used as the entry widget of `UDkAbilityListView`
+#include "GameplayAbilitySpecHandle.h"
 #include "GameplayEffectTypes.h"
 
 #include "DkAbilityGaugeWidget.generated.h"
@@ -184,7 +185,7 @@ private:
 	 * 
 	 * Used for retrieving cooldown information and binding to ability events. 
 	 */
-	const FGameplayAbilitySpec* CachedAbilitySpec;
+	FGameplayAbilitySpecHandle CachedAbilitySpecHandle;
 
 	/** @brief Retrieves the gameplay ability spec from based on the currently displayed ability. */
 	const FGameplayAbilitySpec* GetAbilitySpec();

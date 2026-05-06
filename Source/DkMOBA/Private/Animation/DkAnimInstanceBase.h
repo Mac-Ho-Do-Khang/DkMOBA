@@ -149,6 +149,13 @@ private:
 	float YawSpeedSmoothingLerpFactor{ 2.f };
 
 	/**
+	 * @brief Lerp factor for smoothing the yawning speed only when the yawning speed is 0
+	 *
+	 * The idea is specifically when lerping to 0, we lerp faster.
+	 */
+	float YawSpeedToZeroSmoothingLerpFactor{ 20.f };
+
+	/**
 	 * @brief Cached rotation of the owning player character's body from the previous frame
 	 *
 	 * Used for calculating yawning speed

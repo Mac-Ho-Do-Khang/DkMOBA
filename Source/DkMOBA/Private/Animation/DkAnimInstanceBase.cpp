@@ -35,7 +35,9 @@ void UDkAnimInstanceBase::NativeUpdateAnimation(float DeltaSeconds)
 	YawSpeed = DeltaBodyRotation.Yaw / DeltaSeconds;
 
 	// Smooth the yaw speed to prevent jittering
-	SmoothedYawSpeed = UKismetMathLibrary::FInterpTo(SmoothedYawSpeed, YawSpeed, DeltaSeconds, YawSpeedSmoothingLerpFactor);
+	SmoothedYawSpeed = UKismetMathLibrary::FInterpTo(
+		SmoothedYawSpeed, YawSpeed, DeltaSeconds, YawSpeed == 0 ? YawSpeedToZeroSmoothingLerpFactor : YawSpeedSmoothingLerpFactor
+	);
 
 	// Check if the owning player character is currently jumping
 	bIsJumping = OwnerPlayerMovementComponent->IsFalling();

@@ -4,7 +4,9 @@
 #include "Abilities/Tasks/AbilityTask_PlayMontageAndWait.h"
 #include "Abilities/Tasks/AbilityTask_WaitCancel.h"
 #include "Abilities/Tasks/AbilityTask_WaitGameplayEvent.h"
+#include "Abilities/Tasks/AbilityTask_WaitTargetData.h"
 #include "GAS/DkAttributeSet.h"
+#include "GAS/DkTargetActor_Line.h"
 
 void UDkGameplayAbility_Laser::ActivateAbility(
 	const FGameplayAbilitySpecHandle	 Handle,
@@ -74,6 +76,34 @@ void UDkGameplayAbility_Laser::OnLaserShootEventReceived(FGameplayEventData Payl
 				.AddUObject(this, &UDkGameplayAbility_Laser::OnManaChanged);
 		}
 	}
+
+	UAbilityTask_WaitTargetData* WaitDamageTargetTask{
+		UAbilityTask_WaitTargetData::WaitTargetData(this, NAME_None, EGameplayTargetingConfirmation::CustomMulti, LineTargetActorClass)
+	};
+	WaitDamageTargetTask->ValidData.AddDynamic(this, &UDkGameplayAbility_Laser::OnTargetReceived);
+	WaitDamageTargetTask->ReadyForActivation();
+
+	AGameplayAbilityTargetActor* SpawnedTargetActor;
+	WaitDamageTargetTask->BeginSpawningActor(this, LineTargetActorClass, SpawnedTargetActor);
+
+	ADkTargetActor_Line* LineTargetActor{ Cast<ADkTargetActor_Line>(SpawnedTargetActor) };
+	if (LineTargetActor)
+	{
+		LineTargetActor->ConfigureTargetSettings(
+			LineTargetActorRange, 
+			LineTargetActorRadius, 
+			LineTargetActorTargetingInterval, 
+			GetAbilityOwnerTeamId(),
+			GetShouldDrawDebugTraces()
+		);
+	}
+	WaitDamageTargetTask->FinishSpawningActor(this, SpawnedTargetActor);
+	if (LineTargetActor)
+	{
+		LineTargetActor->AttachToComponent(
+			GetOwningComponentFromActorInfo(), FAttachmentTransformRules::SnapToTargetNotIncludingScale, LineTargetActorAttachmentSocketName
+		);
+	}
 }
 
 void UDkGameplayAbility_Laser::OnManaChanged(const FOnAttributeChangeData& Data)
@@ -88,4 +118,13 @@ void UDkGameplayAbility_Laser::OnManaChanged(const FOnAttributeChangeData& Data)
 	{
 		K2_EndAbility();
 	}
+}
+
+void UDkGameplayAbility_Laser::OnTargetReceived(const FGameplayAbilityTargetDataHandle& TargetDataHandle)
+{
+	if (K2_HasAuthority())
+	{
+		BP_ApplyGameplayEffectToTarget(TargetDataHandle, HitEffectClass, GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo));
+	}
+	PushTargets(TargetDataHandle, GetAvatarActorFromActorInfo()->GetActorForwardVector() * HitEffectPushSpeed);
 }

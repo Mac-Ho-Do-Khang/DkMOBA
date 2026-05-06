@@ -22,7 +22,8 @@ public class DkMOBA : ModuleRules
 			"GameplayAbilities",
 			"GameplayTags",
 			"GameplayTasks",
-			"Slate",
+			"Niagara",
+            "Slate",
             "SlateCore",
 			"UMG"
         });

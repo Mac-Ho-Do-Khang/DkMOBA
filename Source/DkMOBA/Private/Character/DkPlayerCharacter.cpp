@@ -61,7 +61,7 @@ void ADkPlayerCharacter::PawnClientRestart()
 void ADkPlayerCharacter::GetActorEyesViewPoint(FVector& OutLocation, FRotator& OutRotation) const
 {
 	OutLocation = FollowCamera->GetComponentLocation();
-	OutRotation = FollowCamera->GetComponentRotation();
+	OutRotation = GetBaseAimRotation();
 }
 
 void ADkPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

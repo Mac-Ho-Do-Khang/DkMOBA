@@ -6,6 +6,7 @@
 
 #include "DkGameplayAbility_Laser.generated.h"
 
+class ADkTargetActor_Line;
 class UAnimMontage;
 
 /**
@@ -46,6 +47,14 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Effect")
 	TSubclassOf<UGameplayEffect> ConsumptionEffectClass;
 
+	/** @brief Gameplay effect class applied to targets hit by the laser, used to apply damage and other effects. */
+	UPROPERTY(EditDefaultsOnly, Category = "Effect")
+	TSubclassOf<UGameplayEffect> HitEffectClass;
+
+	/** @brief The speed at which targets hit by the laser will be pushed away from the owner. */
+	UPROPERTY(EditDefaultsOnly, Category = "Effect")
+	float HitEffectPushSpeed{ 3000.f };
+
 	/**
 	 * @brief Cached handle for the gameplay effect applied to the owner when shooting the laser, 
 	 * used to remove the effect when the ability ends. 
@@ -58,5 +67,40 @@ private:
 
 	/** @brief Callback function for when the mana attribute changes, used to end the ability if the mana is depleted. */
 	void OnManaChanged(const FOnAttributeChangeData& Data);
+
+	/** 
+	 * @brief Callback function for when the target data is received from the targeting task, 
+	 * used to apply damage and effects to the targets. 
+	 */
+	UFUNCTION()
+	void OnTargetReceived(const FGameplayAbilityTargetDataHandle& TargetDataHandle);
+
+// ----------------------------------------------------------------------------
+//								Line Target Actor
+// ----------------------------------------------------------------------------
+
+public:
+
+private:
+
+	/** @brief The maximum range for the line trace to detect targets. */
+	UPROPERTY(EditDefaultsOnly, Category = "Target")
+	float LineTargetActorRange{ 4000.f };
+
+	/** @brief The radius of the sphere used for collision detection along the line trace. */
+	UPROPERTY(EditDefaultsOnly, Category = "Target")
+	float LineTargetActorRadius{ 30.f };
+
+	/** @brief The interval in seconds at which the line trace should be performed to detect targets. */
+	UPROPERTY(EditDefaultsOnly, Category = "Target")
+	float LineTargetActorTargetingInterval{ 0.1f };
+
+	/** @brief Target actor class used to perform the line trace for the laser. */
+	UPROPERTY(EditDefaultsOnly, Category = "Target")
+	TSubclassOf<ADkTargetActor_Line> LineTargetActorClass;
+
+	/** @brief Name of the socket on the owner actor for the line target actor to attach to. */
+	UPROPERTY(VisibleDefaultsOnly, Category = "Target")
+	FName LineTargetActorAttachmentSocketName{ "LaserSocket" };
 
 };

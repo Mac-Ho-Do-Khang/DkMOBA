@@ -194,13 +194,20 @@ void UDkAbilityGaugeWidget::UpdateCooldownDisplay()
 
 const FGameplayAbilitySpec* UDkAbilityGaugeWidget::GetAbilitySpec()
 {
-	if (!CachedAbilitySpec)
+	if (!OwnerAbilitySystemComponent || !AbilityCDO)
 	{
-		if (AbilityCDO && OwnerAbilitySystemComponent)
+		return nullptr;
+	}
+
+	if (!CachedAbilitySpecHandle.IsValid())
+	{
+		FGameplayAbilitySpec* FoundAbilitySpec{ OwnerAbilitySystemComponent->FindAbilitySpecFromClass(AbilityCDO->GetClass()) };
+		if (FoundAbilitySpec)
 		{
-			CachedAbilitySpec = OwnerAbilitySystemComponent->FindAbilitySpecFromClass(AbilityCDO->GetClass());
+			CachedAbilitySpecHandle = FoundAbilitySpec->Handle;
+			return FoundAbilitySpec;
 		}
 	}
 
-	return CachedAbilitySpec;
+	return OwnerAbilitySystemComponent->FindAbilitySpecFromHandle(CachedAbilitySpecHandle);
 }
