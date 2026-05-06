@@ -185,3 +185,102 @@ void UDkGameplayAbilityBase::ApplyGameplayEffectToTargetWithHitResult(
 		UAbilitySystemBlueprintLibrary::AbilityTargetDataFromActor(HitResult.GetActor())
 	);
 }
+
+AActor* UDkGameplayAbilityBase::GetAimTargetActor(float AimDistance, ETeamAttitude::Type AttitudeToCheck) const
+{
+	AActor* OwnerAvatarActor{ GetAvatarActorFromActorInfo() };
+	if (!OwnerAvatarActor)
+	{
+		return nullptr;
+	}
+
+	FVector ActorLocation;
+	FRotator ActorRotation;
+	OwnerAvatarActor->GetActorEyesViewPoint(ActorLocation, ActorRotation);
+	FVector AimEndLocation{ ActorLocation + ActorRotation.Vector() * AimDistance };
+
+	TArray<FHitResult> HitResults;
+
+	FCollisionQueryParams CollisionQueryParams;
+	CollisionQueryParams.AddIgnoredActor(OwnerAvatarActor);
+
+	FCollisionObjectQueryParams CollisionObjectQueryParams;
+	CollisionObjectQueryParams.AddObjectTypesToQuery(ECollisionChannel::ECC_Pawn);
+
+	if (bShouldDrawDebugTraces)
+	{
+		DrawDebugLine(GetWorld(), ActorLocation, AimEndLocation, FColor::Red, false, 2.f);
+	}
+
+	if (GetWorld()->LineTraceMultiByObjectType(
+		HitResults,
+		ActorLocation,
+		AimEndLocation,
+		CollisionObjectQueryParams,
+		CollisionQueryParams
+	))
+	{
+		for (const FHitResult& HitResult : HitResults)
+		{
+			if (HitResult.GetActor())
+			{
+				if (IsActorTeamAttitude(HitResult.GetActor(), AttitudeToCheck))
+				{
+					return HitResult.GetActor(); // Return the first actor that matches the specified attitude
+				}
+			}
+		}
+	}
+
+	return nullptr;
+}
+
+void UDkGameplayAbilityBase::PlayMontageLocally(UAnimMontage* MontageToPlay)
+{
+	UAnimInstance* OwnerAnimInstance{ GetOwnerAnimInstance() };
+	if (OwnerAnimInstance && !OwnerAnimInstance->Montage_IsPlaying(MontageToPlay))
+	{
+		OwnerAnimInstance->Montage_Play(MontageToPlay);
+	}
+}
+
+void UDkGameplayAbilityBase::StopMontageAfterCurrentSection(UAnimMontage* MontageToStop)
+{
+	UAnimInstance* OwnerAnimInstance{ GetOwnerAnimInstance() };
+	if (OwnerAnimInstance)
+	{
+		FName CurrentSectionName{ OwnerAnimInstance->Montage_GetCurrentSection(MontageToStop) };
+		OwnerAnimInstance->Montage_SetNextSection(CurrentSectionName, NAME_None, MontageToStop);
+	}
+}
+
+FGenericTeamId UDkGameplayAbilityBase::GetAbilityOwnerTeamId() const
+{
+	IGenericTeamAgentInterface* OwnerTeamAgentInterface{ Cast<IGenericTeamAgentInterface>(GetAvatarActorFromActorInfo()) };
+	if (OwnerTeamAgentInterface)
+	{
+		return OwnerTeamAgentInterface->GetGenericTeamId();
+	}
+
+	return FGenericTeamId::NoTeam;
+}
+
+bool UDkGameplayAbilityBase::IsActorTeamAttitude(AActor* OtherActor, ETeamAttitude::Type AttitudeToCheck) const
+{
+	IGenericTeamAgentInterface* OwnerTeamAgentInterface{ Cast<IGenericTeamAgentInterface>(GetAvatarActorFromActorInfo()) };
+	if (OwnerTeamAgentInterface && OtherActor)
+	{
+		return OwnerTeamAgentInterface->GetTeamAttitudeTowards(*OtherActor) == AttitudeToCheck;
+	}
+
+	return false;
+}
+
+void UDkGameplayAbilityBase::SendLocalGameplayEvent(const FGameplayTag& EventTag, const FGameplayEventData& Payload) const
+{
+	UAbilitySystemComponent* OwnerAbilitySystemComponent{ GetAbilitySystemComponentFromActorInfo() };
+	if (OwnerAbilitySystemComponent)
+	{
+		OwnerAbilitySystemComponent->HandleGameplayEvent(EventTag, &Payload);
+	}
+}

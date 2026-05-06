@@ -6,6 +6,9 @@
 #include "GAS/DkGameplayAbilityBase.h"
 #include "DkGameplayAbility_Shoot.generated.h"
 
+class ADkProjectileActor;
+class UAnimMontage;
+
 /**
  * 
  */
@@ -30,10 +33,36 @@ public:
 		const FGameplayAbilityActorInfo*     ActorInfo,
 		const FGameplayAbilityActivationInfo ActivationInfo) override;
 
+	virtual void EndAbility(
+		const FGameplayAbilitySpecHandle     Handle,
+		const FGameplayAbilityActorInfo*     ActorInfo,
+		const FGameplayAbilityActivationInfo ActivationInfo,
+		bool                                 bReplicateEndAbility, 
+		bool                                 bWasCancelled) override;
+
 private:
 
 	/** @brief Gets the gameplay tag associated with the projectile spawning event, signaled by the animation notify. */
 	static FGameplayTag GetShootingEventTag();
+
+	/** @brief The projectile class to spawn when the shooting event is received. */
+	UPROPERTY(EditDefaultsOnly, Category = "Shooting")
+	TSubclassOf<ADkProjectileActor> ProjectileClass;
+
+	/** @brief The speed at which the projectile will travel. */
+	UPROPERTY(EditDefaultsOnly, Category = "Shooting")
+	float ShootProjectileSpeed{ 2000.f };
+
+	/** @brief The maximum range the projectile can travel before being destroyed. */
+	UPROPERTY(EditDefaultsOnly, Category = "Shooting")
+	float ShootProjectileMaxRange{ 5000.f };
+
+	/** @brief The gameplay effect to apply on hit. */
+	UPROPERTY(EditDefaultsOnly, Category = "Shooting")
+	TSubclassOf<UGameplayEffect> ShootProjectileHitEffectClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Montage")
+	UAnimMontage* ShootingMontage;
 
 	/** @brief Handler for the gameplay event that signals the start of shooting. */
 	UFUNCTION()
@@ -46,5 +75,44 @@ private:
 	/** @brief Handler for the gameplay event that signals the shooting action. */
 	UFUNCTION()
 	void OnShootingEventReceived(FGameplayEventData Payload);
+
+	AActor* GetAimTargetActorIfValid() const;
+
+// ----------------------------------------------------------------------------
+//								Target Locking
+// ----------------------------------------------------------------------------
+
+	/** @brief The actor that the owning actor is currently aiming at. */
+	UPROPERTY()
+	AActor* AimedTargetActor;
+
+	/** @brief The ability system component of the currently aimed target actor, cached for quick access. */
+	UPROPERTY()
+	UAbilitySystemComponent* AimedTargetAbilitySystemComponent;
+
+	/** @brief Timer handle for updating the aimed target actor. */
+	FTimerHandle AimTargetUpdateTimerHandle;
+
+	/** @brief Finds the actor that the owning actor is currently aiming at and updates the aimed target actor. */
+	void FindAimTargetActor();
+
+	/** @brief The interval at which the aimed target actor should be updated while the ability is active. */
+	UPROPERTY(EditDefaultsOnly, Category = "Target Locking")
+	float AimTargetUpdateInterval{ 0.1f };
+
+	/** @brief Starts a timer to periodically update the aimed target actor while the ability is active. */
+	void StartAimTargetUpdateTimer();
+
+	/** @brief Stops the timer that updates the aimed target actor. */
+	void StopAimTargetUpdateTimer();
+
+	/** @brief Checks if the currently aimed target actor is valid for shooting. */
+	bool HasValidAimedTarget() const;
+
+	/** @brief Checks if the currently aimed target actor is within the shooting range. */
+	bool IsAimedTargetInRange() const;
+
+	/** @brief Callback for when the currently aimed target actor dies. */
+	void OnAimedTargetDied(const FGameplayTag CallbackTag, int32 NewCount);
 
 };

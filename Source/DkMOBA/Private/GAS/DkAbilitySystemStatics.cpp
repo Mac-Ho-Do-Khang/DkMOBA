@@ -6,9 +6,19 @@
 
 bool UDkAbilitySystemStatics::IsPlayerCharacter(const AActor* Actor)
 {
+	return DoesActorHaveTag(Actor, GetPlayerRoleTag());
+}
+
+bool UDkAbilitySystemStatics::IsActorDead(const AActor* Actor)
+{
+	return DoesActorHaveTag(Actor, GetStatusDeadTag());
+}
+
+bool UDkAbilitySystemStatics::DoesActorHaveTag(const AActor* Actor, const FGameplayTag& TagToCheck)
+{
 	const IAbilitySystemInterface* ActorASI{ Cast<IAbilitySystemInterface>(Actor) };
 	UAbilitySystemComponent* ActorASC{ ActorASI ? ActorASI->GetAbilitySystemComponent() : nullptr };
-	return ActorASC && ActorASC->HasMatchingGameplayTag(GetPlayerRoleTag());
+	return ActorASC && ActorASC->HasMatchingGameplayTag(TagToCheck);
 }
 
 bool UDkAbilitySystemStatics::IsAbilityAtMaxLevel(const FGameplayAbilitySpec& AbilitySpec)
@@ -71,6 +81,11 @@ FGameplayTag UDkAbilitySystemStatics::GetStatusAimingTag()
 	return FGameplayTag::RequestGameplayTag("Stats.Aiming");
 }
 
+FGameplayTag UDkAbilitySystemStatics::GetStatusAimingCrosshairTag()
+{
+	return FGameplayTag::RequestGameplayTag("Stats.Aiming.Crosshair");
+}
+
 FGameplayTag UDkAbilitySystemStatics::GetCameraShakeGameplayCueTag()
 {
 	return FGameplayTag::RequestGameplayTag("GameplayCue.CameraShake");
@@ -109,6 +124,11 @@ FGameplayTag UDkAbilitySystemStatics::GetAttributeExperienceTag()
 FGameplayTag UDkAbilitySystemStatics::GetAttributeGoldTag()
 {
 	return FGameplayTag::RequestGameplayTag("Attribute.Gold");
+}
+
+FGameplayTag UDkAbilitySystemStatics::GetAbilityTargetUpdatedTag()
+{
+	return FGameplayTag::RequestGameplayTag("Target.Updated");
 }
 
 float UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility(const UGameplayAbility* Ability)

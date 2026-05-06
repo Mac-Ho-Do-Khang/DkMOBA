@@ -23,6 +23,9 @@ public:
 	/** @brief Updates the rendering of the actor. */
 	void UpdateRender();
 
+	/** @brief Gets the scene capture component used for rendering. */
+	USceneCaptureComponent2D* GetSceneCaptureComponent() const { return SceneCaptureComponent; }
+
 protected:
 
 	virtual void BeginPlay() override;

@@ -58,6 +58,12 @@ void ADkPlayerCharacter::PawnClientRestart()
 	}
 }
 
+void ADkPlayerCharacter::GetActorEyesViewPoint(FVector& OutLocation, FRotator& OutRotation) const
+{
+	OutLocation = FollowCamera->GetComponentLocation();
+	OutRotation = FollowCamera->GetComponentRotation();
+}
+
 void ADkPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -246,6 +252,6 @@ void ADkPlayerCharacter::OnCharacterAimingStatusChanged(bool bIsAiming)
 {
 	if (IsLocallyControlledByPlayer())
 	{
-		LerpCameraToLocalOffset(bIsAiming ? CameraAimLocalOffset : FVector::ZeroVector);
 	}
+		LerpCameraToLocalOffset(bIsAiming ? CameraAimLocalOffset : FVector::ZeroVector);
 }

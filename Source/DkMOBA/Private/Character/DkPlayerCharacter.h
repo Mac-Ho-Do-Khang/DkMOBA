@@ -33,6 +33,12 @@ public:
 	 */
 	virtual void PawnClientRestart() override;
 
+	/** 
+	 * @brief Gets the location and rotation based on the camera's position and orientation instead of the character's, 
+	 * so that aiming and targeting can be based on the camera's view 
+	 */
+	virtual void GetActorEyesViewPoint(FVector& OutLocation, FRotator& OutRotation) const override;
+
 private:
 
 	UPROPERTY()

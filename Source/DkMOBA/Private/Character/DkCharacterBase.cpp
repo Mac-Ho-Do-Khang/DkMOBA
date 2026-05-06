@@ -392,3 +392,13 @@ void ADkCharacterBase::SetAIPerceptionStimuliSourceEnabled(bool bEnabled)
 		AIPerceptionStimuliSourceComponent->UnregisterFromPerceptionSystem();
 	}
 }
+
+FVector ADkCharacterBase::GetCaptureLocalPosition() const
+{
+	return HeadshotCaptureLocalPosition;
+}
+
+FRotator ADkCharacterBase::GetCaptureLocalRotation() const
+{
+	return HeadshotCaptureLocalRotation;
+}

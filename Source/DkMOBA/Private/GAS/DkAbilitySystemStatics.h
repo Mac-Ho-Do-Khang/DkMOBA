@@ -21,8 +21,14 @@ class UDkAbilitySystemStatics : public UBlueprintFunctionLibrary
 
 public:
 
+	/** @brief Checks if the specified actor has the given gameplay tag. */
+	static bool DoesActorHaveTag(const AActor* Actor, const FGameplayTag& TagToCheck);
+
 	/** @brief Checks if the specified actor is a player character. */
 	static bool IsPlayerCharacter(const AActor* Actor);
+
+	/** @brief Checks if the specified actor is dead. */
+	static bool IsActorDead(const AActor* Actor);
 
 	/** @brief Checks if the specified ability has reached its maximum level. */
 	static bool IsAbilityAtMaxLevel(const FGameplayAbilitySpec& AbilitySpec);
@@ -57,6 +63,9 @@ public:
 	/** @brief Gets the gameplay tag associated with status of aiming. */
 	static FGameplayTag GetStatusAimingTag();
 
+	/** @brief Gets the gameplay tag associated with status of showing crosshair. */
+	static FGameplayTag GetStatusAimingCrosshairTag();
+
 	/** @brief Gets the gameplay tag associated with the camera shake gameplay cue. */
 	static FGameplayTag GetCameraShakeGameplayCueTag();
 
@@ -80,6 +89,9 @@ public:
 
 	/** @brief Gets the gameplay tag associated with gold attribute, to be used for set-by-caller values in gameplay effects. */
 	static FGameplayTag GetAttributeGoldTag();
+
+	/** @brief Gets the gameplay tag associated with the event of updating the target for certain abilities. */
+	static FGameplayTag GetAbilityTargetUpdatedTag();
 
 	/** 
 	 * @brief Retrieves the raw cooldown duration for the specified ability, which is solely defined 

@@ -6,6 +6,7 @@
 #include "GameplayEffectTypes.h"
 #include "GAS/DkGameplayAbilityTypes.h"
 #include "GenericTeamAgentInterface.h"
+#include "Widgets/DkRenderActorTargetInterface.h"
 
 #include "DkCharacterBase.generated.h"
 
@@ -16,7 +17,10 @@ class UGameplayAbility;
 class UWidgetComponent;
 
 UCLASS()
-class ADkCharacterBase : public ACharacter, public IAbilitySystemInterface, public IGenericTeamAgentInterface
+class ADkCharacterBase : public ACharacter, 
+						 public IAbilitySystemInterface, 
+						 public IGenericTeamAgentInterface, 
+						 public IDkRenderActorTargetInterface
 {
 	GENERATED_BODY()
 
@@ -319,4 +323,23 @@ private:
 	/** @brief Set whether AI can sense this character */
 	void SetAIPerceptionStimuliSourceEnabled(bool bEnabled);
 
+// ----------------------------------------------------------------------------
+//						Capture Logic for Render Target
+// ----------------------------------------------------------------------------
+
+public:
+
+	virtual FVector GetCaptureLocalPosition() const override;
+
+	virtual FRotator GetCaptureLocalRotation() const override;
+
+private:
+
+	/** @brief The local position offset for capturing the character's headshot render target */
+	UPROPERTY(EditDefaultsOnly, Category = "Capture")
+	FVector HeadshotCaptureLocalPosition;
+
+	/** @brief The local rotation offset for capturing the character's headshot render target */
+	UPROPERTY(EditDefaultsOnly, Category = "Capture")
+	FRotator HeadshotCaptureLocalRotation;
 };

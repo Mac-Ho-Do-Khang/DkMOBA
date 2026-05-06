@@ -9,6 +9,7 @@
 class UAbilitySystemComponent;
 class UCanvasPanel;
 class UDkAbilityListView;
+class UDkCrosshairWidget;
 class UDkGameplayMenuWidget;
 class UDkInventoryWidget;
 class UDkMatchStatWidget;
@@ -114,6 +115,8 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCanvasPanel> GameplayMenuWidgetRootPanel;
 
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UDkCrosshairWidget> CrosshairWidget;
 
 	/** @brief Cached reference to the owning pawn's ability system component */
 	UPROPERTY()

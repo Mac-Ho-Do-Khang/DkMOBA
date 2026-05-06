@@ -86,6 +86,24 @@ protected:
 		TSubclassOf<UGameplayEffect> GameplayEffectClass, 
 		int32						 GameplayEffectLevel = 1);
 
+	/** @brief Gets the actor that the owning actor is currently aiming at within the given distance and attitude. */
+	AActor* GetAimTargetActor(float AimDistance, ETeamAttitude::Type AttitudeToCheck = ETeamAttitude::Hostile) const;
+
+	/** @brief Plays the given montage on the owning actor's anim instance. */
+	void PlayMontageLocally(UAnimMontage* MontageToPlay);
+
+	/** @brief Stops the given montage after it finishes playing the current section, ensuring complete animation. */
+	void StopMontageAfterCurrentSection(UAnimMontage* MontageToStop);
+
+	/** @brief Retrieves the team ID of the owning actor for team-based interactions. */
+	FGenericTeamId GetAbilityOwnerTeamId() const;
+
+	/** @brief Checks if the given actor has the specified attitude towards the owning actor's team. */
+	bool IsActorTeamAttitude(AActor* OtherActor, ETeamAttitude::Type AttitudeToCheck) const;
+
+	/** @brief Sends a gameplay event with the specified tag and payload to the owning actor. */
+	void SendLocalGameplayEvent(const FGameplayTag& EventTag, const FGameplayEventData& Payload) const;
+
 private:
 
 	/** 
