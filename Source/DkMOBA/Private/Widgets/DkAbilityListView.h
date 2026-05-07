@@ -10,7 +10,10 @@ class UGameplayAbility;
 struct FDkAbilityWidgetData;
 
 /**
- * 
+ * @brief List view widget that populates and displays a set of ability gauge entries.
+ *
+ * Resolves each ability class to its corresponding display data from a data table
+ * and configures each generated `UDkAbilityGaugeWidget` entry accordingly.
  */
 UCLASS()
 class UDkAbilityListView : public UListView

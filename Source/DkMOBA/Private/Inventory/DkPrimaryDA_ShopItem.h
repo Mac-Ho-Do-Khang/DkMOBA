@@ -7,6 +7,10 @@
 class UGameplayAbility;
 class UGameplayEffect;
 
+/**
+ * @brief Container holding an ordered list of shop item references, used for crafting
+ * combination and ingredient lookups.
+ */
 USTRUCT(BlueprintType)
 struct FDkShopItemCollection
 {
@@ -34,6 +38,12 @@ private:
 };
 
 /**
+ * @brief Primary Data Asset representing a purchasable item available in the shop.
+ *
+ * Defines the item's icon, name, description, price, consumable and stackable
+ * properties, gameplay effects applied on equip or consume, the ability granted on
+ * use, and the ingredient items required to craft it.
+ *
  * @note Need to configurate an entry of this class in: Project Settings -> Game - Asset Manager -> Asset Manager -> Add an entry:
  * - Primary Asset Type: the string returned from `GetShopItemAssetType()`
  * - Directories[0]: "Game/Gameplay/Shop/Items" (where the items are placed)

@@ -9,7 +9,10 @@ class UImage;
 class UTextBlock;
 
 /**
- * 
+ * @brief Widget displaying the match progress bar and per-team influence counts.
+ *
+ * Listens to `ADkStormCore` events to update the progress bar fill amount and
+ * team count labels, and handles the end-of-match display update.
  */
 UCLASS()
 class UDkMatchStatWidget : public UUserWidget

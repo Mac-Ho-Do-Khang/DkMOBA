@@ -5,7 +5,10 @@
 #include "DkGameplayAbility_Passive_Launch.generated.h"
 
 /**
- * 
+ * @brief Passive Gameplay Ability that applies a launch impulse to the owning character when activated.
+ *
+ * Intended to be triggered via a gameplay tag event from other abilities such as the
+ * upper-cut, providing airborne follow-up movement.
  */
 UCLASS()
 class UDkGameplayAbility_Passive_Launch : public UDkGameplayAbilityBase

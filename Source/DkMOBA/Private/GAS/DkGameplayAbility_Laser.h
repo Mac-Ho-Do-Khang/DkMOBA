@@ -10,7 +10,10 @@ class ADkTargetActor_Line;
 class UAnimMontage;
 
 /**
- * 
+ * @brief Gameplay Ability that fires a continuous laser beam consuming mana each tick.
+ *
+ * Uses `ADkTargetActor_Line` for real-time target acquisition and terminates
+ * automatically when the owner's mana is fully depleted.
  */
 UCLASS()
 class UDkGameplayAbility_Laser : public UDkGameplayAbilityBase

@@ -10,7 +10,10 @@ class ADkProjectileActor;
 class UAnimMontage;
 
 /**
- * 
+ * @brief Gameplay Ability that spawns and fires a projectile from the owning character.
+ *
+ * Plays a shooting montage, listens for animation-notify events to spawn the
+ * `ADkProjectileActor`, and ends gracefully when the input is released.
  */
 UCLASS()
 class UDkGameplayAbility_Shoot : public UDkGameplayAbilityBase

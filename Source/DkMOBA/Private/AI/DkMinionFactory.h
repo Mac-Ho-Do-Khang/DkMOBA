@@ -8,6 +8,13 @@
 class ADkAICharacterMinion;
 class APlayerState;
 
+/**
+ * @brief Actor responsible for spawning and managing a pool of AI minions at regular intervals.
+ *
+ * Cycles through designated spawn spots to distribute minions evenly, assigns them a
+ * team ID, and directs them toward a shared goal actor. Revives pooled minions instead
+ * of allocating new ones when possible.
+ */
 UCLASS()
 class ADkMinionFactory : public AActor
 {

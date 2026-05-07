@@ -5,6 +5,11 @@
 
 class UGameplayEffect;
 
+/**
+ * @brief Enum identifying the input binding slot for each gameplay ability.
+ *
+ * `None` is reserved for passive abilities that have no associated input.
+ */
 UENUM(BlueprintType)
 enum class EDkAbilityInputID : uint8
 {
@@ -21,6 +26,9 @@ enum class EDkAbilityInputID : uint8
 	Cancel		UMETA(DisplayName = "Cancel"),
 };
 
+/**
+ * @brief Data structure pairing a damage Gameplay Effect class with a push velocity applied to targets on hit.
+ */
 USTRUCT(BlueprintType)
 struct FDkGenericDamageEffectDef
 {
@@ -38,6 +46,9 @@ struct FDkGenericDamageEffectDef
 
 };
 
+/**
+ * @brief Data table row containing the base stats and growth rates for a specific player character class.
+ */
 USTRUCT(BlueprintType)
 struct FDkPlayerBaseStats : public FTableRowBase
 {

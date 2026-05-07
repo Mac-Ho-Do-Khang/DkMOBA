@@ -12,7 +12,11 @@
 		GAMEPLAYATTRIBUTE_VALUE_INITTER(PropertyName)
 
 /**
- * 
+ * @brief Attribute set extending the base set with player-exclusive progression attributes.
+ *
+ * Adds Intelligence, Strength, growth rates, Experience, Level, UpgradePoints, Gold,
+ * and level-boundary attributes. Handles level-up logic and attribute rescaling in
+ * `PostGameplayEffectExecute`.
  */
 UCLASS()
 class UDkPlayerAttributeSet : public UDkAttributeSet

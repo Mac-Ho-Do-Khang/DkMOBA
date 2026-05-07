@@ -16,6 +16,14 @@ class UDkAttributeSet;
 class UGameplayAbility;
 class UWidgetComponent;
 
+/**
+ * @brief Base character class shared by all characters in the game.
+ *
+ * Hosts the Ability System Component and a base Attribute Set, handles server- and
+ * client-side initialization, and provides shared logic for stun, aiming, and
+ * attribute-change callbacks. Implements `IAbilitySystemInterface`,
+ * `IGenericTeamAgentInterface`, and `IDkRenderActorTargetInterface`.
+ */
 UCLASS()
 class ADkCharacterBase : public ACharacter, 
 						 public IAbilitySystemInterface, 

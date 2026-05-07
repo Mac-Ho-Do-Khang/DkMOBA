@@ -12,7 +12,10 @@ class UDkRenderActorTargetInterface : public UInterface
 };
 
 /**
- * 
+ * @brief Interface for actors that can serve as rendering targets in the scene capture system.
+ *
+ * Implementing classes provide a local capture position and rotation used by
+ * `ADkActorRenderer` to correctly frame the actor in the render target.
  */
 class IDkRenderActorTargetInterface
 {

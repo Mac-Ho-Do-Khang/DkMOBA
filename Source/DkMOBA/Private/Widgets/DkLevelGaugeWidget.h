@@ -11,7 +11,10 @@ class UImage;
 class UTextBlock;
 
 /**
- * 
+ * @brief Widget displaying the player's current level and experience progress.
+ *
+ * Binds to the owning player's Ability System Component to update the progress bar
+ * fill amount and level text when experience attributes change.
  */
 UCLASS()
 class UDkLevelGaugeWidget : public UUserWidget

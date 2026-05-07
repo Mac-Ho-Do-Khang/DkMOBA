@@ -5,7 +5,10 @@
 #include "DkAICharacterMinion.generated.h"
 
 /**
- * 
+ * @brief AI-controlled minion character that belongs to a specific team and moves toward a goal.
+ *
+ * Applies a team-specific skin upon possession and supports respawning. Goal movement
+ * is handled at lower priority than tasks defined in the character's Behavior Tree.
  */
 UCLASS()
 class ADkAICharacterMinion : public ADkCharacterBase

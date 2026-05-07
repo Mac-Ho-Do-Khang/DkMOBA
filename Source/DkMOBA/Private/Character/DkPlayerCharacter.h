@@ -15,7 +15,11 @@ class UInputMappingContext;
 class USpringArmComponent;
 
 /**
- * 
+ * @brief Playable character class controlled by a human player.
+ *
+ * Extends `ADkCharacterBase` with a spring-arm camera, Enhanced Input bindings,
+ * a player-specific Attribute Set, and an Inventory Component. Overrides the eye
+ * view point to use the camera's position for accurate aiming and targeting.
  */
 UCLASS()
 class ADkPlayerCharacter : public ADkCharacterBase

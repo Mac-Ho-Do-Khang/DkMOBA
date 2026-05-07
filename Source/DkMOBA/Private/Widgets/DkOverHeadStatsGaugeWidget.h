@@ -8,7 +8,7 @@ class UAbilitySystemComponent;
 class UDkValueGaugeWidget;
 
 /**
- * 
+ * @brief Overhead widget displaying a character's current health and mana bars above their head.
  */
 UCLASS()
 class UDkOverHeadStatsGaugeWidget : public UUserWidget

@@ -7,6 +7,12 @@
 
 #include "DkProjectileActor.generated.h"
 
+/**
+ * @brief Replicated projectile actor launched by gameplay abilities toward a target or along a direction.
+ *
+ * Supports both target-tracking and straight-line movement, applies a configurable
+ * Gameplay Effect on hit, and self-destructs upon reaching its maximum range.
+ */
 UCLASS()
 class ADkProjectileActor : public AActor, public IGenericTeamAgentInterface
 {

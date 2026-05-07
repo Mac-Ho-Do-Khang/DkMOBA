@@ -7,6 +7,8 @@
 #include "DkAnimNotify_SendGameplayEvent.generated.h"
 
 /**
+ * @brief Animation notify that sends a gameplay event to the owner's Ability System Component when triggered.
+ *
  * @note In order to assure instanced anim notifies trigger strictly at the right time:
  * Select the notifies -> Event -> Montage Tick Type -> Branching Point
  */

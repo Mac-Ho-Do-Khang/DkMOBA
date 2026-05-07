@@ -22,7 +22,11 @@ class UWidgetAnimation;
 class UWidgetSwitcher;
 
 /**
- * 
+ * @brief Root HUD widget displayed during gameplay, aggregating all player-facing UI panels.
+ *
+ * Hosts gauges for health, mana, stats, level progress, the ability list, crosshair,
+ * inventory, shop, and the gameplay menu. Provides helpers to toggle sub-widgets
+ * and configure ability displays.
  */
 UCLASS()
 class UDkGameplayWidget : public UUserWidget

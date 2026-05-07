@@ -10,7 +10,7 @@ class UButton;
 class UTextBlock;
 
 /**
- * 
+ * @brief In-game pause and end-screen menu widget providing Resume, Main Menu, and Quit buttons.
  */
 UCLASS()
 class UDkGameplayMenuWidget : public UUserWidget

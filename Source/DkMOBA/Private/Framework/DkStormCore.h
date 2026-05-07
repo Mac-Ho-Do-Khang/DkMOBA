@@ -14,7 +14,12 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FDkOnGoalReachedDelegate, AActor* /*Focused
 DECLARE_MULTICAST_DELEGATE_TwoParams(FDkOnTeamInfluencerCountChangedDelegate, int /*TeamOneCount*/, int /*TeamTwoCount*/);
 
 /**
+ * @brief The central gameplay actor that moves along the map based on team influence,
+ * determining the match outcome.
  *
+ * Characters within its influence range shift a team weight that drives the core's
+ * movement direction and speed. When the core reaches either team's goal it broadcasts
+ * `OnGoalReached` to signal the end of the match.
  */
 UCLASS()
 class ADkStormCore : public ACharacter

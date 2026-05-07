@@ -11,7 +11,10 @@ class UDkShopItemWidget;
 class UTileView;
 
 /**
- * 
+ * @brief Widget displaying the shop's item catalog and crafting combination tree.
+ *
+ * Asynchronously loads all shop items via the Asset Manager, populates a tile view,
+ * and shows the selected item's combination tree when an item is clicked.
  */
 UCLASS()
 class UDkShopWidget : public UUserWidget

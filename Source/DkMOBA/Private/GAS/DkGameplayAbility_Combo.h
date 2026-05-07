@@ -5,7 +5,11 @@
 #include "DkGameplayAbility_Combo.generated.h"
 
 /**
- * 
+ * @brief Gameplay Ability implementing a chained melee combo attack system.
+ *
+ * Waits for repeated basic-attack input presses to advance through montage sections,
+ * applies a per-stage damage effect, and detects hit targets via socket-based sphere
+ * traces sent from animation notifies.
  */
 UCLASS()
 class UDkGameplayAbility_Combo : public UDkGameplayAbilityBase

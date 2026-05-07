@@ -9,7 +9,11 @@ class UImage;
 class USizeBox;
 
 /**
- * 
+ * @brief Abstract widget that manages a world-space render actor and displays its output in a UI image.
+ *
+ * Handles render-target creation, material setup, and timed capture updates.
+ * Subclasses must implement `SpawnRenderActor` and `GetRenderActor` to provide
+ * the specific render actor type.
  */
 UCLASS(Abstract)
 class UDkActorRendererWidget : public UUserWidget

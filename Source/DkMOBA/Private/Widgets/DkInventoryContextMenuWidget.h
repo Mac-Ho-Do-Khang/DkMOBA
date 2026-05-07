@@ -7,7 +7,7 @@
 #include "DkInventoryContextMenuWidget.generated.h"
 
 /**
- * 
+ * @brief Contextual popup widget offering Use and Sell actions for a selected inventory item.
  */
 UCLASS()
 class UDkInventoryContextMenuWidget : public UUserWidget

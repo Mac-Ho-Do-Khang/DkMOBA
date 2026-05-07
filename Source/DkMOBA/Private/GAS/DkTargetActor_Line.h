@@ -11,7 +11,11 @@ class USceneComponent;
 class USphereComponent;
 
 /**
- * 
+ * @brief Gameplay Ability Target Actor that performs continuous sphere-trace targeting
+ * along a line from the owner.
+ *
+ * Replicated range shortens dynamically when the trace hits geometry. Produces target
+ * data at a configurable interval and visualizes the beam with a Niagara component.
  */
 UCLASS()
 class ADkTargetActor_Line : public AGameplayAbilityTargetActor, public IGenericTeamAgentInterface

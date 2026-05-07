@@ -10,7 +10,10 @@ class UImage;
 class UTextBlock;
 
 /**
- * 
+ * @brief Base widget for displaying a single item icon with tooltip support and mouse-click handling.
+ *
+ * Subclasses override `OnLeftMouseButtonClicked` and `OnRightMouseButtonClicked` to
+ * provide item-type-specific interaction behavior.
  */
 UCLASS()
 class UDkItemWidget : public UUserWidget

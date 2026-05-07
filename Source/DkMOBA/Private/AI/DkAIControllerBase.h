@@ -11,7 +11,10 @@ class UAISenseConfig_Sight;
 class UBehaviorTree;
 
 /**
- * 
+ * @brief Base AI controller that uses sight-based AI perception to track and react to targets.
+ *
+ * Runs a Behavior Tree upon possession and listens for death and stun status changes
+ * on the controlled pawn to pause or resume AI logic accordingly.
  */
 UCLASS()
 class ADkAIControllerBase : public AAIController

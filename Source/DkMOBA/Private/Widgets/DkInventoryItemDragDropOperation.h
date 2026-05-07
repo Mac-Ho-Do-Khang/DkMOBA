@@ -8,7 +8,9 @@ class UDkInventoryItemWidget;
 class UDkItemWidget;
 
 /**
- * 
+ * @brief Drag-and-drop operation used to reorder or swap items within the inventory widget.
+ *
+ * Creates a visual representation of the dragged item using a configurable `UDkItemWidget` subclass.
  */
 UCLASS()
 class UDkInventoryItemDragDropOperation : public UDragDropOperation

@@ -16,7 +16,11 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FDkOnInventoryItemDropped, UDkInventoryItem
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnButtonClicked, const FDkInventoryItemHandle& /*ClickedItemHandle*/);
 
 /**
- * 
+ * @brief Widget representing a single inventory slot, displaying item icon, stack count,
+ * and cooldown information.
+ *
+ * Supports drag-and-drop reordering and broadcasts left- and right-click events for
+ * inventory interaction. Slots can be emptied or updated as items change.
  */
 UCLASS()
 class UDkInventoryItemWidget : public UDkItemWidget

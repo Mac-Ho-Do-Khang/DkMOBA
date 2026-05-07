@@ -15,7 +15,10 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnShopItemPurchaseIssuedDelegate, const U
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnShopItemSelectedDelegate, const UDkShopItemWidget*);
 
 /**
- * 
+ * @brief List-entry widget representing a purchasable item in the shop tile view.
+ *
+ * Implements `IUserObjectListEntry` for tile-view integration and `IDkTreeNodeInterface`
+ * to participate in the item crafting tree. Broadcasts purchase and selection events.
  */
 UCLASS()
 class UDkShopItemWidget : public UDkItemWidget, public IUserObjectListEntry, public IDkTreeNodeInterface

@@ -8,7 +8,10 @@
 class UAnimMontage;
 
 /**
- * 
+ * @brief Gameplay Ability implementing a chained upper-cut attack that launches hit targets into the air.
+ *
+ * Supports multiple combo stages with individual damage effects and push velocities.
+ * Integrates with the combo system to allow seamless transitions between upper-cut sections.
  */
 UCLASS()
 class UDkGameplayAbility_UpperCut : public UDkGameplayAbilityBase

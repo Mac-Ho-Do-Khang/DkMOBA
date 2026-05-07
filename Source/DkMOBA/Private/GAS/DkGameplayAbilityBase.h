@@ -9,7 +9,10 @@
 class UAnimInstance;
 
 /**
- * 
+ * @brief Base Gameplay Ability class providing shared utility functions for all abilities in the project.
+ *
+ * Enforces the ability-level gating mechanic (level 0 = locked), and exposes helpers
+ * for socket-based sphere-trace attack detection, push effects, and anim instance access.
  */
 UCLASS()
 class UDkGameplayAbilityBase : public UGameplayAbility

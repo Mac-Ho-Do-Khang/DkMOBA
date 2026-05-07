@@ -9,7 +9,11 @@
 class UDkPrimaryDA_AbilitySystemGenerics;
 
 /**
- * 
+ * @brief Custom Ability System Component extending GAS with project-specific initialization,
+ * ability upgrade mechanics, and attribute monitoring.
+ *
+ * Manages both basic and active ability bindings, applies initial effects and passive
+ * abilities on server initialization, and exposes RPC helpers for upgrading ability levels.
  */
 UCLASS()
 class UDkAbilitySystemComponent : public UAbilitySystemComponent

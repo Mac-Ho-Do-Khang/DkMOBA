@@ -7,7 +7,8 @@
 class USkeletalMeshComponent;
 
 /**
- * 
+ * @brief Specialization of `ADkActorRenderer` that renders a configurable skeletal mesh
+ * with an animation blueprint.
  */
 UCLASS()
 class ADkSkeletalMeshActorRenderer : public ADkActorRenderer

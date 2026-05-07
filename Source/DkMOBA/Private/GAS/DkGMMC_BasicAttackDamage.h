@@ -5,7 +5,7 @@
 #include "DkGMMC_BasicAttackDamage.generated.h"
 
 /**
- * 
+ * @brief Gameplay Mod Magnitude Calculation that computes basic attack damage after applying armor reduction.
  */
 UCLASS()
 class UDkGMMC_BasicAttackDamage : public UGameplayModMagnitudeCalculation

@@ -5,7 +5,8 @@
 #include "DkGMMC_LevelBased.generated.h"
 
 /**
- * 
+ * @brief Gameplay Mod Magnitude Calculation that scales an attribute's value based on the owner's
+ * level and a configurable growth rate attribute.
  */
 UCLASS()
 class UDkGMMC_LevelBased : public UGameplayModMagnitudeCalculation

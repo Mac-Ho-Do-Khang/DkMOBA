@@ -8,6 +8,12 @@ class USceneComponent;
 class USceneCaptureComponent2D;
 class UTextureRenderTarget2D;
 
+/**
+ * @brief Actor that captures its surroundings into a render target using a Scene Capture Component.
+ *
+ * Used as the backend renderer for `UDkActorRendererWidget` to display live actor
+ * previews inside the UI.
+ */
 UCLASS()
 class ADkActorRenderer : public AActor
 {

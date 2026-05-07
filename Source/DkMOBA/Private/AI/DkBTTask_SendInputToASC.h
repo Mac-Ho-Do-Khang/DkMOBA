@@ -6,7 +6,7 @@
 #include "DkBTTask_SendInputToASC.generated.h"
 
 /**
- * 
+ * @brief Behavior Tree task that sends a gameplay ability input to the controlled pawn's Ability System Component.
  */
 UCLASS()
 class UDkBTTask_SendInputToASC : public UBTTaskNode

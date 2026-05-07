@@ -10,7 +10,11 @@ class ACharacter;
 class UCharacterMovementComponent;
 
 /**
- * 
+ * @brief Base animation instance providing locomotion state data for character animations.
+ *
+ * Computes ground speed, directional speeds, yaw speed, look-at offsets, and jump
+ * state in a thread-safe manner, exposing them as BlueprintCallable getters for use
+ * in Animation Blueprints.
  */
 UCLASS()
 class UDkAnimInstanceBase : public UAnimInstance

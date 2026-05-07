@@ -12,7 +12,10 @@ class UDkInventoryItemWidget;
 class UWrapBox;
 
 /**
- * 
+ * @brief Widget displaying the player's full inventory as a grid of `UDkInventoryItemWidget` slots.
+ *
+ * Responds to inventory component delegates to add, remove, or update slot widgets,
+ * and manages a contextual popup menu for item interaction.
  */
 UCLASS()
 class UDkInventoryWidget : public UUserWidget

@@ -11,7 +11,10 @@ class UImage;
 class UTextBlock;
 
 /**
- * 
+ * @brief Widget that displays a single gameplay attribute's current value alongside its icon.
+ *
+ * Binds to the owning player's Ability System Component at construction time and
+ * updates the displayed text whenever the bound attribute changes.
  */
 UCLASS()
 class UDkStatsGaugeWidget : public UUserWidget

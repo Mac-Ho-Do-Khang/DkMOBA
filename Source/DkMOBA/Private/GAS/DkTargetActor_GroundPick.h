@@ -7,7 +7,10 @@
 class UDecalComponent;
 
 /**
- * 
+ * @brief Gameplay Ability Target Actor that performs a line trace from the camera to pick a point on the ground.
+ *
+ * Displays a decal at the traced location as visual feedback and gathers all actors
+ * within a configurable radius upon confirmation.
  */
 UCLASS()
 class ADkTargetActor_GroundPick : public AGameplayAbilityTargetActor

@@ -12,7 +12,10 @@ class UDkTreeNodeInterface : public UInterface
 };
 
 /**
- * 
+ * @brief Interface for objects that can participate as nodes in a tree widget graph.
+ *
+ * Implementing classes expose their visual widget, input nodes (ingredients),
+ * output nodes (combinations), and a canonical item object for identity comparison.
  */
 class IDkTreeNodeInterface
 {

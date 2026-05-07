@@ -11,7 +11,10 @@ class UCanvasPanelSlot;
 class UUserWidget;
 
 /**
- * 
+ * @brief Widget that renders an item crafting tree as a graph of nodes connected by Bézier splines.
+ *
+ * Traverses the `IDkTreeNodeInterface` hierarchy and positions each node on a canvas,
+ * drawing curved connections between ingredient and output nodes.
  */
 UCLASS()
 class UDkItemTreeWidget : public UUserWidget

@@ -42,7 +42,10 @@ struct FDkAbilityWidgetData : public FTableRowBase
 };
 
 /**
- * 
+ * @brief List-entry widget that displays an ability's icon, level, and castability state.
+ *
+ * Implements `IUserObjectListEntry` to integrate with `UDkAbilityListView` and updates
+ * its material parameters to reflect the current ability state.
  */
 UCLASS()
 class UDkAbilityGaugeWidget : public UUserWidget, public IUserObjectListEntry

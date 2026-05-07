@@ -16,7 +16,11 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FDkOnInventoryItemStackCountChangedDelegate
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FDkOnInventoryItemAbilityCommitedDelegate, const FDkInventoryItemHandle& /*AssignedItemHandle*/, float /*CooldownDuration*/, float /*CooldownRemaining*/);
 
 /**
- * 
+ * @brief Actor component managing the player's inventory of shop items and their associated abilities.
+ *
+ * Handles purchasing, selling, stacking, slot assignment, and ability activation for
+ * inventory items. Broadcasts delegates for UI updates when items are added, removed,
+ * their stack count changes, or their ability cooldowns update.
  */
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class UDkInventoryComponent : public UActorComponent

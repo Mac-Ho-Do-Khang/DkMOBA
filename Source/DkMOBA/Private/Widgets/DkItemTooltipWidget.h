@@ -9,7 +9,7 @@ class UImage;
 class UTextBlock;
 
 /**
- * 
+ * @brief Tooltip widget displaying an item's icon, name, description, and price.
  */
 UCLASS()
 class UDkItemTooltipWidget : public UUserWidget

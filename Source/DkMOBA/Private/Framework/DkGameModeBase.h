@@ -9,7 +9,10 @@
 class ADkStormCore;
 
 /**
- * 
+ * @brief Base game mode that handles team-based player spawning and monitors win conditions.
+ *
+ * Overrides player controller spawning to assign team IDs and finds the appropriate
+ * start spot per team. Listens to the `ADkStormCore` actor for the game-over event.
  */
 UCLASS()
 class ADkGameModeBase : public AGameModeBase

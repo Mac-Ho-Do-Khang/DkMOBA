@@ -8,7 +8,10 @@ class UGameplayAbility;
 class UGameplayEffect;
 
 /**
- * 
+ * @brief Primary Data Asset that centralizes shared Ability System configuration for all characters.
+ *
+ * Stores the list of initial gameplay effects, passive abilities, the death effect,
+ * the full-status restore effect, the base stats data table, and the experience curve table.
  */
 UCLASS()
 class UDkPrimaryDA_AbilitySystemGenerics : public UPrimaryDataAsset

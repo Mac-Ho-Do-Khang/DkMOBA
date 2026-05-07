@@ -5,7 +5,10 @@
 #include "DkGameplayAbility_Passive_Die.generated.h"
 
 /**
- * 
+ * @brief Passive Gameplay Ability triggered when the owning character's health reaches zero.
+ *
+ * Handles death logic and distributes experience and gold rewards to the killer and
+ * nearby allies based on the victim's level and configurable reward multipliers.
  */
 UCLASS()
 class UDkGameplayAbility_Passive_Die : public UDkGameplayAbilityBase

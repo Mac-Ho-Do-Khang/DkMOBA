@@ -9,7 +9,8 @@
 class ADkSkeletalMeshActorRenderer;
 
 /**
- * 
+ * @brief Widget that spawns and manages a `ADkSkeletalMeshActorRenderer` to display
+ * a skeletal mesh inside the UI.
  */
 UCLASS()
 class UDkSkeletalMeshActorRendererWidget : public UDkActorRendererWidget

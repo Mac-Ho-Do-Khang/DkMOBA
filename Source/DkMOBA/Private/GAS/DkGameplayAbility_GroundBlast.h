@@ -11,7 +11,10 @@ class ADkTargetActor_GroundPick;
 class UAnimMontage;
 
 /**
- * 
+ * @brief Gameplay Ability that lets the player aim and trigger an area-of-effect ground blast.
+ *
+ * Uses `ADkTargetActor_GroundPick` for interactive ground targeting, then plays a
+ * cast montage and applies radial damage to all targets within the blast area.
  */
 UCLASS()
 class UDkGameplayAbility_GroundBlast : public UDkGameplayAbilityBase

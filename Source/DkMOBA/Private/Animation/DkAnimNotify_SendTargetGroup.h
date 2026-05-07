@@ -8,7 +8,10 @@
 #include "DkAnimNotify_SendTargetGroup.generated.h"
 
 /**
- * 
+ * @brief Animation notify that performs sphere traces between skeletal mesh socket pairs
+ * and broadcasts target hit data as a gameplay event to the owner's Ability System Component.
+ *
+ * Used during attack montages to detect hit targets and trigger gameplay cues on hit actors.
  */
 UCLASS()
 class UDkAnimNotify_SendTargetGroup : public UAnimNotify

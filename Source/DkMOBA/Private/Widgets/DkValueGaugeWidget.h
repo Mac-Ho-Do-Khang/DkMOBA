@@ -11,7 +11,10 @@ class UAbilitySystemComponent;
 class UProgressBar;
 class UTextBlock;
 /**
- * 
+ * @brief Widget displaying a value and its maximum as a progress bar and optional text label.
+ *
+ * Can be driven manually via `SetValue` or automatically by binding to two gameplay
+ * attributes (current and maximum) on an Ability System Component.
  */
 UCLASS()
 class UDkValueGaugeWidget : public UUserWidget

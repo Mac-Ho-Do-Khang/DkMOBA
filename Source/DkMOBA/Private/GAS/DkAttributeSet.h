@@ -13,7 +13,11 @@
 		GAMEPLAYATTRIBUTE_VALUE_INITTER(PropertyName)
 
 /**
- * 
+ * @brief Attribute set containing core gameplay attributes shared by all characters.
+ *
+ * Includes Health, MaxHealth, Mana, MaxMana, Damage, Armor, MoveSpeed, and cached
+ * percentage values. Clamps values in `PreAttributeChange` and handles death logic
+ * plus health and mana rescaling in `PostGameplayEffectExecute`.
  */
 UCLASS()
 class UDkAttributeSet : public UAttributeSet

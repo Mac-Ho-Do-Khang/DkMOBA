@@ -12,7 +12,7 @@ struct FGameplayAbilitySpec;
 class UGameplayAbility;
 
 /**
- * 
+ * @brief Static helper library providing GAS-related query utilities accessible from both C++ and Blueprints.
  */
 UCLASS()
 class UDkAbilitySystemStatics : public UBlueprintFunctionLibrary

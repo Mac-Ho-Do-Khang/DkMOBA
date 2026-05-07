@@ -13,7 +13,7 @@ class UDkPrimaryDA_ShopItem;
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnAbilityCanCastStateUpdated, bool /*bCanCast*/);
 
 /**
- * 
+ * @brief Lightweight handle uniquely identifying an inventory item instance within the inventory.
  */
 USTRUCT()
 struct FDkInventoryItemHandle
@@ -59,7 +59,11 @@ bool operator==(const FDkInventoryItemHandle& Lhs, const FDkInventoryItemHandle&
 uint32 GetTypeHash(const FDkInventoryItemHandle& KeyHandle);
 
 /**
- * 
+ * @brief Runtime representation of a shop item held in the player's inventory.
+ *
+ * Wraps a reference to the source `UDkPrimaryDA_ShopItem`, manages the granted
+ * ability spec handle and active gameplay effect handles, and broadcasts ability
+ * cast-state updates to the UI.
  */
 UCLASS()
 class UDkInventoryItem : public UObject

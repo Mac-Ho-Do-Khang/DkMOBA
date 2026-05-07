@@ -5,7 +5,10 @@
 #include "DkSplineWidget.generated.h"
 
 /**
- * 
+ * @brief Widget that draws a Bézier spline between two anchor points for use in the item crafting tree.
+ *
+ * Configured with start and end widgets plus local port coordinates and tangent
+ * directions, and rendered using the Slate paint API each frame.
  */
 UCLASS()
 class UDkSplineWidget : public UUserWidget

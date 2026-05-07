@@ -11,7 +11,10 @@ class UImage;
 struct FGameplayEventData;
 
 /**
- * 
+ * @brief Widget that displays and positions an aiming crosshair based on the player's current aim target.
+ *
+ * Changes color to indicate whether a hostile target is under the crosshair, and
+ * projects the aim target's screen position each tick to keep the crosshair aligned.
  */
 UCLASS()
 class UDkCrosshairWidget : public UUserWidget

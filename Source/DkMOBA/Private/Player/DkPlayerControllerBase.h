@@ -11,7 +11,11 @@ class UInputAction;
 class UInputMappingContext;
 
 /**
- * 
+ * @brief Base player controller that manages team assignment, input setup, and the gameplay HUD widget.
+ *
+ * Spawns the gameplay widget client-side upon possession, implements
+ * `IGenericTeamAgentInterface` for AI perception, and sets up input bindings
+ * for shop and menu toggling.
  */
 UCLASS()
 class ADkPlayerControllerBase : public APlayerController, public IGenericTeamAgentInterface

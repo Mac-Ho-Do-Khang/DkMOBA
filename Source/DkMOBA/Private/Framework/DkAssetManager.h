@@ -7,6 +7,11 @@
 #include "DkAssetManager.generated.h"
 
 /**
+ * @brief Custom Asset Manager that handles asynchronous loading and lookup of shop item data assets.
+ *
+ * Builds combination and ingredient maps after loading to allow quick queries about
+ * item crafting relationships.
+ *
  * @note Need to change the asset manager class used in:
  * Project Settings -> Engine - General Settings -> Default Classes -> Asset Manager Class to this class
  */

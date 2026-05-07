@@ -250,8 +250,5 @@ FVector ADkPlayerCharacter::GetMoveForwardDirection() const
 
 void ADkPlayerCharacter::OnCharacterAimingStatusChanged(bool bIsAiming)
 {
-	if (IsLocallyControlledByPlayer())
-	{
-	}
-		LerpCameraToLocalOffset(bIsAiming ? CameraAimLocalOffset : FVector::ZeroVector);
+	LerpCameraToLocalOffset(bIsAiming ? CameraAimLocalOffset : FVector::ZeroVector);
 }
