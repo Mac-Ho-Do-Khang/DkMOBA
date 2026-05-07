@@ -33,7 +33,7 @@ private:
 
 	/** @brief The wrap box that contains the inventory item widgets. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UWrapBox> ItemList;
+	UWrapBox* ItemList;
 
 	/** @brief The class of the inventory item widget to create for each inventory item. */
 	UPROPERTY(EditDefaultsOnly, Category = "Inventory")
@@ -43,14 +43,14 @@ private:
 	TSubclassOf<UDkInventoryContextMenuWidget> InventoryContextMenuWidgetClass;
 
 	UPROPERTY()
-	TObjectPtr<UDkInventoryContextMenuWidget> InventoryContextMenuWidget;
+	UDkInventoryContextMenuWidget* InventoryContextMenuWidget;
 
 	/** @brief The inventory component that this widget is displaying. */
 	UPROPERTY()
-	TObjectPtr<UDkInventoryComponent> InventoryComponent;
+	UDkInventoryComponent* InventoryComponent;
 
 	/** @brief The inventory item widgets that are currently displayed in the inventory. */
-	TArray<TObjectPtr<UDkInventoryItemWidget>> InventoryItemWidgets;
+	TArray<UDkInventoryItemWidget*> InventoryItemWidgets;
 
 	/** @brief A map of inventory item handles to their corresponding inventory item widgets. */
 	TMap<FDkInventoryItemHandle, UDkInventoryItemWidget*> PopulatedItemEntryWidgets;

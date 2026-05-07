@@ -26,10 +26,10 @@ private:
 
 	/** @brief The button widget for using the item. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UButton> UseButton;
+	UButton* UseButton;
 	
 	/** @brief The button widget for selling the item. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UButton> SellButton;
+	UButton* SellButton;
 
 };

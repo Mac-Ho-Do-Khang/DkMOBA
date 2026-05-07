@@ -119,12 +119,12 @@ void ADkAIControllerBase::OnPawnStunStatusUpdated(const FGameplayTag CallbackTag
 	}
 }
 
-const TObjectPtr<UObject> ADkAIControllerBase::GetCurrentTarget() const
+const UObject* ADkAIControllerBase::GetCurrentTarget() const
 {
 	return GetBlackboardComponent()->GetValueAsObject(TargetBlackboardKeyName);
 }
 
-TObjectPtr<AActor> ADkAIControllerBase::GetNextPerceivedActor() const
+AActor* ADkAIControllerBase::GetNextPerceivedActor() const
 {
 	if (PerceptionComponent)
 	{

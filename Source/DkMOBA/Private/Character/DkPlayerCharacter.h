@@ -42,15 +42,15 @@ public:
 private:
 
 	UPROPERTY()
-	TObjectPtr<UDkPlayerAttributeSet> PlayerAttributeSet;
+	UDkPlayerAttributeSet* PlayerAttributeSet;
 
 	/** @brief Camera boom positioning the camera behind the character */
 	UPROPERTY(VisibleDefaultsOnly, Category = "View")
-	TObjectPtr<USpringArmComponent> CameraBoom;
+	USpringArmComponent* CameraBoom;
 
 	/** @brief Follow camera */
 	UPROPERTY(VisibleDefaultsOnly, Category = "View")
-	TObjectPtr<UCameraComponent> FollowCamera;
+	UCameraComponent* FollowCamera;
 
 	/** @brief Gets the right direction of the camera's forward vector, used for movement input */
 	FVector GetLookRightDirection() const;
@@ -81,30 +81,30 @@ private:
 
 	/** @brief Input action for jumping */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> JumpInputAction;
+	UInputAction* JumpInputAction;
 
 	/** @brief Input action for looking */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> LookInputAction;
+	UInputAction* LookInputAction;
 
 	/** @brief Input action for moving */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> MoveInputAction;
+	UInputAction* MoveInputAction;
 
 	/** @brief Chorded input action for learning an ability */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> AbilityLearnChordedAction;
+	UInputAction* AbilityLearnChordedAction;
 	/** @brief Input action for using inventory an item */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> UseInventoryAction;
+	UInputAction* UseInventoryAction;
 
 	/** @brief Input mapping context for gameplay controls */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputMappingContext> GameplayInputMappingContext;
+	UInputMappingContext* GameplayInputMappingContext;
 
 	/** @brief Input actions for activating abilities, mapped by ability input ID */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TMap<EDkAbilityInputID, TObjectPtr<UInputAction>> AbilityInputActions;
+	TMap<EDkAbilityInputID, UInputAction*> AbilityInputActions;
 
 	/** @brief Called to bind functionality to input */
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
@@ -187,6 +187,6 @@ private:
 private:
 
 	/** @brief The inventory component of this character, used to manage purchases and gold */
-	TObjectPtr<UDkInventoryComponent> InventoryComponent;
+	UDkInventoryComponent* InventoryComponent;
 
 };

@@ -3,7 +3,7 @@
 #include "GAS/DkAttributeSet.h"
 #include "Widgets/DkValueGaugeWidget.h"
 
-void UDkOverHeadStatsGaugeWidget::ConfigureWithASC(TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent)
+void UDkOverHeadStatsGaugeWidget::ConfigureWithASC(UAbilitySystemComponent* AbilitySystemComponent)
 {
 	HealthGauge->SetValueAndBindToGameplayAttribute(
 		AbilitySystemComponent,

@@ -93,23 +93,23 @@ private:
 
 	/** @brief The image widget that displays the ability icon. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UImage> AbilityIcon;
+	UImage* AbilityIcon;
 
 	/** @brief The text block widget that displays the cooldown counter. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> AbilityCooldownCounterText;
+	UTextBlock* AbilityCooldownCounterText;
 
 	/** @brief The text block widget that displays the cooldown duration. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> AbilityCooldownDurationText;
+	UTextBlock* AbilityCooldownDurationText;
 
 	/** @brief The text block widget that displays the ability cost. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> AbilityCostText;
+	UTextBlock* AbilityCostText;
 
 	/** @brief The image widget that displays the ability level gauge (current level / max level). */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UImage> AbilityLevelGauge;
+	UImage* AbilityLevelGauge;
 
 	/** 
 	 * @brief Cached pointer to the class default object of the ability associated with this widget

@@ -42,7 +42,7 @@ private:
 
 	/** @brief The animation montage that contains the combo attack animations. To be set in the editor. */
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
-	TObjectPtr<UAnimMontage> ComboMontage;
+	UAnimMontage* ComboMontage;
 
 	/** 
 	 * @brief A mapping of attack combo section names to their corresponding damage gameplay effect classes.

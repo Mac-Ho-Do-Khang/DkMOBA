@@ -37,7 +37,7 @@ private:
 
 	/** @brief The image widget representing the item icon. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UImage> ItemIcon;
+	UImage* ItemIcon;
 
 	/** @brief The class of the tooltip widget to display when hovering over the item. */
 	UPROPERTY(EditDefaultsOnly, Category = "Tooltip")

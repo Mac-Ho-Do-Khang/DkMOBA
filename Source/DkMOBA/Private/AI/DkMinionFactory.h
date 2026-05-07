@@ -38,7 +38,7 @@ private:
 
 	/** @brief Spawn spots for the minions */
 	UPROPERTY(EditAnywhere, Category = "Spawn")
-	TArray<TObjectPtr<APlayerStart>> SpawnSpots;
+	TArray<APlayerStart*> SpawnSpots;
 	
 	/** @brief Time interval between spawning new groups of minions */
 	UPROPERTY(EditAnywhere, Category = "Spawn")
@@ -50,11 +50,11 @@ private:
 
 	/** @brief The goal actor that the spawned minions will move towards */
 	UPROPERTY(EditAnywhere, Category = "Spawn")
-	TObjectPtr<AActor> GoalActor;
+	AActor* GoalActor;
 
 	/** @brief Pool of minions that can be spawned by this factory */
 	UPROPERTY()
-	TArray<TObjectPtr<ADkAICharacterMinion>> MinionPool;
+	TArray<ADkAICharacterMinion*> MinionPool;
 
 	/** @brief Index of the next spawn spot to use when spawning minions */
 	int NextSpawnSpotIndex{ -1 };
@@ -69,6 +69,6 @@ private:
 	FTimerHandle IntervalSpawnTimerHandle;
 
 	/** @brief Gets the next available minion from the pool */
-	TObjectPtr<ADkAICharacterMinion> GetNextAvailableMinion();
+	ADkAICharacterMinion* GetNextAvailableMinion();
 
 };

@@ -28,7 +28,7 @@ private:
 
 	/** @brief The instance of the skeletal mesh actor renderer that will be spawned to render the skeletal mesh. */
 	UPROPERTY()
-	TObjectPtr<ADkSkeletalMeshActorRenderer> SkeletalMeshRenderActor;
+	ADkSkeletalMeshActorRenderer* SkeletalMeshRenderActor;
 
 	virtual void SpawnRenderActor() override;
 

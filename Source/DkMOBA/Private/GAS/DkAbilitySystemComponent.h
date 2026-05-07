@@ -53,7 +53,7 @@ private:
 
 	/** @brief Data asset containing the initial gameplay effects, passive abilities, and base stats data table. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
-	TObjectPtr<UDkPrimaryDA_AbilitySystemGenerics> AbilitySystemGenericsData;
+	UDkPrimaryDA_AbilitySystemGenerics* AbilitySystemGenericsData;
 
 	/** 
 	 * @brief Applies the initial gameplay effects to the owner. 

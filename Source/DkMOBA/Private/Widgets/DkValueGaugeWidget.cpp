@@ -53,7 +53,7 @@ void UDkValueGaugeWidget::SetValue(float NewValue, float MaxValue)
 }
 
 void UDkValueGaugeWidget::SetValueAndBindToGameplayAttribute(
-	TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent,
+	UAbilitySystemComponent* AbilitySystemComponent,
 	const FGameplayAttribute&			Attribute,
 	const FGameplayAttribute&			MaxAttribute
 )

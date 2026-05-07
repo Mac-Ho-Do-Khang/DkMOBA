@@ -54,77 +54,77 @@ private:
 
 	/** @brief Gauge widget for displaying health */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkValueGaugeWidget> HealthGauge;
+	UDkValueGaugeWidget* HealthGauge;
 
 	/** @brief Gauge widget for displaying mana */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkValueGaugeWidget> ManaGauge;
+	UDkValueGaugeWidget* ManaGauge;
 
 	/** @brief Gauge widget for displaying damage */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkStatsGaugeWidget> DamageGauge;
+	UDkStatsGaugeWidget* DamageGauge;
 
 	/** @brief Gauge widget for displaying armor */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkStatsGaugeWidget> ArmorGauge;
+	UDkStatsGaugeWidget* ArmorGauge;
 
 	/** @brief Gauge widget for displaying movement speed */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkStatsGaugeWidget> MoveSpeedGauge;
+	UDkStatsGaugeWidget* MoveSpeedGauge;
 
 	/** @brief Gauge widget for displaying attack speed */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkStatsGaugeWidget> IntelligenceGauge;
+	UDkStatsGaugeWidget* IntelligenceGauge;
 
 	/** @brief Gauge widget for displaying attack speed */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkStatsGaugeWidget> StrengthGauge;
+	UDkStatsGaugeWidget* StrengthGauge;
 
 	/** @brief List view widget for displaying the player's abilities */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkAbilityListView> AbilityListView;
+	UDkAbilityListView* AbilityListView;
 
 	/** @brief Widget for displaying the in-game shop */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkShopWidget> ShopWidget;
+	UDkShopWidget* ShopWidget;
 	/** @brief Widget for displaying the in-game inventory */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkInventoryWidget> InventoryWidget;
+	UDkInventoryWidget* InventoryWidget;
 
 	/** @brief Widget for rendering the player's character model */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkSkeletalMeshActorRendererWidget> CharacterRendererWidget;
+	UDkSkeletalMeshActorRendererWidget* CharacterRendererWidget;
 
 	/** @brief Widget for displaying match statistics */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkMatchStatWidget> MatchStatWidget;
+	UDkMatchStatWidget* MatchStatWidget;
 
 	/** @brief Widget for displaying the gameplay menu */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkGameplayMenuWidget> GameplayMenuWidget;
+	UDkGameplayMenuWidget* GameplayMenuWidget;
 
 	/** @brief Widget switcher for managing the visibility of different UI panels */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UWidgetSwitcher> MainWidgetSwitcher;
+	UWidgetSwitcher* MainWidgetSwitcher;
 
 	/** @brief Root canvas panel for the entire gameplay widget */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UCanvasPanel> GameplayWidgetRootPanel;
+	UCanvasPanel* GameplayWidgetRootPanel;
 
 	/** Root canvas panel for the gameplay menu widget. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UCanvasPanel> GameplayMenuWidgetRootPanel;
+	UCanvasPanel* GameplayMenuWidgetRootPanel;
 
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkCrosshairWidget> CrosshairWidget;
+	UDkCrosshairWidget* CrosshairWidget;
 
 	/** @brief Cached reference to the owning pawn's ability system component */
 	UPROPERTY()
-	TObjectPtr<UAbilitySystemComponent> OwnerAbilitySystemComponent;
+	UAbilitySystemComponent* OwnerAbilitySystemComponent;
 
 	/** @brief Cached reference to the shop widget pop-up animation */
 	UPROPERTY(Transient, meta=(BindWidgetAnim))
-	TObjectPtr<UWidgetAnimation> ShopWidgetPopUpAnimation;
+	UWidgetAnimation* ShopWidgetPopUpAnimation;
 
 	/** @brief Plays the shop widget pop-up animation in the specified direction. */
 	void PlayShopWidgetPopUpAnimation(bool bPlayForward);

@@ -95,9 +95,9 @@ void ADkMinionFactory::SpawnNewGroup()
 	SpawnMinions(i);
 }
 
-TObjectPtr<ADkAICharacterMinion> ADkMinionFactory::GetNextAvailableMinion()
+ADkAICharacterMinion* ADkMinionFactory::GetNextAvailableMinion()
 {
-	for (TObjectPtr<ADkAICharacterMinion>& Minion : MinionPool)
+	for (ADkAICharacterMinion*& Minion : MinionPool)
 	{
 		if (!Minion->IsAlive())
 		{

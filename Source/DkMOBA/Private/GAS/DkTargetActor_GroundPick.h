@@ -42,7 +42,7 @@ private:
 	FVector GetTargetPoint() const;
 
 	UPROPERTY(VisibleDefaultsOnly, Category = "Visual")
-	TObjectPtr<UDecalComponent> DecalComponent;
+	UDecalComponent* DecalComponent;
 
 	/** @brief The distance for the trace from the camera view. */
 	UPROPERTY(EditDefaultsOnly, Category = "Targeting")

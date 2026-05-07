@@ -40,7 +40,7 @@ private:
 
 	/** @brief The animation montage to play when this ability is activated. */
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
-	TObjectPtr<UAnimMontage> UpperCutMontage;
+	UAnimMontage* UpperCutMontage;
 
 	/** 
 	 * @brief A mapping of upper cut combo section names to their corresponding damage effect definitions, 

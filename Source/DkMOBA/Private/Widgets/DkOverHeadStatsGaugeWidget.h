@@ -18,16 +18,16 @@ class UDkOverHeadStatsGaugeWidget : public UUserWidget
 public:
 
 	/** @brief Configure the widget with the given ability system component */
-	void ConfigureWithASC(TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent);
+	void ConfigureWithASC(UAbilitySystemComponent* AbilitySystemComponent);
 
 private:
 
 	/** @brief Gauge widget for displaying health */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkValueGaugeWidget> HealthGauge;
+	UDkValueGaugeWidget* HealthGauge;
 
 	/** @brief Gauge widget for displaying mana */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UDkValueGaugeWidget> ManaGauge;
+	UDkValueGaugeWidget* ManaGauge;
 	
 };

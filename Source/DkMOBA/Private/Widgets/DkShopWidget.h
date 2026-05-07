@@ -27,7 +27,7 @@ private:
 
 	/** @brief The tile view widget representing the list of shop items. */
 	UPROPERTY(meta=(BindWidget))
-	TObjectPtr<UTileView> ShopItemList;
+	UTileView* ShopItemList;
 
 	/** @brief The item tree widget used to display the combinations for the selected shop item. */
 	UPROPERTY(meta=(BindWidget))
@@ -51,6 +51,6 @@ private:
 
 	/** @brief The inventory component of the owner of this shop widget, used to manage purchases and gold. */
 	UPROPERTY()
-	TObjectPtr<UDkInventoryComponent> OwnerInventoryComponent;
+	UDkInventoryComponent* OwnerInventoryComponent;
 
 };

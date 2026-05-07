@@ -29,7 +29,7 @@ bool UDkGameplayAbilityBase::CanActivateAbility(
 	return Super::CanActivateAbility(Handle, ActorInfo, SourceTags, TargetTags, OptionalRelevantTags);
 }
 
-TObjectPtr<UAnimInstance> UDkGameplayAbilityBase::GetOwnerAnimInstance() const
+UAnimInstance* UDkGameplayAbilityBase::GetOwnerAnimInstance() const
 {
 	if (USkeletalMeshComponent * OwnerSkeletalMesh{ GetOwningComponentFromActorInfo() })
 	{
@@ -47,7 +47,7 @@ TArray<FHitResult> UDkGameplayAbilityBase::GetHitResultsFromAttackTargetLocation
 	bool									bIgnoreSelf) const
 {
 	TArray<FHitResult> OutHitResults;
-	TSet<TObjectPtr<AActor>> HitActors; // Prevent duplicate hit results for the same actor across multiple traces.
+	TSet<AActor*> HitActors; // Prevent duplicate hit results for the same actor across multiple traces.
 
 	IGenericTeamAgentInterface* OwnerTeamAgentInterface{ Cast<IGenericTeamAgentInterface>(GetAvatarActorFromActorInfo()) };
 
@@ -59,7 +59,7 @@ TArray<FHitResult> UDkGameplayAbilityBase::GetHitResultsFromAttackTargetLocation
 		TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypesToQuery;
 		ObjectTypesToQuery.Add(UEngineTypes::ConvertToObjectType(ECollisionChannel::ECC_Pawn));
 
-		TArray<TObjectPtr<AActor>> ActorsToIgnore;
+		TArray<AActor*> ActorsToIgnore;
 		if (bIgnoreSelf && GetOwningActorFromActorInfo())
 		{
 			ActorsToIgnore.Add(GetOwningActorFromActorInfo());
@@ -152,7 +152,7 @@ void UDkGameplayAbilityBase::PushTargets(const FGameplayAbilityTargetDataHandle&
 	PushTargets(TargetActors, PushVelocity);
 }
 
-TObjectPtr<ACharacter> UDkGameplayAbilityBase::GetCachedAvatarCharacter()
+ACharacter* UDkGameplayAbilityBase::GetCachedAvatarCharacter()
 {
 	if (!CachedAvatarCharacter)
 	{

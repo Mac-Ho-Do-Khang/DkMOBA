@@ -34,10 +34,10 @@ private:
 
 	/** @brief The root component of the actor renderer. */
 	UPROPERTY(EditDefaultsOnly, Category = "Renderer")
-	TObjectPtr<USceneComponent> SceneRootComponent;
+	USceneComponent* SceneRootComponent;
 
 	/** @brief The scene capture component used to render the actor. */
 	UPROPERTY(EditDefaultsOnly, Category = "Renderer")
-	TObjectPtr<USceneCaptureComponent2D> SceneCaptureComponent;
+	USceneCaptureComponent2D* SceneCaptureComponent;
 
 };

@@ -93,11 +93,11 @@ private:
 
 	/** @brief Cached reference to the owning player character */
 	UPROPERTY()
-	TObjectPtr<ACharacter> OwnerCharacter;
+	ACharacter* OwnerCharacter;
 
 	/** @brief Cached reference to the owning player character's movement component */
 	UPROPERTY()
-	TObjectPtr<UCharacterMovementComponent> OwnerPlayerMovementComponent;
+	UCharacterMovementComponent* OwnerPlayerMovementComponent;
 
 	/** 
 	 * @brief Callback function that is called when the owning player character's aiming status changes 

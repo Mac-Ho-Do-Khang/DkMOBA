@@ -37,7 +37,7 @@ private:
 
 	/** @brief Cached reference to the player character possessed by this controller */
 	UPROPERTY()
-	TObjectPtr<ADkPlayerCharacter> DkPlayerCharacter;
+	ADkPlayerCharacter* DkPlayerCharacter;
 
 	/** @brief Cached reference to the gameplay widget class owned by this controller */
 	UPROPERTY(EditDefaultsOnly, Category = "UI")
@@ -45,7 +45,7 @@ private:
 
 	/** @brief Cached reference to the gameplay widget instance owned by this controller */
 	UPROPERTY()
-	TObjectPtr<UDkGameplayWidget> GameplayWidget;
+	UDkGameplayWidget* GameplayWidget;
 
 // ----------------------------------------------------------------------------
 //								Team-based Logic
@@ -80,15 +80,15 @@ private:
 
 	/** @brief Cached reference to the input mapping context for UI interactions */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputMappingContext> UIInputMappingContext;
+	UInputMappingContext* UIInputMappingContext;
 
 	/** @brief Cached reference to the input action for toggling the shop widget */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> ShopWidgetToggleInputAction;
+	UInputAction* ShopWidgetToggleInputAction;
 
 	/** @brief Cached reference to the input action for toggling the gameplay menu widget */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> GameplayMenuToggleInputAction;
+	UInputAction* GameplayMenuToggleInputAction;
 
 	/** @brief Handler for toggling the shop widget when the corresponding input action is triggered */
 	UFUNCTION()

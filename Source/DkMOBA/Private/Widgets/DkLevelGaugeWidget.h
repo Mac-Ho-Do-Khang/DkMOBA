@@ -27,11 +27,11 @@ private:
 
 	/** @brief The image widget representing the level progress bar. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UImage> LevelProgressBar;
+	UImage* LevelProgressBar;
 
 	/** @brief The text block widget representing the level text. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> LevelText;
+	UTextBlock* LevelText;
 
 	/** @brief The name of the material parameter that controls the percentage of the level progress bar. */
 	UPROPERTY(EditDefaultsOnly, Category = "Visual")

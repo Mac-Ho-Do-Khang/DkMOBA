@@ -39,7 +39,7 @@ FGenericTeamId ADkGameModeBase::GetTeamIDForPlayer(const APlayerController* Play
 	return FGenericTeamId(PlayerCount % 2); // Simple logic to assign players to two teams based on player count
 }
 
-TObjectPtr<AActor> ADkGameModeBase::FindNextStartSpotForTeam(const FGenericTeamId& TeamID) const
+AActor* ADkGameModeBase::FindNextStartSpotForTeam(const FGenericTeamId& TeamID) const
 {
 	const FName* StartSpotTagName{ TeamIDToStartSpotMap.Find(TeamID) };
 	if (!StartSpotTagName)

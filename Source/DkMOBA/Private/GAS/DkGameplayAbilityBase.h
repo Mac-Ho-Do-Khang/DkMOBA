@@ -42,7 +42,7 @@ protected:
 	 * 
 	 * @return `nullptr` if the owning actor does not have a skeletal mesh component or anim instance. 
 	 */
-	TObjectPtr<UAnimInstance> GetOwnerAnimInstance() const;
+	UAnimInstance* GetOwnerAnimInstance() const;
 
 	/**
 	 * @brief Helper function to perform a sphere trace for each pair of consecutive target locations 
@@ -78,7 +78,7 @@ protected:
 	void PushTargets(const FGameplayAbilityTargetDataHandle& TargetDataHandle, const FVector& PushVelocity);
 
 	/** @brief Caches a pointer to the avatar character for quick access in ability logic. */
-	TObjectPtr<ACharacter> GetCachedAvatarCharacter();
+	ACharacter* GetCachedAvatarCharacter();
 
 	/** @brief Applies a gameplay effect to the target specified in the given hit result. */
 	void ApplyGameplayEffectToTargetWithHitResult(
@@ -118,6 +118,6 @@ private:
 
 	/** @brief Cached pointer to the avatar character for quick access in ability logic. */
 	UPROPERTY()
-	TObjectPtr<ACharacter> CachedAvatarCharacter;
+	ACharacter* CachedAvatarCharacter;
 
 };

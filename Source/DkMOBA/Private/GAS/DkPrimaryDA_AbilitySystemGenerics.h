@@ -56,12 +56,12 @@ private:
 
 	/** @brief Data table containing the base stats for each character class. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Abilities")
-	TObjectPtr<UDataTable> BaseStatsDataTable;
+	UDataTable* BaseStatsDataTable;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Level")
 	FName ExperienceNeededForLevelRowName{ "ExperienceNeededForLevel" };
 
 	UPROPERTY(EditDefaultsOnly, Category = "Level")
-	TObjectPtr<UCurveTable> ExperienceCurveTable;
+	UCurveTable* ExperienceCurveTable;
 
 };

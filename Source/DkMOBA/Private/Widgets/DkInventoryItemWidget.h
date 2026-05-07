@@ -63,23 +63,23 @@ private:
 
 	/** @brief The texture to display when the inventory slot is empty. */
 	UPROPERTY(EditDefaultsOnly, Category = "Visual")
-	TObjectPtr<UTexture2D> EmptyIconTexture;
+	UTexture2D* EmptyIconTexture;
 
 	/** @brief The number of items in the stack. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> StackCountText;
+	UTextBlock* StackCountText;
 
 	/** @brief The cooldown count for the item, if applicable. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> CooldownCountText;
+	UTextBlock* CooldownCountText;
 
 	/** @brief The cooldown duration for the item, if applicable. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> CooldownDurationText;
+	UTextBlock* CooldownDurationText;
 
 	/** @brief The mana cost for using the item, if applicable. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> ManaCostText;
+	UTextBlock* ManaCostText;
 
 	/** @brief The inventory item associated with this widget. */
 	UPROPERTY()

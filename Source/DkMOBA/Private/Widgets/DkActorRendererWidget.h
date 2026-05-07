@@ -34,11 +34,11 @@ private:
 
 	/** @brief The image widget that will display the rendered actor. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UImage> DisplayImage;
+	UImage* DisplayImage;
 	
 	/** @brief The size box that will control the size of the rendered actor. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<USizeBox> RenderSizeBox;
+	USizeBox* RenderSizeBox;
 
 	/** @brief The name of the parameter in the material that will be used to set the render target. */
 	UPROPERTY(EditDefaultsOnly, Category = "Render Actor")
@@ -60,7 +60,7 @@ private:
 
 	/** @brief The render target that will be used to render the actor. */
 	UPROPERTY()
-	TObjectPtr<UTextureRenderTarget2D> RenderTarget;
+	UTextureRenderTarget2D* RenderTarget;
 
 	/** @brief Configures the render target and sets it to the material parameter of the display image. */
 	void ConfigureRenderTarget();

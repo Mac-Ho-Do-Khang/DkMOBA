@@ -37,7 +37,7 @@ public:
 	 * @param AttributeMaxValue		 The attribute representing the maximum value (optional)
 	 */
 	void SetValueAndBindToGameplayAttribute(
-		TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent,
+		UAbilitySystemComponent* AbilitySystemComponent,
 		const FGameplayAttribute&			Attribute,
 		const FGameplayAttribute&			MaxAttribute
 	);
@@ -62,11 +62,11 @@ private:
 
 	/** @brief The progress bar widget representing the gauge */
 	UPROPERTY(VisibleAnywhere, meta = (BindWidget))
-	TObjectPtr<UProgressBar> GaugeBar;
+	UProgressBar* GaugeBar;
 
 	/** @brief The text block widget displaying the current value and max value */
 	UPROPERTY(VisibleAnywhere, meta = (BindWidget))
-	TObjectPtr<UTextBlock> ValueText;
+	UTextBlock* ValueText;
 
 	/** @brief Callback function for when the attribute value changes */
 	void OnValueChanged(const FOnAttributeChangeData& ChangedData);

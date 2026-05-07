@@ -30,15 +30,15 @@ private:
 
 	/** @brief The image widget that displays the attribute's icon. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UImage> AttributeIcon;
+	UImage* AttributeIcon;
 
 	/** @brief The text block widget that displays the attribute's value. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> AttributeText;
+	UTextBlock* AttributeText;
 
 	/** @brief The texture to use for the attribute's icon. */
 	UPROPERTY(EditAnywhere, Category = "Visual")
-	TObjectPtr<UTexture2D> AttributeIconTexture;
+	UTexture2D* AttributeIconTexture;
 
 	/** @brief The gameplay attribute that this widget represents. */
 	UPROPERTY(EditAnywhere, Category = "Attribute")

@@ -27,6 +27,6 @@ private:
 
 	/** @brief The skeletal mesh component used to render the skeletal mesh. */
 	UPROPERTY(VisibleAnywhere, Category = "Skeletal Mesh Renderer")
-	TObjectPtr<USkeletalMeshComponent> SkeletalMeshComponent;
+	USkeletalMeshComponent* SkeletalMeshComponent;
 	
 };

@@ -26,7 +26,7 @@ private:
 
 	/** @brief Data table containing the widget data for each ability. */
 	UPROPERTY(EditAnywhere, Category = "Data")
-	TObjectPtr<UDataTable> AbilityWidgetDataTable;
+	UDataTable* AbilityWidgetDataTable;
 
 	/** @brief Finds the widget data associated with the specified ability class. */
 	const FDkAbilityWidgetData* FindWidgetDataForAbility(TSubclassOf<UGameplayAbility> AbilityClass) const;

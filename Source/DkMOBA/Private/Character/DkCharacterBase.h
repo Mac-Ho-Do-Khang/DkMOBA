@@ -84,11 +84,11 @@ private:
 
 	/** @brief The ability system component that manages this character's abilities and effects */
 	UPROPERTY(VisibleDefaultsOnly, Category = "Gameplay Ability")
-	TObjectPtr<UDkAbilitySystemComponent> DkAbilitySystemComponent;
+	UDkAbilitySystemComponent* DkAbilitySystemComponent;
 
 	/** @brief The attribute set that defines this character's attributes (e.g., health, mana, strength) */
 	UPROPERTY(VisibleDefaultsOnly, Category = "Gameplay Ability")
-	TObjectPtr<UDkAttributeSet> DkAttributeSet;
+	UDkAttributeSet* DkAttributeSet;
 
 	/** @brief Binds delegates to listen for changes in the character's gameplay attributes (e.g., health, mana) */
 	void BindGameplayAttributeChangeDelegates();
@@ -126,7 +126,7 @@ private:
 
 	/** @brief The montage that will be played when the character gets stunned */
 	UPROPERTY(EditDefaultsOnly, Category = "Stun")
-	TObjectPtr<UAnimMontage> StunMontage;
+	UAnimMontage* StunMontage;
 
 	/** 
 	 * @brief Callback function that is called whenever the character's stun status changes 
@@ -208,7 +208,7 @@ private:
 
 	/** @brief The montage that will be played when the character dies */
 	UPROPERTY(EditDefaultsOnly, Category = "Death and Respawn")
-	TObjectPtr<UAnimMontage> DeathMontage;
+	UAnimMontage* DeathMontage;
 
 	/** @brief Timer handle for managing the death montage duration and callback */
 	FTimerHandle DeathMontageTimerHandle;
@@ -264,7 +264,7 @@ private:
 
 	/** @brief Widget component for displaying overhead stats (e.g., health bar, mana bar) above the character */
 	UPROPERTY(VisibleDefaultsOnly, Category = "UI")
-	TObjectPtr<UWidgetComponent> OverheadStatsWidgetComponent;
+	UWidgetComponent* OverheadStatsWidgetComponent;
 
 	/** @brief Configures the overhead stats widget to display the character's current attributes */
 	void ConfigureOverheadStatsWidget();
@@ -318,7 +318,7 @@ private:
 	 * This is for us to have better control over when characters are and aren't sensed by AI (e.g., disable being sensed when the character is dead or invisible)
 	 */
 	UPROPERTY()
-	TObjectPtr<UAIPerceptionStimuliSourceComponent> AIPerceptionStimuliSourceComponent;
+	UAIPerceptionStimuliSourceComponent* AIPerceptionStimuliSourceComponent;
 
 	/** @brief Set whether AI can sense this character */
 	void SetAIPerceptionStimuliSourceEnabled(bool bEnabled);

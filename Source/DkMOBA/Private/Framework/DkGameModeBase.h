@@ -30,7 +30,7 @@ private:
 	FGenericTeamId GetTeamIDForPlayer(const APlayerController* PlayerController) const;
 
 	/** @brief Finds the next available start spot for a given team ID */
-	TObjectPtr<AActor> FindNextStartSpotForTeam(const FGenericTeamId& TeamID) const;
+	AActor* FindNextStartSpotForTeam(const FGenericTeamId& TeamID) const;
 
 	/** @brief Map of team IDs to their corresponding start spot names for player spawning */
 	UPROPERTY(EditDefaultsOnly, Category = "Team")

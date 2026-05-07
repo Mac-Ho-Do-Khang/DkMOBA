@@ -28,18 +28,18 @@ private:
 
 	/** @brief The image widget representing the item icon. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UImage> ItemIconImage;
+	UImage* ItemIconImage;
 
 	/** @brief The text block widget representing the item name. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> ItemNameText;
+	UTextBlock* ItemNameText;
 
 	/** @brief The text block widget representing the item description. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> ItemDescriptionText;
+	UTextBlock* ItemDescriptionText;
 
 	/** @brief The text block widget representing the item price. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> ItemPriceText;
+	UTextBlock* ItemPriceText;
 
 };

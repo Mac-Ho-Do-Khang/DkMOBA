@@ -27,7 +27,7 @@ private:
 
 	/** @brief The root canvas panel that contains all the nodes and connections in the tree. */
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UCanvasPanel> RootCanvasPanel;
+	UCanvasPanel* RootCanvasPanel;
 
 	/** @brief The size of each node in the tree. */
 	UPROPERTY(EditDefaultsOnly, Category = "Tree")

@@ -94,7 +94,7 @@ private:
 
 	/** @brief Gets the ability system component associated with the owner of this inventory component. */
 	UPROPERTY()
-	TObjectPtr<UAbilitySystemComponent> OwnerAbilitySystemComponent;
+	UAbilitySystemComponent* OwnerAbilitySystemComponent;
 
 	/** 
 	 * @brief A mapping of inventory item handles to their corresponding inventory item instances

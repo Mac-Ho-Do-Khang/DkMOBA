@@ -82,7 +82,7 @@ void ADkPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 		);
 
 		// Bind the input actions for activating abilities, passing the ability input ID to the handler
-		for (const TPair<EDkAbilityInputID, TObjectPtr<UInputAction>>& AbilityInputActionPair : AbilityInputActions)
+		for (const TPair<EDkAbilityInputID, UInputAction*>& AbilityInputActionPair : AbilityInputActions)
 		{
 			if (AbilityInputActionPair.Value)
 			{

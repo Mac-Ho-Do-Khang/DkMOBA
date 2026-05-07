@@ -32,15 +32,15 @@ private:
 
 	/** @brief The AI perception component responsible for sensing the environment. */
 	UPROPERTY(VisibleDefaultsOnly, Category = "AI Perception")
-	TObjectPtr<UAIPerceptionComponent> AIPerceptionComponent;
+	UAIPerceptionComponent* AIPerceptionComponent;
 
 	/** @brief The sight configuration for the AI perception component. */
 	UPROPERTY(VisibleDefaultsOnly, Category = "AI Perception")
-	TObjectPtr<UAISenseConfig_Sight> SightConfig;
+	UAISenseConfig_Sight* SightConfig;
 
 	/** @brief The behavior tree asset that defines the AI's behavior. */
 	UPROPERTY(EditDefaultsOnly, Category = "AI Behavior")
-	TObjectPtr<UBehaviorTree> BehaviorTree;
+	UBehaviorTree* BehaviorTree;
 
 	/** @brief The name of the blackboard key used to store the target actor. */
 	UPROPERTY(EditDefaultsOnly, Category = "AI Behavior")
@@ -83,10 +83,10 @@ private:
 	void OnPawnStunStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
 
 	/** @brief Retrieves the current target actor from the blackboard. */
-	const TObjectPtr<UObject> GetCurrentTarget() const;
+	const UObject* GetCurrentTarget() const;
 
 	/** @brief Retrieves the next hostile actor perceived by the AI perception component. */
-	TObjectPtr<AActor> GetNextPerceivedActor() const;
+	AActor* GetNextPerceivedActor() const;
 
 	/** @brief Sets the current target actor in the blackboard. */
 	void SetCurrentTarget(AActor* NewTarget);

@@ -37,11 +37,11 @@ private:
 
 	/** @brief The animation montage to play when the ability is activated. */
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
-	TObjectPtr<UAnimMontage> BlastTargetMontage;
+	UAnimMontage* BlastTargetMontage;
 
 	/** @brief The animation montage to play when the blast is cast (after target confirmation). */
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
-	TObjectPtr<UAnimMontage> BlastCastMontage;
+	UAnimMontage* BlastCastMontage;
 
 	/** @brief The target actor class used for ground picking. */
 	UPROPERTY(EditDefaultsOnly, Category = "Targetting")
