@@ -8,7 +8,8 @@
 
 void UDkAnimInstanceBase::NativeInitializeAnimation()
 {
-	if (OwnerCharacter = Cast<ACharacter>(TryGetPawnOwner()))
+	OwnerCharacter = Cast<ACharacter>(TryGetPawnOwner());
+	if (OwnerCharacter)
 	{
 		OwnerPlayerMovementComponent = OwnerCharacter->GetCharacterMovement();
 	}
