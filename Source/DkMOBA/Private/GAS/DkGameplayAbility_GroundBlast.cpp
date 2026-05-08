@@ -33,16 +33,15 @@ void UDkGameplayAbility_GroundBlast::ActivateAbility(
 	PlayGroundBlastMontageTask->OnCompleted.AddDynamic(this, &UDkGameplayAbility_GroundBlast::K2_EndAbility);
 	PlayGroundBlastMontageTask->ReadyForActivation();
 
-	UAbilityTask_WaitTargetData* WaitForGroundPickTargetDataTask{
+	UAbilityTask_WaitTargetData* WaitGroundPickTargetDataTask{
 		UAbilityTask_WaitTargetData::WaitTargetData(this, NAME_None, EGameplayTargetingConfirmation::UserConfirmed, GroundPickTargetClass)
 	};
-	WaitForGroundPickTargetDataTask->ValidData.AddDynamic(this, &UDkGameplayAbility_GroundBlast::OnTargetPickConfirmed);
-	WaitForGroundPickTargetDataTask->Cancelled.AddDynamic(this, &UDkGameplayAbility_GroundBlast::OnTargetPickCancelled);
-	WaitForGroundPickTargetDataTask->ReadyForActivation();
+	WaitGroundPickTargetDataTask->ValidData.AddDynamic(this, &UDkGameplayAbility_GroundBlast::OnTargetPickConfirmed);
+	WaitGroundPickTargetDataTask->Cancelled.AddDynamic(this, &UDkGameplayAbility_GroundBlast::OnTargetPickCancelled);
+	WaitGroundPickTargetDataTask->ReadyForActivation();
 
-	
 	AGameplayAbilityTargetActor* SpawnedTargetActor;
-	WaitForGroundPickTargetDataTask->BeginSpawningActor(this, GroundPickTargetClass, SpawnedTargetActor);
+	WaitGroundPickTargetDataTask->BeginSpawningActor(this, GroundPickTargetClass, SpawnedTargetActor);
 	ADkTargetActor_GroundPick* SpawnedGroundPickTargetActor{ Cast<ADkTargetActor_GroundPick>(SpawnedTargetActor) };
 	if (SpawnedGroundPickTargetActor)
 	{
@@ -50,7 +49,7 @@ void UDkGameplayAbility_GroundBlast::ActivateAbility(
 		SpawnedGroundPickTargetActor->SetTraceRadius(BlastAreaRadius);
 		SpawnedGroundPickTargetActor->SetTraceDistance(BlastDistance);
 	}
-	WaitForGroundPickTargetDataTask->FinishSpawningActor(this, SpawnedTargetActor);
+	WaitGroundPickTargetDataTask->FinishSpawningActor(this, SpawnedTargetActor);
 }
 
 void UDkGameplayAbility_GroundBlast::OnTargetPickConfirmed(const FGameplayAbilityTargetDataHandle& TargetDataHandle)
