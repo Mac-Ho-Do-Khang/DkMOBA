@@ -82,7 +82,7 @@ void UDkGameplayAbility_Shoot::EndAbility(
 
 FGameplayTag UDkGameplayAbility_Shoot::GetShootingEventTag()
 {
-	return FGameplayTag::RequestGameplayTag(FName("Ability.Shoot"), false);
+	return FGameplayTag::RequestGameplayTag("Ability.Shoot");
 }
 
 void UDkGameplayAbility_Shoot::OnStopShootingEventReceived(FGameplayEventData Payload)

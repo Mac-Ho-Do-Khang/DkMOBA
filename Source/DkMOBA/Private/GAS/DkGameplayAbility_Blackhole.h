@@ -25,6 +25,8 @@ class UDkGameplayAbility_Blackhole : public UDkGameplayAbilityBase
 
 public:
 
+	UDkGameplayAbility_Blackhole();
+
 	/** @brief Overrides the base implementation to define the logic for activating this combo ability. */
 	virtual void ActivateAbility(
 		const FGameplayAbilitySpecHandle	 Handle,
@@ -48,30 +50,41 @@ private:
 	/** @brief The animation montage to play when the ability is held. */
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
 	UAnimMontage* BlackHoleHoldMontage;
+	
+	/** @brief The animation montage to play when the black hole explodes. */
+	UPROPERTY(EditDefaultsOnly, Category = "Animation")
+	UAnimMontage* BlackHoleExplodeMontage;
 
 	/** @brief The target actor class used for ground picking. */
-	UPROPERTY(EditDefaultsOnly, Category = "Targetting")
+	UPROPERTY(EditDefaultsOnly, Category = "Targeting")
 	TSubclassOf<ADkTargetActor_GroundPick> GroundPickTargetClass;
 
 	/** @brief The target actor class used for the black hole effect. */
-	UPROPERTY(EditDefaultsOnly, Category = "Targetting")
+	UPROPERTY(EditDefaultsOnly, Category = "Targeting")
 	TSubclassOf<ADkTargetActor_BlackHole> BlackHoleTargetClass;
 
 	/** @brief The radius of the black hole area around the targeted point. */
-	UPROPERTY(EditDefaultsOnly, Category = "Targetting")
-	float BlackHoleAreaRadius{ 300.f };
-
-	/** @brief The speed at which actors are pulled towards the center of the black hole. */
-	UPROPERTY(EditDefaultsOnly, Category = "Targetting")
-	float BlackHolePullSpeed{ 1000.f };
-
-	/** @brief The duration for which the black hole will remain active. */
-	UPROPERTY(EditDefaultsOnly, Category = "Targetting")
-	float BlackHoleDuration{ 5.f };
+	UPROPERTY(EditDefaultsOnly, Category = "Targeting")
+	float BlackHoleAreaRadius{ 500.f };
 
 	/** @brief The maximum distance forward from the camera that the black hole can be targeted. */
-	UPROPERTY(EditDefaultsOnly, Category = "Targetting")
+	UPROPERTY(EditDefaultsOnly, Category = "Targeting")
 	float BlackHoleDistance{ 2000.f };
+
+	/** @brief The speed at which actors are pulled towards the center of the black hole. */
+	UPROPERTY(EditDefaultsOnly, Category = "Effect")
+	float BlackHolePullSpeed{ 500.f };
+	
+	/** @brief The speed at which actors are pushed away from the center of the black hole when it explodes. */
+	UPROPERTY(EditDefaultsOnly, Category = "Effect")
+	float BlackHolePushSpeed{ 1500.f };
+
+	/** @brief The duration for which the black hole will remain active. */
+	UPROPERTY(EditDefaultsOnly, Category = "Effect")
+	float BlackHoleDuration{ 5.f };
+
+	UPROPERTY(EditDefaultsOnly, Category = "Effect")
+	TSubclassOf<UGameplayEffect> BlackHoleDamageEffectClass;
 
 	/** @brief Handle to the currently active montage task, used for redo when ability is cancelled during targeting. */
 	UPROPERTY()
@@ -96,13 +109,17 @@ private:
 //								Aiming Effect
 // ----------------------------------------------------------------------------
 
+	/** @brief The gameplay effect class to apply to the player while aiming. */
 	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
 	TSubclassOf<UGameplayEffect> AimingGameplayEffectClass;
 
+	/** @brief Handle to the currently applied aiming gameplay effect, used for removal when ability is activated or cancelled. */
 	FActiveGameplayEffectHandle AimingGameplayEffectHandle;
 
+	/** @brief Applies the aiming gameplay effect to the player. */
 	void AddAimingEffect();
 
+	/** @brief Removes the aiming gameplay effect from the player. */
 	void RemoveAimingEffect();
 
 };

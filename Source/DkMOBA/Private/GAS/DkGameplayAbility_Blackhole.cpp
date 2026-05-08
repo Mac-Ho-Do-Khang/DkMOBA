@@ -8,6 +8,12 @@
 #include "GAS/DkTargetActor_BlackHole.h"
 #include "GAS/DkTargetActor_GroundPick.h"
 
+UDkGameplayAbility_Blackhole::UDkGameplayAbility_Blackhole()
+{
+	ActivationOwnedTags.AddTag(UDkAbilitySystemStatics::GetStatusAimingTag());
+	BlockAbilitiesWithTag.AddTag(UDkAbilitySystemStatics::GetBasicAttackAbilityTag());
+}
+
 void UDkGameplayAbility_Blackhole::ActivateAbility(
 	const FGameplayAbilitySpecHandle Handle,
 	const FGameplayAbilityActorInfo* ActorInfo,
@@ -82,14 +88,14 @@ void UDkGameplayAbility_Blackhole::OnAbilityPlacementReceived(const FGameplayAbi
 
 	if (HasAuthorityOrPredictionKey(CurrentActorInfo, &CurrentActivationInfo))
 	{
-		UAbilityTask_PlayMontageAndWait* HoldBlackHoleMontageTask{
-			UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(this, NAME_None, BlackHoleTargetMontage)
+		UAbilityTask_PlayMontageAndWait* BlackHoleHoldMontageTask{
+			UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(this, NAME_None, BlackHoleHoldMontage)
 		};
-		HoldBlackHoleMontageTask->OnBlendOut.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
-		HoldBlackHoleMontageTask->OnCancelled.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
-		HoldBlackHoleMontageTask->OnCompleted.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
-		HoldBlackHoleMontageTask->OnInterrupted.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
-		HoldBlackHoleMontageTask->ReadyForActivation();
+		BlackHoleHoldMontageTask->OnBlendOut.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
+		BlackHoleHoldMontageTask->OnCancelled.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
+		BlackHoleHoldMontageTask->OnCompleted.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
+		BlackHoleHoldMontageTask->OnInterrupted.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
+		BlackHoleHoldMontageTask->ReadyForActivation();
 	}
 
 	BlackHoleWaitTargetDataTask = UAbilityTask_WaitTargetData::WaitTargetData(
@@ -112,17 +118,47 @@ void UDkGameplayAbility_Blackhole::OnAbilityPlacementReceived(const FGameplayAbi
 	if (SpawnedBlackHoleTargetActor)
 	{
 		SpawnedBlackHoleTargetActor->SetActorLocation(
-			UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(TargetDataHandle, 0).ImpactPoint
+			UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(TargetDataHandle, 1).ImpactPoint
 		);
+
+		if (GetShouldDrawDebugTraces())
+		{
+			DrawDebugSphere(GetWorld(), SpawnedBlackHoleTargetActor->GetActorLocation(), BlackHoleAreaRadius, 32, FColor::Purple, false, BlackHoleDuration);
+		}
 	}
 }
 
 void UDkGameplayAbility_Blackhole::OnAbilityPlacementCancelled(const FGameplayAbilityTargetDataHandle& TargetData)
 {
+	K2_EndAbility();
 }
 
 void UDkGameplayAbility_Blackhole::OnBlackHoleTargetsReceived(const FGameplayAbilityTargetDataHandle& TargetData)
 {
+	if (K2_HasAuthority())
+	{
+		// Apply damage to targets
+		BP_ApplyGameplayEffectToTarget(TargetData, BlackHoleDamageEffectClass, GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo));
+		
+		// Push targets away from the center of the black hole
+		FHitResult BlowUpCenterHitResult{ UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(TargetData, 1) };
+		FVector BlowUpCenterLocation{ BlowUpCenterHitResult.ImpactPoint };
+		PushTargetsFromLocation(TargetData, BlowUpCenterLocation, BlackHolePushSpeed);
+
+		// Play explosion montage
+		UAbilityTask_PlayMontageAndWait* BlackHoleExplodeMontageTask{
+			UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(this, NAME_None, BlackHoleExplodeMontage)
+		};
+		BlackHoleExplodeMontageTask->OnBlendOut.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
+		BlackHoleExplodeMontageTask->OnCancelled.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
+		BlackHoleExplodeMontageTask->OnCompleted.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
+		BlackHoleExplodeMontageTask->OnInterrupted.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
+		BlackHoleExplodeMontageTask->ReadyForActivation();
+	}
+	else
+	{
+		PlayMontageLocally(BlackHoleExplodeMontage);
+	}
 }
 
 void UDkGameplayAbility_Blackhole::AddAimingEffect()

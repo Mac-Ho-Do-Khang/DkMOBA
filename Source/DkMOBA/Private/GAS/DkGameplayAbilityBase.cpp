@@ -152,6 +152,24 @@ void UDkGameplayAbilityBase::PushTargets(const FGameplayAbilityTargetDataHandle&
 	PushTargets(TargetActors, PushVelocity);
 }
 
+void UDkGameplayAbilityBase::PushTargetsFromLocation(const TArray<AActor*>& TargetActors, const FVector& PushOrigin, float PushSpeed)
+{
+	for (AActor* TargetActor : TargetActors)
+	{
+		FVector PushDirection{ (TargetActor->GetActorLocation() - PushOrigin).GetSafeNormal() };
+		PushTarget(TargetActor, PushDirection * PushSpeed);
+	}
+}
+
+void UDkGameplayAbilityBase::PushTargetsFromLocation(
+	const FGameplayAbilityTargetDataHandle& TargetDataHandle,
+	const FVector&                          PushOrigin, 
+	float                                   PushSpeed)
+{
+	TArray<AActor*> TargetActors{ UAbilitySystemBlueprintLibrary::GetAllActorsFromTargetData(TargetDataHandle) };
+	PushTargetsFromLocation(TargetActors, PushOrigin, PushSpeed);
+}
+
 ACharacter* UDkGameplayAbilityBase::GetCachedAvatarCharacter()
 {
 	if (!CachedAvatarCharacter)
