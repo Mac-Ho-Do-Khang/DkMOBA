@@ -108,6 +108,8 @@ void ADkCharacterBase::BindGameplayAttributeChangeDelegates()
 			.AddUObject(this, &ADkCharacterBase::OnCharacterStunStatusUpdated);
 		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusAimingTag())
 			.AddUObject(this, &ADkCharacterBase::OnCharacterAimingStatusUpdated);
+		DkAbilitySystemComponent->RegisterGameplayTagEvent(UDkAbilitySystemStatics::GetStatusFocusingTag())
+			.AddUObject(this, &ADkCharacterBase::OnCharacterFocusingStatusUpdated);
 
 		DkAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
 			UDkAttributeSet::GetMoveSpeedAttribute()).AddUObject(this, &ADkCharacterBase::OnMoveSpeedAttributeChanged);
@@ -137,6 +139,11 @@ void ADkCharacterBase::OnMaxManaAttributeChanged(const FOnAttributeChangeData& D
 	{
 		DkAttributeSet->RescaleManaOnMaxManaChanged();
 	}
+}
+
+void ADkCharacterBase::OnCharacterFocusingStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount)
+{
+	bIsInFocusMode = NewCount > 0;
 }
 
 const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>& ADkCharacterBase::GetActiveAbilitiesBindings() const

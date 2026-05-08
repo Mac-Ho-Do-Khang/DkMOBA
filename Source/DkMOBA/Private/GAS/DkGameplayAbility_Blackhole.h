@@ -77,14 +77,19 @@ private:
 	
 	/** @brief The speed at which actors are pushed away from the center of the black hole when it explodes. */
 	UPROPERTY(EditDefaultsOnly, Category = "Effect")
-	float BlackHolePushSpeed{ 1500.f };
+	float BlackHolePushSpeed{ 500.f };
 
 	/** @brief The duration for which the black hole will remain active. */
 	UPROPERTY(EditDefaultsOnly, Category = "Effect")
-	float BlackHoleDuration{ 5.f };
+	float BlackHoleDuration{ 3.f };
 
+	/** @brief The gameplay effect class to apply to targets affected by the black hole. */
 	UPROPERTY(EditDefaultsOnly, Category = "Effect")
 	TSubclassOf<UGameplayEffect> BlackHoleDamageEffectClass;
+
+	/** @brief Gameplay cue tag to trigger when the black hole explodes. */
+	UPROPERTY(EditDefaultsOnly, Category = "Effect")
+	FGameplayTag BlackHoleExplosionGameplayCueTag;
 
 	/** @brief Handle to the currently active montage task, used for redo when ability is cancelled during targeting. */
 	UPROPERTY()
@@ -109,6 +114,8 @@ private:
 //								Aiming Effect
 // ----------------------------------------------------------------------------
 
+private:
+
 	/** @brief The gameplay effect class to apply to the player while aiming. */
 	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
 	TSubclassOf<UGameplayEffect> AimingGameplayEffectClass;
@@ -121,5 +128,24 @@ private:
 
 	/** @brief Removes the aiming gameplay effect from the player. */
 	void RemoveAimingEffect();
+
+// ----------------------------------------------------------------------------
+//								Focusing Effect
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief The gameplay effect class to apply to the player while focusing the black hole. */
+	UPROPERTY(EditDefaultsOnly, Category = "Focusing")
+	TSubclassOf<UGameplayEffect> FocusingGameplayEffectClass;
+
+	/** @brief Handle to the currently applied focusing gameplay effect, used for removal when ability is activated or cancelled. */
+	FActiveGameplayEffectHandle FocusingGameplayEffectHandle;
+
+	/** @brief Applies the focusing gameplay effect to the player. */
+	void AddFocusingEffect();
+
+	/** @brief Removes the focusing gameplay effect from the player. */
+	void RemoveFocusingEffect();
 
 };

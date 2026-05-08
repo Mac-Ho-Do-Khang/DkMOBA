@@ -64,6 +64,7 @@ void UDkGameplayAbility_Blackhole::EndAbility(
 	bool                                 bWasCancelled)
 {
 	RemoveAimingEffect();
+	RemoveFocusingEffect();
 
 	Super::EndAbility(Handle, ActorInfo, ActivationInfo, bReplicateEndAbility, bWasCancelled);
 }
@@ -77,6 +78,7 @@ void UDkGameplayAbility_Blackhole::OnAbilityPlacementReceived(const FGameplayAbi
 	}
 
 	RemoveAimingEffect();
+	AddFocusingEffect();
 
 	if (BlackHoleTargetMontageTask)
 	{
@@ -135,14 +137,15 @@ void UDkGameplayAbility_Blackhole::OnAbilityPlacementCancelled(const FGameplayAb
 
 void UDkGameplayAbility_Blackhole::OnBlackHoleTargetsReceived(const FGameplayAbilityTargetDataHandle& TargetData)
 {
+	FHitResult BlowUpCenterHitResult{ UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(TargetData, 1) };
+	FVector BlowUpCenterLocation{ BlowUpCenterHitResult.ImpactPoint };
+
 	if (K2_HasAuthority())
 	{
 		// Apply damage to targets
 		BP_ApplyGameplayEffectToTarget(TargetData, BlackHoleDamageEffectClass, GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo));
 		
 		// Push targets away from the center of the black hole
-		FHitResult BlowUpCenterHitResult{ UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(TargetData, 1) };
-		FVector BlowUpCenterLocation{ BlowUpCenterHitResult.ImpactPoint };
 		PushTargetsFromLocation(TargetData, BlowUpCenterLocation, BlackHolePushSpeed);
 
 		// Play explosion montage
@@ -159,6 +162,15 @@ void UDkGameplayAbility_Blackhole::OnBlackHoleTargetsReceived(const FGameplayAbi
 	{
 		PlayMontageLocally(BlackHoleExplodeMontage);
 	}
+
+	// Trigger explosion gameplay cue
+	FGameplayCueParameters BlackHoleExplosionCueParameters;
+	BlackHoleExplosionCueParameters.Location = BlowUpCenterLocation;
+	BlackHoleExplosionCueParameters.RawMagnitude = BlackHoleAreaRadius;
+	GetAbilitySystemComponentFromActorInfo()->ExecuteGameplayCue(BlackHoleExplosionGameplayCueTag, BlackHoleExplosionCueParameters);
+	GetAbilitySystemComponentFromActorInfo()->ExecuteGameplayCue(
+		UDkAbilitySystemStatics::GetCameraShakeGameplayCueTag(), BlackHoleExplosionCueParameters
+	);
 }
 
 void UDkGameplayAbility_Blackhole::AddAimingEffect()
@@ -171,5 +183,18 @@ void UDkGameplayAbility_Blackhole::RemoveAimingEffect()
 	if (AimingGameplayEffectHandle.IsValid())
 	{
 		BP_RemoveGameplayEffectFromOwnerWithHandle(AimingGameplayEffectHandle);
+	}
+}
+
+void UDkGameplayAbility_Blackhole::AddFocusingEffect()
+{
+	FocusingGameplayEffectHandle = BP_ApplyGameplayEffectToOwner(FocusingGameplayEffectClass);
+}
+
+void UDkGameplayAbility_Blackhole::RemoveFocusingEffect()
+{
+	if (FocusingGameplayEffectHandle.IsValid())
+	{
+		BP_RemoveGameplayEffectFromOwnerWithHandle(FocusingGameplayEffectHandle);
 	}
 }

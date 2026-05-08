@@ -63,6 +63,13 @@ public:
 	/** @brief Gets the gameplay tag associated with status of aiming. */
 	static FGameplayTag GetStatusAimingTag();
 
+	/** 
+	 * @brief Gets the gameplay tag associated with status of focusing.
+	 * 
+	 * While focusing, player cannot move as implemented in ADkPlayerCharacter::HandleMoveInput
+	 */
+	static FGameplayTag GetStatusFocusingTag();
+
 	/** @brief Gets the gameplay tag associated with status of showing crosshair. */
 	static FGameplayTag GetStatusAimingCrosshairTag();
 

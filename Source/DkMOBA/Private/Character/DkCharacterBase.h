@@ -111,6 +111,27 @@ private:
 	void OnMaxManaAttributeChanged(const FOnAttributeChangeData& Data);
 
 // ----------------------------------------------------------------------------
+//									Focusing Logic
+// ----------------------------------------------------------------------------
+
+public:
+
+	/** @brief Checks if the character is currently in focus mode (e.g., channeling, aiming, etc.) */
+	bool IsInFocusMode() const { return bIsInFocusMode; }
+
+private:
+
+	/** 
+	 * @brief Called when the character starts focusing (e.g., channeling an ability, preparing a skillshot, etc.)
+	 * 
+	 * To be overridden by child classes to expand on the default focus behavior
+	 */
+	void OnCharacterFocusingStatusUpdated(const FGameplayTag CallbackTag, int32 NewCount);
+
+	/** @brief Whether the character is currently in focus mode (e.g., channeling, aiming, etc.) */
+	bool bIsInFocusMode{ false };
+
+// ----------------------------------------------------------------------------
 //									Stun Logic
 // ----------------------------------------------------------------------------
 

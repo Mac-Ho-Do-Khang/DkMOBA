@@ -81,6 +81,11 @@ FGameplayTag UDkAbilitySystemStatics::GetStatusAimingTag()
 	return FGameplayTag::RequestGameplayTag("Stats.Aiming");
 }
 
+FGameplayTag UDkAbilitySystemStatics::GetStatusFocusingTag()
+{
+	return FGameplayTag::RequestGameplayTag("Stats.Focusing");
+}
+
 FGameplayTag UDkAbilitySystemStatics::GetStatusAimingCrosshairTag()
 {
 	return FGameplayTag::RequestGameplayTag("Stats.Aiming.Crosshair");

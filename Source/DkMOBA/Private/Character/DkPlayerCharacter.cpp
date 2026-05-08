@@ -112,6 +112,11 @@ void ADkPlayerCharacter::HandleLookInput(const FInputActionValue& Value)
 
 void ADkPlayerCharacter::HandleMoveInput(const FInputActionValue& Value)
 {
+	if (IsInFocusMode())
+	{
+		return; // Don't allow movement input while in focus mode
+	}
+
 	FVector2D MoveAxisVector { Value.Get<FVector2D>() };
 	MoveAxisVector.Normalize(); // Normalize to prevent faster diagonal movement
 
