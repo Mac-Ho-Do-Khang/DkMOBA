@@ -3,6 +3,11 @@
 #include "GameFramework/PlayerState.h"
 #include "Net/UnrealNetwork.h"
 
+ADkLobbyPlayerController::ADkLobbyPlayerController()
+{
+	bAutoManageActiveCameraTarget = false;
+}
+
 void ADkLobbyPlayerController::ServerRequestSlotSelectionChange_Implementation(uint32 NewSlotId)
 {
 	if (!GetWorld())

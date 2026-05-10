@@ -7,9 +7,12 @@
 #include "Components/WidgetSwitcher.h"
 #include "Framework/DkAssetManager.h"
 #include "Framework/DkGameStateBase.h"
+#include "GameFramework/PlayerStart.h"
+#include "Kismet/GameplayStatics.h"
 #include "Network/DkNetworkStatics.h"
 #include "Player/DkPlayerState.h"
 #include "Player/DkLobbyPlayerController.h"
+#include "Widgets/DkCharacterDisplay.h"
 #include "Widgets/DkCharacterEntryWidget.h"
 #include "Widgets/DkTeamSelectionWidget.h"
 
@@ -37,6 +40,8 @@ void UDkLobbyWidget::NativeConstruct()
 	{
 		CharacterSelectionTileView->OnItemSelectionChanged().AddUObject(this, &UDkLobbyWidget::OnCharacterSelected);
 	}
+
+	SpawnCharacterDisplay();
 }
 
 void UDkLobbyWidget::ClearAndPopulateTeamSelectionSlots()
@@ -118,12 +123,16 @@ void UDkLobbyWidget::UpdatePlayerSelectionDisplay(const TArray<FDkPlayerSelectio
 			TeamSelectionSlots[PlayerSelection.GetPlayerSlot()]->UpdateSlotInformation(PlayerSelection.GetPlayerName());
 		}
 
-		UDkCharacterEntryWidget* SelectedEntry{
+		if (UDkCharacterEntryWidget * SelectedEntry{
 			CharacterSelectionTileView->GetEntryWidgetFromItem<UDkCharacterEntryWidget>(PlayerSelection.GetCharacterDefinition())
-		};
-		if (SelectedEntry)
+			})
 		{
 			SelectedEntry->SetSelected(true);
+		}
+
+		if (PlayerSelection.IsForPlayer(GetOwningPlayerState()))
+		{
+			UpdateCharacterDisplay(PlayerSelection);
 		}
 	}
 
@@ -175,4 +184,34 @@ void UDkLobbyWidget::ConfigureGameState()
 		DkGameState->OnPlayerSelectionUpdated.AddUObject(this, &UDkLobbyWidget::UpdatePlayerSelectionDisplay);
 		UpdatePlayerSelectionDisplay(DkGameState->GetPlayerSelectionArray());
 	}
+}
+
+void UDkLobbyWidget::SpawnCharacterDisplay()
+{
+	if (!CharacterDisplayClass || CharacterDisplay)
+	{
+		return;
+	}
+
+	FTransform CharacterDisplayTransform{ FTransform::Identity };
+	AActor* PlayerStart{ UGameplayStatics::GetActorOfClass(GetWorld(), APlayerStart::StaticClass()) };
+	if (PlayerStart)
+	{
+		CharacterDisplayTransform = PlayerStart->GetActorTransform();
+	}
+
+	FActorSpawnParameters SpawnParameters;
+	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	CharacterDisplay = GetWorld()->SpawnActor<ADkCharacterDisplay>(CharacterDisplayClass, CharacterDisplayTransform, SpawnParameters);
+	GetOwningPlayer()->SetViewTarget(CharacterDisplay);
+}
+
+void UDkLobbyWidget::UpdateCharacterDisplay(const FDkPlayerSelectionInformation& PlayerSelection)
+{
+	if (!PlayerSelection.GetCharacterDefinition())
+	{
+		return;
+	}
+
+	CharacterDisplay->ConfigureWithCharacterDefinition(PlayerSelection.GetCharacterDefinition());
 }

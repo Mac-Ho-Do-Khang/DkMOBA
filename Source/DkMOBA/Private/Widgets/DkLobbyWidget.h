@@ -6,6 +6,7 @@
 
 #include "DkLobbyWidget.generated.h"
 
+class ADkCharacterDisplay;
 class ADkLobbyPlayerController;
 class ADkGameStateBase;
 class ADkPlayerState;
@@ -113,5 +114,25 @@ private:
 
 	/** @brief Timer handle for periodically checking the game state configuration. */
 	FTimerHandle GameStateConfigurationTimerHandle;
+
+// ----------------------------------------------------------------------------
+//								Character Display
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief The class of the character display actor to spawn for displaying the selected character. */
+	UPROPERTY(EditDefaultsOnly, Category = "Character Display")
+	TSubclassOf<ADkCharacterDisplay> CharacterDisplayClass;
+
+	/** @brief The character display actor used to show the currently selected character. */
+	UPROPERTY()
+	ADkCharacterDisplay* CharacterDisplay;
+
+	/** @brief Spawns the character display actor. */
+	void SpawnCharacterDisplay();
+
+	/** @brief Updates the character display based on the currently selected character. */
+	void UpdateCharacterDisplay(const FDkPlayerSelectionInformation& PlayerSelection);
 
 };

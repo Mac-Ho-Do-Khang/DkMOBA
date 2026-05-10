@@ -16,6 +16,8 @@ class ADkLobbyPlayerController : public ADkMenuPlayerController
 	
 public:
 
+	ADkLobbyPlayerController();
+
 	/** @brief Requests a change in the player's selected slot in the lobby. */
 	UFUNCTION(Server, Reliable, WithValidation)
 	void ServerRequestSlotSelectionChange(uint32 NewSlotId);
