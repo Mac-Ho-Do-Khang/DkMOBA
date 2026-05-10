@@ -2,9 +2,12 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
+#include "GAS/DkGameplayAbilityTypes.h"
+
 #include "DkPrimaryDA_CharacterDefinition.generated.h"
 
 class ADkCharacterBase;
+class UGameplayAbility;
 class USkeletalMesh;
 
 /**
@@ -52,6 +55,9 @@ public:
 
 	/** @brief Loads the skeletal mesh used for the character's display. */
 	USkeletalMesh* LoadCharacterDisplayMesh() const;
+
+	/** @brief Gets the map of ability input IDs to their corresponding gameplay ability classes that are currently being displayed. */
+	const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>* GetDisplayedAbilities() const;
 
 private:
 

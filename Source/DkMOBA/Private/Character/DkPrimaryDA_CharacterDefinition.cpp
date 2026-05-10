@@ -55,7 +55,6 @@ TSubclassOf<UAnimInstance> UDkPrimaryDA_CharacterDefinition::LoadCharacterDispla
 USkeletalMesh* UDkPrimaryDA_CharacterDefinition::LoadCharacterDisplayMesh() const
 {
 	TSubclassOf<ADkCharacterBase> LoadedCharacterClass{ LoadCharacterClass() };
-
 	if (!LoadedCharacterClass)
 	{
 		return nullptr;
@@ -68,4 +67,21 @@ USkeletalMesh* UDkPrimaryDA_CharacterDefinition::LoadCharacterDisplayMesh() cons
 	}
 
 	return DefaultCharacterObject->GetMesh()->GetSkeletalMeshAsset();
+}
+
+const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>* UDkPrimaryDA_CharacterDefinition::GetDisplayedAbilities() const
+{
+	TSubclassOf<ADkCharacterBase> LoadedCharacterClass{ LoadCharacterClass() };
+	if (!LoadedCharacterClass)
+	{
+		return nullptr;
+	}
+
+	ADkCharacterBase* DkCharacter{ Cast<ADkCharacterBase>(LoadedCharacterClass->GetDefaultObject()) };
+	if (!DkCharacter)
+	{
+		return nullptr;
+	}
+
+	return &(DkCharacter->GetActiveAbilitiesBindings());
 }

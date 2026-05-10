@@ -20,13 +20,16 @@ public:
 
 	ADkCharacterDisplay();
 
+	/** @brief Configures the character display with the given character definition. */
 	void ConfigureWithCharacterDefinition(const UDkPrimaryDA_CharacterDefinition* CharacterDefinition);
 
 private:
 
+	/** @brief The mesh component used to display the character. */
 	UPROPERTY(VisibleDefaultsOnly, Category = "Visual")
 	USkeletalMeshComponent* MeshComponent;
 
+	/** @brief The camera component used to view the character. */
 	UPROPERTY(VisibleDefaultsOnly, Category = "Visual")
 	UCameraComponent* CameraComponent;
 

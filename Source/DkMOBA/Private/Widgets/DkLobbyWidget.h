@@ -11,6 +11,7 @@ class ADkLobbyPlayerController;
 class ADkGameStateBase;
 class ADkPlayerState;
 class UButton;
+class UDkAbilityListView;
 class UDkTeamSelectionWidget;
 class UTileView;
 class UUniformGridPanel;
@@ -55,6 +56,10 @@ private:
 	/** @brief The tile view used to display the character selection during hero selection. */
 	UPROPERTY(meta = (BindWidget))
 	UTileView* CharacterSelectionTileView;
+
+	/** @brief The ability list view used to display the abilities of the currently selected character. */
+	UPROPERTY(meta = (BindWidget))
+	UDkAbilityListView* AbilityListView;
 
 	/** @brief The class of the team selection widget to use for each player slot. */
 	UPROPERTY(EditDefaultsOnly, Category = "Team Selection")

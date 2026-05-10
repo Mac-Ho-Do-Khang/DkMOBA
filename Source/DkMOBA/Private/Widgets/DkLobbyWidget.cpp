@@ -14,6 +14,7 @@
 #include "Player/DkLobbyPlayerController.h"
 #include "Widgets/DkCharacterDisplay.h"
 #include "Widgets/DkCharacterEntryWidget.h"
+#include "Widgets/DkAbilityListView.h"
 #include "Widgets/DkTeamSelectionWidget.h"
 
 void UDkLobbyWidget::NativeConstruct()
@@ -214,4 +215,13 @@ void UDkLobbyWidget::UpdateCharacterDisplay(const FDkPlayerSelectionInformation&
 	}
 
 	CharacterDisplay->ConfigureWithCharacterDefinition(PlayerSelection.GetCharacterDefinition());
+	AbilityListView->ClearListItems();
+
+	const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>>* CharacterAbilities{ 
+		PlayerSelection.GetCharacterDefinition()->GetDisplayedAbilities()
+	};
+	if (CharacterAbilities)
+	{
+		AbilityListView->ConfigureAbilitiesDisplay(*CharacterAbilities);
+	}
 }
