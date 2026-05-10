@@ -6,7 +6,9 @@
 
 #include "DkGameStateBase.generated.h"
 
-DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnPlayerSelectionUpdated, const TArray<FDkPlayerSelectionInformation>& /*UpdatedPlayerSelectionArray*/);
+class UDkPrimaryDA_CharacterDefinition;
+
+DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnPlayerSelectionUpdatedDelegate, const TArray<FDkPlayerSelectionInformation>& /*UpdatedPlayerSelectionArray*/);
 
 /**
  * 
@@ -19,7 +21,7 @@ class ADkGameStateBase : public AGameStateBase
 public:
 
 	/** @brief Delegate called when the player selection information is updated. */
-	FDkOnPlayerSelectionUpdated OnPlayerSelectionUpdated;
+	FDkOnPlayerSelectionUpdatedDelegate OnPlayerSelectionUpdated;
 
 	/** @brief Replicates the player selection array. */
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
@@ -27,11 +29,23 @@ public:
 	/** @brief Handles a request from a player to update their selection. */
 	void RequestPlayerSelectionUpdate(const APlayerState* RequestingPlayerState, uint8 DesiredSlotId);
 
+	/** @brief Sets the character selected by a player. */
+	void SetCharacterSelected(const APlayerState* SelectedPlayerState, const UDkPrimaryDA_CharacterDefinition* SelectedCharacter);
+
 	/** @brief Checks if a given player slot is occupied. */
 	bool IsSlotOccupied(uint8 SlotId) const;
 
+	/** @brief Checks if a given character definition is already selected by any player. */
+	bool IsCharacterDefinitionSelected(const UDkPrimaryDA_CharacterDefinition* CharacterDefinition) const;
+
+	/** @brief Deselects the character for a given player. */
+	void DeselectCharacter(const UDkPrimaryDA_CharacterDefinition* DeselectedCharacterDefinition);
+
 	/** @brief Returns the current player selection array. */
 	const TArray<FDkPlayerSelectionInformation>& GetPlayerSelectionArray() const { return PlayerSelectionArray; }
+
+	/** @brief Checks if the hero selection phase can be started, only when all players have made their team selections. */
+	bool CanStartHeroSelection() const;
 
 private:
 

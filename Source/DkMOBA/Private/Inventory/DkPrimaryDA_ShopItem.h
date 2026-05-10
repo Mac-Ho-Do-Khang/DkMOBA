@@ -46,8 +46,16 @@ private:
  *
  * @note Need to configurate an entry of this class in: Project Settings -> Game - Asset Manager -> Asset Manager -> Add an entry:
  * - Primary Asset Type: the string returned from `GetShopItemAssetType()`
- * - Directories[0]: "Game/Gameplay/Shop/Items" (where the items are placed)
+ * - Directories[0]: "/Game/Gameplay/Shop/Items" (where the subclassed primary data assets are placed)
  * - Rules -> Cook Rule: Always Cook
+ * 
+ * As a result, within `DefaultGame.ini`, there should be an entry like:
+ * @code
+ *	[/Script/Engine.AssetManagerSettings]
+ *		...
+ *		+PrimaryAssetTypesToScan=(PrimaryAssetType="ShopItem",AssetBaseClass="/Script/DkMOBA.DkPrimaryDA_ShopItem",bHasBlueprintClasses=False,bIsEditorOnly=False,Directories=((Path="/Game/Gameplay/Shop/Items")),SpecificAssets=,Rules=(Priority=-1,ChunkId=-1,bApplyRecursively=True,CookRule=AlwaysCook))
+ *		...
+ * @endcode
  */
 UCLASS()
 class UDkPrimaryDA_ShopItem : public UPrimaryDataAsset

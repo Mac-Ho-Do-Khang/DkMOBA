@@ -32,7 +32,6 @@ void UDkActorRendererWidget::ConfigureRenderTarget()
 {
 	if (!GetRenderActor())
 	{
-		UE_LOG(LogTemp, Warning, TEXT("UDkActorRendererWidget::ConfigureRenderTarget - Render actor is not valid."));
 		return;
 	}
 

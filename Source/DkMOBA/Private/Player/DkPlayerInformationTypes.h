@@ -3,6 +3,9 @@
 #include "CoreMinimal.h"
 #include "DkPlayerInformationTypes.generated.h"
 
+class APlayerState;
+class UDkPrimaryDA_CharacterDefinition;
+
 USTRUCT()
 struct FDkPlayerSelectionInformation
 {
@@ -14,7 +17,7 @@ public:
 	FDkPlayerSelectionInformation(uint8 InSlot, const APlayerState* InPlayerState);
 
 	/** @brief Returns the invalid slot value. */
-	static uint8 GetInvalidSlot() { return 255; }
+	static uint8 GetInvalidSlot() { return uint8{ 255 }; }
 
 	/** @brief Sets the player slot. */
 	void SetPlayerSlot(uint8 InSlot) { PlayerSlot = InSlot; }
@@ -28,6 +31,12 @@ public:
 	/** @brief Returns the player name. */
 	FString GetPlayerName() const { return PlayerName; }
 
+	/** @brief Returns the character definition selected by the player. */
+	const UDkPrimaryDA_CharacterDefinition* GetCharacterDefinition() const { return CharacterDefinition; }
+
+	/** @brief Sets the character definition selected by the player. */
+	void SetCharacterDefinition(const UDkPrimaryDA_CharacterDefinition* InCharacterDefinition) { CharacterDefinition = InCharacterDefinition; }
+
 	/** @brief Returns true if the player information is valid. */
 	bool IsValid() const;
 
@@ -36,14 +45,20 @@ public:
 
 private:
 
+	/** @brief The player slot assigned to the player. */
 	UPROPERTY()
 	uint8 PlayerSlot;
 
+	/** @brief The unique net id of the player. */
 	UPROPERTY()
 	FUniqueNetIdRepl PlayerId;
 
+	/** @brief The name of the player. */
 	UPROPERTY()
 	FString PlayerName;
 
+	/** @brief The character definition selected by the player. */
+	UPROPERTY()
+	const UDkPrimaryDA_CharacterDefinition* CharacterDefinition;
 
 };

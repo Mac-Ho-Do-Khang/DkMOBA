@@ -27,8 +27,6 @@ void UDkGameplayAbility_Shoot::ActivateAbility(
 		return;
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("Activate shoot ability"));
-
 	if (HasAuthorityOrPredictionKey(ActorInfo, &ActivationInfo))
 	{
 		UAbilityTask_WaitGameplayEvent* WaitStartShootingEventTask{

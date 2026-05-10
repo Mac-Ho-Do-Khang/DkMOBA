@@ -1,9 +1,16 @@
 #include "Widgets/DkLobbyWidget.h"
+#include "Character/DkPrimaryDA_CharacterDefinition.h"
 #include "Components/Button.h"
+#include "Components/TileView.h"
 #include "Components/UniformGridPanel.h"
 #include "Components/UniformGridSlot.h"
 #include "Components/WidgetSwitcher.h"
+#include "Framework/DkAssetManager.h"
+#include "Framework/DkGameStateBase.h"
 #include "Network/DkNetworkStatics.h"
+#include "Player/DkPlayerState.h"
+#include "Player/DkLobbyPlayerController.h"
+#include "Widgets/DkCharacterEntryWidget.h"
 #include "Widgets/DkTeamSelectionWidget.h"
 
 void UDkLobbyWidget::NativeConstruct()
@@ -11,6 +18,25 @@ void UDkLobbyWidget::NativeConstruct()
 	Super::NativeConstruct();
 
 	ClearAndPopulateTeamSelectionSlots();
+	ConfigureGameState();
+
+	LobbyPlayerController = GetOwningPlayer<ADkLobbyPlayerController>();
+	if (LobbyPlayerController)
+	{
+		LobbyPlayerController->OnSwitchToHeroSelection.BindUObject(this, &UDkLobbyWidget::SwitchToHeroSelection);
+	}
+
+	StartHeroSelectionButton->SetIsEnabled(false);
+	StartHeroSelectionButton->OnClicked.AddDynamic(this, &UDkLobbyWidget::OnStartHeroSelectionButtonClicked);
+
+	UDkAssetManager::Get().LoadCharacterDefinitions(
+		FStreamableDelegate::CreateUObject(this, &UDkLobbyWidget::OnCharactersDefinitionLoaded)
+	);
+
+	if (CharacterSelectionTileView)
+	{
+		CharacterSelectionTileView->OnItemSelectionChanged().AddUObject(this, &UDkLobbyWidget::OnCharacterSelected);
+	}
 }
 
 void UDkLobbyWidget::ClearAndPopulateTeamSelectionSlots()
@@ -41,5 +67,112 @@ void UDkLobbyWidget::ClearAndPopulateTeamSelectionSlots()
 
 void UDkLobbyWidget::OnSlotSelected(uint8 NewSlotId)
 {
-	UE_LOG(LogTemp, Warning, TEXT("Slot %d selected"), NewSlotId);
+	if (LobbyPlayerController)
+	{
+		LobbyPlayerController->ServerRequestSlotSelectionChange(NewSlotId);
+	}
+}
+
+void UDkLobbyWidget::OnCharacterSelected(UObject* SelectedObject)
+{
+	if (!DkPlayerState)
+	{
+		DkPlayerState = GetOwningPlayerState<ADkPlayerState>();
+	}
+
+	if (!DkPlayerState)
+	{
+		return;
+	}
+
+	if (const UDkPrimaryDA_CharacterDefinition* SelectedCharacterDefinition{ Cast<UDkPrimaryDA_CharacterDefinition>(SelectedObject) })
+	{
+		DkPlayerState->ServerSetSelectedCharacterDefinition(SelectedCharacterDefinition);
+	}
+}
+
+void UDkLobbyWidget::UpdatePlayerSelectionDisplay(const TArray<FDkPlayerSelectionInformation>& PlayerSelections)
+{
+	for (UDkTeamSelectionWidget* SelectionSlot : TeamSelectionSlots)
+	{
+		SelectionSlot->UpdateSlotInformation("Empty");
+	}
+
+	for (UUserWidget* CharacterEntry : CharacterSelectionTileView->GetDisplayedEntryWidgets())
+	{
+		if (UDkCharacterEntryWidget * CharacterEntryWidget{ Cast<UDkCharacterEntryWidget>(CharacterEntry) })
+		{
+			CharacterEntryWidget->SetSelected(false);
+		}
+	}
+
+	for (const FDkPlayerSelectionInformation& PlayerSelection : PlayerSelections)
+	{
+		if (!PlayerSelection.IsValid())
+		{
+			continue;
+		}
+
+		if (TeamSelectionSlots.IsValidIndex(PlayerSelection.GetPlayerSlot()))
+		{
+			TeamSelectionSlots[PlayerSelection.GetPlayerSlot()]->UpdateSlotInformation(PlayerSelection.GetPlayerName());
+		}
+
+		UDkCharacterEntryWidget* SelectedEntry{
+			CharacterSelectionTileView->GetEntryWidgetFromItem<UDkCharacterEntryWidget>(PlayerSelection.GetCharacterDefinition())
+		};
+		if (SelectedEntry)
+		{
+			SelectedEntry->SetSelected(true);
+		}
+	}
+
+	if (DkGameState)
+	{
+		StartHeroSelectionButton->SetIsEnabled(DkGameState->CanStartHeroSelection());
+	}
+}
+
+void UDkLobbyWidget::OnStartHeroSelectionButtonClicked()
+{
+	if (LobbyPlayerController)
+	{
+		LobbyPlayerController->ServerStartHeroSelection();
+	}
+}
+
+void UDkLobbyWidget::OnCharactersDefinitionLoaded()
+{
+	TArray<UDkPrimaryDA_CharacterDefinition*> LoadedCharacterDefinitions;
+	if (UDkAssetManager::Get().GetLoadedCharacterDefinitions(LoadedCharacterDefinitions))
+	{
+		CharacterSelectionTileView->SetListItems(LoadedCharacterDefinitions);
+	}
+}
+
+void UDkLobbyWidget::SwitchToHeroSelection()
+{
+	MainSwitcher->SetActiveWidget(HeroSelectionRoot);
+}
+
+void UDkLobbyWidget::ConfigureGameState()
+{
+	UWorld* World{ GetWorld() };
+	if (!World)
+	{
+		return;
+	}
+
+	DkGameState = World->GetGameState<ADkGameStateBase>();
+	if (!DkGameState)
+	{
+		World->GetTimerManager().SetTimer(
+			GameStateConfigurationTimerHandle, this, &UDkLobbyWidget::ConfigureGameState, 1.f, false
+		); // Retry after 1 second if the game state isn't valid yet (e.g., due to replication delay)
+	}
+	else
+	{
+		DkGameState->OnPlayerSelectionUpdated.AddUObject(this, &UDkLobbyWidget::UpdatePlayerSelectionDisplay);
+		UpdatePlayerSelectionDisplay(DkGameState->GetPlayerSelectionArray());
+	}
 }

@@ -53,12 +53,10 @@ FReply UDkItemWidget::NativeOnMouseButtonUp(const FGeometry& InGeometry, const F
 
 void UDkItemWidget::OnRightMouseButtonClicked()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Right mouse button clicked on item widget!"));
 }
 
 void UDkItemWidget::OnLeftMouseButtonClicked()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Left mouse button clicked on item widget!"));
 }
 
 void UDkItemWidget::SetItemIcon(UTexture2D* NewIcon)

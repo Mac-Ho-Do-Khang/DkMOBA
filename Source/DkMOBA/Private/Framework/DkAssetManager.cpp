@@ -1,4 +1,5 @@
 #include "Framework/DkAssetManager.h"
+#include "Character/DkPrimaryDA_CharacterDefinition.h"
 
 UDkAssetManager& UDkAssetManager::Get()
 {
@@ -17,8 +18,17 @@ void UDkAssetManager::LoadShopItems(const FStreamableDelegate& LoadFinishedCallb
 {
 	LoadPrimaryAssetsWithType(
 		UDkPrimaryDA_ShopItem::GetShopItemAssetType(), 
-		TArray<FName>(), 
+		TArray<FName>{},
 		FStreamableDelegate::CreateUObject(this, &UDkAssetManager::OnShopItemsLoadFinished, LoadFinishedCallback)
+	);
+}
+
+void UDkAssetManager::LoadCharacterDefinitions(const FStreamableDelegate& LoadFinishedCallback)
+{
+	LoadPrimaryAssetsWithType(
+		UDkPrimaryDA_CharacterDefinition::GetCharacterDefinitionAssetType(),
+		TArray<FName>{},
+		LoadFinishedCallback
 	);
 }
 
@@ -39,6 +49,27 @@ bool UDkAssetManager::GetLoadedShopItems(TArray<const UDkPrimaryDA_ShopItem*>& O
 	}
 
 	return bShopItemsLoaded;
+}
+
+bool UDkAssetManager::GetLoadedCharacterDefinitions(TArray<UDkPrimaryDA_CharacterDefinition*>& OutLoadedCharacterDefinitions) const
+{
+	TArray<UObject*> LoadedObjects;
+	bool bCharacterDefinitionsLoaded{ 
+		GetPrimaryAssetObjectList(UDkPrimaryDA_CharacterDefinition::GetCharacterDefinitionAssetType(), LoadedObjects) 
+	};
+
+	if (bCharacterDefinitionsLoaded)
+	{
+		for (UObject* LoadedObject : LoadedObjects)
+		{
+			if (UDkPrimaryDA_CharacterDefinition* LoadedCharacterDefinition{ Cast<UDkPrimaryDA_CharacterDefinition>(LoadedObject) })
+			{
+				OutLoadedCharacterDefinitions.Add(LoadedCharacterDefinition);
+			}
+		}
+	}
+
+	return bCharacterDefinitionsLoaded;
 }
 
 const FDkShopItemCollection* UDkAssetManager::GetCombinationsForShopItem(const UDkPrimaryDA_ShopItem* IngredientItem) const

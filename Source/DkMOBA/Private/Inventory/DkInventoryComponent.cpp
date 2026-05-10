@@ -367,8 +367,6 @@ void UDkInventoryComponent::ClientInventoryItemStackCountChanged_Implementation(
 	{
 		FoundInventoryItem->SetStackCount(NewStackCount);
 		OnInventoryItemStackCountChanged.Broadcast(Handle, NewStackCount);
-		UE_LOG(LogTemp, Warning, TEXT("Client updated stack count for inventory item with handle ID: %d to new stack count: %d"),
-			Handle.GetHandleId(), NewStackCount);
 	}
 }
 

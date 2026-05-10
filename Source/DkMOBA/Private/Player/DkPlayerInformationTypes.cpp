@@ -3,12 +3,12 @@
 #include "Network/DkNetworkStatics.h"
 
 FDkPlayerSelectionInformation::FDkPlayerSelectionInformation()
-	: PlayerSlot{ GetInvalidSlot() }, PlayerId{ FUniqueNetIdRepl::Invalid() }, PlayerName{}
+	: PlayerSlot{ GetInvalidSlot() }, PlayerId{ FUniqueNetIdRepl::Invalid() }, PlayerName{}, CharacterDefinition{}
 {
 }
 
 FDkPlayerSelectionInformation::FDkPlayerSelectionInformation(uint8 InSlot, const APlayerState* InPlayerState)
-	: PlayerSlot{ InSlot }
+	: PlayerSlot{ InSlot }, CharacterDefinition{}
 {
 	if (InPlayerState)
 	{

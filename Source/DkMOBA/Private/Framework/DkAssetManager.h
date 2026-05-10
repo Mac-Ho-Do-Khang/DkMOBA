@@ -6,6 +6,8 @@
 
 #include "DkAssetManager.generated.h"
 
+class UDkPrimaryDA_CharacterDefinition;
+
 /**
  * @brief Custom Asset Manager that handles asynchronous loading and lookup of shop item data assets.
  *
@@ -28,8 +30,14 @@ public:
 	/** @brief Load all the shop items asynchronously */
 	void LoadShopItems(const FStreamableDelegate& LoadFinishedCallback);
 
+	/** @brief Load all the character definitions asynchronously */
+	void LoadCharacterDefinitions(const FStreamableDelegate& LoadFinishedCallback);
+
 	/** @brief Get all the loaded shop items. Returns `false` if the shop items haven't been loaded yet */
 	bool GetLoadedShopItems(TArray<const UDkPrimaryDA_ShopItem*>& OutLoadedShopItems) const;
+
+	/** @brief Get all the loaded character definitions. Returns `false` if the character definitions haven't been loaded yet */
+	bool GetLoadedCharacterDefinitions(TArray<UDkPrimaryDA_CharacterDefinition*>& OutLoadedCharacterDefinitions) const;
 
 	/** @brief Get the possible combinations (i.e., which items can be created using this item as an ingredient) for the specified shop item. */
 	const FDkShopItemCollection* GetCombinationsForShopItem(const UDkPrimaryDA_ShopItem* IngredientItem) const;

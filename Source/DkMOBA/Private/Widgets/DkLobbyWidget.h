@@ -2,10 +2,16 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "Player/DkPlayerInformationTypes.h"
+
 #include "DkLobbyWidget.generated.h"
 
+class ADkLobbyPlayerController;
+class ADkGameStateBase;
+class ADkPlayerState;
 class UButton;
 class UDkTeamSelectionWidget;
+class UTileView;
 class UUniformGridPanel;
 class UWidget;
 class UWidgetSwitcher;
@@ -33,6 +39,10 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	UWidget* TeamSelectionRoot;
 
+	/** @brief The root widget of the hero selection state. */
+	UPROPERTY(meta = (BindWidget))
+	UWidget* HeroSelectionRoot;
+
 	/** @brief The button used to start the hero selection phase. */
 	UPROPERTY(meta = (BindWidget))
 	UButton* StartHeroSelectionButton;
@@ -41,6 +51,10 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	UUniformGridPanel* TeamSelectionSlotGridPanel;
 	
+	/** @brief The tile view used to display the character selection during hero selection. */
+	UPROPERTY(meta = (BindWidget))
+	UTileView* CharacterSelectionTileView;
+
 	/** @brief The class of the team selection widget to use for each player slot. */
 	UPROPERTY(EditDefaultsOnly, Category = "Team Selection")
 	TSubclassOf<UDkTeamSelectionWidget> TeamSelectionWidgetClass;
@@ -49,10 +63,55 @@ private:
 	UPROPERTY()
 	TArray<UDkTeamSelectionWidget*> TeamSelectionSlots;
 
+	/** @brief The lobby player controller associated with this widget. */
+	UPROPERTY()
+	ADkLobbyPlayerController* LobbyPlayerController;
+
+	/** @brief The player state associated with this widget. */
+	UPROPERTY()
+	ADkPlayerState* DkPlayerState;
+
 	/** @brief Clears and populates the team selection slots. */
 	void ClearAndPopulateTeamSelectionSlots();
 
 	/** @brief Called when a team selection slot is selected. */
 	void OnSlotSelected(uint8 NewSlotId);
+
+	/** @brief Called when a character is selected in the character selection tile view. */
+	void OnCharacterSelected(UObject* SelectedObject);
+
+	/** @brief Updates the player selection display based on the current player selections. */
+	void UpdatePlayerSelectionDisplay(const TArray<FDkPlayerSelectionInformation>& PlayerSelections);
+
+	/** @brief Called when the start hero selection button is clicked. */
+	UFUNCTION()
+	void OnStartHeroSelectionButtonClicked();
+
+	/** @brief Called when the character definitions have finished loading. */
+	void OnCharactersDefinitionLoaded();
+
+	/** @brief Switches the lobby widget to the hero selection screen. */
+	void SwitchToHeroSelection();
+
+// ----------------------------------------------------------------------------
+//									Game State
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** 
+	 * @brief Configures the lobby widget based on the current game state.
+	 * 
+	 * Upon lobby widget construction, the game state may not be updated with the current lobby information, 
+	 * so this function ensures that the lobby widget reflects the current game state accurately.
+	 */
+	void ConfigureGameState();
+
+	/** @brief The game state associated with this widget. */
+	UPROPERTY()
+	ADkGameStateBase* DkGameState;
+
+	/** @brief Timer handle for periodically checking the game state configuration. */
+	FTimerHandle GameStateConfigurationTimerHandle;
 
 };
