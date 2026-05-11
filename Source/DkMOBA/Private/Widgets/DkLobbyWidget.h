@@ -12,6 +12,7 @@ class ADkGameStateBase;
 class ADkPlayerState;
 class UButton;
 class UDkAbilityListView;
+class UDkPlayerTeamLayoutWidget;
 class UDkTeamSelectionWidget;
 class UTileView;
 class UUniformGridPanel;
@@ -64,6 +65,10 @@ private:
 	/** @brief The class of the team selection widget to use for each player slot. */
 	UPROPERTY(EditDefaultsOnly, Category = "Team Selection")
 	TSubclassOf<UDkTeamSelectionWidget> TeamSelectionWidgetClass;
+
+	/** @brief The class of the team layout widget used to display the player selections for each team. */
+	UPROPERTY(meta = (BindWidget))
+	UDkPlayerTeamLayoutWidget* PlayerTeamLayoutWidget;
 
 	/** @brief The team selection widgets for each player slot. */
 	UPROPERTY()

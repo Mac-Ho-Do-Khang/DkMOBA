@@ -7,6 +7,7 @@
 #include "GAS/DkAbilitySystemStatics.h"
 #include "GAS/DkAttributeSet.h"
 #include "GAS/DkPlayerAttributeSet.h"
+#include "Widgets/DkAbilityTooltipWidget.h"
 
 void UDkAbilityGaugeWidget::NativeConstruct()
 {
@@ -66,6 +67,8 @@ void UDkAbilityGaugeWidget::ConfigureWithWidgetData(const FDkAbilityWidgetData* 
 		AbilityIcon->GetDynamicMaterial()->SetTextureParameterValue(
 			IconMaterialParameterName, WidgetData->AbilityIconTexture.LoadSynchronous()
 		);
+
+		CreateTooltipWidget(WidgetData);
 	}
 }
 
@@ -210,4 +213,26 @@ const FGameplayAbilitySpec* UDkAbilityGaugeWidget::GetAbilitySpec()
 	}
 
 	return OwnerAbilitySystemComponent->FindAbilitySpecFromHandle(CachedAbilitySpecHandle);
+}
+
+void UDkAbilityGaugeWidget::CreateTooltipWidget(const FDkAbilityWidgetData* AbilityWidgetData)
+{
+	if (!AbilityTooltipWidgetClass || !AbilityWidgetData)
+	{
+		return;
+	}
+
+	UDkAbilityTooltipWidget* TooltipWidget{ CreateWidget<UDkAbilityTooltipWidget>(GetOwningPlayer(), AbilityTooltipWidgetClass)};
+	if (TooltipWidget)
+	{
+		TooltipWidget->SetAbilityInformation(
+			AbilityWidgetData->AbilityName,
+			AbilityWidgetData->AbilityDescription,
+			AbilityWidgetData->AbilityIconTexture.LoadSynchronous(),
+			UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility(AbilityCDO),
+			UDkAbilitySystemStatics::GetStaticManaCostForAbility(AbilityCDO)
+		);
+
+		SetToolTip(TooltipWidget);
+	}
 }

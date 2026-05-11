@@ -9,6 +9,7 @@
 #include "DkAbilityGaugeWidget.generated.h"
 
 class UAbilitySystemComponent;
+class UDkAbilityTooltipWidget;
 class UGameplayAbility;
 class UImage;
 class UTextBlock;
@@ -195,5 +196,12 @@ private:
 
 	/** @brief Whether the ability associated with this widget has been learnt by the owning player. */
 	bool bIsAbilityLearnt{ false };
+
+	/** @brief The class of the tooltip widget to be displayed when hovering over the ability icon. */
+	UPROPERTY(EditDefaultsOnly, Category = "Tooltip")
+	TSubclassOf<UDkAbilityTooltipWidget> AbilityTooltipWidgetClass;
+
+	/** @brief Creates and displays the tooltip widget for the currently displayed ability. */
+	void CreateTooltipWidget(const FDkAbilityWidgetData* AbilityWidgetData);
 
 };

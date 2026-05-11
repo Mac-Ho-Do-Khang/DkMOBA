@@ -12,9 +12,10 @@
 #include "Network/DkNetworkStatics.h"
 #include "Player/DkPlayerState.h"
 #include "Player/DkLobbyPlayerController.h"
+#include "Widgets/DkAbilityListView.h"
 #include "Widgets/DkCharacterDisplay.h"
 #include "Widgets/DkCharacterEntryWidget.h"
-#include "Widgets/DkAbilityListView.h"
+#include "Widgets/DkPlayerTeamLayoutWidget.h"
 #include "Widgets/DkTeamSelectionWidget.h"
 
 void UDkLobbyWidget::NativeConstruct()
@@ -140,6 +141,11 @@ void UDkLobbyWidget::UpdatePlayerSelectionDisplay(const TArray<FDkPlayerSelectio
 	if (DkGameState)
 	{
 		StartHeroSelectionButton->SetIsEnabled(DkGameState->CanStartHeroSelection());
+	}
+
+	if (PlayerTeamLayoutWidget)
+	{
+		PlayerTeamLayoutWidget->UpdatePlayerSelection(PlayerSelections);
 	}
 }
 
