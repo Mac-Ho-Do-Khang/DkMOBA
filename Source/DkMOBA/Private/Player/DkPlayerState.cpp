@@ -1,7 +1,11 @@
 #include "Player/DkPlayerState.h"
+#include "Character/DkCharacterBase.h"
+#include "Character/DkPrimaryDA_CharacterDefinition.h"
 #include "Framework/DkGameStateBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
+#include "Network/DkNetworkStatics.h"
+#include "Player/DkPlayerInformationTypes.h"
 
 ADkPlayerState::ADkPlayerState()
 {
@@ -26,6 +30,32 @@ void ADkPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(ADkPlayerState, PlayerSelectionInformation);
+}
+
+void ADkPlayerState::CopyProperties(APlayerState* NewPlayerState)
+{
+	Super::CopyProperties(NewPlayerState);
+
+	if (ADkPlayerState* NewDkPlayerState{ Cast<ADkPlayerState>(NewPlayerState) })
+	{
+		NewDkPlayerState->PlayerSelectionInformation = this->PlayerSelectionInformation;
+	}
+}
+
+TSubclassOf<APawn> ADkPlayerState::GetSelectedPawnClass() const
+{
+	if (PlayerSelectionInformation.GetCharacterDefinition())
+	{
+		return PlayerSelectionInformation.GetCharacterDefinition()->LoadCharacterClass();
+	}
+
+	return nullptr;
+}
+
+FGenericTeamId ADkPlayerState::GetTeamIdBasedOnSlot() const
+{
+	return PlayerSelectionInformation.GetPlayerSlot() < UDkNetworkStatics::GetPlayerCountPerTeam() 
+		? FGenericTeamId{ 0 } : FGenericTeamId{ 1 };
 }
 
 void ADkPlayerState::ServerSetSelectedCharacterDefinition_Implementation(const UDkPrimaryDA_CharacterDefinition* NewCharacterDefinition)

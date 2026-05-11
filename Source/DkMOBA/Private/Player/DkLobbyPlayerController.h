@@ -26,6 +26,10 @@ public:
 	UFUNCTION(Server, Reliable, WithValidation)
 	void ServerStartHeroSelection();
 
+	/** @brief Requests the server to start the match, transitioning all players to the game level. */
+	UFUNCTION(Server, Reliable, WithValidation)
+	void ServerRequestStartMatch();
+
 	/** @brief Notifies the client to transition to the hero selection screen. */
 	UFUNCTION(Client, Reliable)
 	void ClientStartHeroSelection();

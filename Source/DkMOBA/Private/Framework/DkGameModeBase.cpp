@@ -1,8 +1,10 @@
 #include "Framework/DkGameModeBase.h"
 #include "EngineUtils.h"
 #include "Framework/DkStormCore.h"
+#include "GameFramework/Controller.h"
 #include "GameFramework/PlayerStart.h"
 #include "Player/DkPlayerControllerBase.h"
+#include "Player/DkPlayerState.h"
 
 APlayerController* ADkGameModeBase::SpawnPlayerController(ENetRole InRemoteRole, const FString& Options)
 {
@@ -31,8 +33,41 @@ void ADkGameModeBase::StartPlay()
 	}
 }
 
-FGenericTeamId ADkGameModeBase::GetTeamIDForPlayer(const APlayerController* PlayerController) const
+UClass* ADkGameModeBase::GetDefaultPawnClassForController_Implementation(AController* InController)
 {
+	ADkPlayerState* DkPlayerState{ InController->GetPlayerState<ADkPlayerState>() };
+	if (DkPlayerState && DkPlayerState->GetSelectedPawnClass())
+	{
+		return DkPlayerState->GetSelectedPawnClass();
+	}
+
+	return BackUpPawnClass;
+}
+
+APawn* ADkGameModeBase::SpawnDefaultPawnFor_Implementation(AController* NewPlayer, AActor* StartSpot)
+{
+	IGenericTeamAgentInterface* NewPlayerTeamAgentInterface{ Cast<IGenericTeamAgentInterface>(NewPlayer) };
+	FGenericTeamId TeamIDForNewPlayer{ GetTeamIDForPlayer(NewPlayer) };
+
+	if (NewPlayerTeamAgentInterface)
+	{
+		NewPlayerTeamAgentInterface->SetGenericTeamId(TeamIDForNewPlayer);
+	}
+
+	StartSpot = FindNextStartSpotForTeam(TeamIDForNewPlayer);
+	NewPlayer->StartSpot = StartSpot;
+
+	return Super::SpawnDefaultPawnFor_Implementation(NewPlayer, StartSpot);
+}
+
+FGenericTeamId ADkGameModeBase::GetTeamIDForPlayer(const AController* InController) const
+{
+	ADkPlayerState* DkPlayerState{ InController->GetPlayerState<ADkPlayerState>() };
+	if (DkPlayerState && DkPlayerState->GetSelectedPawnClass())
+	{
+		return DkPlayerState->GetTeamIdBasedOnSlot();
+	}
+
 	static int PlayerCount = 0;
 	++PlayerCount;
 

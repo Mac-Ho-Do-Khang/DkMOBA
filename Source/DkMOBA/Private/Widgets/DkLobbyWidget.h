@@ -62,13 +62,17 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	UDkAbilityListView* AbilityListView;
 
-	/** @brief The class of the team selection widget to use for each player slot. */
-	UPROPERTY(EditDefaultsOnly, Category = "Team Selection")
-	TSubclassOf<UDkTeamSelectionWidget> TeamSelectionWidgetClass;
-
 	/** @brief The class of the team layout widget used to display the player selections for each team. */
 	UPROPERTY(meta = (BindWidget))
 	UDkPlayerTeamLayoutWidget* PlayerTeamLayoutWidget;
+
+	/** @brief The button used to start the match after hero selection is complete. */
+	UPROPERTY(meta = (BindWidget))
+	UButton* StartMatchButton;
+
+	/** @brief The class of the team selection widget to use for each player slot. */
+	UPROPERTY(EditDefaultsOnly, Category = "Team Selection")
+	TSubclassOf<UDkTeamSelectionWidget> TeamSelectionWidgetClass;
 
 	/** @brief The team selection widgets for each player slot. */
 	UPROPERTY()
@@ -97,6 +101,10 @@ private:
 	/** @brief Called when the start hero selection button is clicked. */
 	UFUNCTION()
 	void OnStartHeroSelectionButtonClicked();
+
+	/** @brief Called when the start match button is clicked. */
+	UFUNCTION()
+	void OnStartMatchButtonClicked();
 
 	/** @brief Called when the character definitions have finished loading. */
 	void OnCharactersDefinitionLoaded();

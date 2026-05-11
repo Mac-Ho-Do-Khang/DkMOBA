@@ -47,6 +47,9 @@ public:
 	/** @brief Checks if the hero selection phase can be started, only when all players have made their team selections. */
 	bool CanStartHeroSelection() const;
 
+	/** @brief Checks if the match can be started, only when all players have made their team and character selections. */
+	bool CanStartMatch() const;
+
 private:
 
 	/** @brief Array of player selection information for all players in the game. */

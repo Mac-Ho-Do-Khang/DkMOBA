@@ -1,8 +1,9 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/PlayerState.h"
 #include "Player/DkPlayerInformationTypes.h"
+#include "GameFramework/PlayerState.h"
+#include "GenericTeamAgentInterface.h"
 
 #include "DkPlayerState.generated.h"
 
@@ -27,6 +28,18 @@ public:
 	/** @brief Replicates the player selection information. */
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
+	/** 
+	 * @brief Copies properties to a new player state during seamless travel.
+	 * 
+	 * @note Need to enable seamless travel. Done in `ADkLobbyGameMode::ADkLobbyGameMode()`
+	 */
+	virtual void CopyProperties(APlayerState* NewPlayerState) override;
+
+	TSubclassOf<APawn> GetSelectedPawnClass() const;
+
+	FGenericTeamId GetTeamIdBasedOnSlot() const;
+
+	/** @brief Sets the character definition selected by the player, called on the server. */
 	UFUNCTION(Server, Reliable, WithValidation)
 	void ServerSetSelectedCharacterDefinition(const UDkPrimaryDA_CharacterDefinition* NewCharacterDefinition);
 

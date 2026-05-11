@@ -109,6 +109,19 @@ bool ADkGameStateBase::CanStartHeroSelection() const
 	return PlayerSelectionArray.Num() == PlayerArray.Num();
 }
 
+bool ADkGameStateBase::CanStartMatch() const
+{
+	for (const FDkPlayerSelectionInformation& PlayerSelection : PlayerSelectionArray)
+	{
+		if (PlayerSelection.GetCharacterDefinition() == nullptr)
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
 void ADkGameStateBase::OnRep_PlayerSelectionArray()
 {
 	OnPlayerSelectionUpdated.Broadcast(PlayerSelectionArray);

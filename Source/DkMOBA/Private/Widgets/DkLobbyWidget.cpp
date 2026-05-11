@@ -33,6 +33,8 @@ void UDkLobbyWidget::NativeConstruct()
 
 	StartHeroSelectionButton->SetIsEnabled(false);
 	StartHeroSelectionButton->OnClicked.AddDynamic(this, &UDkLobbyWidget::OnStartHeroSelectionButtonClicked);
+	StartMatchButton->SetIsEnabled(false);
+	StartMatchButton->OnClicked.AddDynamic(this, &UDkLobbyWidget::OnStartMatchButtonClicked);
 
 	UDkAssetManager::Get().LoadCharacterDefinitions(
 		FStreamableDelegate::CreateUObject(this, &UDkLobbyWidget::OnCharactersDefinitionLoaded)
@@ -141,6 +143,7 @@ void UDkLobbyWidget::UpdatePlayerSelectionDisplay(const TArray<FDkPlayerSelectio
 	if (DkGameState)
 	{
 		StartHeroSelectionButton->SetIsEnabled(DkGameState->CanStartHeroSelection());
+		StartMatchButton->SetIsEnabled(DkGameState->CanStartMatch());
 	}
 
 	if (PlayerTeamLayoutWidget)
@@ -154,6 +157,14 @@ void UDkLobbyWidget::OnStartHeroSelectionButtonClicked()
 	if (LobbyPlayerController)
 	{
 		LobbyPlayerController->ServerStartHeroSelection();
+	}
+}
+
+void UDkLobbyWidget::OnStartMatchButtonClicked()
+{
+	if (LobbyPlayerController)
+	{
+		LobbyPlayerController->ServerRequestStartMatch();
 	}
 }
 

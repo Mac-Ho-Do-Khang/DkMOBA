@@ -1,4 +1,5 @@
 #include "Player/DkLobbyPlayerController.h"
+#include "Framework/DkGameInstance.h"
 #include "Framework/DkGameStateBase.h"
 #include "GameFramework/PlayerState.h"
 #include "Net/UnrealNetwork.h"
@@ -6,6 +7,20 @@
 ADkLobbyPlayerController::ADkLobbyPlayerController()
 {
 	bAutoManageActiveCameraTarget = false;
+}
+
+void ADkLobbyPlayerController::ServerRequestStartMatch_Implementation()
+{
+	UDkGameInstance* DkGameInstance{ GetGameInstance<UDkGameInstance>() };
+	if (DkGameInstance)
+	{
+		DkGameInstance->StartMatch();
+	}
+}
+
+bool ADkLobbyPlayerController::ServerRequestStartMatch_Validate()
+{
+	return true;
 }
 
 void ADkLobbyPlayerController::ServerRequestSlotSelectionChange_Implementation(uint32 NewSlotId)
