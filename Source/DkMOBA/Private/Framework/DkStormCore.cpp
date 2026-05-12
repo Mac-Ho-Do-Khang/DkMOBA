@@ -56,6 +56,7 @@ void ADkStormCore::PossessedBy(AController* NewController)
 	OwnerAIController = Cast<AAIController>(NewController);
 }
 
+#if WITH_EDITOR
 void ADkStormCore::PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)
 {
 	Super::PostEditChangeProperty(PropertyChangedEvent);
@@ -69,6 +70,7 @@ void ADkStormCore::PostEditChangeProperty(FPropertyChangedEvent& PropertyChanged
 		GroundDecalComponent->DecalSize = FVector{ DecalSize.X, InfluenceRadius, InfluenceRadius }; // Remain the height, update the other two
 	}
 }
+#endif // WITH_EDITOR
 
 void ADkStormCore::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {

@@ -6,7 +6,7 @@
 #include "DkMinionFactory.generated.h"
 
 class ADkAICharacterMinion;
-class APlayerState;
+class APlayerStart;
 
 /**
  * @brief Actor responsible for spawning and managing a pool of AI minions at regular intervals.
