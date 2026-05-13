@@ -41,6 +41,81 @@ void UDkGameInstance::Init()
 	}
 }
 
+bool UDkGameInstance::IsLoggedIn() const
+{
+	if (IOnlineIdentityPtr IdentityPtr{ UDkNetworkStatics::GetIdentityPtr() })
+	{
+		return IdentityPtr->GetLoginStatus(0) == ELoginStatus::LoggedIn;
+	}
+
+	return false;
+}
+
+bool UDkGameInstance::IsLoggingIn() const
+{
+	return LoggingInDelegateHandle.IsValid();
+}
+
+void UDkGameInstance::ClientAccountPortalLogin()
+{
+	ClientLogin("AccountPortal", "", "");
+}
+
+void UDkGameInstance::ClientLogin(const FString& LoginType, const FString& Id, const FString& Token)
+{
+	if (IOnlineIdentityPtr IdentityPtr{ UDkNetworkStatics::GetIdentityPtr() })
+	{
+		if (LoggingInDelegateHandle.IsValid())
+		{
+			IdentityPtr->OnLoginCompleteDelegates->Remove(LoggingInDelegateHandle);
+			LoggingInDelegateHandle.Reset();
+		}
+
+		LoggingInDelegateHandle = IdentityPtr->OnLoginCompleteDelegates->AddUObject(this, &UDkGameInstance::LoginCompleted);
+
+		if (!IdentityPtr->Login(0, FOnlineAccountCredentials(LoginType, Id, Token)))
+		{
+			UE_LOG(LogTemp, Warning, TEXT("Failed to start login process for LoginType: %s, Id: %s"), *LoginType, *Id);
+			if (LoggingInDelegateHandle.IsValid())
+			{
+				IdentityPtr->OnLoginCompleteDelegates->Remove(LoggingInDelegateHandle);
+				LoggingInDelegateHandle.Reset();
+			}
+			OnLoginCompleted.Broadcast(false, "", "Failed to start login process");
+		}
+	}
+}
+
+void UDkGameInstance::LoginCompleted(int NumOfLocalPlayers, bool bWasSuccessful, const FUniqueNetId& UserId, const FString& ErrorMessage)
+{
+	if (IOnlineIdentityPtr IdentityPtr{ UDkNetworkStatics::GetIdentityPtr() })
+	{
+		if (LoggingInDelegateHandle.IsValid())
+		{
+			IdentityPtr->OnLoginCompleteDelegates->Remove(LoggingInDelegateHandle);
+			LoggingInDelegateHandle.Reset();
+		}
+
+		FString PlayerNickName{ "" };
+		if (bWasSuccessful)
+		{
+			PlayerNickName = IdentityPtr->GetPlayerNickname(UserId);
+			UE_LOG(LogTemp, Warning, TEXT("Login completed successfully for user: %s with nickname: %s"), *UserId.ToString(), *PlayerNickName);
+		}
+		else
+		{
+			UE_LOG(LogTemp, Warning, TEXT("Login failed for user: %s with error: %s"), *UserId.ToString(), *ErrorMessage);
+		}
+
+		OnLoginCompleted.Broadcast(bWasSuccessful, PlayerNickName, ErrorMessage);
+	}
+	else
+	{
+		OnLoginCompleted.Broadcast(false, "", "Can't find Identity Pointer");
+	}
+
+}
+
 void UDkGameInstance::PlayerJoined(const FUniqueNetIdRepl& UniqueId)
 {
 	if (WaitForPlayerJoinTimeoutHandle.IsValid())

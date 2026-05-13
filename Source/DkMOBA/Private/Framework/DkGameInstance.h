@@ -4,6 +4,8 @@
 #include "Engine/GameInstance.h"
 #include "DkGameInstance.generated.h"
 
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FDkOnLoginCompletedDelegate, bool /*bWasSuccessful*/, const FString& /*PlayerNickname*/, const FString& /*ErrorMessage*/)
+
 /**
  * @note Need to configure Edit -> Project Settings -> Project - Maps & Modes -> Game Instance Class: Blueprint subclassed from this class.
  */
@@ -17,6 +19,29 @@ public:
 	void StartMatch();
 
 	virtual void Init() override;
+
+// ----------------------------------------------------------------------------
+//								Login System
+// ----------------------------------------------------------------------------
+
+public:
+
+	bool IsLoggedIn() const;
+
+	bool IsLoggingIn() const;
+
+	void ClientAccountPortalLogin();
+
+	FDkOnLoginCompletedDelegate OnLoginCompleted;
+
+private:
+
+	void ClientLogin(const FString& LoginType, const FString& Id, const FString& Token);
+
+	void LoginCompleted(int NumOfLocalPlayers, bool bWasSuccessful, const FUniqueNetId& UserId, const FString& ErrorMessage);
+
+	FDelegateHandle LoggingInDelegateHandle;
+
 
 // ----------------------------------------------------------------------------
 //								Session Server
