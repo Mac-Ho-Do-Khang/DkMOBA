@@ -16,6 +16,41 @@ public:
 
 	void StartMatch();
 
+	virtual void Init() override;
+
+// ----------------------------------------------------------------------------
+//								Session Server
+// ----------------------------------------------------------------------------
+
+public:
+
+	void PlayerJoined(const FUniqueNetIdRepl& UniqueId);
+
+	void PlayerLeft(const FUniqueNetIdRepl& UniqueId);
+
+private:
+
+	void CreateSession();
+
+	FString ServerSessionName;
+
+	int ServerSessionPort;
+
+	void OnSessionCreated(FName SessionName, bool bWasSuccessful);
+
+	void TerminateSessionServer();
+
+	void OnEndSessionCompleted(FName SessionName, bool bWasSuccessful);
+
+	FTimerHandle WaitForPlayerJoinTimeoutHandle;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Session")
+	float WaitForPlayerJoinTimeout{ 60.f };
+
+	void OnWaitForPlayerJoinTimeoutReached();
+
+	TSet<FUniqueNetIdRepl> PlayerRecords;
+
 private:
 
 	/** @brief The main menu level to load when the game starts. */

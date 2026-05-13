@@ -19,10 +19,16 @@ public class DkMOBA : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] {
 			"AIModule",
             "EnhancedInput",
-			"GameplayAbilities",
+			"JSON",
+            "GameplayAbilities",
 			"GameplayTags",
 			"GameplayTasks",
-			"Niagara",
+			"HTTP",
+            "Networking",
+            "Niagara",
+			"OnlineSubsystem",
+			"OnlineSubsystemEOS",
+			"OnlineSubsystemUtils",
             "Slate",
             "SlateCore",
 			"UMG"

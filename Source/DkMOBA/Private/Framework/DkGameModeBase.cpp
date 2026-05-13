@@ -3,8 +3,14 @@
 #include "Framework/DkStormCore.h"
 #include "GameFramework/Controller.h"
 #include "GameFramework/PlayerStart.h"
+#include "Network/DkGameSession.h"
 #include "Player/DkPlayerControllerBase.h"
 #include "Player/DkPlayerState.h"
+
+ADkGameModeBase::ADkGameModeBase()
+{
+	GameSessionClass = ADkGameSession::StaticClass();
+}
 
 APlayerController* ADkGameModeBase::SpawnPlayerController(ENetRole InRemoteRole, const FString& Options)
 {

@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
+#include "OnlineSubsystem.h"
+
 #include "DkNetworkStatics.generated.h"
 
 /**
@@ -20,5 +22,38 @@ public:
 	 * This is used to determine how many player slots to show in the lobby and how many players to expect in the game.
 	 */
 	static uint8 GetPlayerCountPerTeam();
+
+	/** @brief Returns `true` if the current session is a server session. */
+	static bool IsServerSession(const UObject* WorldContextObject);
+
+	/** @brief Returns the command line arguments as a string for the specified parameter name. */
+	static FString GetCommandLineArgsAsString(const FName& ParamName);
+
+	/** @brief Returns the command line arguments as an integer for the specified parameter name. */
+	static int GetCommandLineArgsAsInt(const FName& ParamName);
+
+	/** @brief Returns the session name as a string for command line arguments. */
+	static FString GetSessionNameStr();
+
+	/** @brief Returns the session name key used for command line arguments. */
+	static FName GetSessionNameKey();
+
+	/** @brief Returns the session search ID as a string for command line arguments. */
+	static FString GetSessionSearchIdStr();
+
+	/** @brief Returns the session search ID key used for command line arguments. */
+	static FName GetSessionSearchIdKey();
+
+	/** @brief Returns the session port as an integer for command line arguments. */
+	static int GetSessionPort();
+
+	/** @brief Returns the session port key used for command line arguments. */
+	static FName GetPortKey();
+
+	static IOnlineSessionPtr GetSessionPtr();
+
+	static IOnlineIdentityPtr GetIdentityPtr();
+
+	static FOnlineSessionSettings GenerateOnlineSessionSettings(const FName& SessionName, const FString& SessionSearchId, int Port);
 	
 };

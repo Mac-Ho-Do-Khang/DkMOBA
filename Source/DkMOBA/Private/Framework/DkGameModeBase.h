@@ -21,6 +21,8 @@ class ADkGameModeBase : public AGameModeBase
 
 public:
 
+	ADkGameModeBase();
+
 	/** @brief Override to spawn our custom player controller */
 	virtual APlayerController* SpawnPlayerController(ENetRole InRemoteRole, const FString& Options) override;
 
