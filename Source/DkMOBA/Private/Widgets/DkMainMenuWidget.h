@@ -2,10 +2,13 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "Components/Button.h"
+
 #include "DkMainMenuWidget.generated.h"
 
 class UButton;
 class UDkGameInstance;
+class UDkWaitingWidget;
 class UImage;
 class UTextBlock;
 class UWidget;
@@ -39,6 +42,19 @@ private:
 	UPROPERTY()
 	UDkGameInstance* DkGameInstance;
 
+	/** @brief The root widget for the main menu screen. */
+	UPROPERTY(meta = (BindWidget))
+	UWidget* MainRootWidget;
+
+	/** @brief Switches the main switcher to the main menu widget. */
+	void SwitchToMainWidget();
+
+// ----------------------------------------------------------------------------
+//									Login
+// ----------------------------------------------------------------------------
+
+private:
+
 	/** @brief The root widget for the login screen. */
 	UPROPERTY(meta = (BindWidget))
 	UWidget* LoginRootWidget;
@@ -53,5 +69,18 @@ private:
 	
 	/** @brief Callback for when the login process is completed. */
 	void LoginCompleted(bool bSuccess, const FString& PlayerNickname, const FString& ErrorMessage);
+
+// ----------------------------------------------------------------------------
+//								Waiting Operations
+// ----------------------------------------------------------------------------
 	
+private:
+
+	/** @brief The waiting widget used to display information about ongoing operations. */
+	UPROPERTY(meta = (BindWidget))
+	UDkWaitingWidget* WaitingWidget;
+
+	/** @brief Switches the main switcher to the waiting widget and sets the provided text and cancel button visibility */
+	FOnButtonClickedEvent& SwitchToWaitingWidget(const FText& WaitInfoText, bool bAllowCancel = false);
+
 };
