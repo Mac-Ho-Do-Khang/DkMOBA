@@ -9,6 +9,7 @@
 class UButton;
 class UDkGameInstance;
 class UDkWaitingWidget;
+class UEditableText;
 class UImage;
 class UTextBlock;
 class UWidget;
@@ -48,6 +49,31 @@ private:
 
 	/** @brief Switches the main switcher to the main menu widget. */
 	void SwitchToMainWidget();
+
+// ----------------------------------------------------------------------------
+//									Session
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief The button used to create a session. */
+	UPROPERTY(meta = (BindWidget))
+	UButton* CreateSessionButton;
+
+	UPROPERTY(meta = (BindWidget))
+	UEditableText* NewSessionNameText;
+
+	/** @brief Callback for when the create session button is clicked. */
+	UFUNCTION()
+	void OnCreateSessionButtonClicked();
+
+	/** @brief Callback for when the text in the new session name editable text box changes. */
+	UFUNCTION()
+	void OnNewSessionNameTextChanged(const FText& NewText);
+
+	/** @brief Callback for when the cancel button in the waiting widget is clicked while creating a session. */
+	UFUNCTION()
+	void CancelSessionCreation();
 
 // ----------------------------------------------------------------------------
 //									Login

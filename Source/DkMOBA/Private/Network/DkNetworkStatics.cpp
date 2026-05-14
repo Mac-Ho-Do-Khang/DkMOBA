@@ -101,3 +101,30 @@ FOnlineSessionSettings UDkNetworkStatics::GenerateOnlineSessionSettings(const FN
 	
 	return OnlineSessionSettings;
 }
+
+FName UDkNetworkStatics::GetCoordinatorURLKey()
+{
+	return FName{ "COORDINATOR_URL" };
+}
+
+FString UDkNetworkStatics::GetCoordinatorURL()
+{
+	FString CoordinatorURL{ GetCommandLineArgsAsString(GetCoordinatorURLKey()) };
+	if (CoordinatorURL != "")
+	{
+		return CoordinatorURL;
+	}
+	else
+	{
+		return GetDefaultCoordinatorURL();
+	}
+}
+
+FString UDkNetworkStatics::GetDefaultCoordinatorURL()
+{
+	FString CoordinatorURL{ "" };
+	GConfig->GetString(TEXT("DkMOBA.Net"), TEXT("CoordinatorURL"), CoordinatorURL, GGameIni);
+	UE_LOG(LogTemp, Warning, TEXT("Using default coordinator URL from config: %s"), *CoordinatorURL);
+
+	return CoordinatorURL;
+}

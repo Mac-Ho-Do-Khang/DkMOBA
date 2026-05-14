@@ -1,4 +1,5 @@
 #include "Framework/DkGameInstance.h"
+#include "HttpModule.h"
 #include "Interfaces/OnlineIdentityInterface.h"
 #include "Interfaces/OnlineSessionInterface.h"
 #include "OnlineSessionSettings.h"
@@ -218,4 +219,56 @@ void UDkGameInstance::OnWaitForPlayerJoinTimeoutReached()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Wait for player join timeout reached for session: %s after %f seconds"), *ServerSessionName, WaitForPlayerJoinTimeout);
 	TerminateSessionServer();
+}
+
+void UDkGameInstance::RequestCreateAndJoinSession(const FName& NewSessionName)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Requesting to create and join session with name: %s"), *(NewSessionName.ToString()));
+
+	FHttpRequestRef Request{ FHttpModule::Get().CreateRequest() };
+	FGuid SessionSearchId{ FGuid::NewGuid() };
+	FString CoordinatorURL{ UDkNetworkStatics::GetCoordinatorURL() };
+
+	FString URL{ FString::Printf(TEXT("%s/Sessions"), *CoordinatorURL) };
+	UE_LOG(LogTemp, Warning, TEXT("Sending request to coordinator at URL: %s to create session with name: %s and search id: %s"), *URL, *(NewSessionName.ToString()), *SessionSearchId.ToString());
+
+	Request->SetURL(URL);
+	Request->SetVerb("POST");
+	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
+
+	TSharedPtr<FJsonObject> JsonObject{ MakeShareable(new FJsonObject()) };
+	JsonObject->SetStringField(UDkNetworkStatics::GetSessionNameKey().ToString(), NewSessionName.ToString());
+	JsonObject->SetStringField(UDkNetworkStatics::GetSessionSearchIdKey().ToString(), SessionSearchId.ToString());
+
+	FString RequestBody;
+	TSharedRef<TJsonWriter<>> Writer{ TJsonWriterFactory<>::Create(&RequestBody) };
+	FJsonSerializer::Serialize(JsonObject.ToSharedRef(), Writer);
+
+	Request->SetContentAsString(RequestBody);
+	Request->OnProcessRequestComplete().BindUObject(this, &UDkGameInstance::OnSessionCreationRequestCompleted, SessionSearchId);
+	if (!Request->ProcessRequest())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Failed to send session creation request to coordinator for session with name: %s and search id: %s"), *(NewSessionName.ToString()), *SessionSearchId.ToString());
+	}
+}
+
+void UDkGameInstance::CancelSessionCreation()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Requesting to cancel session creation for session with name: %s"), *(ServerSessionName));
+}
+
+void UDkGameInstance::OnSessionCreationRequestCompleted(
+	FHttpRequestPtr  Request, 
+	FHttpResponsePtr Response, 
+	bool             bWasSuccessful, 
+	FGuid            SessionSearchId)
+{
+	if (!bWasSuccessful)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Failed to receive response from coordinator for session creation request with search id: %s"), *SessionSearchId.ToString());
+	}
+	else
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Received response from coordinator for session creation request with search id: %s"), *SessionSearchId.ToString());
+	}
 }

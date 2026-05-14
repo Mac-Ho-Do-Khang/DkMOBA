@@ -2,6 +2,9 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "Interfaces/IHttpResponse.h"
+#include "Interfaces/IHttpRequest.h"
+
 #include "DkGameInstance.generated.h"
 
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FDkOnLoginCompletedDelegate, bool /*bWasSuccessful*/, const FString& /*PlayerNickname*/, const FString& /*ErrorMessage*/)
@@ -75,6 +78,22 @@ private:
 	void OnWaitForPlayerJoinTimeoutReached();
 
 	TSet<FUniqueNetIdRepl> PlayerRecords;
+
+// ----------------------------------------------------------------------------
+//								Session Client
+// ----------------------------------------------------------------------------
+
+public:
+
+	void RequestCreateAndJoinSession(const FName& NewSessionName);
+	
+	void CancelSessionCreation();
+
+private:
+
+	void OnSessionCreationRequestCompleted(FHttpRequestPtr Request, FHttpResponsePtr Response, bool bWasSuccessful, FGuid SessionSearchId);
+
+// ----------------------------------------------------------------------------
 
 private:
 

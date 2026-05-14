@@ -1,5 +1,6 @@
 #include "Widgets/DkMainMenuWidget.h"
 #include "Components/Button.h"
+#include "Components/EditableText.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
 #include "Components/Widget.h"
@@ -22,6 +23,9 @@ void UDkMainMenuWidget::NativeConstruct()
 	}
 
 	LoginButton->OnClicked.AddDynamic(this, &UDkMainMenuWidget::OnLoginButtonClicked);
+	CreateSessionButton->OnClicked.AddDynamic(this, &UDkMainMenuWidget::OnCreateSessionButtonClicked);
+	CreateSessionButton->SetIsEnabled(false);
+	NewSessionNameText->OnTextChanged.AddDynamic(this, &UDkMainMenuWidget::OnNewSessionNameTextChanged);
 }
 
 void UDkMainMenuWidget::SwitchToMainWidget()
@@ -30,6 +34,31 @@ void UDkMainMenuWidget::SwitchToMainWidget()
 	{
 		MainSwitcher->SetActiveWidget(MainRootWidget);
 	}
+}
+
+void UDkMainMenuWidget::OnCreateSessionButtonClicked()
+{
+	if (DkGameInstance && DkGameInstance->IsLoggedIn())
+	{
+		DkGameInstance->RequestCreateAndJoinSession(FName{ NewSessionNameText->GetText().ToString() });
+		SwitchToWaitingWidget(FText::FromString(TEXT("Creating Lobby")), true)
+			.AddDynamic(this, &UDkMainMenuWidget::CancelSessionCreation);
+	}
+}
+
+void UDkMainMenuWidget::OnNewSessionNameTextChanged(const FText& NewText)
+{
+	CreateSessionButton->SetIsEnabled(!NewText.IsEmpty());
+}
+
+void UDkMainMenuWidget::CancelSessionCreation()
+{
+	if (DkGameInstance)
+	{
+		DkGameInstance->CancelSessionCreation();
+	}
+
+	SwitchToMainWidget();
 }
 
 void UDkMainMenuWidget::OnLoginButtonClicked()

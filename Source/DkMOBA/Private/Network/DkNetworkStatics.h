@@ -55,5 +55,14 @@ public:
 	static IOnlineIdentityPtr GetIdentityPtr();
 
 	static FOnlineSessionSettings GenerateOnlineSessionSettings(const FName& SessionName, const FString& SessionSearchId, int Port);
+
+	/** @brief Returns the coordinator URL key used for command line arguments. */
+	static FName GetCoordinatorURLKey();
+
+	/** @brief Returns the coordinator URL as a string for command line arguments. */
+	static FString GetCoordinatorURL();
+
+	/** @brief Returns the default coordinator URL if none is passed in command line arguments. */
+	static FString GetDefaultCoordinatorURL();
 	
 };
