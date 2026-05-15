@@ -93,6 +93,28 @@ private:
 
 	void OnSessionCreationRequestCompleted(FHttpRequestPtr Request, FHttpResponsePtr Response, bool bWasSuccessful, FGuid SessionSearchId);
 
+	void StartSearchingCreatedSession(const FGuid& SessionSearchId);
+
+	void StopAllSessionSearching();
+
+	void StopSearchingCreatedSession();
+
+	void StopGlobalSessionSearching();
+
+	FTimerHandle SearchCreatedSessionTimerHandle;
+
+	FTimerHandle SearchCreatedSessionTimeoutHandle;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Session Search")
+	float SearchCreatedSessionInterval{ 1.f };
+
+	UPROPERTY(EditDefaultsOnly, Category = "Session Search")
+	float SearchCreatedSessionTimeoutDuration{ 60.f };
+
+	void SearchCreatedSession(FGuid SessionSearchId);
+
+	void OnSearchCreatedSessionTimeoutReached();
+
 // ----------------------------------------------------------------------------
 
 private:

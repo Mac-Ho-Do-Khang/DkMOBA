@@ -266,9 +266,84 @@ void UDkGameInstance::OnSessionCreationRequestCompleted(
 	if (!bWasSuccessful)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Failed to receive response from coordinator for session creation request with search id: %s"), *SessionSearchId.ToString());
+		return;
 	}
-	else
+
+	UE_LOG(LogTemp, Warning, TEXT("Received response from coordinator for session creation request with search id: %s"), *SessionSearchId.ToString());
+	
+	int32 ResponseCode{ Response->GetResponseCode() };
+	if (ResponseCode != 200)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("Received response from coordinator for session creation request with search id: %s"), *SessionSearchId.ToString());
+		UE_LOG(LogTemp, Warning, TEXT("Received non-success response code: %d with search id: %s"), ResponseCode, *SessionSearchId.ToString());
+		return;
 	}
+
+	FString ResponseContent{ Response->GetContentAsString() };
+	TSharedPtr<FJsonObject> JsonObject;
+	TSharedRef<TJsonReader<>> Reader{ TJsonReaderFactory<>::Create(ResponseContent) };
+	int32 Port{ 0 };
+	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
+	{
+		Port = JsonObject->GetIntegerField(*(UDkNetworkStatics::GetPortKey().ToString()));
+	}
+	UE_LOG(LogTemp, Warning, TEXT("Session creation request with search id: %s completed successfully with port: %d"), *SessionSearchId.ToString(), Port);
+
+	StartSearchingCreatedSession(SessionSearchId);
+}
+
+void UDkGameInstance::StartSearchingCreatedSession(const FGuid& SessionSearchId)
+{
+	if (!SessionSearchId.IsValid())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Invalid session search id: %s provided to start finding created session"), *SessionSearchId.ToString());
+		return;
+	}
+
+	StopAllSessionSearching();
+
+	UE_LOG(LogTemp, Warning, TEXT("Starting to search for created session with search id: %s"), *SessionSearchId.ToString());
+
+	// Periodically search for the created session
+	GetWorld()->GetTimerManager().SetTimer(
+		SearchCreatedSessionTimerHandle, 
+		FTimerDelegate::CreateUObject(this, &UDkGameInstance::SearchCreatedSession, SessionSearchId), 
+		SearchCreatedSessionInterval, 
+		true
+	);
+
+	// Set a timeout for searching for the created session
+	GetWorld()->GetTimerManager().SetTimer(
+		SearchCreatedSessionTimeoutHandle, 
+		this, 
+		&UDkGameInstance::OnSearchCreatedSessionTimeoutReached, 
+		SearchCreatedSessionTimeoutDuration
+	);
+}
+
+void UDkGameInstance::StopAllSessionSearching()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Stopping all session searching"));
+	StopSearchingCreatedSession();
+	StopGlobalSessionSearching();
+}
+
+void UDkGameInstance::StopSearchingCreatedSession()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Stopping searching for created session"));
+}
+
+void UDkGameInstance::StopGlobalSessionSearching()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Stopping global session searching"));
+}
+
+void UDkGameInstance::SearchCreatedSession(FGuid SessionSearchId)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Searching for created session with search id: %s"), *SessionSearchId.ToString());
+}
+
+void UDkGameInstance::OnSearchCreatedSessionTimeoutReached()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Search session timed out after %f seconds"), SearchCreatedSessionTimeoutDuration);
+	StopSearchingCreatedSession();
 }
