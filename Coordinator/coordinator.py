@@ -10,12 +10,12 @@ nextAvailablePort = 7777
 def CreateServerLocalTest(sessionName, sessionSearchId):
     global nextAvailablePort
     subprocess.Popen([
-        "D:/UnrealEngine/Engine/Binaries/Win64/UnrealEditor.exe",
-        "D:/UE/DkMOBA/DkMOBA.uproject", "-server", "-log",
-        "-epicapp='ServerClient'",
-        f"-SESSION_NAME={sessionName}",
-        f"-SESSION_SEARCH_ID={sessionSearchId}",
-        f"-PORT={nextAvailablePort}"
+        'D:/UnrealEngine/Engine/Binaries/Win64/UnrealEditor.exe',
+        'D:/UE/DkMOBA/DkMOBA.uproject', '-server', '-log',
+        '-epicapp="ServerClient"',
+        f'-SESSION_NAME="{sessionName}"',
+        f'-SESSION_SEARCH_ID="{sessionSearchId}"',
+        f'-PORT={nextAvailablePort}'
     ])
     nextAvailablePort += 1
     return nextAvailablePort - 1

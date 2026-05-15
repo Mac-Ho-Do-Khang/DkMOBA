@@ -64,5 +64,13 @@ public:
 
 	/** @brief Returns the default coordinator URL if none is passed in command line arguments. */
 	static FString GetDefaultCoordinatorURL();
+
+	/** @brief Returns the testing URL for local testing purposes. */
+	static FString GetTestingURL();
+
+	/** @brief Returns the testing URL key used for command line arguments. */
+	static FName GetTestingURLKey();
 	
+	/** @brief Replaces the port in the given URL with the specified new port. */
+	static void ReplacePort(FString& OutURL, int NewPort);
 };

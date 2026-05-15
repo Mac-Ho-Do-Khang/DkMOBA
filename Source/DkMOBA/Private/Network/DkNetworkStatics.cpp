@@ -128,3 +128,22 @@ FString UDkNetworkStatics::GetDefaultCoordinatorURL()
 
 	return CoordinatorURL;
 }
+
+FString UDkNetworkStatics::GetTestingURL()
+{
+	FString TestingURL{ GetCommandLineArgsAsString(GetTestingURLKey()) };
+	UE_LOG(LogTemp, Warning, TEXT("Using testing URL: %s"), *TestingURL);
+	return TestingURL;
+}
+
+FName UDkNetworkStatics::GetTestingURLKey()
+{
+	return FName{ "TESTING_URL" };
+}
+
+void UDkNetworkStatics::ReplacePort(FString& OutURL, int NewPort)
+{
+	FURL URL{ nullptr, *OutURL, ETravelType::TRAVEL_Absolute };
+	URL.Port = NewPort;
+	OutURL = URL.ToString();
+}

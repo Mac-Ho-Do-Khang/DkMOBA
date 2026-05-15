@@ -1,8 +1,6 @@
 #include "Framework/DkGameInstance.h"
 #include "HttpModule.h"
 #include "Interfaces/OnlineIdentityInterface.h"
-#include "Interfaces/OnlineSessionInterface.h"
-#include "OnlineSessionSettings.h"
 #include "Network/DkNetworkStatics.h"
 
 void UDkGameInstance::LoadLevelAndListen(TSoftObjectPtr<UWorld> LevelToLoad)
@@ -74,7 +72,7 @@ void UDkGameInstance::ClientLogin(const FString& LoginType, const FString& Id, c
 
 		LoggingInDelegateHandle = IdentityPtr->OnLoginCompleteDelegates->AddUObject(this, &UDkGameInstance::LoginCompleted);
 
-		if (!IdentityPtr->Login(0, FOnlineAccountCredentials(LoginType, Id, Token)))
+		if (!IdentityPtr->Login(0, FOnlineAccountCredentials{ LoginType, Id, Token }))
 		{
 			UE_LOG(LogTemp, Warning, TEXT("Failed to start login process for LoginType: %s, Id: %s"), *LoginType, *Id);
 			if (LoggingInDelegateHandle.IsValid())
@@ -140,8 +138,7 @@ void UDkGameInstance::PlayerLeft(const FUniqueNetIdRepl& UniqueId)
 
 void UDkGameInstance::CreateSession()
 {
-	IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() };
-	if (SessionPtr)
+	if (IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() })
 	{
 		ServerSessionName = UDkNetworkStatics::GetSessionNameStr();
 		FString SessionSearchId{ UDkNetworkStatics::GetSessionSearchIdStr() };
@@ -188,7 +185,7 @@ void UDkGameInstance::OnSessionCreated(FName SessionName, bool bWasSuccessful)
 
 	if (IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() })
 	{
-		SessionPtr->OnEndSessionCompleteDelegates.RemoveAll(this);
+		SessionPtr->OnCreateSessionCompleteDelegates.RemoveAll(this);
 	}
 }
 
@@ -255,6 +252,29 @@ void UDkGameInstance::RequestCreateAndJoinSession(const FName& NewSessionName)
 void UDkGameInstance::CancelSessionCreation()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Requesting to cancel session creation for session with name: %s"), *(ServerSessionName));
+
+	StopAllSessionSearching();
+
+	if (IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() })
+	{
+		SessionPtr->OnFindSessionsCompleteDelegates.RemoveAll(this);
+		SessionPtr->OnJoinSessionCompleteDelegates.RemoveAll(this);
+	}
+
+	StartGlobalSessionSearch();
+}
+
+void UDkGameInstance::StartGlobalSessionSearch()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Starting global session search"));
+
+	GetWorld()->GetTimerManager().SetTimer(
+		GlobalSessionSearchTimerHandle, 
+		this, 
+		&UDkGameInstance::SearchGlobalSessions, 
+		GlobalSessionSearchInterval, 
+		true
+	);
 }
 
 void UDkGameInstance::OnSessionCreationRequestCompleted(
@@ -289,6 +309,79 @@ void UDkGameInstance::OnSessionCreationRequestCompleted(
 	UE_LOG(LogTemp, Warning, TEXT("Session creation request with search id: %s completed successfully with port: %d"), *SessionSearchId.ToString(), Port);
 
 	StartSearchingCreatedSession(SessionSearchId);
+}
+
+void UDkGameInstance::OnSearchCreatedSessionCompleted(bool bWasSuccessful)
+{
+	if (!bWasSuccessful || SessionSearch->SearchResults.Num() == 0)
+	{
+		return;
+	}
+
+	StopSearchingCreatedSession();
+	JoinSessionWithSearchResult(SessionSearch->SearchResults[0]);
+}
+
+void UDkGameInstance::OnSearchGlobalSessionsCompleted(bool bWasSuccessful)
+{
+	if (bWasSuccessful)
+	{
+		OnGlobalSessionSearchCompleted.Broadcast(SessionSearch->SearchResults);
+
+		for (const FOnlineSessionSearchResult& SearchResult : SessionSearch->SearchResults)
+		{
+			FString SessionName{ "Name_None" };
+			SearchResult.Session.SessionSettings.Get<FString>(UDkNetworkStatics::GetSessionNameKey(), SessionName);
+			UE_LOG(LogTemp, Warning, TEXT("Found session with name: %s and search result: %s"), *SessionName, *SearchResult.GetSessionIdStr());
+		}
+	}
+	else
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Failed to search for global sessions"));
+	}
+
+	if (IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() })
+	{
+		SessionPtr->OnFindSessionsCompleteDelegates.RemoveAll(this);
+	}
+}
+
+void UDkGameInstance::OnJoinSessionCompleted(FName SessionName, EOnJoinSessionCompleteResult::Type Result, int Port)
+{
+	IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() };
+	if (!SessionPtr)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Can't find Session Pointer to complete joining session with name: %s on port: %d"), *SessionName.ToString(), Port);
+		OnJoinSessionFailed.Broadcast();
+		return;
+	}
+
+	if (Result == EOnJoinSessionCompleteResult::Success)
+	{
+		StopAllSessionSearching();
+
+		UE_LOG(LogTemp, Warning, TEXT("Successfully joined session with name: %s on port: %d"), *SessionName.ToString(), Port);
+
+		FString TravelURL{ "" };
+		SessionPtr->GetResolvedConnectString(SessionName, TravelURL);
+
+		FString TestingURL{ UDkNetworkStatics::GetTestingURL() };
+		if (!TestingURL.IsEmpty())
+		{
+			TravelURL = TestingURL;
+		}
+		UDkNetworkStatics::ReplacePort(TravelURL, Port);
+
+		UE_LOG(LogTemp, Warning, TEXT("Traveling to session with URL: %s"), *TravelURL);
+
+		GetFirstLocalPlayerController(GetWorld())->ClientTravel(TravelURL, ETravelType::TRAVEL_Absolute);
+	}
+	else
+	{
+		OnJoinSessionFailed.Broadcast();
+	}
+
+	SessionPtr->OnJoinSessionCompleteDelegates.RemoveAll(this);
 }
 
 void UDkGameInstance::StartSearchingCreatedSession(const FGuid& SessionSearchId)
@@ -330,16 +423,117 @@ void UDkGameInstance::StopAllSessionSearching()
 void UDkGameInstance::StopSearchingCreatedSession()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Stopping searching for created session"));
+
+	GetWorld()->GetTimerManager().ClearTimer(SearchCreatedSessionTimerHandle);
+	GetWorld()->GetTimerManager().ClearTimer(SearchCreatedSessionTimeoutHandle);
+
+	if (IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() })
+	{
+		SessionPtr->OnFindSessionsCompleteDelegates.RemoveAll(this);
+		SessionPtr->OnJoinSessionCompleteDelegates.RemoveAll(this);
+	}
 }
 
 void UDkGameInstance::StopGlobalSessionSearching()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Stopping global session searching"));
+
+	if (GlobalSessionSearchTimerHandle.IsValid())
+	{
+		GetWorld()->GetTimerManager().ClearTimer(GlobalSessionSearchTimerHandle);
+	}
+
+	if (IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() })
+	{
+		SessionPtr->OnFindSessionsCompleteDelegates.RemoveAll(this);
+	}
+}
+
+void UDkGameInstance::JoinSessionWithSearchResult(const FOnlineSessionSearchResult& SearchResult)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Joining session with search result: %s"), *SearchResult.GetSessionIdStr());
+
+	IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() };
+	if(!SessionPtr)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Can't find Session Pointer to join session with search result: %s"), *SearchResult.GetSessionIdStr());
+		return;
+	}
+
+	FString SessionName{ "" };
+	SearchResult.Session.SessionSettings.Get<FString>(UDkNetworkStatics::GetSessionNameKey(), SessionName);
+
+	const FOnlineSessionSetting* PortSetting{
+		SearchResult.Session.SessionSettings.Settings.Find(UDkNetworkStatics::GetPortKey()) 
+	};
+	int64 Port{ 7777 };
+	PortSetting->Data.GetValue(Port);
+
+	UE_LOG(LogTemp, Warning, TEXT("Joining session with name: %s on port: %lld"), *SessionName, Port);
+
+	SessionPtr->OnJoinSessionCompleteDelegates.RemoveAll(this);
+	SessionPtr->OnJoinSessionCompleteDelegates.AddUObject(this, &UDkGameInstance::OnJoinSessionCompleted, (int)Port);
+	if (!SessionPtr->JoinSession(0, FName{ *SessionName }, SearchResult))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Failed to join session with name: %s on port: %lld"), *SessionName, Port);
+		SessionPtr->OnJoinSessionCompleteDelegates.RemoveAll(this);
+		OnJoinSessionFailed.Broadcast();
+	}
 }
 
 void UDkGameInstance::SearchCreatedSession(FGuid SessionSearchId)
 {
 	UE_LOG(LogTemp, Warning, TEXT("Searching for created session with search id: %s"), *SessionSearchId.ToString());
+
+	IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() };
+	if (!SessionPtr)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Can't find Session Pointer to search for created session with search id: %s"), *SessionSearchId.ToString());
+		return;
+	}
+
+	SessionSearch = MakeShareable(new FOnlineSessionSearch);
+	if (!SessionSearch.IsValid())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Failed to create session search object to search for created session with search id: %s"), *SessionSearchId.ToString());
+		return;
+	}
+
+	SessionSearch->bIsLanQuery = false;
+	SessionSearch->MaxSearchResults = 1;
+	SessionSearch->QuerySettings.Set(UDkNetworkStatics::GetSessionSearchIdKey(), SessionSearchId.ToString(), EOnlineComparisonOp::Equals);
+
+	SessionPtr->OnFindSessionsCompleteDelegates.RemoveAll(this);
+	SessionPtr->OnFindSessionsCompleteDelegates.AddUObject(this, &UDkGameInstance::OnSearchCreatedSessionCompleted);
+	if (!SessionPtr->FindSessions(0, SessionSearch.ToSharedRef()))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Failed to start searching for created session with search id: %s"), *SessionSearchId.ToString());
+		SessionPtr->OnFindSessionsCompleteDelegates.RemoveAll(this);
+	}
+}
+
+void UDkGameInstance::SearchGlobalSessions()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Searching for global sessions"));
+
+	IOnlineSessionPtr SessionPtr{ UDkNetworkStatics::GetSessionPtr() };
+	if (!SessionPtr)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Can't find Session Pointer to search for global sessions"));
+		return;
+	}
+
+	SessionSearch = MakeShareable(new FOnlineSessionSearch);
+	SessionSearch->bIsLanQuery = false;
+	SessionSearch->MaxSearchResults = 20;
+
+	SessionPtr->OnFindSessionsCompleteDelegates.RemoveAll(this);
+	SessionPtr->OnFindSessionsCompleteDelegates.AddUObject(this, &UDkGameInstance::OnSearchGlobalSessionsCompleted);
+	if (!SessionPtr->FindSessions(0, SessionSearch.ToSharedRef()))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Failed to start searching for global sessions"));
+		SessionPtr->OnFindSessionsCompleteDelegates.RemoveAll(this);
+	}
 }
 
 void UDkGameInstance::OnSearchCreatedSessionTimeoutReached()

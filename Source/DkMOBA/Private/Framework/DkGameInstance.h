@@ -4,10 +4,17 @@
 #include "Engine/GameInstance.h"
 #include "Interfaces/IHttpResponse.h"
 #include "Interfaces/IHttpRequest.h"
+#include "Interfaces/OnlineSessionInterface.h"
+#include "OnlineSessionSettings.h"
 
 #include "DkGameInstance.generated.h"
 
+class FOnlineSessionSearch;
+class FOnlineSessionSearchResult;
+
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FDkOnLoginCompletedDelegate, bool /*bWasSuccessful*/, const FString& /*PlayerNickname*/, const FString& /*ErrorMessage*/)
+DECLARE_MULTICAST_DELEGATE(FDkOnJoinSessionFailedDelegate)
+DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnGlobalSessionSearchCompletedDelegate, const TArray<FOnlineSessionSearchResult>& /*SearchResults*/)
 
 /**
  * @note Need to configure Edit -> Project Settings -> Project - Maps & Modes -> Game Instance Class: Blueprint subclassed from this class.
@@ -73,7 +80,7 @@ private:
 	FTimerHandle WaitForPlayerJoinTimeoutHandle;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Session")
-	float WaitForPlayerJoinTimeout{ 60.f };
+	float WaitForPlayerJoinTimeout{ 30.f };
 
 	void OnWaitForPlayerJoinTimeoutReached();
 
@@ -89,9 +96,25 @@ public:
 	
 	void CancelSessionCreation();
 
+	void StartGlobalSessionSearch();
+
+	FDkOnJoinSessionFailedDelegate OnJoinSessionFailed;
+
+	FDkOnGlobalSessionSearchCompletedDelegate OnGlobalSessionSearchCompleted;
+
 private:
 
-	void OnSessionCreationRequestCompleted(FHttpRequestPtr Request, FHttpResponsePtr Response, bool bWasSuccessful, FGuid SessionSearchId);
+	void OnSessionCreationRequestCompleted(
+		FHttpRequestPtr  Request, 
+		FHttpResponsePtr Response, 
+		bool             bWasSuccessful, 
+		FGuid            SessionSearchId);
+
+	void OnSearchCreatedSessionCompleted(bool bWasSuccessful);
+
+	void OnSearchGlobalSessionsCompleted(bool bWasSuccessful);
+
+	void OnJoinSessionCompleted(FName SessionName, EOnJoinSessionCompleteResult::Type Result, int Port);
 
 	void StartSearchingCreatedSession(const FGuid& SessionSearchId);
 
@@ -101,19 +124,30 @@ private:
 
 	void StopGlobalSessionSearching();
 
+	void JoinSessionWithSearchResult(const FOnlineSessionSearchResult& SearchResult);
+
 	FTimerHandle SearchCreatedSessionTimerHandle;
 
 	FTimerHandle SearchCreatedSessionTimeoutHandle;
+
+	FTimerHandle GlobalSessionSearchTimerHandle;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Session Search")
 	float SearchCreatedSessionInterval{ 1.f };
 
 	UPROPERTY(EditDefaultsOnly, Category = "Session Search")
-	float SearchCreatedSessionTimeoutDuration{ 60.f };
+	float SearchCreatedSessionTimeoutDuration{ 30.f };
+
+	UPROPERTY(EditDefaultsOnly, Category = "Session Search")
+	float GlobalSessionSearchInterval{ 2.f };
 
 	void SearchCreatedSession(FGuid SessionSearchId);
 
+	void SearchGlobalSessions();
+
 	void OnSearchCreatedSessionTimeoutReached();
+
+	TSharedPtr<FOnlineSessionSearch> SessionSearch;
 
 // ----------------------------------------------------------------------------
 
