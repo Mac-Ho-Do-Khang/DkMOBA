@@ -92,15 +92,17 @@ private:
 
 public:
 
+	FDkOnJoinSessionFailedDelegate OnJoinSessionFailed;
+
+	FDkOnGlobalSessionSearchCompletedDelegate OnGlobalSessionSearchCompleted;
+
 	void RequestCreateAndJoinSession(const FName& NewSessionName);
 	
 	void CancelSessionCreation();
 
 	void StartGlobalSessionSearch();
 
-	FDkOnJoinSessionFailedDelegate OnJoinSessionFailed;
-
-	FDkOnGlobalSessionSearchCompletedDelegate OnGlobalSessionSearchCompleted;
+	bool JoinSessionWithId(const FString& SessionIdStr);
 
 private:
 

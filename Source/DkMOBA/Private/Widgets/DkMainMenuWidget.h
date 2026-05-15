@@ -8,9 +8,11 @@
 
 class UButton;
 class UDkGameInstance;
+class UDkLobbyEntryWidget;
 class UDkWaitingWidget;
 class UEditableText;
 class UImage;
+class UScrollBox;
 class UTextBlock;
 class UWidget;
 class UWidgetSwitcher;
@@ -51,7 +53,7 @@ private:
 	void SwitchToMainWidget();
 
 // ----------------------------------------------------------------------------
-//									Session
+//									Sessions
 // ----------------------------------------------------------------------------
 
 private:
@@ -60,12 +62,29 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	UButton* CreateSessionButton;
 
+	/** @brief The button used to join a session. */
+	UPROPERTY(meta = (BindWidget))
+	UButton* JoinSessionButton;
+
+	/** @brief The name of the session to create, entered by the user in the editable text box. */
 	UPROPERTY(meta = (BindWidget))
 	UEditableText* NewSessionNameText;
+
+	/** @brief The scroll box that contains the list of available lobbies to join. */
+	UPROPERTY(meta = (BindWidget))
+	UScrollBox* LobbiesScrollBox;
+
+	/** @brief The class of the lobby entry widget to use when populating the lobby list. */
+	UPROPERTY(EditDefaultsOnly, Category = "Session")
+	TSubclassOf<UDkLobbyEntryWidget> LobbyEntryWidgetClass;
 
 	/** @brief Callback for when the create session button is clicked. */
 	UFUNCTION()
 	void OnCreateSessionButtonClicked();
+
+	/** @brief Callback for when the join session button is clicked. */
+	UFUNCTION()
+	void OnJoinSessionButtonClicked();
 
 	/** @brief Callback for when the text in the new session name editable text box changes. */
 	UFUNCTION()
@@ -74,6 +93,18 @@ private:
 	/** @brief Callback for when the cancel button in the waiting widget is clicked while creating a session. */
 	UFUNCTION()
 	void CancelSessionCreation();
+
+	/** @brief Callback for when joining a session fails. */
+	void OnJoinSessionFailed();
+
+	/** @brief Callback for when a lobby entry is selected. */
+	void OnSessionEntrySelected(const FString& SessionIdStr);
+
+	/** @brief Updates the displayed lobby list to show all currently available sessions. */
+	void UpdateLobbyList(const TArray<FOnlineSessionSearchResult>& SearchResults);
+
+	/** @brief Cached session ID string for the currently selected session, used to maintain selection across lobby list updates. */
+	FString CurrentlySelectedSessionIdStr{ "" };
 
 // ----------------------------------------------------------------------------
 //									Login

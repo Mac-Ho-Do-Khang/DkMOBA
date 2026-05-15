@@ -481,6 +481,29 @@ void UDkGameInstance::JoinSessionWithSearchResult(const FOnlineSessionSearchResu
 	}
 }
 
+bool UDkGameInstance::JoinSessionWithId(const FString& SessionIdStr)
+{
+	if (SessionSearch.IsValid())
+	{
+		const FOnlineSessionSearchResult* SessionSearchResult{
+			SessionSearch->SearchResults.FindByPredicate(
+				[=](const FOnlineSessionSearchResult& SearchResult)
+				{
+					return SearchResult.GetSessionIdStr() == SessionIdStr;
+				}
+			)
+		};
+
+		if (SessionSearchResult)
+		{
+			JoinSessionWithSearchResult(*SessionSearchResult);
+			return true;
+		}
+	}
+
+	return false;
+}
+
 void UDkGameInstance::SearchCreatedSession(FGuid SessionSearchId)
 {
 	UE_LOG(LogTemp, Warning, TEXT("Searching for created session with search id: %s"), *SessionSearchId.ToString());
