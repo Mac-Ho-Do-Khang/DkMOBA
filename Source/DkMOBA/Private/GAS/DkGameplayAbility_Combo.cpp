@@ -10,6 +10,7 @@ UDkGameplayAbility_Combo::UDkGameplayAbility_Combo()
 {
 	AbilityTags.AddTag(UDkAbilitySystemStatics::GetBasicAttackAbilityTag());
 	BlockAbilitiesWithTag.AddTag(UDkAbilitySystemStatics::GetBasicAttackAbilityTag());
+	InstancingPolicy = EGameplayAbilityInstancingPolicy::InstancedPerActor;
 }
 
 void UDkGameplayAbility_Combo::ActivateAbility(
@@ -57,6 +58,7 @@ void UDkGameplayAbility_Combo::ActivateAbility(
 		WaitTargetLocationsEventReceivedTask->ReadyForActivation();
 	}
 
+	NextComboName = NAME_None;
 	SetUpWaitInputPressTask();
 }
 
@@ -84,7 +86,7 @@ void UDkGameplayAbility_Combo::SetUpWaitInputPressTask()
 
 void UDkGameplayAbility_Combo::TryCommitCombo()
 {
-	if (NextBasicAttackComboName == NAME_None)
+	if (NextComboName == NAME_None)
 	{
 		return;
 	}
@@ -94,7 +96,7 @@ void UDkGameplayAbility_Combo::TryCommitCombo()
 		FName CurrentBasicAttackComboSectionName{ OwnerAnimInstance->Montage_GetCurrentSection(ComboMontage) };
 		/// @warning The tag is expected to be in the format "Ability.BasicAttack.Combo.Change.[ComboName]"
 		/// and sections in the combo montage are expected to be named "[ComboName]" for this to work correctly.
-		OwnerAnimInstance->Montage_SetNextSection(CurrentBasicAttackComboSectionName, NextBasicAttackComboName, ComboMontage);
+		OwnerAnimInstance->Montage_SetNextSection(CurrentBasicAttackComboSectionName, NextComboName, ComboMontage);
 	}
 }
 
@@ -121,7 +123,7 @@ void UDkGameplayAbility_Combo::OnComboChangedEventReceived(FGameplayEventData Ev
 	// any further combo changes until the next activation of this ability.
 	if (EventTag == GetComboEndedEventTag())
 	{
-		NextBasicAttackComboName = NAME_None;
+		NextComboName = NAME_None;
 		return;
 	}
 
@@ -131,7 +133,7 @@ void UDkGameplayAbility_Combo::OnComboChangedEventReceived(FGameplayEventData Ev
 	UGameplayTagsManager::Get().SplitGameplayTagFName(EventTag, TagNameParts);
 	if (TagNameParts.Num() > 0)
 	{
-		NextBasicAttackComboName = TagNameParts.Last();
+		NextComboName = TagNameParts.Last();
 	}
 }
 

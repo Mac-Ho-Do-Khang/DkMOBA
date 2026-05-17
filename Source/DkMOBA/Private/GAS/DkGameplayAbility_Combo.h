@@ -82,7 +82,7 @@ private:
 	void OnComboTargetLocationsEventReceived(FGameplayEventData EventData);
 
 	/** @brief Cached name of the next attack combo to play. */
-	FName NextBasicAttackComboName;
+	FName NextComboName;
 
 	/** @brief Callback function that is called when the player presses the input to continue the combo. */
 	UFUNCTION()
