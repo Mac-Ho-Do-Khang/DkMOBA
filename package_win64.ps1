@@ -1,7 +1,7 @@
 # Paths
 $UAT = "D:\UnrealEngine\Engine\Build\BatchFiles\RunUAT.bat"
 $Project = "D:\UE\DkMOBA\DkMOBA.uproject"
-$ArchiveDir = "D:\UE\DkMOBA\Game"
+$ArchiveDir = "D:\UE\DkMOBA\Saved\Game"
 $ZipOutput = "D:\UE\DkMOBA\Game.zip"
 $SevenZip = "D:\7-Zip\7z.exe"
 

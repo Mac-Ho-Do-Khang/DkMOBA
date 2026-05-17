@@ -19,7 +19,6 @@ LaunchScripts
 *.suo
 *.xcodeproj
 *.xcworkspace
-*.zip
 
 __pycache__/
 *.pyc
