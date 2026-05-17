@@ -2,10 +2,12 @@ Binaries
 DerivedDataCache
 Intermediate
 Saved
-Build
 Doxygen
+Build
 Buildz
+LaunchScripts
 
+.github
 .vscode
 .vs
 .venv
@@ -17,3 +19,8 @@ Buildz
 *.suo
 *.xcodeproj
 *.xcworkspace
+*.zip
+
+__pycache__/
+*.pyc
+*.pyo
