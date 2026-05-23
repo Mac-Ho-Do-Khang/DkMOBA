@@ -289,6 +289,16 @@ private:
 //										UI
 // ----------------------------------------------------------------------------
 
+protected:
+
+	/** 
+	 * @brief Sets the visibility of the overhead stats widget
+	 * 
+	 * @param bVisible Whether the widget should be visible or hidden
+	 * @param bClearTimer Whether to clear the visibility update timer when hiding the widget
+	 */
+	void SetOverheadStatsWidgetVisibility(bool bVisible, bool bClearTimer = true);
+
 private:
 
 	/** @brief Widget component for displaying overhead stats (e.g., health bar, mana bar) above the character */
@@ -308,16 +318,13 @@ private:
 	 * Use squared distance for performance reasons to avoid costly square root calculations
 	 */
 	UPROPERTY(VisibleDefaultsOnly, Category = "UI")
-	float OverheadStatsWidgetVisibilityDistanceSquared{ 1000000.f };
+	float OverheadStatsWidgetVisibilityDistanceSquared{ 4000000.f };
 
 	/** @brief Timer handle for periodically updating the visibility of the overhead stats widget */
 	FTimerHandle OverheadStatsWidgetVisibilityUpdateTimerHandle;
 
 	/** @brief Updates the visibility of the overhead stats widget based on distance to the player and other factors */
 	void UpdateOverheadStatsWidgetVisibility();
-
-	/** @brief Sets the visibility of the overhead stats widget (e.g., show or hide it) */
-	void SetOverheadStatsWidgetVisibility(bool bVisible);
 
 // ----------------------------------------------------------------------------
 //										AI

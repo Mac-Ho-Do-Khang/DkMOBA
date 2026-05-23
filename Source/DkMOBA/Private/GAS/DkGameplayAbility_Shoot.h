@@ -58,7 +58,7 @@ private:
 
 	/** @brief The maximum range the projectile can travel before being destroyed. */
 	UPROPERTY(EditDefaultsOnly, Category = "Shooting")
-	float ShootProjectileMaxRange{ 5000.f };
+	float ShootProjectileMaxRange{ 2000.f };
 
 	/** @brief The gameplay effect to apply on hit. */
 	UPROPERTY(EditDefaultsOnly, Category = "Shooting")

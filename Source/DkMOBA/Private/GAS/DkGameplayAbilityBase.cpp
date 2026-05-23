@@ -264,8 +264,7 @@ void UDkGameplayAbilityBase::PlayMontageLocally(UAnimMontage* MontageToPlay)
 
 void UDkGameplayAbilityBase::StopMontageAfterCurrentSection(UAnimMontage* MontageToStop)
 {
-	UAnimInstance* OwnerAnimInstance{ GetOwnerAnimInstance() };
-	if (OwnerAnimInstance)
+	if (UAnimInstance * OwnerAnimInstance{ GetOwnerAnimInstance() })
 	{
 		FName CurrentSectionName{ OwnerAnimInstance->Montage_GetCurrentSection(MontageToStop) };
 		OwnerAnimInstance->Montage_SetNextSection(CurrentSectionName, NAME_None, MontageToStop);
@@ -296,8 +295,7 @@ bool UDkGameplayAbilityBase::IsActorTeamAttitude(AActor* OtherActor, ETeamAttitu
 
 void UDkGameplayAbilityBase::SendLocalGameplayEvent(const FGameplayTag& EventTag, const FGameplayEventData& Payload) const
 {
-	UAbilitySystemComponent* OwnerAbilitySystemComponent{ GetAbilitySystemComponentFromActorInfo() };
-	if (OwnerAbilitySystemComponent)
+	if (UAbilitySystemComponent * OwnerAbilitySystemComponent{ GetAbilitySystemComponentFromActorInfo() })
 	{
 		OwnerAbilitySystemComponent->HandleGameplayEvent(EventTag, &Payload);
 	}

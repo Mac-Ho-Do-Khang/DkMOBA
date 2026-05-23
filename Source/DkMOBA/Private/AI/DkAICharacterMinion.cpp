@@ -2,6 +2,13 @@
 #include "AIController.h"
 #include "BehaviorTree/BlackboardComponent.h"
 
+void ADkAICharacterMinion::BeginPlay()
+{
+	Super::BeginPlay();
+
+	SetOverheadStatsWidgetVisibility(false, false);
+}
+
 void ADkAICharacterMinion::SetGenericTeamId(const FGenericTeamId& NewTeamID)
 {
 	Super::SetGenericTeamId(NewTeamID);
@@ -22,6 +29,11 @@ void ADkAICharacterMinion::SetGoal(AActor* NewGoal)
 			BlackboardComp->SetValueAsObject(GoalKeyName, NewGoal);
 		}
 	}
+}
+
+void ADkAICharacterMinion::HideOverheadStatsWidget()
+{
+	SetOverheadStatsWidgetVisibility(false);
 }
 
 void ADkAICharacterMinion::ApplyMeshBasedOnTeamID()

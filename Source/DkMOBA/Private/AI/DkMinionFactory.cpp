@@ -27,7 +27,7 @@ void ADkMinionFactory::Tick(float DeltaTime)
 
 void ADkMinionFactory::SpawnMinions(int SpawnAmount)
 {
-	for (int i{};i<SpawnAmount; ++i)
+	for (int i{}; i < SpawnAmount; ++i)
 	{
 		FTransform SpawnTransform{ GetActorTransform() };
 		if (const APlayerStart* NextSpawnSpot{ GetNextSpawnSpot() })
@@ -46,6 +46,7 @@ void ADkMinionFactory::SpawnMinions(int SpawnAmount)
 		NewMinion->SetGenericTeamId(FactoryTeamId);
 		NewMinion->FinishSpawning(SpawnTransform);
 		NewMinion->SetGoal(GoalActor);
+		NewMinion->HideOverheadStatsWidget();
 
 		MinionPool.Add(NewMinion);
 	}

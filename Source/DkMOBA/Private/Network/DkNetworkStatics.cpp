@@ -3,7 +3,7 @@
 
 uint8 UDkNetworkStatics::GetPlayerCountPerTeam()
 {
-	return 5;
+	return 3;
 }
 
 bool UDkNetworkStatics::IsServerSession(const UObject* WorldContextObject)
@@ -21,7 +21,7 @@ FString UDkNetworkStatics::GetCommandLineArgsAsString(const FName& ParamName)
 
 int UDkNetworkStatics::GetCommandLineArgsAsInt(const FName& ParamName)
 {
-	int OutValue = 0;
+	int OutValue{ 0 };
 	FString CommandLineArg{ FString::Printf(TEXT("%s="), *(ParamName.ToString())) };
 	FParse::Value(FCommandLine::Get(), *CommandLineArg, OutValue);
 	return OutValue;

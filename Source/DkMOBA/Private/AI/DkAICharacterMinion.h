@@ -17,6 +17,9 @@ class ADkAICharacterMinion : public ADkCharacterBase
 
 public:
 
+	/** @brief Configure default values for this character's properties */
+	virtual void BeginPlay() override;
+
 	/** @brief Applied for listening server in P2P model. */
 	virtual void SetGenericTeamId(const FGenericTeamId& NewTeamID) override;
 
@@ -29,6 +32,9 @@ public:
 	 * Lower priority than tasks defined in the character's behavior tree.
 	 */
 	void SetGoal(AActor* NewGoal);
+
+	/** @brief Hides the overhead stats widget (the health bar). */
+	void HideOverheadStatsWidget();
 
 private:
 

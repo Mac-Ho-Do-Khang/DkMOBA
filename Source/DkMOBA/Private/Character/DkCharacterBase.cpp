@@ -370,9 +370,13 @@ void ADkCharacterBase::UpdateOverheadStatsWidgetVisibility()
 	}
 }
 
-void ADkCharacterBase::SetOverheadStatsWidgetVisibility(bool bVisible)
+void ADkCharacterBase::SetOverheadStatsWidgetVisibility(bool bVisible, bool bClearTimer)
 {
-	GetWorldTimerManager().ClearTimer(OverheadStatsWidgetVisibilityUpdateTimerHandle);
+	if (bClearTimer)
+	{
+		GetWorldTimerManager().ClearTimer(OverheadStatsWidgetVisibilityUpdateTimerHandle);
+	}
+
 	if (bVisible)
 	{
 		ConfigureOverheadStatsWidget();

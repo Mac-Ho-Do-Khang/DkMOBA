@@ -181,7 +181,7 @@ void UDkGameplayAbility_Shoot::FindAimTargetActor()
 		AimedTargetAbilitySystemComponent = nullptr;
 	}
 
-	AActor* NewAimTargetActor{ GetAimTargetActor(10000.f) };
+	AActor* NewAimTargetActor{ GetAimTargetActor(ShootProjectileMaxRange) };
 	if (NewAimTargetActor)
 	{
 		AimedTargetAbilitySystemComponent = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(NewAimTargetActor);
