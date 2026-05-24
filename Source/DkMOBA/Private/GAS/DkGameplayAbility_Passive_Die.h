@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkBaseGameplayAbility.h"
 #include "DkGameplayAbility_Passive_Die.generated.h"
 
 /**
@@ -11,7 +11,7 @@
  * nearby allies based on the victim's level and configurable reward multipliers.
  */
 UCLASS()
-class UDkGameplayAbility_Passive_Die : public UDkGameplayAbilityBase
+class UDkGameplayAbility_Passive_Die : public UDkBaseGameplayAbility
 {
 	GENERATED_BODY()
 	

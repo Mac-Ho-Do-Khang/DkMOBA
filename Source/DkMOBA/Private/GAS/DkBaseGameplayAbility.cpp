@@ -1,4 +1,4 @@
-#include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkBaseGameplayAbility.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -7,12 +7,12 @@
 #include "GAS/DkGameplayAbility_Passive_Launch.h"
 #include "Kismet/KismetSystemLibrary.h"
 
-UDkGameplayAbilityBase::UDkGameplayAbilityBase()
+UDkBaseGameplayAbility::UDkBaseGameplayAbility()
 {
 	ActivationBlockedTags.AddTag(UDkAbilitySystemStatics::GetStatusStunnedTag());
 }
 
-bool UDkGameplayAbilityBase::CanActivateAbility(
+bool UDkBaseGameplayAbility::CanActivateAbility(
 	const FGameplayAbilitySpecHandle Handle,
 	const FGameplayAbilityActorInfo* ActorInfo,
 	const FGameplayTagContainer*	 SourceTags,
@@ -29,7 +29,7 @@ bool UDkGameplayAbilityBase::CanActivateAbility(
 	return Super::CanActivateAbility(Handle, ActorInfo, SourceTags, TargetTags, OptionalRelevantTags);
 }
 
-UAnimInstance* UDkGameplayAbilityBase::GetOwnerAnimInstance() const
+UAnimInstance* UDkBaseGameplayAbility::GetOwnerAnimInstance() const
 {
 	if (USkeletalMeshComponent * OwnerSkeletalMesh{ GetOwningComponentFromActorInfo() })
 	{
@@ -39,7 +39,7 @@ UAnimInstance* UDkGameplayAbilityBase::GetOwnerAnimInstance() const
 	return nullptr;
 }
 
-TArray<FHitResult> UDkGameplayAbilityBase::GetHitResultsFromAttackTargetLocationsData(
+TArray<FHitResult> UDkBaseGameplayAbility::GetHitResultsFromAttackTargetLocationsData(
 	const FGameplayAbilityTargetDataHandle& TargetDataHandle,
 	float									SweepRadius,
 	ETeamAttitude::Type						AttitudeToCheck,
@@ -108,7 +108,7 @@ TArray<FHitResult> UDkGameplayAbilityBase::GetHitResultsFromAttackTargetLocation
 	return OutHitResults;
 }
 
-void UDkGameplayAbilityBase::PushSelf(const FVector& PushVelocity)
+void UDkBaseGameplayAbility::PushSelf(const FVector& PushVelocity)
 {
 	if (ACharacter * OwningAvatarCharacter{ GetCachedAvatarCharacter() })
 	{
@@ -116,7 +116,7 @@ void UDkGameplayAbilityBase::PushSelf(const FVector& PushVelocity)
 	}
 }
 
-void UDkGameplayAbilityBase::PushTarget(AActor* TargetActor, const FVector& PushVelocity)
+void UDkBaseGameplayAbility::PushTarget(AActor* TargetActor, const FVector& PushVelocity)
 {
 	if (!TargetActor)
 	{
@@ -138,7 +138,7 @@ void UDkGameplayAbilityBase::PushTarget(AActor* TargetActor, const FVector& Push
 	);
 }
 
-void UDkGameplayAbilityBase::PushTargets(const TArray<AActor*>& TargetActors, const FVector& PushVelocity)
+void UDkBaseGameplayAbility::PushTargets(const TArray<AActor*>& TargetActors, const FVector& PushVelocity)
 {
 	for (AActor* TargetActor : TargetActors)
 	{
@@ -146,13 +146,13 @@ void UDkGameplayAbilityBase::PushTargets(const TArray<AActor*>& TargetActors, co
 	}
 }
 
-void UDkGameplayAbilityBase::PushTargets(const FGameplayAbilityTargetDataHandle& TargetDataHandle, const FVector& PushVelocity)
+void UDkBaseGameplayAbility::PushTargets(const FGameplayAbilityTargetDataHandle& TargetDataHandle, const FVector& PushVelocity)
 {
 	TArray<AActor*> TargetActors{ UAbilitySystemBlueprintLibrary::GetAllActorsFromTargetData(TargetDataHandle) };
 	PushTargets(TargetActors, PushVelocity);
 }
 
-void UDkGameplayAbilityBase::PushTargetsFromLocation(const TArray<AActor*>& TargetActors, const FVector& PushOrigin, float PushSpeed)
+void UDkBaseGameplayAbility::PushTargetsFromLocation(const TArray<AActor*>& TargetActors, const FVector& PushOrigin, float PushSpeed)
 {
 	for (AActor* TargetActor : TargetActors)
 	{
@@ -161,7 +161,7 @@ void UDkGameplayAbilityBase::PushTargetsFromLocation(const TArray<AActor*>& Targ
 	}
 }
 
-void UDkGameplayAbilityBase::PushTargetsFromLocation(
+void UDkBaseGameplayAbility::PushTargetsFromLocation(
 	const FGameplayAbilityTargetDataHandle& TargetDataHandle,
 	const FVector&                          PushOrigin, 
 	float                                   PushSpeed)
@@ -170,7 +170,7 @@ void UDkGameplayAbilityBase::PushTargetsFromLocation(
 	PushTargetsFromLocation(TargetActors, PushOrigin, PushSpeed);
 }
 
-ACharacter* UDkGameplayAbilityBase::GetCachedAvatarCharacter()
+ACharacter* UDkBaseGameplayAbility::GetCachedAvatarCharacter()
 {
 	if (!CachedAvatarCharacter)
 	{
@@ -180,7 +180,7 @@ ACharacter* UDkGameplayAbilityBase::GetCachedAvatarCharacter()
 	return CachedAvatarCharacter;
 }
 
-void UDkGameplayAbilityBase::ApplyGameplayEffectToTargetWithHitResult(
+void UDkBaseGameplayAbility::ApplyGameplayEffectToTargetWithHitResult(
 	const FHitResult&			 HitResult, 
 	TSubclassOf<UGameplayEffect> GameplayEffectClass, 
 	int32						 GameplayEffectLevel)
@@ -204,7 +204,7 @@ void UDkGameplayAbilityBase::ApplyGameplayEffectToTargetWithHitResult(
 	);
 }
 
-AActor* UDkGameplayAbilityBase::GetAimTargetActor(float AimDistance, ETeamAttitude::Type AttitudeToCheck) const
+AActor* UDkBaseGameplayAbility::GetAimTargetActor(float AimDistance, ETeamAttitude::Type AttitudeToCheck) const
 {
 	AActor* OwnerAvatarActor{ GetAvatarActorFromActorInfo() };
 	if (!OwnerAvatarActor)
@@ -253,7 +253,7 @@ AActor* UDkGameplayAbilityBase::GetAimTargetActor(float AimDistance, ETeamAttitu
 	return nullptr;
 }
 
-void UDkGameplayAbilityBase::PlayMontageLocally(UAnimMontage* MontageToPlay)
+void UDkBaseGameplayAbility::PlayMontageLocally(UAnimMontage* MontageToPlay)
 {
 	UAnimInstance* OwnerAnimInstance{ GetOwnerAnimInstance() };
 	if (OwnerAnimInstance && !OwnerAnimInstance->Montage_IsPlaying(MontageToPlay))
@@ -262,7 +262,7 @@ void UDkGameplayAbilityBase::PlayMontageLocally(UAnimMontage* MontageToPlay)
 	}
 }
 
-void UDkGameplayAbilityBase::StopMontageAfterCurrentSection(UAnimMontage* MontageToStop)
+void UDkBaseGameplayAbility::StopMontageAfterCurrentSection(UAnimMontage* MontageToStop)
 {
 	if (UAnimInstance * OwnerAnimInstance{ GetOwnerAnimInstance() })
 	{
@@ -271,7 +271,7 @@ void UDkGameplayAbilityBase::StopMontageAfterCurrentSection(UAnimMontage* Montag
 	}
 }
 
-FGenericTeamId UDkGameplayAbilityBase::GetAbilityOwnerTeamId() const
+FGenericTeamId UDkBaseGameplayAbility::GetAbilityOwnerTeamId() const
 {
 	IGenericTeamAgentInterface* OwnerTeamAgentInterface{ Cast<IGenericTeamAgentInterface>(GetAvatarActorFromActorInfo()) };
 	if (OwnerTeamAgentInterface)
@@ -282,7 +282,7 @@ FGenericTeamId UDkGameplayAbilityBase::GetAbilityOwnerTeamId() const
 	return FGenericTeamId::NoTeam;
 }
 
-bool UDkGameplayAbilityBase::IsActorTeamAttitude(AActor* OtherActor, ETeamAttitude::Type AttitudeToCheck) const
+bool UDkBaseGameplayAbility::IsActorTeamAttitude(AActor* OtherActor, ETeamAttitude::Type AttitudeToCheck) const
 {
 	IGenericTeamAgentInterface* OwnerTeamAgentInterface{ Cast<IGenericTeamAgentInterface>(GetAvatarActorFromActorInfo()) };
 	if (OwnerTeamAgentInterface && OtherActor)
@@ -293,7 +293,7 @@ bool UDkGameplayAbilityBase::IsActorTeamAttitude(AActor* OtherActor, ETeamAttitu
 	return false;
 }
 
-void UDkGameplayAbilityBase::SendLocalGameplayEvent(const FGameplayTag& EventTag, const FGameplayEventData& Payload) const
+void UDkBaseGameplayAbility::SendLocalGameplayEvent(const FGameplayTag& EventTag, const FGameplayEventData& Payload) const
 {
 	if (UAbilitySystemComponent * OwnerAbilitySystemComponent{ GetAbilitySystemComponentFromActorInfo() })
 	{

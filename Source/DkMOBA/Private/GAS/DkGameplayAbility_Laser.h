@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkBaseGameplayAbility.h"
 #include "GameplayEffectTypes.h"
 
 #include "DkGameplayAbility_Laser.generated.h"
@@ -16,7 +16,7 @@ class UAnimMontage;
  * automatically when the owner's mana is fully depleted.
  */
 UCLASS()
-class UDkGameplayAbility_Laser : public UDkGameplayAbilityBase
+class UDkGameplayAbility_Laser : public UDkBaseGameplayAbility
 {
 	GENERATED_BODY()
 

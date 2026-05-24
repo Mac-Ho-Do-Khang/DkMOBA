@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkBaseGameplayAbility.h"
 #include "DkGameplayAbility_Shoot.generated.h"
 
 class ADkProjectileActor;
@@ -16,7 +16,7 @@ class UAnimMontage;
  * `ADkProjectileActor`, and ends gracefully when the input is released.
  */
 UCLASS()
-class UDkGameplayAbility_Shoot : public UDkGameplayAbilityBase
+class UDkGameplayAbility_Shoot : public UDkBaseGameplayAbility
 {
 	GENERATED_BODY()
 

@@ -4,7 +4,7 @@
 #include "Abilities/GameplayAbility.h"
 #include "GenericTeamAgentInterface.h"
 
-#include "DkGameplayAbilityBase.generated.h"
+#include "DkBaseGameplayAbility.generated.h"
 
 class UAnimInstance;
 
@@ -15,13 +15,13 @@ class UAnimInstance;
  * for socket-based sphere-trace attack detection, push effects, and anim instance access.
  */
 UCLASS()
-class UDkGameplayAbilityBase : public UGameplayAbility
+class UDkBaseGameplayAbility : public UGameplayAbility
 {
 	GENERATED_BODY()
 
 public:
 
-	UDkGameplayAbilityBase();
+	UDkBaseGameplayAbility();
 
 	/** 
 	 * @brief Allows the ability to be activated only if its level is greater than 0.

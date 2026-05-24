@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkBaseGameplayAbility.h"
 #include "GAS/DkGameplayAbilityTypes.h"
 #include "DkGameplayAbility_UpperCut.generated.h"
 
@@ -14,7 +14,7 @@ class UAnimMontage;
  * Integrates with the combo system to allow seamless transitions between upper-cut sections.
  */
 UCLASS()
-class UDkGameplayAbility_UpperCut : public UDkGameplayAbilityBase
+class UDkGameplayAbility_UpperCut : public UDkBaseGameplayAbility
 {
 	GENERATED_BODY()
 	

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkBaseGameplayAbility.h"
 #include "GAS/DkGameplayAbilityTypes.h"
 
 #include "DkGameplayAbility_GroundBlast.generated.h"
@@ -16,7 +16,7 @@ class UAnimMontage;
  * cast montage and applies radial damage to all targets within the blast area.
  */
 UCLASS()
-class UDkGameplayAbility_GroundBlast : public UDkGameplayAbilityBase
+class UDkGameplayAbility_GroundBlast : public UDkBaseGameplayAbility
 {
 	GENERATED_BODY()
 

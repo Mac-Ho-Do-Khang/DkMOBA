@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkBaseGameplayAbility.h"
 #include "GAS/DkGameplayAbilityTypes.h"
 
 #include "DkGameplayAbility_Blackhole.generated.h"
@@ -19,7 +19,7 @@ class UAnimMontage;
  * cast montage and applies radial damage to all targets within the black hole area.
  */
 UCLASS()
-class UDkGameplayAbility_Blackhole : public UDkGameplayAbilityBase
+class UDkGameplayAbility_Blackhole : public UDkBaseGameplayAbility
 {
 	GENERATED_BODY()
 

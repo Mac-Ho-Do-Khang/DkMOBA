@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkGameplayAbilityBase.h"
+#include "GAS/DkBaseGameplayAbility.h"
 #include "DkGameplayAbility_Combo.generated.h"
 
 /**
@@ -12,7 +12,7 @@
  * traces sent from animation notifies.
  */
 UCLASS()
-class UDkGameplayAbility_Combo : public UDkGameplayAbilityBase
+class UDkGameplayAbility_Combo : public UDkBaseGameplayAbility
 {
 	GENERATED_BODY()
 
