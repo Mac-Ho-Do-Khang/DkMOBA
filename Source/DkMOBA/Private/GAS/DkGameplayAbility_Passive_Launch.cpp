@@ -2,18 +2,8 @@
 #include "GAS/DkAbilitySystemStatics.h"
 
 UDkGameplayAbility_Passive_Launch::UDkGameplayAbility_Passive_Launch()
+	: UDkPassiveGameplayAbility(GetPassiveLaunchActivationTag())
 {
-	FAbilityTriggerData TriggerData;
-	TriggerData.TriggerSource = EGameplayAbilityTriggerSource::GameplayEvent;
-	TriggerData.TriggerTag = GetPassiveLaunchActivationTag();
-	AbilityTriggers.Add(TriggerData);
-
-	// Safer to be handled server-side only rather than locally predicted on the client, 
-	// since this ability is triggered by an event and doesn't have any player input directly tied to it.
-	NetExecutionPolicy = EGameplayAbilityNetExecutionPolicy::ServerOnly;
-
-	// Passive ability can be activated even when the character is stunned
-	ActivationBlockedTags.RemoveTag(UDkAbilitySystemStatics::GetStatusStunnedTag());
 }
 
 void UDkGameplayAbility_Passive_Launch::ActivateAbility(

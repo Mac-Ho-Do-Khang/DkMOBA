@@ -8,15 +8,8 @@
 #include "GenericTeamAgentInterface.h"
 
 UDkGameplayAbility_Passive_Die::UDkGameplayAbility_Passive_Die()
+	: UDkPassiveGameplayAbility(UDkAbilitySystemStatics::GetStatusDeadTag())
 {
-	NetExecutionPolicy = EGameplayAbilityNetExecutionPolicy::ServerOnly;
-
-	FAbilityTriggerData TriggerData;
-	TriggerData.TriggerSource = EGameplayAbilityTriggerSource::GameplayEvent;
-	TriggerData.TriggerTag = UDkAbilitySystemStatics::GetStatusDeadTag();
-	AbilityTriggers.Add(TriggerData);
-
-	ActivationBlockedTags.AddTag(UDkAbilitySystemStatics::GetStatusStunnedTag());
 }
 
 void UDkGameplayAbility_Passive_Die::ActivateAbility(

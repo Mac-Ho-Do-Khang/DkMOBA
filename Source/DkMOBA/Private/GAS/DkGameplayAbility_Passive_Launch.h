@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkBaseGameplayAbility.h"
+#include "GAS/DkPassiveGameplayAbility.h"
 #include "DkGameplayAbility_Passive_Launch.generated.h"
 
 /**
@@ -11,7 +11,7 @@
  * upper-cut, providing airborne follow-up movement.
  */
 UCLASS()
-class UDkGameplayAbility_Passive_Launch : public UDkBaseGameplayAbility
+class UDkGameplayAbility_Passive_Launch : public UDkPassiveGameplayAbility
 {
 	GENERATED_BODY()
 
