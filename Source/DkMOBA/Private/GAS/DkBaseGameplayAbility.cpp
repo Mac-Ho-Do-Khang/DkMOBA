@@ -4,7 +4,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
 #include "GAS/DkAbilitySystemStatics.h"
-#include "GAS/DkGameplayAbility_Passive_Launch.h"
+#include "GAS/DkGameplayAbility_Launched.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 UDkBaseGameplayAbility::UDkBaseGameplayAbility()
@@ -133,7 +133,7 @@ void UDkBaseGameplayAbility::PushTarget(AActor* TargetActor, const FVector& Push
 
 	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
 		TargetActor, 
-		UDkGameplayAbility_Passive_Launch::GetPassiveLaunchActivationTag(),
+		UDkGameplayAbility_Launched::GetPassiveLaunchActivationTag(),
 		PushEventData
 	);
 }

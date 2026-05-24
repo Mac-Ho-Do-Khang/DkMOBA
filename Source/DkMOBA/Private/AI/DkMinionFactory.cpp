@@ -46,7 +46,6 @@ void ADkMinionFactory::SpawnMinions(int SpawnAmount)
 		NewMinion->SetGenericTeamId(FactoryTeamId);
 		NewMinion->FinishSpawning(SpawnTransform);
 		NewMinion->SetGoal(GoalActor);
-		NewMinion->HideOverheadStatsWidget();
 
 		MinionPool.Add(NewMinion);
 	}

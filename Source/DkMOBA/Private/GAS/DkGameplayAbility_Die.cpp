@@ -1,4 +1,4 @@
-#include "GAS/DkGameplayAbility_Passive_Die.h"
+#include "GAS/DkGameplayAbility_Die.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "DkAttributeSet.h"
@@ -7,12 +7,12 @@
 #include "GAS/DkAbilitySystemStatics.h"
 #include "GenericTeamAgentInterface.h"
 
-UDkGameplayAbility_Passive_Die::UDkGameplayAbility_Passive_Die()
+UDkGameplayAbility_Die::UDkGameplayAbility_Die()
 	: UDkPassiveGameplayAbility(UDkAbilitySystemStatics::GetStatusDeadTag())
 {
 }
 
-void UDkGameplayAbility_Passive_Die::ActivateAbility(
+void UDkGameplayAbility_Die::ActivateAbility(
 	const FGameplayAbilitySpecHandle	 Handle, 
 	const FGameplayAbilityActorInfo*	 ActorInfo, 
 	const FGameplayAbilityActivationInfo ActivationInfo, 
@@ -85,7 +85,7 @@ void UDkGameplayAbility_Passive_Die::ActivateAbility(
 	}
 }
 
-TArray<AActor*> UDkGameplayAbility_Passive_Die::GetRewardedTargets() const
+TArray<AActor*> UDkGameplayAbility_Die::GetRewardedTargets() const
 {
 	TSet<AActor*> OutActors;
 

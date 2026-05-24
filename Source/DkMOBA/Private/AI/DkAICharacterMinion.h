@@ -33,9 +33,6 @@ public:
 	 */
 	void SetGoal(AActor* NewGoal);
 
-	/** @brief Hides the overhead stats widget (the health bar). */
-	void HideOverheadStatsWidget();
-
 private:
 
 	/** @brief Applies the appropriate skin based on the character's team. */

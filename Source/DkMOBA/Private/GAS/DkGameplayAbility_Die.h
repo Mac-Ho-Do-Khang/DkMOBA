@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GAS/DkPassiveGameplayAbility.h"
-#include "DkGameplayAbility_Passive_Die.generated.h"
+#include "DkGameplayAbility_Die.generated.h"
 
 /**
  * @brief Passive Gameplay Ability triggered when the owning character's health reaches zero.
@@ -11,13 +11,13 @@
  * nearby allies based on the victim's level and configurable reward multipliers.
  */
 UCLASS()
-class UDkGameplayAbility_Passive_Die : public UDkPassiveGameplayAbility
+class UDkGameplayAbility_Die : public UDkPassiveGameplayAbility
 {
 	GENERATED_BODY()
 	
 public:
 
-	UDkGameplayAbility_Passive_Die();
+	UDkGameplayAbility_Die();
 
 	/** @brief Overrides the base implementation to define the logic for activating this ability. */
 	virtual void ActivateAbility(

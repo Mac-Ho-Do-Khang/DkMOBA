@@ -31,11 +31,6 @@ void ADkAICharacterMinion::SetGoal(AActor* NewGoal)
 	}
 }
 
-void ADkAICharacterMinion::HideOverheadStatsWidget()
-{
-	SetOverheadStatsWidgetVisibility(false);
-}
-
 void ADkAICharacterMinion::ApplyMeshBasedOnTeamID()
 {
 	USkeletalMesh** FoundMesh{ TeamMeshMap.Find(GetGenericTeamId()) };

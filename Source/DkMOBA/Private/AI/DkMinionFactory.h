@@ -49,7 +49,7 @@ private:
 	
 	/** @brief Time interval between spawning new groups of minions */
 	UPROPERTY(EditAnywhere, Category = "Spawn")
-	float GroupSpawnInterval{ 5.f };
+	float GroupSpawnInterval{ 20.f };
 
 	/** @brief Number of minions to spawn in each group */
 	UPROPERTY(EditAnywhere, Category = "Spawn")
