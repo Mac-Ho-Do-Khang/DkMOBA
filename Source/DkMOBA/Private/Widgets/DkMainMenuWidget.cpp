@@ -138,7 +138,7 @@ void UDkMainMenuWidget::OnLoginButtonClicked()
 	if (DkGameInstance && !DkGameInstance->IsLoggingIn() && !DkGameInstance->IsLoggedIn())
 	{
 		DkGameInstance->ClientAccountPortalLogin();
-		SwitchToWaitingWidget(FText::FromString(TEXT("Logging in...")), false);
+		SwitchToWaitingWidget(FText::FromString(TEXT("Logging In")), false);
 	}
 }
 
