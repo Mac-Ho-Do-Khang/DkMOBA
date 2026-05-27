@@ -10,7 +10,7 @@ class UDkPlayerTeamSlotWidget;
 class UHorizontalBox;
 
 /**
- * 
+ * @brief Team layout widget that builds and updates player-slot rows for both teams.
  */
 UCLASS()
 class UDkPlayerTeamLayoutWidget : public UUserWidget

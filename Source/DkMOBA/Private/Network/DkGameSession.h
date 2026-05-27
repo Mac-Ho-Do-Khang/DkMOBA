@@ -5,7 +5,7 @@
 #include "DkGameSession.generated.h"
 
 /**
- * 
+ * @brief Custom game session that hooks player registration and auto-login flow for online sessions.
  */
 UCLASS()
 class ADkGameSession : public AGameSession

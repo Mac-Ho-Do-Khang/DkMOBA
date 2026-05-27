@@ -8,7 +8,7 @@ class UImage;
 class UTextBlock;
 
 /**
- * 
+ * @brief Tooltip widget that displays icon, name, description, cooldown, and mana cost for an ability.
  */
 UCLASS()
 class UDkAbilityTooltipWidget : public UUserWidget

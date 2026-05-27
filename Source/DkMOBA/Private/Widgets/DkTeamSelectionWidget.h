@@ -10,7 +10,7 @@ class UTextBlock;
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnSlotClickedDelegate, uint8 /*SlotId*/);
 
 /**
- * 
+ * @brief Team selection slot widget that lets a player claim a lobby slot.
  */
 UCLASS()
 class UDkTeamSelectionWidget : public UUserWidget

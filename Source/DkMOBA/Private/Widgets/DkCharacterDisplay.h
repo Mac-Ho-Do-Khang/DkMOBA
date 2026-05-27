@@ -9,7 +9,7 @@ class UCameraComponent;
 class USkeletalMeshComponent;
 
 /**
- * 
+ * @brief World actor used by UI scenes to render a preview mesh for a character definition.
  */
 UCLASS()
 class ADkCharacterDisplay : public AActor

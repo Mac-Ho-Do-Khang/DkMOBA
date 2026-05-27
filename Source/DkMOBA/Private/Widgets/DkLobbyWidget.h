@@ -20,7 +20,7 @@ class UWidget;
 class UWidgetSwitcher;
 
 /**
- * 
+ * @brief Lobby root widget coordinating team selection, hero selection, and start-match actions.
  */
 UCLASS()
 class UDkLobbyWidget : public UUserWidget

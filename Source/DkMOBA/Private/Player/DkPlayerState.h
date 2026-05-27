@@ -11,7 +11,7 @@ class ADkGameStateBase;
 class UDkPrimaryDA_CharacterDefinition;
 
 /**
- * 
+ * @brief Player state extension that mirrors lobby selection info and resolves selected pawn/team data.
  */
 UCLASS()
 class ADkPlayerState : public APlayerState

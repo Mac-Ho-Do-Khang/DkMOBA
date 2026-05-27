@@ -6,6 +6,9 @@
 class APlayerState;
 class UDkPrimaryDA_CharacterDefinition;
 
+/**
+ * @brief Replicated player-selection payload storing slot, identity, and chosen character definition.
+ */
 USTRUCT()
 struct FDkPlayerSelectionInformation
 {

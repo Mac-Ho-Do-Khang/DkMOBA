@@ -9,7 +9,7 @@
 class UTextBlock;
 
 /**
- * 
+ * @brief Generic waiting-state widget with informational text and optional cancel action.
  */
 UCLASS()
 class UDkWaitingWidget : public UUserWidget

@@ -5,7 +5,7 @@
 #include "DkLobbyGameMode.generated.h"
 
 /**
- * 
+ * @brief Lobby game mode responsible for pre-match flow before transitioning into gameplay.
  */
 UCLASS()
 class ADkLobbyGameMode : public ADkGameModeBase

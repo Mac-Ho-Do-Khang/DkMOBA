@@ -7,7 +7,7 @@
 class UUserWidget;
 
 /**
- * 
+ * @brief Base menu player controller that owns and spawns the menu root widget.
  */
 UCLASS()
 class ADkMenuPlayerController : public APlayerController

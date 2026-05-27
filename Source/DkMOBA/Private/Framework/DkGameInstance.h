@@ -17,6 +17,8 @@ DECLARE_MULTICAST_DELEGATE(FDkOnJoinSessionFailedDelegate)
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnGlobalSessionSearchCompletedDelegate, const TArray<FOnlineSessionSearchResult>& /*SearchResults*/)
 
 /**
+ * @brief Central game instance handling login, session creation/search/join flow, and match bootstrapping.
+ *
  * @note Need to configure Edit -> Project Settings -> Project - Maps & Modes -> Game Instance Class: Blueprint subclassed from this class.
  */
 UCLASS()

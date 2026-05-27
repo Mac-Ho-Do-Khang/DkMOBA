@@ -18,7 +18,7 @@ class UWidget;
 class UWidgetSwitcher;
 
 /**
- * 
+ * @brief Main menu root widget handling login state, session creation, and lobby browser UI.
  */
 UCLASS()
 class UDkMainMenuWidget : public UUserWidget

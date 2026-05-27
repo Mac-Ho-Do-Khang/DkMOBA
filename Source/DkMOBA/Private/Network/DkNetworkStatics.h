@@ -7,7 +7,7 @@
 #include "DkNetworkStatics.generated.h"
 
 /**
- * 
+ * @brief Blueprint/network utility library for session settings, command-line args, and coordinator endpoints.
  */
 UCLASS()
 class UDkNetworkStatics : public UBlueprintFunctionLibrary

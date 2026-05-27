@@ -10,7 +10,7 @@ class UTextBlock;
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnLobbyEntrySelectedDelegate, const FString& /*SessionId*/);
 
 /**
- * 
+ * @brief Main-menu lobby list entry widget that exposes session selection via a clickable row.
  */
 UCLASS()
 class UDkLobbyEntryWidget : public UUserWidget

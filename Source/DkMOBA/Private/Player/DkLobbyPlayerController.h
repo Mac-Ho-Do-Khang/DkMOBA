@@ -7,7 +7,7 @@
 DECLARE_DELEGATE(FDkOnSwitchToHeroSelectionDelegate);
 
 /**
- * 
+ * @brief Lobby player controller that handles team slot changes, hero selection transition, and match-start requests.
  */
 UCLASS()
 class ADkLobbyPlayerController : public ADkMenuPlayerController

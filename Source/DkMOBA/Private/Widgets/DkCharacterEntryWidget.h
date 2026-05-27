@@ -11,7 +11,7 @@ class UTextBlock;
 class UImage;
 
 /**
- * 
+ * @brief List-entry widget representing one selectable hero entry in the lobby character list.
  */
 UCLASS()
 class UDkCharacterEntryWidget : public UUserWidget, public IUserObjectListEntry

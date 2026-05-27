@@ -11,7 +11,7 @@ class UDkPrimaryDA_CharacterDefinition;
 DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnPlayerSelectionUpdatedDelegate, const TArray<FDkPlayerSelectionInformation>& /*UpdatedPlayerSelectionArray*/);
 
 /**
- * 
+ * @brief Replicated game state that tracks lobby slot assignments and character selections for all players.
  */
 UCLASS()
 class ADkGameStateBase : public AGameStateBase

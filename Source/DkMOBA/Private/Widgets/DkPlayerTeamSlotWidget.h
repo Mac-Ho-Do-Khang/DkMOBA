@@ -10,7 +10,7 @@ class UTextBlock;
 class UWidgetAnimation;
 
 /**
- * 
+ * @brief Team-slot widget that shows player name and selected hero icon with hover-state feedback.
  */
 UCLASS()
 class UDkPlayerTeamSlotWidget : public UUserWidget
