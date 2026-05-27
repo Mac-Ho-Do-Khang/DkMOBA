@@ -328,7 +328,7 @@ void UDkAbilitySystemComponent::OnPlayerExperienceChanged(const FOnAttributeChan
 	float CurrentLevel{ GetNumericAttributeBase(UDkPlayerAttributeSet::GetLevelAttribute()) };
 	float CurrentUpgradePoints{ GetNumericAttributeBase(UDkPlayerAttributeSet::GetUpgradePointsAttribute()) };
 	float LevelsGained{ NewLevel - CurrentLevel };
-	float NewUpgradePoints{ CurrentUpgradePoints + LevelsGained }; // 1 upgrade point per level gained
+	float NewUpgradePoints{ NewLevel == 1 ? 0 : CurrentUpgradePoints + LevelsGained }; // Start at 0 upgrade points for level 1, gain 1 per level
 
 	SetNumericAttributeBase(UDkPlayerAttributeSet::GetLevelAttribute(), NewLevel);
 	SetNumericAttributeBase(UDkPlayerAttributeSet::GetPrevLevelExperienceAttribute(), PreviousLevelExpperience);

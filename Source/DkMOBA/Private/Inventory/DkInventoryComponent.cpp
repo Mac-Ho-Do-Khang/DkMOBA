@@ -250,6 +250,7 @@ bool UDkInventoryComponent::ServerActivateInventoryItem_Validate(FDkInventoryIte
 void UDkInventoryComponent::ServerSellInventoryItem_Implementation(FDkInventoryItemHandle ItemHandle)
 {
 	UDkInventoryItem* InventoryItem{ GetInventoryItemByHandle(ItemHandle) };
+	
 	if (!InventoryItem || !InventoryItem->IsValid()) 
 	{
 		return;
@@ -373,7 +374,8 @@ void UDkInventoryComponent::ClientInventoryItemStackCountChanged_Implementation(
 void UDkInventoryComponent::ServerPurchaseShopItem_Implementation(const UDkPrimaryDA_ShopItem* ShopItemToPurchase)
 {
 	if (!ShopItemToPurchase
-		|| GetGoldAmount() < ShopItemToPurchase->GetShopItemPrice())
+		|| GetGoldAmount() < ShopItemToPurchase->GetShopItemPrice()
+		|| ShopItemToPurchase->IsCraftable())
 	{
 		return;
 	}

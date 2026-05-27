@@ -34,11 +34,11 @@ private:
 
 	/** @brief The base amount of experience to reward for killing this character. */
 	UPROPERTY(EditDefaultsOnly, Category = "Reward")
-	float BaseExperienceReward{ 200.f };
+	float BaseExperienceReward{ 50.f };
 
 	/** @brief The base amount of gold to reward for killing this character. */
 	UPROPERTY(EditDefaultsOnly, Category = "Reward")
-	float BaseGoldReward{ 200.f };
+	float BaseGoldReward{ 50.f };
 
 	/** 
 	 * @brief The multiplier for experience rewards based on this character's experience

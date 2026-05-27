@@ -24,8 +24,6 @@ DECLARE_MULTICAST_DELEGATE_ThreeParams(FDkOnInventoryItemAbilityCommitedDelegate
  * 
  * @bug The entire stack of stackable items will be consumed when that item is used as ingredient for a combination item, 
  * even if the shop item data asset specifies that only one item should be consumed.
- * 
- * @todo Disallow combination items from being purchased directly and enforce that they can only be obtained by combining their ingredients.
  */
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class UDkInventoryComponent : public UActorComponent

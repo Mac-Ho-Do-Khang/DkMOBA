@@ -103,6 +103,9 @@ public:
 	/** @brief Returns whether this shop item can be stacked in the inventory. */
 	bool IsStackable() const { return bIsStackable; }
 
+	/** @brief Returns whether this shop item is craftable, meaning it has ingredient items required to create it. */
+	bool IsCraftable() const { return ShopItemIngredients.Num() > 0; }
+
 	/** @brief Returns the maximum stack count for this shop item if it is stackable. */
 	int GetMaxStackCount() const { return MaxStackCount; }
 
