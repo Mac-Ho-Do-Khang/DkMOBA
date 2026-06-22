@@ -20,6 +20,7 @@ LaunchScripts
 *.xcodeproj
 *.xcworkspace
 *.pem
+*.zip
 
 __pycache__/
 *.pyc
