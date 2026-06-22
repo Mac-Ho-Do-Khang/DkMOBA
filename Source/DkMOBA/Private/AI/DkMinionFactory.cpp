@@ -16,7 +16,6 @@ void ADkMinionFactory::BeginPlay()
 	{
 		GetWorldTimerManager().SetTimer(IntervalSpawnTimerHandle, this, &ADkMinionFactory::SpawnNewGroup, GroupSpawnInterval, true);
 	}
-	
 }
 
 void ADkMinionFactory::Tick(float DeltaTime)
@@ -47,6 +46,9 @@ void ADkMinionFactory::SpawnMinions(int SpawnAmount)
 		NewMinion->FinishSpawning(SpawnTransform);
 		NewMinion->SetGoal(GoalActor);
 
+		NewMinion->OnMinionDied.AddUObject(this, &ADkMinionFactory::OnMinionDied);
+		++CurrentMinions;
+
 		MinionPool.Add(NewMinion);
 	}
 }
@@ -73,6 +75,26 @@ void ADkMinionFactory::SpawnNewGroup()
 	int i{ MinionsPerGroup };
 	while (i > 0)
 	{
+		if (CurrentMinions >= MaxMinions)
+		{
+			// If we've reached the max number of active minions, pause spawning new groups for a short interval 
+			// to give time before trying to spawn again, instead of trying every tick
+			GetWorldTimerManager().ClearTimer(IntervalSpawnTimerHandle);
+			GetWorldTimerManager().SetTimer(IntervalSpawnTimerHandle, this, &ADkMinionFactory::SpawnNewGroup, GroupSpawnPauseInterval, true);
+			
+			return;
+		}
+		else
+		{
+			// If we were previously paused due to reaching max minions, make sure to reset the spawn timer to the regular interval
+			if (!GetWorldTimerManager().IsTimerActive(IntervalSpawnTimerHandle) 
+				|| GetWorldTimerManager().GetTimerRate(IntervalSpawnTimerHandle) != GroupSpawnInterval)
+			{
+				GetWorldTimerManager().ClearTimer(IntervalSpawnTimerHandle);
+				GetWorldTimerManager().SetTimer(IntervalSpawnTimerHandle, this, &ADkMinionFactory::SpawnNewGroup, GroupSpawnInterval, true);
+			}
+		}
+
 		FTransform SpawnTransform{ GetActorTransform() };
 		if (const APlayerStart * NextSpawnSpot{ GetNextSpawnSpot() })
 		{
@@ -87,6 +109,7 @@ void ADkMinionFactory::SpawnNewGroup()
 
 		AvailableMinionToSpawn->SetActorTransform(SpawnTransform);
 		AvailableMinionToSpawn->Revive(); // Reset the minion's state to alive
+		++CurrentMinions;
 
 		--i;
 	}
@@ -106,5 +129,10 @@ ADkAICharacterMinion* ADkMinionFactory::GetNextAvailableMinion()
 	}
 
 	return nullptr;
+}
+
+void ADkMinionFactory::OnMinionDied(ADkAICharacterMinion* Minion)
+{
+	--CurrentMinions;
 }
 

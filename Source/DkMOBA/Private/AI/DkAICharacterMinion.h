@@ -4,6 +4,8 @@
 #include "Character/DkCharacterBase.h"
 #include "DkAICharacterMinion.generated.h"
 
+DECLARE_MULTICAST_DELEGATE_OneParam(FDkOnMinionDied, ADkAICharacterMinion*);
+
 /**
  * @brief AI-controlled minion character that belongs to a specific team and moves toward a goal.
  *
@@ -22,6 +24,9 @@ public:
 
 	/** @brief Applied for listening server in P2P model. */
 	virtual void SetGenericTeamId(const FGenericTeamId& NewTeamID) override;
+
+	/** @brief Broadcast when this minion dies. */
+	FDkOnMinionDied OnMinionDied;
 
 	/** @brief Resets the character's state to alive. */
 	void Revive();
@@ -53,6 +58,6 @@ private:
 	/** @brief Called when the character's team ID changes to update the mesh accordingly. */
 	virtual void OnRep_TeamID() override;
 
-
-	
+	/** @brief Broadcasts OnMinionDied when this minion dies. */
+	virtual void OnDead() override;
 };

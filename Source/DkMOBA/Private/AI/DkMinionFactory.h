@@ -51,9 +51,21 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Spawn")
 	float GroupSpawnInterval{ 20.f };
 
+	/** @brief Pause interval between trying to spawn new groups again after reaching max limit of active minions */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	float GroupSpawnPauseInterval{ 3.f };
+
 	/** @brief Number of minions to spawn in each group */
 	UPROPERTY(EditAnywhere, Category = "Spawn")
 	int MinionsPerGroup{ 3 };
+
+	/** @brief Current number of active minions spawned by this factory */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	int CurrentMinions{};
+
+	/** @brief Maximum number of minions that can be active at once */
+	UPROPERTY(EditAnywhere, Category = "Spawn")
+	int MaxMinions{ 15 };
 
 	/** @brief The goal actor that the spawned minions will move towards */
 	UPROPERTY(EditAnywhere, Category = "Spawn")
@@ -78,4 +90,6 @@ private:
 	/** @brief Gets the next available minion from the pool */
 	ADkAICharacterMinion* GetNextAvailableMinion();
 
+	/** @brief Decrements CurrentMinions when a minion dies */
+	void OnMinionDied(ADkAICharacterMinion* Minion);
 };

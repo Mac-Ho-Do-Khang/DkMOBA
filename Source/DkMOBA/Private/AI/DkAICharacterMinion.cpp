@@ -48,3 +48,8 @@ void ADkAICharacterMinion::OnRep_TeamID()
 {
 	ApplyMeshBasedOnTeamID();
 }
+
+void ADkAICharacterMinion::OnDead()
+{
+	OnMinionDied.Broadcast(this);
+}
