@@ -1,5 +1,6 @@
 #include "Widgets/DkGameplayMenuWidget.h"
 #include "Components/TextBlock.h"
+#include "Framework/DkGameInstance.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 void UDkGameplayMenuWidget::NativeConstruct()
@@ -17,6 +18,10 @@ FOnButtonClickedEvent& UDkGameplayMenuWidget::GetOnResumeButtonClickedEventDeleg
 
 void UDkGameplayMenuWidget::OnMainMenuButtonClicked()
 {
+	if (UDkGameInstance* DkGameInstance{ GetGameInstance<UDkGameInstance>() })
+	{
+		DkGameInstance->ReturnToMainMenu();
+	}
 }
 
 void UDkGameplayMenuWidget::OnQuitButtonClicked()

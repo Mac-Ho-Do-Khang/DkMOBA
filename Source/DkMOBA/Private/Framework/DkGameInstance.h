@@ -30,6 +30,8 @@ public:
 
 	void StartMatch();
 
+	void ReturnToMainMenu();
+
 	virtual void Init() override;
 
 // ----------------------------------------------------------------------------

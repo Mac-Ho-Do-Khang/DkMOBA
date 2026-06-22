@@ -16,6 +16,17 @@ void UDkGameInstance::LoadLevelAndListen(TSoftObjectPtr<UWorld> LevelToLoad)
 	}
 }
 
+void UDkGameInstance::ReturnToMainMenu()
+{
+	if (MainMenuLevel.IsNull())
+	{
+		return;
+	}
+
+	const FString LevelURL{ FPackageName::ObjectPathToPackageName(MainMenuLevel.ToString()) };
+	GetFirstLocalPlayerController(GetWorld())->ClientTravel(LevelURL, ETravelType::TRAVEL_Absolute);
+}
+
 void UDkGameInstance::StartMatch()
 {
 	if (GetWorld()->GetNetMode() == ENetMode::NM_DedicatedServer
