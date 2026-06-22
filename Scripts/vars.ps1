@@ -1,49 +1,53 @@
-# Pre-defined paths to be refernced in different scripts to avoid hardcoding paths multiple times.
+<#
+.SYNOPSIS
+    Shared variable definitions for all DkMOBA build and deployment scripts.
 
-# Unreal Automation Tool (UAT) path
-$UAT = "D:\UnrealEngine\Engine\Build\BatchFiles\RunUAT.bat"
+.DESCRIPTION
+    Centralises every configurable path and remote-host setting in one place.
+    All other scripts dot-source this file at the top so that no value ever
+    needs to be hardcoded more than once.
 
-# Unreal Editor executable path
-$UnrealExe = "D:\UnrealEngine\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+    Categories defined here:
+      - Base paths      : Unreal Engine root and project root, used to derive everything else.
+      - Unreal tools    : UAT and UnrealEditor-Cmd executables.
+      - Third-party     : 7-Zip executable.
+      - Project file    : Path to the .uproject entry point.
+      - Game package    : UAT output directory and final zip for the game client.
+      - Server package  : UAT output directory for the dedicated server.
+      - Server deploy   : Local staging bundle, binaries subfolder, and zip sent to remote.
+      - SSH / Remote    : PEM key, username, host, remote path, and server binary location.
+#>
 
-# 7-Zip executable path
+# ----- Base paths -----
+$UnrealEngineDir = "D:\UnrealEngine"
+$ProjectRoot     = "D:\UE\DkMOBA"
+
+# ----- Unreal tools -----
+$UAT             = "$UnrealEngineDir\Engine\Build\BatchFiles\RunUAT.bat"
+$UnrealEditorCmd = "$UnrealEngineDir\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+
+# ----- Third-party tools -----
 $SevenZip = "D:\7-Zip\7z.exe"
 
-# Project entry point
-$Project = "D:\UE\DkMOBA\DkMOBA.uproject"
+# ----- Project file -----
+$ProjectFile = "$ProjectRoot\DkMOBA.uproject"
 
-# Output directory for the packaged game via UAT
-$ArchivedGameDir = "D:\UE\DkMOBA\Saved\Game"
+# ----- Game package (UAT output + zip) -----
+$GamePackageDir = "$ProjectRoot\Saved\Game"
+$GameZipFile    = "$ProjectRoot\Game.zip"
 
-# Output file path for the final compressed zip game package
-$ZippedGameFile = "D:\UE\DkMOBA\Game.zip"
+# ----- Server package (UAT output) -----
+$ServerPackageDir = "$ProjectRoot\Saved\Server"
 
-# Output directory for the packaged server via UAT
-$ArchivedServerDir = "D:\UE\DkMOBA\Saved\Server"
+# ----- Server deployment bundle -----
+$ServerDeployName  = "ServerDeploy"
+$ServerDeployDir   = "$ProjectRoot\$ServerDeployName"
+$ServerBinariesDir = "$ServerDeployDir\Server\server"  # where UE server binaries are placed inside the bundle
+$ServerZipFile     = "$ProjectRoot\$ServerDeployName.zip"
 
-# Server deployment folder name
-$ServerFolderName = "ServerDeploy"
-
-# Server deployment directory path
-$ServerDir = "D:\UE\DkMOBA\$ServerFolderName"
-
-# Output directory for the packaged server on the local machine, to SCP to the remote server later
-$DeployedServerDir = "$ServerDir\Server\server"
-
-# Output file path for the compressed zip server folder
-$ZippedServerFile = "D:\UE\DkMOBA\$ServerFolderName.zip"
-
-# Path to the SSH private key file for secure connections to remote servers
-$SSHPemFile = "D:\UE\DkMOBA\Scripts\DkMOBAServerSSHKey.pem"
-
-# Remote server username for SSH and SCP operations
-$RemoteServerUser = "ec2-user"
-
-# Remote server IP address or hostname for deployment
-$RemoteServerHost = "3.26.203.30"
-
-# Remote path on the server where the compressed server package will be deployed
-$RemoteDeployPath = "/home/$RemoteServerUser/"
-
-# Relative path to the headless server binary within the server folder, used for setting execute permissions and running the server
-$HeadlessServerBinaryRelativePath = "Server/server/DkMOBA/Binaries/Linux/DkMOBAServer"
+# ----- SSH / Remote deployment -----
+$SSHPemFile      = "$ProjectRoot\Scripts\DkMOBAServerSSHKey.pem"
+$RemoteUser      = "ec2-user"
+$RemoteHost      = "3.26.203.30"
+$RemoteDeployPath = "/home/$RemoteUser/"
+$ServerBinaryRelPath = "Server/server/DkMOBA/Binaries/Linux/DkMOBAServer"

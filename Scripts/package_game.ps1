@@ -1,45 +1,69 @@
-# Package the Game for Windows 64-bit using Unreal Automation Tool (UAT) and compress the output into a zip file.
+<#
+.SYNOPSIS
+    Packages the DkMOBA game client for Windows 64-bit and compresses it into a zip archive.
 
-# ----- Load variables  -----
+.DESCRIPTION
+    1. Runs UAT BuildCookRun to build, cook, stage, package, and archive the Win64 client.
+    2. Compresses the UAT output directory into a single zip file using 7-Zip.
+
+.OUTPUTS
+    $GameZipFile  - compressed zip archive of the packaged game client.
+#>
+
+Write-Host ""
+Write-Host "============================================================" -ForegroundColor Cyan
+Write-Host "  PACKAGE GAME CLIENT  (Win64 / Development)"               -ForegroundColor Cyan
+Write-Host "============================================================" -ForegroundColor Cyan
+Write-Host ""
+
+# ----- Load variables -----
 . .\vars.ps1
 
 # ----- Ensure output directory exists -----
-if (!(Test-Path $ArchivedGameDir)) {
-    New-Item -ItemType Directory -Path $ArchivedGameDir | Out-Null
+Write-Host "[1/3] Preparing output directory: $GamePackageDir" -ForegroundColor Yellow
+if (!(Test-Path $GamePackageDir)) {
+    New-Item -ItemType Directory -Path $GamePackageDir | Out-Null
 }
 
-# ----- Run Unreal Build Cook Package -----
+# ----- Build, cook, and package the game client via UAT -----
+# Produces a staged, packaged Win64 client using pak + iostore + compressed content.
+Write-Host "[2/3] Running UAT BuildCookRun for Win64 client..." -ForegroundColor Yellow
 & $UAT `
     BuildCookRun `
-    -project="$Project" `
+    -project="$ProjectFile" `
     -platform=Win64 `
     -clientconfig=Development `
     -build -cook -stage -package -archive `
-    -archivedirectory="$ArchivedGameDir" `
+    -archivedirectory="$GamePackageDir" `
     -pak -iostore -compressed -prereqs `
     -nop4 -utf8output
 
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Failed to build, cook, or package the game." -ForegroundColor Red
+    Write-Host "[2/3] FAILED: UAT build/cook/package step failed." -ForegroundColor Red
     exit $LASTEXITCODE
 }
-
-# ----- Remove old zip if exists -----
-if (Test-Path $ZippedGameFile) {
-    Remove-Item $ZippedGameFile -Force
-}
+Write-Host "[2/3] UAT build/cook/package complete." -ForegroundColor Green
 
 # ----- Compress the packaged game using 7-Zip -----
+# Removes any existing zip first, then creates a max-compression archive of the output.
+Write-Host "[3/3] Compressing game package with 7-Zip -> $GameZipFile" -ForegroundColor Yellow
 if (!(Test-Path $SevenZip)) {
-    Write-Host "7-Zip not found at: $SevenZip" -ForegroundColor Red
+    Write-Host "[3/3] FAILED: 7-Zip not found at: $SevenZip" -ForegroundColor Red
     exit 1
 }
-& $SevenZip a -tzip $ZippedGameFile "$ArchivedGameDir\*" -mx=9 -mmt=on
+if (Test-Path $GameZipFile) {
+    Remove-Item $GameZipFile -Force
+}
+& $SevenZip a -tzip $GameZipFile "$GamePackageDir\*" -mx=9 -mmt=on
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "7-Zip compression failed." -ForegroundColor Red
+    Write-Host "[3/3] FAILED: 7-Zip compression failed." -ForegroundColor Red
     exit $LASTEXITCODE
 }
+Write-Host "[3/3] Compression complete." -ForegroundColor Green
 
-# ----- Final logging -----
-Write-Host "Build and compression complete!"
-Write-Host "Output: $ZippedGameFile"
+Write-Host ""
+Write-Host "------------------------------------------------------------" -ForegroundColor Cyan
+Write-Host "  PACKAGE GAME CLIENT DONE" -ForegroundColor Cyan
+Write-Host "  Output: $GameZipFile" -ForegroundColor Cyan
+Write-Host "------------------------------------------------------------" -ForegroundColor Cyan
+Write-Host ""
