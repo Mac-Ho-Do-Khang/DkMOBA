@@ -26,7 +26,6 @@ void UDkGameplayAbility_Combo::ActivateAbility(
 		return;
 	}
 
-	/// @todo Whether to merge the 2 if blocks
 	if (HasAuthorityOrPredictionKey(ActorInfo, &ActivationInfo))
 	{
 		// Set up `WaitMontageAndWait` task to play the combo montage and listen for its completion, blend out, 
@@ -47,11 +46,12 @@ void UDkGameplayAbility_Combo::ActivateAbility(
 		};
 		WaitComboChangedEventTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Combo::OnComboChangedEventReceived);
 		WaitComboChangedEventTask->ReadyForActivation();
-	}
 
-	if (K2_HasAuthority())
-	{
-		UAbilityTask_WaitGameplayEvent* WaitTargetLocationsEventReceivedTask {
+		// Set up `WaitGameplayEvent` task to listen for damage events sent by `UDkAnimNotify_SendTargetGroup`.
+		// Running this on both server and predicted client enables client-side prediction of damage application:
+		// the autonomous proxy applies the effect locally (predicted), while the server applies it authoritatively.
+		// GAS reconciles the two via the activation prediction key, eliminating the round-trip delay.
+		UAbilityTask_WaitGameplayEvent* WaitTargetLocationsEventReceivedTask{
 			UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(this, GetComboTargetLocationEventTag())
 		};
 		WaitTargetLocationsEventReceivedTask->EventReceived.AddDynamic(this, &UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived);

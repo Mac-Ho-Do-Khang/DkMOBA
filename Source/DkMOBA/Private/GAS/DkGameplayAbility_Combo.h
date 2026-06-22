@@ -75,7 +75,7 @@ private:
 	 * 
 	 * Actual damage application is handled here.
 	 *
-	 * Target locations are sockets of owner character's skeletal mesh taht are sent during the attack montage.
+	 * Target locations are sockets of owner character's skeletal mesh that are sent during the attack montage.
 	 * Their locations are then used to perform sphere traces to detect hit targets.
 	 */
 	UFUNCTION()
