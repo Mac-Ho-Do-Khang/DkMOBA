@@ -35,8 +35,10 @@ public:
 	 */
 	virtual void CopyProperties(APlayerState* NewPlayerState) override;
 
+	/** @brief Returns the pawn class corresponding to the character the player selected in the lobby. */
 	TSubclassOf<APawn> GetSelectedPawnClass() const;
 
+	/** @brief Derives the team ID from the player's assigned lobby slot. */
 	FGenericTeamId GetTeamIdBasedOnSlot() const;
 
 	/** @brief Sets the character definition selected by the player, called on the server. */

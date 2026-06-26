@@ -57,6 +57,7 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Targetting")
 	float BlastDistance{ 2000.f };
 
+	/** @brief The damage effect definition applied to all actors within the blast area upon detonation. */
 	UPROPERTY(EditDefaultsOnly, Category = "Damage")
 	FDkGenericDamageEffectDef BlastDamageEffectDef;
 

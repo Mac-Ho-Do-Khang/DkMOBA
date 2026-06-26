@@ -52,6 +52,7 @@ public:
 	/** @brief Overrides the team ID setter for team-based interactions. */
 	virtual void SetGenericTeamId(const FGenericTeamId& NewTeamID) override;
 
+	/** @brief Called when this projectile overlaps another actor, triggering the hit effect and destroying the projectile. */
 	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
 
 private:

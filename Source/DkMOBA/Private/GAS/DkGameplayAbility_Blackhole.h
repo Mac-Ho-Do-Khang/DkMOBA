@@ -34,11 +34,12 @@ public:
 		const FGameplayAbilityActivationInfo ActivationInfo,
 		const FGameplayEventData*            TriggerEventData) override;
 
+	/** @brief Overrides the base implementation to clean up the black hole target actor and effects when the ability ends. */
 	virtual void EndAbility(
 		const FGameplayAbilitySpecHandle     Handle,
 		const FGameplayAbilityActorInfo*     ActorInfo,
 		const FGameplayAbilityActivationInfo ActivationInfo,
-		bool                                 bReplicateEndAbility, 
+		bool                                 bReplicateEndAbility,
 		bool                                 bWasCancelled) override;
 
 private:
@@ -95,6 +96,7 @@ private:
 	UPROPERTY()
 	UAbilityTask_PlayMontageAndWait* BlackHoleTargetMontageTask;
 
+	/** @brief Handle to the currently active wait-target-data task, used for cancellation when the ability ends. */
 	UPROPERTY()
 	UAbilityTask_WaitTargetData* BlackHoleWaitTargetDataTask;
 

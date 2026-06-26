@@ -26,6 +26,7 @@ public:
 		const FGameplayAbilityActivationInfo ActivationInfo,
 		const FGameplayEventData*			 TriggerEventData) override;
 
+	/** @brief Returns the gameplay tag used to trigger this passive launch ability via a gameplay event. */
 	static FGameplayTag GetPassiveLaunchActivationTag();
 
 private:

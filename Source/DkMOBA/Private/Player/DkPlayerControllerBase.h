@@ -117,6 +117,7 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "View")
 	float MatchFinishCameraBlendTime{ 1.5f };
 
+	/** @brief The delay (in seconds) after the camera blend before the match result screen is shown. */
 	UPROPERTY(EditDefaultsOnly, Category = "View")
 	float MatchResultDisplayDelay{ 3.5f };
 

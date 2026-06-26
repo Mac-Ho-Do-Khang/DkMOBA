@@ -31,16 +31,18 @@ public:
 		const FGameplayAbilityActivationInfo ActivationInfo,
 		const FGameplayEventData*            TriggerEventData) override;
 
+	/** @brief Overrides the base implementation to stop shooting when the input is released. */
 	virtual void InputReleased(
 		const FGameplayAbilitySpecHandle     Handle,
 		const FGameplayAbilityActorInfo*     ActorInfo,
 		const FGameplayAbilityActivationInfo ActivationInfo) override;
 
+	/** @brief Overrides the base implementation to clean up the shooting montage and aim timer when the ability ends. */
 	virtual void EndAbility(
 		const FGameplayAbilitySpecHandle     Handle,
 		const FGameplayAbilityActorInfo*     ActorInfo,
 		const FGameplayAbilityActivationInfo ActivationInfo,
-		bool                                 bReplicateEndAbility, 
+		bool                                 bReplicateEndAbility,
 		bool                                 bWasCancelled) override;
 
 private:
@@ -64,6 +66,7 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Shooting")
 	TSubclassOf<UGameplayEffect> ShootProjectileHitEffectClass;
 
+	/** @brief Animation montage played while the shooting ability is active. */
 	UPROPERTY(EditDefaultsOnly, Category = "Montage")
 	UAnimMontage* ShootingMontage;
 
@@ -79,6 +82,7 @@ private:
 	UFUNCTION()
 	void OnShootingEventReceived(FGameplayEventData Payload);
 
+	/** @brief Returns the currently aimed target actor if it is still valid for shooting, otherwise returns nullptr. */
 	AActor* GetAimTargetActorIfValid() const;
 
 // ----------------------------------------------------------------------------

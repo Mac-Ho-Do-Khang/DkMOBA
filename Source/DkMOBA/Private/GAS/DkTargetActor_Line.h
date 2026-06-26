@@ -99,6 +99,7 @@ private:
 	UPROPERTY(VisibleDefaultsOnly, Category = "Component")
 	USphereComponent* CollisionDetectingComponent;
 
+	/** @brief Name of the Niagara parameter that controls the visual length of the laser beam effect. */
 	UPROPERTY(VisibleDefaultsOnly, Category = "Visual")
 	FName LengthVisualEffectParameterName{ "Length" };
 

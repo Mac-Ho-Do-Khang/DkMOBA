@@ -44,6 +44,7 @@ private:
 	/** @brief Performs a line trace to determine the target point on the ground based on the player's aim. */
 	FVector GetTargetPoint() const;
 
+	/** @brief Decal component used to visually indicate the selected ground target position. */
 	UPROPERTY(VisibleDefaultsOnly, Category = "Visual")
 	UDecalComponent* DecalComponent;
 
