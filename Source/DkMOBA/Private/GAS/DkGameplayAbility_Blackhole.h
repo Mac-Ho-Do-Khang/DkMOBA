@@ -1,31 +1,28 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkBaseGameplayAbility.h"
+#include "GAS/DkGameplayAbility_GroundTargetedAbility.h"
 #include "GAS/DkGameplayAbilityTypes.h"
 
 #include "DkGameplayAbility_Blackhole.generated.h"
 
 class ADkTargetActor_BlackHole;
 class ADkTargetActor_GroundPick;
-class UAbilityTask_PlayMontageAndWait;
 class UAbilityTask_WaitTargetData;
 class UAnimMontage;
 
 /**
  * @brief Gameplay Ability that lets the player aim and trigger a black hole effect.
  *
- * Uses `ADkTargetActor_GroundPick` for interactive ground targeting, then plays a
- * cast montage and applies radial damage to all targets within the black hole area.
+ * Uses interactive ground targeting, then plays a cast montage and applies radial
+ * damage to all targets within the black hole area.
  */
 UCLASS()
-class UDkGameplayAbility_Blackhole : public UDkBaseGameplayAbility
+class UDkGameplayAbility_Blackhole : public UDkGameplayAbility_GroundTargetedAbility
 {
 	GENERATED_BODY()
 
 public:
-
-	UDkGameplayAbility_Blackhole();
 
 	/** @brief Overrides the base implementation to define the logic for activating this combo ability. */
 	virtual void ActivateAbility(
@@ -34,6 +31,7 @@ public:
 		const FGameplayAbilityActivationInfo ActivationInfo,
 		const FGameplayEventData*            TriggerEventData) override;
 
+<<<<<<< HEAD
 	/** @brief Overrides the base implementation to clean up the black hole target actor and effects when the ability ends. */
 	virtual void EndAbility(
 		const FGameplayAbilitySpecHandle     Handle,
@@ -41,6 +39,12 @@ public:
 		const FGameplayAbilityActivationInfo ActivationInfo,
 		bool                                 bReplicateEndAbility,
 		bool                                 bWasCancelled) override;
+=======
+protected:
+
+	/** @brief Overrides the base implementation to place the black hole once the target location is confirmed. */
+	virtual void OnGroundTargetPicked(const FGameplayAbilityTargetDataHandle& TargetDataHandle) override;
+>>>>>>> 50e00bc (Refactor ground target & add healing ability)
 
 private:
 
@@ -100,54 +104,8 @@ private:
 	UPROPERTY()
 	UAbilityTask_WaitTargetData* BlackHoleWaitTargetDataTask;
 
-	/** @brief Callback for when the target data is received from the ground pick task. Place the actual black hole. */
-	UFUNCTION()
-	void OnAbilityPlacementReceived(const FGameplayAbilityTargetDataHandle& TargetData);
-
-	/** @brief Callback for when the target data task is cancelled (e.g. player cancels targeting). */
-	UFUNCTION()
-	void OnAbilityPlacementCancelled(const FGameplayAbilityTargetDataHandle& TargetData);
-
 	/** @brief Callback for when the target data is received from the black hole target actor. Apply damage and effects to targets. */
 	UFUNCTION()
 	void OnBlackHoleTargetsReceived(const FGameplayAbilityTargetDataHandle& TargetData);
-
-// ----------------------------------------------------------------------------
-//								Aiming Effect
-// ----------------------------------------------------------------------------
-
-private:
-
-	/** @brief The gameplay effect class to apply to the player while aiming. */
-	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
-	TSubclassOf<UGameplayEffect> AimingGameplayEffectClass;
-
-	/** @brief Handle to the currently applied aiming gameplay effect, used for removal when ability is activated or cancelled. */
-	FActiveGameplayEffectHandle AimingGameplayEffectHandle;
-
-	/** @brief Applies the aiming gameplay effect to the player. */
-	void AddAimingEffect();
-
-	/** @brief Removes the aiming gameplay effect from the player. */
-	void RemoveAimingEffect();
-
-// ----------------------------------------------------------------------------
-//								Focusing Effect
-// ----------------------------------------------------------------------------
-
-private:
-
-	/** @brief The gameplay effect class to apply to the player while focusing the black hole. */
-	UPROPERTY(EditDefaultsOnly, Category = "Focusing")
-	TSubclassOf<UGameplayEffect> FocusingGameplayEffectClass;
-
-	/** @brief Handle to the currently applied focusing gameplay effect, used for removal when ability is activated or cancelled. */
-	FActiveGameplayEffectHandle FocusingGameplayEffectHandle;
-
-	/** @brief Applies the focusing gameplay effect to the player. */
-	void AddFocusingEffect();
-
-	/** @brief Removes the focusing gameplay effect from the player. */
-	void RemoveFocusingEffect();
 
 };

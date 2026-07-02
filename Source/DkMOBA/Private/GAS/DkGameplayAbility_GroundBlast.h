@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GAS/DkBaseGameplayAbility.h"
+#include "GAS/DkGameplayAbility_GroundTargetedAbility.h"
 #include "GAS/DkGameplayAbilityTypes.h"
 
 #include "DkGameplayAbility_GroundBlast.generated.h"
@@ -12,17 +12,15 @@ class UAnimMontage;
 /**
  * @brief Gameplay Ability that lets the player aim and trigger an area-of-effect ground blast.
  *
- * Uses `ADkTargetActor_GroundPick` for interactive ground targeting, then plays a
- * cast montage and applies radial damage to all targets within the blast area.
+ * Uses interactive ground targeting, then plays a cast montage and applies radial
+ * damage to all targets within the blast area.
  */
 UCLASS()
-class UDkGameplayAbility_GroundBlast : public UDkBaseGameplayAbility
+class UDkGameplayAbility_GroundBlast : public UDkGameplayAbility_GroundTargetedAbility
 {
 	GENERATED_BODY()
 
 public:
-
-	UDkGameplayAbility_GroundBlast();
 
 	/** @brief Overrides the base implementation to define the logic for activating this combo ability. */
 	virtual void ActivateAbility(
@@ -30,6 +28,11 @@ public:
 		const FGameplayAbilityActorInfo*	 ActorInfo,
 		const FGameplayAbilityActivationInfo ActivationInfo,
 		const FGameplayEventData*			 TriggerEventData) override;
+
+protected:
+
+	/** @brief Overrides the base implementation to apply blast damage to the picked targets once confirmed. */
+	virtual void OnGroundTargetPicked(const FGameplayAbilityTargetDataHandle& TargetDataHandle) override;
 
 private:
 
@@ -60,17 +63,5 @@ private:
 	/** @brief The damage effect definition applied to all actors within the blast area upon detonation. */
 	UPROPERTY(EditDefaultsOnly, Category = "Damage")
 	FDkGenericDamageEffectDef BlastDamageEffectDef;
-
-	/** 
-	 * @brief Callback function for when the ground pick target data is confirmed by the player.
-	 * 
-	 * Actual damage to the ground-picked targets is applied here.
-	 */
-	UFUNCTION()
-	void OnTargetPickConfirmed(const FGameplayAbilityTargetDataHandle& TargetDataHandle);
-
-	/** @brief Callback function for when the ground pick target data is cancelled by the player. */
-	UFUNCTION()
-	void OnTargetPickCancelled(const FGameplayAbilityTargetDataHandle& TargetDataHandle);
 
 };

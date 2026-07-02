@@ -22,12 +22,12 @@
 $UnrealEngineDir = "D:\UnrealEngine"
 $ProjectRoot     = "D:\UE\DkMOBA"
 
+# ----- Third-party tools -----
+$SevenZip = "D:\7-Zip\7z.exe"
+
 # ----- Unreal tools -----
 $UAT             = "$UnrealEngineDir\Engine\Build\BatchFiles\RunUAT.bat"
 $UnrealEditorCmd = "$UnrealEngineDir\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
-
-# ----- Third-party tools -----
-$SevenZip = "D:\7-Zip\7z.exe"
 
 # ----- Project file -----
 $ProjectFile = "$ProjectRoot\DkMOBA.uproject"

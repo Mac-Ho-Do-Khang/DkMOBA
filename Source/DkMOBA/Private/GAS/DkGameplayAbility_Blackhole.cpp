@@ -1,18 +1,10 @@
 #include "GAS/DkGameplayAbility_Blackhole.h"
 #include "Abilities/Tasks/AbilityTask_PlayMontageAndWait.h"
-#include "Abilities/Tasks/AbilityTask_WaitGameplayEvent.h"
 #include "Abilities/Tasks/AbilityTask_WaitTargetData.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "GAS/DkAbilitySystemStatics.h"
 #include "GAS/DkTargetActor_BlackHole.h"
-#include "GAS/DkTargetActor_GroundPick.h"
-
-UDkGameplayAbility_Blackhole::UDkGameplayAbility_Blackhole()
-{
-	ActivationOwnedTags.AddTag(UDkAbilitySystemStatics::GetStatusAimingTag());
-	BlockAbilitiesWithTag.AddTag(UDkAbilitySystemStatics::GetBasicAttackAbilityTag());
-}
 
 void UDkGameplayAbility_Blackhole::ActivateAbility(
 	const FGameplayAbilitySpecHandle Handle,
@@ -26,67 +18,17 @@ void UDkGameplayAbility_Blackhole::ActivateAbility(
 		return;
 	}
 
-	BlackHoleTargetMontageTask = UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(
-		this, NAME_None, BlackHoleTargetMontage
-	);
-	BlackHoleTargetMontageTask->OnBlendOut.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
-	BlackHoleTargetMontageTask->OnCancelled.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
-	BlackHoleTargetMontageTask->OnCompleted.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
-	BlackHoleTargetMontageTask->OnInterrupted.AddDynamic(this, &UDkGameplayAbility_Blackhole::K2_EndAbility);
-	BlackHoleTargetMontageTask->ReadyForActivation();
-
-	UAbilityTask_WaitTargetData* GroundPickWaitTargetDataTask{ UAbilityTask_WaitTargetData::WaitTargetData(
-		this, NAME_None, EGameplayTargetingConfirmation::UserConfirmed, GroundPickTargetClass
-	) };
-	GroundPickWaitTargetDataTask->ValidData.AddDynamic(this, &UDkGameplayAbility_Blackhole::OnAbilityPlacementReceived);
-	GroundPickWaitTargetDataTask->Cancelled.AddDynamic(this, &UDkGameplayAbility_Blackhole::OnAbilityPlacementCancelled);
-	GroundPickWaitTargetDataTask->ReadyForActivation();
-
-	AGameplayAbilityTargetActor* SpawnedTargetActor;
-	GroundPickWaitTargetDataTask->BeginSpawningActor(this, GroundPickTargetClass, SpawnedTargetActor);
-	ADkTargetActor_GroundPick* SpawnedGroundPickTargetActor{ Cast<ADkTargetActor_GroundPick>(SpawnedTargetActor) };
-	if (SpawnedGroundPickTargetActor)
-	{
-		SpawnedGroundPickTargetActor->SetShouldDrawDebug(GetShouldDrawDebugTraces());
-		SpawnedGroundPickTargetActor->SetTraceRadius(BlackHoleAreaRadius);
-		SpawnedGroundPickTargetActor->SetTraceDistance(BlackHoleDistance);
-	}
-	GroundPickWaitTargetDataTask->FinishSpawningActor(this, SpawnedTargetActor);
+	StartGroundPickTargeting(GroundPickTargetClass, BlackHoleAreaRadius, BlackHoleDistance, BlackHoleTargetMontage);
 
 	AddAimingEffect();
 }
 
-void UDkGameplayAbility_Blackhole::EndAbility(
-	const FGameplayAbilitySpecHandle     Handle,
-	const FGameplayAbilityActorInfo*     ActorInfo,
-	const FGameplayAbilityActivationInfo ActivationInfo,
-	bool                                 bReplicateEndAbility,
-	bool                                 bWasCancelled)
+void UDkGameplayAbility_Blackhole::OnGroundTargetPicked(const FGameplayAbilityTargetDataHandle& TargetDataHandle)
 {
-	RemoveAimingEffect();
-	RemoveFocusingEffect();
-
-	Super::EndAbility(Handle, ActorInfo, ActivationInfo, bReplicateEndAbility, bWasCancelled);
-}
-
-void UDkGameplayAbility_Blackhole::OnAbilityPlacementReceived(const FGameplayAbilityTargetDataHandle& TargetDataHandle)
-{
-	if (!K2_CommitAbility())
-	{
-		K2_EndAbility();
-		return;
-	}
-
 	RemoveAimingEffect();
 	AddFocusingEffect();
 
-	if (BlackHoleTargetMontageTask)
-	{
-		BlackHoleTargetMontageTask->OnBlendOut.RemoveAll(this);
-		BlackHoleTargetMontageTask->OnCancelled.RemoveAll(this);
-		BlackHoleTargetMontageTask->OnCompleted.RemoveAll(this);
-		BlackHoleTargetMontageTask->OnInterrupted.RemoveAll(this);
-	}
+	UnbindGroundTargetMontageEndDelegates();
 
 	if (HasAuthorityOrPredictionKey(CurrentActorInfo, &CurrentActivationInfo))
 	{
@@ -130,11 +72,6 @@ void UDkGameplayAbility_Blackhole::OnAbilityPlacementReceived(const FGameplayAbi
 	}
 }
 
-void UDkGameplayAbility_Blackhole::OnAbilityPlacementCancelled(const FGameplayAbilityTargetDataHandle& TargetData)
-{
-	K2_EndAbility();
-}
-
 void UDkGameplayAbility_Blackhole::OnBlackHoleTargetsReceived(const FGameplayAbilityTargetDataHandle& TargetData)
 {
 	FHitResult BlowUpCenterHitResult{ UAbilitySystemBlueprintLibrary::GetHitResultFromTargetData(TargetData, 1) };
@@ -144,7 +81,7 @@ void UDkGameplayAbility_Blackhole::OnBlackHoleTargetsReceived(const FGameplayAbi
 	{
 		// Apply damage to targets
 		BP_ApplyGameplayEffectToTarget(TargetData, BlackHoleDamageEffectClass, GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo));
-		
+
 		// Push targets away from the center of the black hole
 		PushTargetsFromLocation(TargetData, BlowUpCenterLocation, BlackHolePushSpeed);
 
@@ -171,30 +108,4 @@ void UDkGameplayAbility_Blackhole::OnBlackHoleTargetsReceived(const FGameplayAbi
 	GetAbilitySystemComponentFromActorInfo()->ExecuteGameplayCue(
 		UDkAbilitySystemStatics::GetCameraShakeGameplayCueTag(), BlackHoleExplosionCueParameters
 	);
-}
-
-void UDkGameplayAbility_Blackhole::AddAimingEffect()
-{
-	AimingGameplayEffectHandle = BP_ApplyGameplayEffectToOwner(AimingGameplayEffectClass);
-}
-
-void UDkGameplayAbility_Blackhole::RemoveAimingEffect()
-{
-	if (AimingGameplayEffectHandle.IsValid())
-	{
-		BP_RemoveGameplayEffectFromOwnerWithHandle(AimingGameplayEffectHandle);
-	}
-}
-
-void UDkGameplayAbility_Blackhole::AddFocusingEffect()
-{
-	FocusingGameplayEffectHandle = BP_ApplyGameplayEffectToOwner(FocusingGameplayEffectClass);
-}
-
-void UDkGameplayAbility_Blackhole::RemoveFocusingEffect()
-{
-	if (FocusingGameplayEffectHandle.IsValid())
-	{
-		BP_RemoveGameplayEffectFromOwnerWithHandle(FocusingGameplayEffectHandle);
-	}
 }
