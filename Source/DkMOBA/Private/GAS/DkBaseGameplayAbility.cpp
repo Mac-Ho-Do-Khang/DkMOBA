@@ -170,6 +170,14 @@ void UDkBaseGameplayAbility::PushTargetsFromLocation(
 	PushTargetsFromLocation(TargetActors, PushOrigin, PushSpeed);
 }
 
+void UDkBaseGameplayAbility::PushTargetsFromOwnerLocation(const FGameplayAbilityTargetDataHandle& TargetDataHandle, float PushSpeed)
+{
+	if (AActor* OwnerAvatarActor{ GetAvatarActorFromActorInfo() })
+	{
+		PushTargetsFromLocation(TargetDataHandle, OwnerAvatarActor->GetActorLocation(), PushSpeed);
+	}
+}
+
 ACharacter* UDkBaseGameplayAbility::GetCachedAvatarCharacter()
 {
 	if (!CachedAvatarCharacter)

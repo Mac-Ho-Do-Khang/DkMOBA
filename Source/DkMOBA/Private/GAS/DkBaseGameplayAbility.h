@@ -86,6 +86,9 @@ protected:
 	/** @brief Applies a push to each of the targets specified in the given target data handle, originating from the given location and in the given direction and strength. */
 	void PushTargetsFromLocation(const FGameplayAbilityTargetDataHandle& TargetDataHandle, const FVector& PushOrigin, float PushSpeed);
 
+	/** @brief Applies a push to each of the targets specified in the given target data handle, originating from the owning actor's current location. */
+	void PushTargetsFromOwnerLocation(const FGameplayAbilityTargetDataHandle& TargetDataHandle, float PushSpeed);
+
 	/** @brief Caches a pointer to the avatar character for quick access in ability logic. */
 	ACharacter* GetCachedAvatarCharacter();
 
