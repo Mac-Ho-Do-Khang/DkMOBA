@@ -89,25 +89,16 @@ private:
 	UPROPERTY()
 	ADkHealZoneActor* SpawnedHealZone;
 
-	/**
-	 * @brief Cached handle for the mana consumption gameplay effect applied to the owner while channeling,
-	 * used to remove the effect when the ability ends.
-	 */
-	FActiveGameplayEffectHandle ManaConsumptionEffectHandle;
-
 	/** @brief Timer handle for the recurring heal tick, applying the heal effect to actors currently in the zone. */
 	FTimerHandle HealTickTimerHandle;
 
 	/** @brief Starts continuously consuming mana and periodically healing actors in the zone. */
 	void StartChanneling();
 
-	/** @brief Stops the recurring heal tick and removes the mana consumption effect. */
+	/** @brief Stops the recurring heal tick. */
 	void StopChanneling();
 
 	/** @brief Applies the heal effect to every friendly actor currently standing in the heal zone. */
 	void TickHeal();
-
-	/** @brief Callback function for when the mana attribute changes, used to end the ability if the mana is depleted. */
-	void OnManaChanged(const FOnAttributeChangeData& Data);
 
 };

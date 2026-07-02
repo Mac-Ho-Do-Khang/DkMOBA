@@ -212,6 +212,41 @@ void UDkBaseGameplayAbility::ApplyGameplayEffectToTargetWithHitResult(
 	);
 }
 
+void UDkBaseGameplayAbility::ApplyEffectsSplitByTeam(
+	const TArray<AActor*>&       TargetActors,
+	TSubclassOf<UGameplayEffect> HostileEffectClass,
+	TSubclassOf<UGameplayEffect> FriendlyEffectClass)
+{
+	for (AActor* TargetActor : TargetActors)
+	{
+		if (!TargetActor)
+		{
+			continue;
+		}
+
+		TSubclassOf<UGameplayEffect> EffectToApply{ nullptr };
+		if (HostileEffectClass && IsActorTeamAttitude(TargetActor, ETeamAttitude::Hostile))
+		{
+			EffectToApply = HostileEffectClass;
+		}
+		else if (FriendlyEffectClass && IsActorTeamAttitude(TargetActor, ETeamAttitude::Friendly))
+		{
+			EffectToApply = FriendlyEffectClass;
+		}
+
+		if (!EffectToApply)
+		{
+			continue;
+		}
+
+		BP_ApplyGameplayEffectToTarget(
+			UAbilitySystemBlueprintLibrary::AbilityTargetDataFromActor(TargetActor),
+			EffectToApply,
+			GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo)
+		);
+	}
+}
+
 AActor* UDkBaseGameplayAbility::GetAimTargetActor(float AimDistance, ETeamAttitude::Type AttitudeToCheck) const
 {
 	AActor* OwnerAvatarActor{ GetAvatarActorFromActorInfo() };

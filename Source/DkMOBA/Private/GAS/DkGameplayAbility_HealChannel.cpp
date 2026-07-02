@@ -2,7 +2,7 @@
 #include "Abilities/Tasks/AbilityTask_PlayMontageAndWait.h"
 #include "Abilities/Tasks/AbilityTask_WaitCancel.h"
 #include "AbilitySystemBlueprintLibrary.h"
-#include "AbilitySystemComponent.h"
+#include "GAS/DkAbilityTask_ChannelResource.h"
 #include "GAS/DkAttributeSet.h"
 #include "GAS/DkHealZoneActor.h"
 #include "GAS/DkTargetActor_GroundPick.h"
@@ -90,16 +90,13 @@ void UDkGameplayAbility_HealChannel::StartChanneling()
 {
 	if (K2_HasAuthority())
 	{
-		ManaConsumptionEffectHandle = BP_ApplyGameplayEffectToOwner(ManaConsumptionEffectClass, GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo));
+		UDkAbilityTask_ChannelResource* ChannelManaTask{
+			UDkAbilityTask_ChannelResource::ChannelResource(this, ManaConsumptionEffectClass, UDkAttributeSet::GetManaAttribute())
+		};
+		ChannelManaTask->OnResourceDepleted.AddDynamic(this, &UDkGameplayAbility_HealChannel::K2_EndAbility);
+		ChannelManaTask->ReadyForActivation();
 
-		UAbilitySystemComponent* OwnerAbilitySystemComponent{ GetAbilitySystemComponentFromActorInfo() };
-		if (OwnerAbilitySystemComponent)
-		{
-			OwnerAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(UDkAttributeSet::GetManaAttribute())
-				.AddUObject(this, &UDkGameplayAbility_HealChannel::OnManaChanged);
-		}
-
-		if (UWorld* World = GetWorld())
+		if (UWorld * World{ GetWorld() })
 		{
 			World->GetTimerManager().SetTimer(HealTickTimerHandle, this, &UDkGameplayAbility_HealChannel::TickHeal, HealTickInterval, true);
 		}
@@ -111,18 +108,6 @@ void UDkGameplayAbility_HealChannel::StopChanneling()
 	if (UWorld* World = GetWorld())
 	{
 		World->GetTimerManager().ClearTimer(HealTickTimerHandle);
-	}
-
-	UAbilitySystemComponent* OwnerAbilitySystemComponent{ GetAbilitySystemComponentFromActorInfo() };
-	if (OwnerAbilitySystemComponent)
-	{
-		OwnerAbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(UDkAttributeSet::GetManaAttribute())
-			.RemoveAll(this);
-
-		if (ManaConsumptionEffectHandle.IsValid())
-		{
-			OwnerAbilitySystemComponent->RemoveActiveGameplayEffect(ManaConsumptionEffectHandle);
-		}
 	}
 }
 
@@ -144,19 +129,5 @@ void UDkGameplayAbility_HealChannel::TickHeal()
 			UAbilitySystemBlueprintLibrary::AbilityTargetDataFromActor(TargetActor)
 		};
 		BP_ApplyGameplayEffectToTarget(TargetDataHandle, HealEffectClass, GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo));
-	}
-}
-
-void UDkGameplayAbility_HealChannel::OnManaChanged(const FOnAttributeChangeData& Data)
-{
-	UAbilitySystemComponent* OwnerAbilitySystemComponent{ GetAbilitySystemComponentFromActorInfo() };
-	if (OwnerAbilitySystemComponent
-		&& !OwnerAbilitySystemComponent->CanApplyAttributeModifiers(
-				ManaConsumptionEffectClass.GetDefaultObject(),
-				GetAbilityLevel(CurrentSpecHandle, CurrentActorInfo),
-				MakeEffectContext(CurrentSpecHandle, CurrentActorInfo)
-		))
-	{
-		K2_EndAbility();
 	}
 }

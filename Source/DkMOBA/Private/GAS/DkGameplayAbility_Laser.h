@@ -29,14 +29,6 @@ public:
 		const FGameplayAbilityActivationInfo ActivationInfo,
 		const FGameplayEventData*            TriggerEventData) override;
 
-	/** @brief Overrides the base implementation to define the logic for when the ability ends. */
-	virtual void EndAbility(
-		const FGameplayAbilitySpecHandle     Handle,
-		const FGameplayAbilityActorInfo*     ActorInfo,
-		const FGameplayAbilityActivationInfo ActivationInfo,
-		bool                                 bReplicateEndAbility,
-		bool                                 bWasCancelled) override;
-
 	/** @brief Returns the gameplay tag used to trigger the laser shoot event from the animation notify. */
 	static FGameplayTag GetLaserShootEventTag();
 
@@ -58,20 +50,11 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Effect")
 	float HitEffectPushSpeed{ 3000.f };
 
-	/**
-	 * @brief Cached handle for the gameplay effect applied to the owner when shooting the laser, 
-	 * used to remove the effect when the ability ends. 
-	 */
-	FActiveGameplayEffectHandle ConsumptionEffectHandle;
-
 	/** @brief Callback function for when the animation notify event for shooting the laser is received. */
 	UFUNCTION()
 	void OnLaserShootEventReceived(FGameplayEventData Payload);
 
-	/** @brief Callback function for when the mana attribute changes, used to end the ability if the mana is depleted. */
-	void OnManaChanged(const FOnAttributeChangeData& Data);
-
-	/** 
+	/**
 	 * @brief Callback function for when the target data is received from the targeting task, 
 	 * used to apply damage and effects to the targets. 
 	 */

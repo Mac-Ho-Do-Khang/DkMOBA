@@ -12,7 +12,9 @@ class UAnimInstance;
  * @brief Base Gameplay Ability class providing shared utility functions for all abilities in the project.
  *
  * Enforces the ability-level gating mechanic (level 0 = locked), and exposes helpers
- * for socket-based sphere-trace attack detection, push effects, and anim instance access.
+ * for socket-based sphere-trace attack detection, push effects, anim instance access, etc.
+ * 
+ * To be subclassed for specific ability implementations.
  */
 UCLASS()
 class UDkBaseGameplayAbility : public UGameplayAbility
@@ -94,9 +96,21 @@ protected:
 
 	/** @brief Applies a gameplay effect to the target specified in the given hit result. */
 	void ApplyGameplayEffectToTargetWithHitResult(
-		const FHitResult&			 HitResult, 
-		TSubclassOf<UGameplayEffect> GameplayEffectClass, 
+		const FHitResult&			 HitResult,
+		TSubclassOf<UGameplayEffect> GameplayEffectClass,
 		int32						 GameplayEffectLevel = 1);
+
+	/**
+	 * @brief Applies effects to the given actors split by their attitude toward the owner: the hostile
+	 * effect to hostile actors and the friendly effect to friendly ones.
+	 *
+	 * Either effect class may be left unset to skip affecting that side, letting the same call damage
+	 * enemies, buff allies, or both. Intended to be called on the authority.
+	 */
+	void ApplyEffectsSplitByTeam(
+		const TArray<AActor*>&       TargetActors,
+		TSubclassOf<UGameplayEffect> HostileEffectClass,
+		TSubclassOf<UGameplayEffect> FriendlyEffectClass);
 
 	/** @brief Gets the actor that the owning actor is currently aiming at within the given distance and attitude. */
 	AActor* GetAimTargetActor(float AimDistance, ETeamAttitude::Type AttitudeToCheck = ETeamAttitude::Hostile) const;
