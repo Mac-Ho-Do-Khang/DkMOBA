@@ -19,11 +19,16 @@
 #>
 
 # ----- Base paths -----
-$UnrealEngineDir = "D:\UnrealEngine"
-$ProjectRoot     = "D:\UE\DkMOBA"
-
-# ----- Third-party tools -----
-$SevenZip = "D:\7-Zip\7z.exe"
+if ($env:COMPUTERNAME -eq "MSI") {
+    $UnrealEngineDir = "D:\UnrealEngine"
+    $ProjectRoot     = "D:\UE\DkMOBA"
+    $SevenZip        = "D:\7-Zip\7z.exe"
+}
+elseif ($env:COMPUTERNAME -eq "SAI-W-WKS-2492") {
+    $UnrealEngineDir = "C:\UnrealEngine"
+    $ProjectRoot     = "D:\DkMOBA"
+    $SevenZip        = "C:\Users\khang.machodo\Downloads\7-Zip\7z.exe"
+}
 
 # ----- Unreal tools -----
 $UAT             = "$UnrealEngineDir\Engine\Build\BatchFiles\RunUAT.bat"
