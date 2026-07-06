@@ -18,7 +18,7 @@ Write-Host "============================================================" -Foreg
 Write-Host ""
 
 # ----- Load variables -----
-. .\vars.ps1
+. .\config.ps1
 
 # ----- Compress the server deployment bundle using 7-Zip -----
 # Packages the entire ServerDeploy folder (binaries + Docker files) into one zip

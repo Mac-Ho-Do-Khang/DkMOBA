@@ -6,9 +6,17 @@
     1. Verifies (and optionally installs) the Linux cross-compilation SDK via UAT Turnkey.
     2. Runs UAT BuildCookRun to build, cook, stage, package, and archive the Linux server target.
 
+.PARAMETER Clean
+    Forces a full, cache-free rebuild by passing -clean to UAT, which wipes the server's
+    build products before compiling instead of reusing cached ones.
+
 .OUTPUTS
     $ServerPackageDir  - directory containing the archived Linux dedicated server.
 #>
+
+param(
+    [switch]$Clean
+)
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
@@ -17,7 +25,7 @@ Write-Host "============================================================" -Foreg
 Write-Host ""
 
 # ----- Load variables -----
-. .\vars.ps1
+. .\config.ps1
 
 # ----- Ensure output directory exists -----
 Write-Host "[1/3] Preparing output directory: $ServerPackageDir" -ForegroundColor Yellow
@@ -42,15 +50,25 @@ Write-Host "[2/3] Linux SDK verified." -ForegroundColor Green
 # Targets the DkMOBAServer target (server-only, no client), cross-compiled for Linux.
 # -nocompile* flags skip re-compiling UAT/editor tooling since they are already up to date.
 Write-Host "[3/3] Running UAT BuildCookRun for Linux dedicated server..." -ForegroundColor Yellow
-& $UAT `
-    BuildCookRun `
-    -project="$ProjectFile" -target=DkMOBAServer -unrealexe="$UnrealEditorCmd" `
-    -platform=Linux -server -noclient -serverconfig=Development `
-    -build -cook -stage -package -archive `
-    -archivedirectory="$ServerPackageDir" `
-    -pak -iostore -compressed -prereqs `
-    -nop4 -utf8output `
-    -nocompile -nocompileuat -nocompileeditor -skipbuildeditor
+
+$UATArgs = @(
+    'BuildCookRun',
+    "-project=$ProjectFile", '-target=DkMOBAServer', "-unrealexe=$UnrealEditorCmd",
+    '-platform=Linux', '-server', '-noclient', '-serverconfig=Development',
+    '-build', '-cook', '-stage', '-package', '-archive',
+    "-archivedirectory=$ServerPackageDir",
+    '-pak', '-iostore', '-compressed', '-prereqs',
+    '-nop4', '-utf8output',
+    '-nocompile', '-nocompileuat', '-nocompileeditor', '-skipbuildeditor'
+)
+
+# When requested, -clean makes UAT delete the server's existing build products first so nothing is reused from cache.
+if ($Clean) {
+    Write-Host "[3/3] Clean build requested: forcing a full, cache-free rebuild." -ForegroundColor Yellow
+    $UATArgs += '-clean'
+}
+
+& $UAT @UATArgs
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "[3/3] FAILED: UAT build/cook/package step failed." -ForegroundColor Red

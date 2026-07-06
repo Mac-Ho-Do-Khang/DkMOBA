@@ -11,7 +11,28 @@
 
     Each step is delegated to its own script; this file is the single entry point
     to run the entire pipeline from a clean state.
+
+.PARAMETER CleanBuildGame
+    Builds the game client entirely without cache: forwards -Clean to package_game.ps1,
+    which passes -clean to UAT for a full rebuild.
+
+.PARAMETER CleanBuildServer
+    Builds the dedicated server entirely without cache: forwards -Clean to package_server.ps1,
+    which passes -clean to UAT for a full rebuild.
+
+.EXAMPLE
+    .\build_and_deploy.ps1
+    Runs the full pipeline using incremental (cached) builds.
+
+.EXAMPLE
+    .\build_and_deploy.ps1 -CleanBuildGame -CleanBuildServer
+    Runs the full pipeline, rebuilding both the client and server from scratch.
 #>
+
+param(
+    [switch]$CleanBuildGame,
+    [switch]$CleanBuildServer
+)
 
 Write-Host ""
 Write-Host "############################################################" -ForegroundColor Magenta
@@ -20,15 +41,15 @@ Write-Host "############################################################" -Foreg
 Write-Host ""
 
 # ----- Load variables -----
-. .\vars.ps1
+. .\config.ps1
 
 # ----- Step 1: Package the game client -----
 Write-Host "[PIPELINE 1/4] Starting game client packaging..." -ForegroundColor Magenta
-. .\package_game.ps1
+. .\package_game.ps1 -Clean:$CleanBuildGame
 
 # ----- Step 2: Package the dedicated server -----
 Write-Host "[PIPELINE 2/4] Starting dedicated server packaging..." -ForegroundColor Magenta
-. .\package_server.ps1
+. .\package_server.ps1 -Clean:$CleanBuildServer
 
 # ----- Step 3: Stage server binaries into the deploy bundle -----
 # Copies the UAT-archived server output into the ServerDeploy folder so that
