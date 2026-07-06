@@ -1,6 +1,7 @@
 #include "Character/DkCharacterBase.h"
 
 #include "AbilitySystemBlueprintLibrary.h"
+#include "Audio/DkContextEffectComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/WidgetComponent.h"
@@ -36,6 +37,9 @@ ADkCharacterBase::ADkCharacterBase()
 	BindGameplayAttributeChangeDelegates();
 
 	AIPerceptionStimuliSourceComponent = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("AIPerceptionStimuliSourceComponent"));
+
+	// Plays footstep/motion sounds and particles driven by anim notifies; assign its data asset per character.
+	ContextEffectComponent = CreateDefaultSubobject<UDkContextEffectComponent>(TEXT("ContextEffectComponent"));
 }
 
 void ADkCharacterBase::PossessedBy(AController* NewController)

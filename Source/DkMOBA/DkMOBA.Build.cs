@@ -27,6 +27,7 @@ public class DkMOBA : ModuleRules
 			"HTTP",
             "Networking",
             "Niagara",
+            "PhysicsCore",
 			"OnlineSubsystem",
 			"OnlineSubsystemEOS",
 			"OnlineSubsystemUtils",

@@ -13,6 +13,7 @@
 class UAIPerceptionStimuliSourceComponent;
 class UDkAbilitySystemComponent;
 class UDkAttributeSet;
+class UDkContextEffectComponent;
 class UGameplayAbility;
 class UWidgetComponent;
 
@@ -358,6 +359,16 @@ private:
 
 	/** @brief Set whether AI can sense this character */
 	void SetAIPerceptionStimuliSourceEnabled(bool bEnabled);
+
+// ----------------------------------------------------------------------------
+//										Audio
+// ----------------------------------------------------------------------------
+
+private:
+
+	/** @brief Plays surface-aware motion sounds/particles (footsteps, etc.) driven by "Play Context Effect" anim notifies. */
+	UPROPERTY(VisibleAnywhere, Category = "Audio")
+	UDkContextEffectComponent* ContextEffectComponent;
 
 // ----------------------------------------------------------------------------
 //						Capture Logic for Render Target
