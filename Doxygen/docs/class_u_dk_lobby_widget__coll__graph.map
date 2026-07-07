@@ -1,0 +1,37 @@
+<map id="UDkLobbyWidget" name="UDkLobbyWidget">
+<area shape="rect" id="Node000001" title="Lobby root widget coordinating team selection, hero selection, and start&#45;match actions." alt="" coords="1409,203,1533,229"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="643,53,744,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="756,46,879,20,957,10,1042,4,1130,5,1219,15,1305,37,1347,54,1386,74,1419,101,1443,137,1459,173,1469,203,1464,201,1454,175,1438,140,1415,105,1384,78,1345,58,1304,42,1218,20,1130,10,1042,9,958,15,880,25,758,51"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_player_team_layout_widget.html" title="Team layout widget that builds and updates player&#45;slot rows for both teams." alt="" coords="1007,95,1204,121"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="759,70,1009,97,1004,99,760,76"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_list_view.html" title="List view widget that populates and displays a set of ability gauge entries." alt="" coords="1038,145,1172,172"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1188,162,1283,172,1386,188,1431,202,1426,202,1384,193,1283,177,1188,167"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="653,112,734,139"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="750,127,1040,152,1035,154,750,132"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1220,102,1303,111,1346,121,1386,136,1410,150,1431,167,1462,203,1457,201,1427,171,1407,154,1384,141,1344,126,1302,116,1220,107"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_lobby_player_controller.html" title="Lobby player controller that handles team slot changes, hero selection transition,..." alt="" coords="1018,199,1193,225"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="1209,212,1228,212,1411,216,1406,216,1228,217,1209,217"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_menu_player_controller.html" title="Base menu player controller that owns and spawns the menu root widget." alt="" coords="607,163,780,189"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="795,182,1020,204,1014,205,795,187"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="247,163,370,189"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="386,173,609,175,605,177,387,179"/>
+<area shape="rect" id="Node000009" href="$class_a_dk_player_state.html" title="Player state extension that mirrors lobby selection info and resolves selected pawn/team data." alt="" coords="1048,257,1163,284"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="1178,266,1277,259,1384,243,1433,230,1438,229,1386,248,1277,264,1179,272"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="644,213,743,240"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="758,226,864,231,983,243,1050,257,1045,257,982,248,863,236,758,231"/>
+<area shape="rect" id="Node000011" href="$struct_f_dk_player_selection_information.html" title="Replicated player&#45;selection payload storing slot, identity, and chosen character definition." alt="" coords="592,264,795,291"/>
+<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="810,273,1050,271,1045,272,810,278"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_primary_d_a___character_definition.html" title="Primary Data Asset representing information about a playable character in the game." alt="" coords="193,264,424,291"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="440,275,594,277,589,278,440,280"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="5,264,144,291"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="158,275,195,276,190,279,160,280"/>
+<area shape="rect" id="Node000014" href="$class_a_dk_game_state_base.html" title="Replicated game state that tracks lobby slot assignments and character selections for all players." alt="" coords="622,335,765,361"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="780,347,975,342,1090,333,1204,317,1296,300,1335,288,1384,268,1420,248,1449,231,1454,229,1423,253,1386,273,1337,293,1297,305,1204,323,1090,338,975,347,781,352"/>
+<area shape="poly" id="edge14_Node000009_Node000014" title=" " alt="" coords="780,335,877,321,982,301,1056,285,1061,284,983,307,878,326,781,340"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="246,335,372,361"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="387,345,624,347,619,349,387,351"/>
+<area shape="rect" id="Node000016" href="$class_a_dk_character_display.html" title="World actor used by UI scenes to render a preview mesh for a character definition." alt="" coords="1031,417,1180,444"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="1190,444,1238,447,1289,444,1338,432,1384,410,1404,391,1422,369,1446,317,1460,267,1467,232,1471,228,1465,268,1451,319,1426,371,1408,395,1386,414,1340,437,1289,449,1238,452,1190,449"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="663,417,724,444"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="740,428,1033,431,1028,431,740,433"/>
+</map>

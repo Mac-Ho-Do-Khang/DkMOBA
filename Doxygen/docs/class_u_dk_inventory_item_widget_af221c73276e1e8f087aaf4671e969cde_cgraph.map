@@ -1,0 +1,50 @@
+<map id="UDkInventoryItemWidget::UpdateInventoryItem" name="UDkInventoryItemWidget::UpdateInventoryItem">
+<area shape="rect" id="Node000001" title="Updates the widget to display the given inventory item." alt="" coords="5,303,175,346"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#aa9836987646c5ef1cf9997ce6ea7b577" title="Binds the delegate to listen for changes in whether the granted ability can be cast." alt="" coords="232,51,427,94"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,302,114,261,141,210,176,157,221,110,240,99,237,103,224,114,180,160,145,213,119,263,102,303"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item_widget.html#ae12b60fae1910702ec19f5d45c6208fa" title="Updates the display of whether the granted ability can currently be cast." alt="" coords="488,43,691,86"/>
+<area shape="poly" id="edge27_Node000001_Node000003" title=" " alt="" coords="91,302,101,246,123,172,140,133,162,96,188,63,221,37,257,19,296,8,336,3,377,4,455,16,523,36,518,38,453,21,376,9,336,9,297,13,259,24,224,41,192,67,166,99,145,135,128,173,106,247,96,303"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_item_widget.html#ae45812bbf6f65f6535dcf4f329f3fcfd" title="Resets the cooldown display." alt="" coords="504,176,674,219"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="105,301,153,250,185,224,222,204,289,185,359,176,427,175,491,181,486,183,427,181,360,182,290,190,224,209,188,228,157,253,110,304"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_item_widget.html#a89664fb87d55b9777892c8ac82695f0f" title="Empty the inventory slot, hiding any displayed data and resetting the visual state." alt="" coords="245,219,414,262"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="151,300,254,265,250,269,154,305"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_inventory_item_widget.html#ab2b24c06277b82916edbd8a316ee6920" title="Sets the item icon texture." alt="" coords="504,243,674,286"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="174,312,491,274,488,279,176,317"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_inventory_item_widget.html#a1da8f201f4ddfbb38daf9386f2aa5757" title="Unbinds the delegate for changes in whether the granted ability can be cast." alt="" coords="484,319,694,362"/>
+<area shape="poly" id="edge26_Node000001_Node000009" title=" " alt="" coords="175,324,470,334,467,339,175,330"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_inventory_item.html#a8a13cf4ce4ba55262bbca2012fe53fb8" title="Retrieves the shop item data asset associated with this inventory item." alt="" coords="223,387,436,414"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="155,344,223,366,269,381,264,383,222,371,156,349"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_primary_d_a___shop_item.html#aa48e2efd8a2cf857fd4e140a4c6347dd" title="Returns the icon associated with this shop item." alt="" coords="742,426,918,468"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="111,344,160,387,191,407,224,423,288,443,356,456,424,465,492,469,620,468,729,461,724,462,620,473,492,474,423,470,355,462,287,448,222,428,188,412,157,391,111,349"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_item_tooltip_widget.html#a4fd3813baf5b0a137ccdc92fd7dcdc00" title="Sets the price to be displayed in the tooltip." alt="" coords="253,555,406,598"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="99,344,117,387,143,440,179,494,200,519,224,541,241,553,236,553,221,545,197,523,175,497,139,442,112,389,98,349"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_item_widget.html#a4c025151f20c3c25f39232f8e604f202" title="Creates and sets the tooltip widget for the given shop item." alt="" coords="239,488,420,531"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="106,343,156,405,188,438,224,467,245,481,240,482,221,472,184,442,152,408,106,349"/>
+<area shape="rect" id="Node000018" href="$class_u_dk_inventory_item_widget.html#ab5f433412503bf52c78a5a197f698ff1" title="Starts the cooldown display for the inventory item." alt="" coords="504,110,674,152"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="101,301,120,270,147,235,181,199,221,171,287,145,358,129,427,122,492,122,487,125,427,128,358,135,289,150,224,176,185,204,151,238,125,274,106,303"/>
+<area shape="rect" id="Node000020" href="$class_u_dk_inventory_item_widget.html#ae6c3338ac1a0120fa3ae01a8036e78f6" title="Updates the displayed stack count for the inventory item." alt="" coords="245,622,414,664"/>
+<area shape="poly" id="edge28_Node000001_Node000020" title=" " alt="" coords="95,343,110,399,134,469,151,507,171,544,196,578,224,608,234,617,229,616,221,612,192,581,167,546,146,509,129,471,105,400,95,349"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="426,67,474,67,470,69,429,72"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_item_widget.html#ad742f029dd8abaff3762622433ae6e31" title="Gets the image widget representing the item icon." alt="" coords="966,151,1161,178"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="691,63,802,73,861,82,918,95,976,116,1028,143,1022,143,974,121,917,100,860,87,801,78,692,69"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item_widget.html#a1d47ca60f5ff89e2e4e0786a876b9c4a" title="Called when the cooldown duration has finished." alt="" coords="745,176,915,219"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="674,195,732,197,727,198,675,200"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="914,183,953,180,948,181,916,188"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="413,224,491,213,487,215,416,229"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="414,246,491,254,487,256,415,251"/>
+<area shape="poly" id="edge11_Node000007_Node000009" title=" " alt="" coords="387,260,520,312,515,314,387,265"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="674,261,790,252,854,242,917,228,974,208,1023,187,1028,184,976,212,918,234,855,248,791,257,675,266"/>
+<area shape="rect" id="Node000014" href="$class_u_dk_item_tooltip_widget.html#a4b71925e29356ca2d32f1daf24b5b69b" title="Sets the item information to be displayed in the tooltip." alt="" coords="512,492,666,535"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="420,508,500,512,494,513,421,514"/>
+<area shape="poly" id="edge19_Node000014_Node000011" title=" " alt="" coords="665,490,733,474,738,472,667,495"/>
+<area shape="rect" id="Node000015" href="$class_u_dk_primary_d_a___shop_item.html#af26c48c754b1172996e31813944f9e99" title="Returns the description of this shop item." alt="" coords="742,492,918,535"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="666,511,730,513,724,514,666,516"/>
+<area shape="rect" id="Node000016" href="$class_u_dk_primary_d_a___shop_item.html#a122dccfb1256efa8c377374179ff2cc0" title="Returns the name of this shop item." alt="" coords="742,559,918,602"/>
+<area shape="poly" id="edge20_Node000014_Node000016" title=" " alt="" coords="666,532,739,554,733,554,666,537"/>
+<area shape="rect" id="Node000017" href="$class_u_dk_primary_d_a___shop_item.html#af71269843562acc4761b20eed3b1f458" title="Returns the price of this shop item." alt="" coords="742,626,918,668"/>
+<area shape="poly" id="edge21_Node000014_Node000017" title=" " alt="" coords="620,533,677,572,744,611,756,619,751,619,741,616,674,576,619,538"/>
+<area shape="poly" id="edge23_Node000018_Node000006" title=" " alt="" coords="668,150,738,171,733,172,669,155"/>
+<area shape="rect" id="Node000019" href="$class_u_dk_inventory_item_widget.html#a27eb9e4870ce05f498ee2a760b2549e4" title="Called at regular intervals while the item is on cooldown to update the displayed cooldown time." alt="" coords="745,110,915,152"/>
+<area shape="poly" id="edge24_Node000018_Node000019" title=" " alt="" coords="674,128,732,130,727,132,675,134"/>
+<area shape="poly" id="edge25_Node000019_Node000004" title=" " alt="" coords="915,140,953,148,948,149,916,146"/>
+</map>

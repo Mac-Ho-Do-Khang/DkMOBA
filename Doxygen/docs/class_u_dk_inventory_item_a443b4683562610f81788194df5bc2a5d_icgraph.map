@@ -1,0 +1,7 @@
+<map id="UDkInventoryItem::IsGrantingAbility" name="UDkInventoryItem::IsGrantingAbility">
+<area shape="rect" id="Node000001" title="Checks if an ability is the same as the one granted by this inventory item." alt="" coords="440,5,636,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#a317a063f816167604d393adbe8a94fc0" title="Callback for when an ability is committed, used to handle inventory item activations that are trigger..." alt="" coords="223,5,392,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="422,27,393,29,392,24,427,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_component.html#af9474fd25d6e54adc9ea09534d4d3021" title="Called when the game starts." alt="" coords="5,5,175,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,27,175,29,175,24,210,26"/>
+</map>

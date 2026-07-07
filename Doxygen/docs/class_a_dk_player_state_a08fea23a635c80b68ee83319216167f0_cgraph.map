@@ -1,0 +1,5 @@
+<map id="ADkPlayerState::GetLifetimeReplicatedProps" name="ADkPlayerState::GetLifetimeReplicatedProps">
+<area shape="rect" id="Node000001" title="Replicates the player selection information." alt="" coords="5,5,196,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_state.html#ad7b29196eed93a6f51ee2a3f1359a627" title=" " alt="" coords="244,5,430,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,24,230,26,225,27,196,29"/>
+</map>

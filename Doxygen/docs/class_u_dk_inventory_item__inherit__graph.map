@@ -1,0 +1,5 @@
+<map id="UDkInventoryItem" name="UDkInventoryItem">
+<area shape="rect" id="Node000001" title="Runtime representation of a shop item held in the player&#39;s inventory." alt="" coords="5,80,134,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="35,5,104,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,46,72,80,67,79,68,50"/>
+</map>

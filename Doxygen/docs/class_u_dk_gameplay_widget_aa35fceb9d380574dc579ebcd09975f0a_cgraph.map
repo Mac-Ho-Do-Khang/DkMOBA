@@ -1,0 +1,9 @@
+<map id="UDkGameplayWidget::ShowGameplayMenuWidget" name="UDkGameplayWidget::ShowGameplayMenuWidget">
+<area shape="rect" id="Node000001" title="Shows the gameplay menu widget and sets the input mode to focus on both the game and UI." alt="" coords="5,72,192,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_widget.html#ac61a0c50c8b488d5f77f4c27ba2097dc" title="Configures the input mode to focus on both the game and UI." alt="" coords="251,5,423,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,69,246,51,241,54,178,74"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_widget.html#a03e2a925874a7621b1f87b25b80fac60" title="Shows or hides the mouse cursor." alt="" coords="253,72,421,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,91,239,93,234,94,193,96"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_widget.html#a1e6afc83a9b1d492be54585cc7fdef83" title="Enables or disables input for the owning pawn." alt="" coords="240,139,434,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="177,113,246,133,241,135,177,118"/>
+</map>

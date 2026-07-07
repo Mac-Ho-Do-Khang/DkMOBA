@@ -1,0 +1,8 @@
+<map id="UDkStatsGaugeWidget::SetAttributeValue" name="UDkStatsGaugeWidget::SetAttributeValue">
+<area shape="rect" id="Node000001" title="Sets the value of the attribute and updates the widget&#39;s display." alt="" coords="439,5,597,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_stats_gauge_widget.html#a8825b38a9be18b2b1d7a8283ee452a12" title="Called when the widget is constructed." alt="" coords="5,5,164,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="421,24,391,25,212,25,164,26,164,21,212,20,391,20,426,23"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_stats_gauge_widget.html#a3d791fcf07123c901efd026de8880198" title="Callback function that is called when the attribute&#39;s value changes." alt="" coords="212,35,391,77"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="427,39,392,46,391,41,421,40"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="193,42,164,40,164,35,199,41"/>
+</map>

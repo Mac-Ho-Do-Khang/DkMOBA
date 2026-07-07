@@ -1,0 +1,9 @@
+<map id="UDkNetworkStatics::GetCoordinatorURL" name="UDkNetworkStatics::GetCoordinatorURL">
+<area shape="rect" id="Node000001" title="Returns the coordinator URL as a string for command line arguments." alt="" coords="5,72,152,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_network_statics.html#a5fa4a7926b698c2fab06d185a85dfb2d" title="Returns the command line arguments as a string for the specified parameter name." alt="" coords="200,5,403,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,69,215,52,211,54,153,74"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#ab0f78d73c3ddb93cc170138c3d1a244e" title="Returns the coordinator URL key used for command line arguments." alt="" coords="222,72,381,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,91,209,92,204,94,152,96"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_network_statics.html#ae53a2eea77da47026a03ead787605bd2" title="Returns the default coordinator URL if none is passed in command line arguments." alt="" coords="212,139,390,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="152,113,215,133,210,134,152,118"/>
+</map>

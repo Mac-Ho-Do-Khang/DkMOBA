@@ -1,0 +1,9 @@
+<map id="UDkAbilitySystemComponent" name="UDkAbilitySystemComponent">
+<area shape="rect" id="Node000001" title="Custom Ability System Component extending GAS with project&#45;specific initialization,..." alt="" coords="61,196,257,223"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,89,185,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,127,154,195,149,196,109,132"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_primary_d_a___ability_system_generics.html" title="Primary Data Asset that centralizes shared Ability System configuration for all characters." alt="" coords="208,81,408,124"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="269,133,178,198,176,193,264,133"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="239,5,378,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="310,45,311,82,306,80,307,50"/>
+</map>

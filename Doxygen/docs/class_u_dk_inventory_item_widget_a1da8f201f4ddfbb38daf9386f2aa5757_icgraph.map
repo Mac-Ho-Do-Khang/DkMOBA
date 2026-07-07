@@ -1,0 +1,14 @@
+<map id="UDkInventoryItemWidget::UnbindCanCastAbilityDelegate" name="UDkInventoryItemWidget::UnbindCanCastAbilityDelegate">
+<area shape="rect" id="Node000001" title="Unbinds the delegate for changes in whether the granted ability can be cast." alt="" coords="888,43,1098,85"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#a89664fb87d55b9777892c8ac82695f0f" title="Empty the inventory slot, hiding any displayed data and resetting the visual state." alt="" coords="670,13,840,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="869,49,840,48,840,42,875,49"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item_widget.html#af221c73276e1e8f087aaf4671e969cde" title="Updates the widget to display the given inventory item." alt="" coords="453,72,622,115"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="875,72,623,91,623,85,870,72"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item_widget.html#ad32be56ada6855b6d2b727a685f9f7b3" title="Called when the widget is constructed." alt="" coords="453,5,622,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="652,31,623,32,623,27,658,31"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="662,60,620,74,619,69,656,61"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_widget.html#a8f5a50392022ee6b702d630e88c0097e" title="Handles the drag and drop operation when an inventory item is dropped onto another inventory item wid..." alt="" coords="197,72,405,115"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="435,93,406,96,405,91,440,93"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,72,149,115"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="178,94,149,96,149,91,184,93"/>
+</map>

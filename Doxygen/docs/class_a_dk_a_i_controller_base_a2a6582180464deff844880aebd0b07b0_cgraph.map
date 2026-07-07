@@ -1,0 +1,19 @@
+<map id="ADkAIControllerBase::ADkAIControllerBase" name="ADkAIControllerBase::ADkAIControllerBase">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,105,160,148"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_a_i_controller_base.html#a5bd504b2271d4f4ffbc630d6c55be9e8" title="Callback function that is called when the AI perception component forgets about a target." alt="" coords="208,139,407,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,135,194,142,189,144,161,141"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_a_i_controller_base.html#a2210449b4711309901aac30e8a1f26cf" title="Callback function that is called when the AI perception component updates its perception of a target." alt="" coords="211,72,404,115"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="159,113,198,109,193,111,161,118"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_a_i_controller_base.html#acb1477d8c09d10af2bf4a016505ce6aa" title="Retrieves the current target actor from the blackboard." alt="" coords="466,72,612,115"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="383,136,448,119,453,118,384,141"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_a_i_controller_base.html#a41d61b2a0c529d5d0b8af0817ac92d0c" title="Retrieves the next hostile actor perceived by the AI perception component." alt="" coords="455,205,622,248"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="384,179,450,200,445,200,383,184"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_a_i_controller_base.html#a8e79642d763fea045053d3b9a48493db" title="Sets the current target actor in the blackboard." alt="" coords="466,139,612,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="407,157,452,160,447,160,408,163"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="404,91,452,93,447,94,405,96"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="384,112,453,135,448,135,383,118"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_a_i_controller_base.html#ad68a9f653d64aaa94975771ca20f05c3" title="Forgets about the specified actor if it is dead, removing it from the AI&#39;s perception and blackboard." alt="" coords="466,5,612,48"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="383,69,453,51,448,53,384,74"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="670,5,841,48"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="611,24,657,26,652,27,612,29"/>
+</map>

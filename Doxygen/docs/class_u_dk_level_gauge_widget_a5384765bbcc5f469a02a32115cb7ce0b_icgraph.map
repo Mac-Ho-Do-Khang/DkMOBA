@@ -1,0 +1,5 @@
+<map id="UDkLevelGaugeWidget::OnLevelGaugeChanged" name="UDkLevelGaugeWidget::OnLevelGaugeChanged">
+<area shape="rect" id="Node000001" title="Callback function that is called when the level gauge attribute changes." alt="" coords="212,5,379,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_level_gauge_widget.html#a2116b8a8a4dabb62afe6cba6738984f4" title="Called when the widget is constructed." alt="" coords="5,5,164,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,27,164,29,164,24,199,26"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="UDkAbilitySystemComponent::OnHealthChanged" name="UDkAbilitySystemComponent::OnHealthChanged">
+<area shape="rect" id="Node000001" title="Callback function that is called whenever the owner&#39;s Health attribute changes." alt="" coords="5,105,202,148"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="280,5,450,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,103,249,58,271,52,267,54,251,62,149,107"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a584834223ff8e5559f185cc5794f0981" title="Gets the gameplay tag associated with the empty health status." alt="" coords="272,72,458,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,112,259,106,254,108,203,117"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_system_statics.html#a23423ceb95569a6d205929911bb15e7e" title="Gets the gameplay tag associated with the full health status." alt="" coords="280,139,450,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="202,137,267,146,262,148,202,142"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_component.html#af08138d08faba91353122b79f8dc8f89" title="Applies the specified gameplay effect to the owner server&#45;side." alt="" coords="250,205,480,248"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="148,146,251,191,272,200,266,200,249,196,147,151"/>
+</map>

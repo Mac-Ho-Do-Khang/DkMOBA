@@ -1,0 +1,9 @@
+<map id="UDkMatchStatWidget" name="UDkMatchStatWidget">
+<area shape="rect" id="Node000001" title="Widget displaying the match progress bar and per&#45;team influence counts." alt="" coords="24,180,173,207"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,106,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,120,95,180,90,180,65,124"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_storm_core.html" title="The central gameplay actor that moves along the map based on team influence, determining the match ou..." alt="" coords="130,81,240,108"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,120,111,182,107,178,161,120"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,5,228,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="186,45,187,82,182,80,183,49"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="UDkLobbyWidget::ClearAndPopulateTeamSelectionSlots" name="UDkLobbyWidget::ClearAndPopulateTeamSelectionSlots">
+<area shape="rect" id="Node000001" title="Clears and populates the team selection slots." alt="" coords="5,64,194,107"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_network_statics.html#aa1cf77ac83016f4ff883b945e986dde9" title="Returns the number of players per team in the game." alt="" coords="270,5,436,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,61,258,48,253,50,195,66"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_lobby_widget.html#ad5c6aed2278136b2fb3f8203f9e39656" title="Called when a team selection slot is selected." alt="" coords="242,72,465,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,83,229,85,223,86,194,88"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_team_selection_widget.html#a4f8bd00e71e4047a2357c6cd47e23317" title="Sets the slot id for this widget." alt="" coords="266,123,441,165"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="194,104,253,120,248,121,194,110"/>
+</map>

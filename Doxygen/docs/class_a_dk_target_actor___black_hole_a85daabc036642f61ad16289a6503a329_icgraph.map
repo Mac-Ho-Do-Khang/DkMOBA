@@ -1,0 +1,9 @@
+<map id="ADkTargetActor_BlackHole::RemoveAffectedTargetActor" name="ADkTargetActor_BlackHole::RemoveAffectedTargetActor">
+<area shape="rect" id="Node000001" title="Removes an actor from the list of affected targets and destroys the corresponding pulling visual effe..." alt="" coords="712,5,906,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#aa8ad97bf900c3904f101129715d45315" title="Called when an actor exits the detection sphere." alt="" coords="483,5,664,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="694,27,665,29,665,24,699,27"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_target_actor___black_hole.html#afcf0f85cfd657359cbfa55b8f31c2c5a" title=" " alt="" coords="246,5,435,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="465,27,436,29,435,24,470,27"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_target_actor___black_hole.html#a16d01f9802174f1a70427feefffea87a" title="Overrides the replication properties." alt="" coords="5,5,198,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="228,27,198,29,198,24,233,26"/>
+</map>

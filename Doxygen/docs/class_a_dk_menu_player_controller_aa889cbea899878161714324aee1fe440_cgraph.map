@@ -1,0 +1,5 @@
+<map id="ADkMenuPlayerController::BeginPlay" name="ADkMenuPlayerController::BeginPlay">
+<area shape="rect" id="Node000001" title="Called when the game starts or when spawned." alt="" coords="5,5,178,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_menu_player_controller.html#ac81d755b3b2f013f2c8746f824cf8995" title="Spawns the menu widget and adds it to the viewport." alt="" coords="226,5,398,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,24,213,26,208,27,178,29"/>
+</map>

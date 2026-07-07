@@ -1,0 +1,8 @@
+<map id="ADkCharacterBase::ServerSendGameplayEventToSelf" name="ADkCharacterBase::ServerSendGameplayEventToSelf">
+<area shape="rect" id="Node000001" title="Sends a gameplay event with the specified tag and payload to this character&#39;s own ability system comp..." alt="" coords="439,29,620,72"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="562,13,551,10,530,8,510,10,498,15,493,21,494,30,490,27,488,19,495,10,509,5,530,3,552,5,567,14"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_character.html#a338084508859dc7ee120828bfa822588" title="Handles input for activating abilities." alt="" coords="250,29,391,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="421,51,391,53,391,48,427,51"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_character.html#aa09ab386fe36ff9f71b98392d5969e26" title="Called to bind functionality to input." alt="" coords="5,29,202,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,51,202,53,202,48,237,50"/>
+</map>

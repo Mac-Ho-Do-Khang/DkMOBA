@@ -1,0 +1,9 @@
+<map id="UDkGameplayAbility_Blackhole::RemoveAimingEffect" name="UDkGameplayAbility_Blackhole::RemoveAimingEffect">
+<area shape="rect" id="Node000001" title="Removes the aiming gameplay effect from the player." alt="" coords="487,43,703,85"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#a4e6d9a707adcef71dbd08d14d71ee1b2" title=" " alt="" coords="259,5,411,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="469,46,412,40,412,35,474,46"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___blackhole.html#a6acbfd86a46e41d81e02bac53acdb49e" title="Callback for when the target data is received from the ground pick task. Place the actual black hole." alt="" coords="231,72,439,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="474,81,440,89,439,84,469,82"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___blackhole.html#aa5f12a32743c01149c795c00b5139406" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,80,183,123"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="212,102,183,104,183,99,218,101"/>
+</map>

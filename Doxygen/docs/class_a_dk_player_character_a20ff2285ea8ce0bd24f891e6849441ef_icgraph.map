@@ -1,0 +1,8 @@
+<map id="ADkPlayerCharacter::LerpCameraToLocalOffsetTick" name="ADkPlayerCharacter::LerpCameraToLocalOffsetTick">
+<area shape="rect" id="Node000001" title="Tick function for lerping the camera to the target local offset." alt="" coords="515,29,720,72"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="655,13,642,10,618,8,595,10,581,15,575,21,577,30,573,27,570,19,578,10,594,5,618,3,643,5,660,14"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_character.html#a9d0ab7cc58eeffa14e00b4b7c3893cb0" title="Lerps the camera to the target local offset over time." alt="" coords="287,29,467,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="497,51,468,53,467,48,502,51"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_character.html#a1f96a70655b456e4f8b91642b66d0070" title="Called when the character&#39;s aiming status changes (e.g., when they start or stop aiming)." alt="" coords="5,29,239,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="268,51,239,53,239,48,274,51"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="ADkGameStateBase::SetCharacterSelected" name="ADkGameStateBase::SetCharacterSelected">
+<area shape="rect" id="Node000001" title="Sets the character selected by a player." alt="" coords="5,72,234,115"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_game_state_base.html#a528797c37a59dcdf28c22547afb9634e" title="Checks if a given character definition is already selected by any player." alt="" coords="282,5,501,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,69,289,51,284,53,210,74"/>
+<area shape="rect" id="Node000004" href="$struct_f_dk_player_selection_information.html#a44a54d28a7e7213c4d0385f0967c631d" title="Returns true if the player information is for the given player state." alt="" coords="290,72,492,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="234,91,277,93,272,94,235,96"/>
+<area shape="rect" id="Node000006" href="$struct_f_dk_player_selection_information.html#ada790d4cab674f805d8dd3e7d9af0fde" title="Sets the character definition selected by the player." alt="" coords="290,139,492,181"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="210,113,289,134,284,135,209,118"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_player_selection_information.html#aff6ff5e0e50a62ad3a0a46d20ea286d0" title="Returns the character definition selected by the player." alt="" coords="549,5,751,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="501,24,536,26,531,27,502,29"/>
+<area shape="rect" id="Node000005" href="$struct_f_dk_player_selection_information.html#a2313005f89c2f1dfe9b13ff7e9148d01" title="Returns the player id." alt="" coords="549,72,751,115"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="493,91,536,93,531,94,493,96"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="ADkAICharacterMinion::SetGenericTeamId" name="ADkAICharacterMinion::SetGenericTeamId">
+<area shape="rect" id="Node000001" title="Applied for listening server in P2P model." alt="" coords="772,29,928,72"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_minion_factory.html#aec5d6481cc24ba8ee5b5b231d6671b0a" title="Spawns a number of minions at the factory&#39;s spawn spots." alt="" coords="502,37,724,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="754,51,725,53,725,48,760,51"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_minion_factory.html#ac97b07f749df551028d45dea7a5a7e26" title="Spawns a new group of minions at the factory&#39;s spawn spots." alt="" coords="250,29,454,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="484,51,455,53,455,48,489,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="391,13,377,10,352,8,328,10,314,15,308,21,310,30,305,27,303,19,311,10,327,5,352,3,378,5,396,14"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_minion_factory.html#aa0b125c10d08e4c27a453863fa2aa5a1" title="Called when the game starts or when spawned." alt="" coords="5,37,202,64"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="231,51,202,53,202,48,237,50"/>
+</map>

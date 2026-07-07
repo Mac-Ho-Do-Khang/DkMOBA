@@ -1,0 +1,5 @@
+<map id="UDkAnimNotify_SendTargetGroup::Notify" name="UDkAnimNotify_SendTargetGroup::Notify">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to send a gameplay event when this notify is triggered." alt="" coords="5,5,192,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_anim_notify___send_target_group.html#ab52318bc8caa6d2c0481428d1e03e570" title="Performs sphere traces between pairs of consecutive sockets and send a gameplay event with target dat..." alt="" coords="240,5,448,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,24,227,26,222,27,192,29"/>
+</map>

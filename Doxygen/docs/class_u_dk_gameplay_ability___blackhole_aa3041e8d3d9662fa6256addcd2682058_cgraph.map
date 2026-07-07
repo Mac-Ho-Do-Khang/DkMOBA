@@ -1,0 +1,32 @@
+<map id="UDkGameplayAbility_Blackhole::OnGroundTargetPicked" name="UDkGameplayAbility_Blackhole::OnGroundTargetPicked">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to place the black hole once the target location is confirmed." alt="" coords="5,237,194,296"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#ad43ab3e22276949990bde2a765f55ad2" title="Applies the focusing gameplay effect to the player." alt="" coords="274,5,430,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,236,163,156,198,112,240,74,262,62,258,66,243,78,202,116,167,159,118,238"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_target_actor___black_hole.html#ab8eae729f7686cac7f6e7befa63ebd96" title="Configures the black hole&#39;s parameters." alt="" coords="262,88,443,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="125,235,176,187,207,162,240,140,254,136,250,139,243,145,210,166,179,191,129,239"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_base_gameplay_ability.html#a56a2af3be1ee7682e21e4c511f7f60bc" title="Retrieves the team ID of the owning actor for team&#45;based interactions." alt="" coords="266,155,439,197"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="169,235,241,207,264,201,260,204,243,212,172,239"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_base_gameplay_ability.html#a89481a5474b0f1af7daa28d136244de9" title="Whether debug visuals for traces should be drawn." alt="" coords="253,245,452,288"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="193,264,240,265,235,268,195,269"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_gameplay_ability___blackhole.html#a6ace635e944f3f5e46062e5c0810c5c0" title="Callback for when the target data is received from the black hole target actor. Apply damage and effe..." alt="" coords="246,312,459,371"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="193,292,239,306,234,308,195,297"/>
+<area shape="rect" id="Node000014" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a81b7c0987554e141c9649f6e0f4ad318" title="Removes the aiming gameplay effect from the player." alt="" coords="274,395,430,453"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="131,294,183,338,243,380,262,392,257,392,240,385,179,342,131,299"/>
+<area shape="rect" id="Node000015" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#ab4295c61b314ea02fe4d9ef21a914b1f" title="Detaches the &quot;end ability&quot; delegates from the target montage task, used by subclasses that continue i..." alt="" coords="242,477,463,552"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="116,294,167,377,202,423,243,463,248,469,243,468,240,467,198,426,163,380,115,299"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_target_actor___black_hole.html#ab3fa773a37225878bd526380ad57dcf8" title="Set the team ID for this actor." alt="" coords="539,88,720,131"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="443,107,526,108,521,110,444,112"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="305,244,303,235,311,226,327,221,352,219,379,221,397,229,392,230,378,226,352,224,328,226,314,231,308,237,310,245"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_ability_system_statics.html#a5bea60c60e7182d9bcbce1881bc9d7f2" title="Gets the gameplay tag associated with the camera shake gameplay cue." alt="" coords="511,253,748,296"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="459,313,526,299,521,301,460,318"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_base_gameplay_ability.html#ac27f6b4d6632d709c6e453c5fff28fc6" title="Plays the given montage on the owning actor&#39;s anim instance." alt="" coords="543,320,716,363"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="459,339,530,341,525,342,460,344"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_base_gameplay_ability.html#a9a1c09e36bcc840d3e39a96e77d8700b" title="Applies a push to each of the given target actors, originating from the given location and in the giv..." alt="" coords="539,387,720,429"/>
+<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="459,364,527,382,522,383,459,370"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_base_gameplay_ability.html#ab8c345cd17111cefdb223644a979067b" title="Helper function to get the owning actor&#39;s anim instance." alt="" coords="796,320,970,363"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="717,339,783,341,778,342,717,344"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_base_gameplay_ability.html#aaa5b9c52ea171ff3f03ac27f4591cf62" title="Applies a push to the given target actor in the given direction and strength." alt="" coords="796,387,970,429"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="721,405,784,408,778,408,721,411"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_gameplay_ability___launched.html#ab15dff87d1d36284dd944d2d219e7446" title="Returns the gameplay tag used to trigger this passive launch ability via a gameplay event." alt="" coords="1018,379,1220,437"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="970,405,1005,408,999,408,970,411"/>
+</map>

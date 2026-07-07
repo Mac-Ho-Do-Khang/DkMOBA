@@ -1,0 +1,5 @@
+<map id="UDkAbilitySystemStatics::GetCooldownRemainingForAbility" name="UDkAbilitySystemStatics::GetCooldownRemainingForAbility">
+<area shape="rect" id="Node000001" title="Retrieves the remaining cooldown time for the specified ability." alt="" coords="247,5,472,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#a5751ee06f78274cad98bbd13a4b7bf50" title="Gets the remaining cooldown time for the granted ability, if any." alt="" coords="5,5,199,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,27,199,29,199,24,234,26"/>
+</map>

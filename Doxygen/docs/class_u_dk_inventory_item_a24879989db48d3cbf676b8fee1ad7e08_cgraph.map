@@ -1,0 +1,17 @@
+<map id="UDkInventoryItem::InitializeItem" name="UDkInventoryItem::InitializeItem">
+<area shape="rect" id="Node000001" title="Initializes the inventory item with the given handle and associated shop item data asset." alt="" coords="5,80,216,107"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#a0ddf5388077687a2aaa6b046b740d68d" title="Applies the gameplay effect and grants the ability associated with this inventory item when equipped." alt="" coords="264,51,538,77"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,80,250,78,245,80,217,85"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item.html#a0d56eb9b18f3251916006731d1f51807" title="Callback function that is triggered when the mana attribute is updated." alt="" coords="308,101,494,144"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,101,295,111,290,113,216,107"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item.html#ae9bfe9c9c931560d726611d3dbc0de52" title="Checks if the granted ability associated with this inventory item can currently be activated." alt="" coords="586,101,774,144"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="494,120,573,122,568,123,494,125"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_statics.html#ac067c6276ba3d0770d19da9e3f7f7f9a" title="Returns true if the specified ability can be activated based on its cost, false otherwise." alt="" coords="844,5,1014,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="726,98,821,58,838,54,843,53,823,62,728,103"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_ability_system_statics.html#a2544dc9431e4f01735e0f3f10afb796b" title="Returns true if the specified ability can be activated based on its cooldown, false otherwise." alt="" coords="837,72,1021,115"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="775,109,824,106,818,106,775,114"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_item.html#a8a13cf4ce4ba55262bbca2012fe53fb8" title="Retrieves the shop item data asset associated with this inventory item." alt="" coords="822,139,1036,165"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="775,131,810,138,804,138,775,136"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_inventory_item.html#a609f122584dd74c0ba46fc2f3df1589d" title="Checks if this inventory item grants any ability." alt="" coords="831,189,1027,232"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="736,142,823,175,844,184,839,184,821,180,735,147"/>
+</map>

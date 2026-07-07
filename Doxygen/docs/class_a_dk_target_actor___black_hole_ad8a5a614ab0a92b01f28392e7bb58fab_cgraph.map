@@ -1,0 +1,5 @@
+<map id="ADkTargetActor_BlackHole::ConfirmTargetingAndContinue" name="ADkTargetActor_BlackHole::ConfirmTargetingAndContinue">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to define the logic for confirming targeting and continuing with th..." alt="" coords="5,5,209,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#afa47a8cdd47e496d09648a7659a2820b" title="Stops the black hole effect, clearing affected actors and visual effects." alt="" coords="257,5,438,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,24,244,27,239,27,209,29"/>
+</map>

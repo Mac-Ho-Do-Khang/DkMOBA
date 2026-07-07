@@ -1,0 +1,16 @@
+<map id="UDkAssetManager::GetLoadedShopItems" name="UDkAssetManager::GetLoadedShopItems">
+<area shape="rect" id="Node000001" title="Get all the loaded shop items. Returns false if the shop items haven&#39;t been loaded yet." alt="" coords="1304,39,1507,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_asset_manager.html#a7dfbb67512a2bbcc4bbb18a0d0367d1e" title="Builds the maps that associate shop items with their combinations and ingredients for quick lookup." alt="" coords="1057,8,1256,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1286,46,1256,44,1257,39,1291,46"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_shop_widget.html#a70d3f5f2607c1f3427383472e9017afd" title="Called when the shop items have finished loading." alt="" coords="795,72,1002,115"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1291,68,1003,89,1003,84,1286,68"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_asset_manager.html#afe4c562beb454899f9e383454156735e" title="Callback for when the shop items have finished loading." alt="" coords="788,5,1009,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1038,28,1009,30,1009,25,1044,28"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_asset_manager.html#a1233687614b9dec3f32ec99a494be16b" title="Load all the shop items asynchronously." alt="" coords="542,8,740,51"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="770,28,741,31,740,26,775,28"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_shop_widget.html#a109bb47a01a53ae08d5f74e9693964ce" title="Loads the shop items and populates the tile view." alt="" coords="276,47,494,73"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="524,43,495,50,494,44,529,43"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_shop_widget.html#a9cec027b6a4f96d113e7fadc46e9db47" title="Called when the widget is constructed." alt="" coords="5,47,228,73"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="257,60,228,63,228,57,263,60"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="777,86,494,70,495,64,782,85"/>
+</map>

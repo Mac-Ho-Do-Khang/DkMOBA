@@ -1,0 +1,9 @@
+<map id="ADkTargetActor_Line::SetGenericTeamId" name="ADkTargetActor_Line::SetGenericTeamId">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to set the team ID for this target actor." alt="" coords="711,5,857,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___line.html#ab364418d258c92643b9e8df3038ad584" title="Configures the settings for the line trace targeting." alt="" coords="494,5,663,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="693,27,664,29,664,24,699,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___laser.html#a341644bd3be115d6a5a6cf5230b74062" title="Callback function for when the animation notify event for shooting the laser is received." alt="" coords="206,5,446,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="476,27,447,29,446,24,481,27"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___laser.html#af4c0bc1690a0eb13492dad46cbe804eb" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,158,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="187,27,158,29,158,24,192,26"/>
+</map>

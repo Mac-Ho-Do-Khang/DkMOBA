@@ -1,0 +1,10 @@
+<map id="UDkInventoryItem::GetStackCount" name="UDkInventoryItem::GetStackCount">
+<area shape="rect" id="Node000001" title="Gets the number of items in the stack, if this item is stackable." alt="" coords="691,29,883,72"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#a78ec506058ea0ca1c41aed932751efb4" title="Validates the consumption of the inventory item and applies its consume effects if valid." alt="" coords="440,29,643,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="673,51,644,53,644,48,678,51"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_component.html#a1ecf6856cc42f8b12cc395a39233fd95" title="Validates the sale of the inventory item and adds gold to the owner if valid." alt="" coords="223,29,392,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,51,393,53,393,48,427,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="341,13,329,10,307,8,287,10,274,15,269,21,271,30,266,27,264,19,271,10,286,5,307,3,331,5,346,14"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_component.html#a95b04c0128af8163f261cb2b31c21d3e" title="Attempts to sell the inventory item associated with the given handle." alt="" coords="5,29,175,72"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="205,51,175,53,175,48,210,50"/>
+</map>

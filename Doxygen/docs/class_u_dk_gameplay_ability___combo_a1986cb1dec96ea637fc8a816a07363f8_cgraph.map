@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Combo::UDkGameplayAbility_Combo" name="UDkGameplayAbility_Combo::UDkGameplayAbility_Combo">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,213,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a15744a2e83c5e9ad0e84358368186ff1" title="Gets the gameplay tag associated with basic attack abilities." alt="" coords="261,13,439,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,32,248,34,242,35,213,37"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Laser::OnManaChanged" name="UDkGameplayAbility_Laser::OnManaChanged">
+<area shape="rect" id="Node000001" title="Callback function for when the mana attribute changes, used to end the ability if the mana is deplete..." alt="" coords="494,5,663,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___laser.html#a341644bd3be115d6a5a6cf5230b74062" title="Callback function for when the animation notify event for shooting the laser is received." alt="" coords="206,5,446,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="476,27,447,29,446,24,481,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___laser.html#af4c0bc1690a0eb13492dad46cbe804eb" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,158,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="187,27,158,29,158,24,192,26"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Blackhole::OnAbilityPlacementCancelled" name="UDkGameplayAbility_Blackhole::OnAbilityPlacementCancelled">
+<area shape="rect" id="Node000001" title="Callback for when the target data task is cancelled (e.g. player cancels targeting)." alt="" coords="231,5,439,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#aa5f12a32743c01149c795c00b5139406" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,13,183,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,35,183,37,183,32,218,34"/>
+</map>

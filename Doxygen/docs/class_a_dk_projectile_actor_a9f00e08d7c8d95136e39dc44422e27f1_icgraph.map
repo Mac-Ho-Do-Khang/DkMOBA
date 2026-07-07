@@ -1,0 +1,5 @@
+<map id="ADkProjectileActor::SendLocalHitGameplayCue" name="ADkProjectileActor::SendLocalHitGameplayCue">
+<area shape="rect" id="Node000001" title="Sends a local gameplay cue to the specified target actor with the given hit result." alt="" coords="227,5,417,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_projectile_actor.html#a0ad9c6806b58be254689deeb0f924d41" title="Called when this projectile overlaps another actor, triggering the hit effect and destroying the proj..." alt="" coords="5,5,179,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,27,179,29,179,24,214,26"/>
+</map>

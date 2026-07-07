@@ -1,0 +1,9 @@
+<map id="UDkGameplayAbility_Combo::GetComboTargetLocationEventTag" name="UDkGameplayAbility_Combo::GetComboTargetLocationEventTag">
+<area shape="rect" id="Node000001" title="Gets the parent gameplay tag associated with combo target location events." alt="" coords="468,31,694,89"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a41e20e5ad032f9641f9878dcdc671fb7" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="244,5,406,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="450,43,406,40,406,35,455,43"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___upper_cut.html#ab894c5d9054703257d6522e11a05986b" title="Called when the upper cut launch event is received." alt="" coords="230,72,420,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="455,76,421,84,420,78,450,77"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___upper_cut.html#a5afe3f9a6498322c2bf6727660add9c0" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,72,182,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="211,94,182,96,182,91,217,93"/>
+</map>

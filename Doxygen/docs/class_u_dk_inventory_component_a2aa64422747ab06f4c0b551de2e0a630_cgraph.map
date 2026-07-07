@@ -1,0 +1,8 @@
+<map id="UDkInventoryComponent::TryActivateInventoryItem" name="UDkInventoryComponent::TryActivateInventoryItem">
+<area shape="rect" id="Node000001" title="Attempts to activate the inventory item associated with the given handle, applying its effects if act..." alt="" coords="5,51,182,93"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#a9d27d33ef991704b840be7fac9cb4ad3" title="Retrieves the inventory item instance associated with the given handle." alt="" coords="234,5,421,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,52,221,47,216,49,183,57"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_component.html#a935fe43de9569202c66185e48db09879" title="Validates the activation of the inventory item and applies its effects if valid." alt="" coords="230,96,425,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,86,217,95,212,96,182,92"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="283,94,281,86,289,77,304,71,327,69,352,72,369,81,364,80,351,77,327,75,305,77,292,81,286,87,288,97"/>
+</map>

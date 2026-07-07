@@ -1,0 +1,7 @@
+<map id="ADkGameStateBase::DeselectCharacter" name="ADkGameStateBase::DeselectCharacter">
+<area shape="rect" id="Node000001" title="Deselects the character for a given player." alt="" coords="5,39,209,81"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_player_selection_information.html#aff6ff5e0e50a62ad3a0a46d20ea286d0" title="Returns the character definition selected by the player." alt="" coords="257,5,459,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,44,244,42,239,43,210,49"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_player_selection_information.html#ada790d4cab674f805d8dd3e7d9af0fde" title="Sets the character definition selected by the player." alt="" coords="257,72,459,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,71,244,78,238,78,209,76"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility" name="UDkAbilitySystemStatics::GetStaticCooldownDurationForAbility">
+<area shape="rect" id="Node000001" title="Retrieves the raw cooldown duration for the specified ability, which is solely defined in the ability..." alt="" coords="472,31,682,89"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_gauge_widget.html#a1c853778eec804c78f9db46b3cf8cabf" title="Creates and displays the tooltip widget for the currently displayed ability." alt="" coords="248,5,411,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="454,44,412,40,412,35,459,44"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_gauge_widget.html#ab7cc626d412b44fcd19e9ac3de6b242e" title="Override to update the widget&#39;s display based on the assigned ability item." alt="" coords="235,72,424,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="459,76,425,83,424,78,454,77"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_gauge_widget.html#a12a662a080b80c7e7de1d0799642affd" title="Configures the widget&#39;s display based on the provided widget data." alt="" coords="5,5,187,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,27,187,29,187,24,235,26"/>
+</map>

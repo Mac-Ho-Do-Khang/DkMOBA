@@ -1,0 +1,5 @@
+<map id="ADkAIControllerBase::OnTargetPerceptionUpdated" name="ADkAIControllerBase::OnTargetPerceptionUpdated">
+<area shape="rect" id="Node000001" title="Callback function that is called when the AI perception component updates its perception of a target." alt="" coords="208,5,401,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_a_i_controller_base.html#a2a6582180464deff844880aebd0b07b0" title=" " alt="" coords="5,5,160,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,27,160,29,160,24,195,26"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="UDkGameplayAbility_Combo::GetComboEndedEventTag" name="UDkGameplayAbility_Combo::GetComboEndedEventTag">
+<area shape="rect" id="Node000001" title="Gets the specific gameplay tag associated with combo end events." alt="" coords="739,55,973,97"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a526904ed543bd2165421253e2a02c2f7" title="Callback function that is called when a combo change event is received." alt="" coords="468,5,691,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="721,56,692,54,692,49,727,56"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___upper_cut.html#a5171f15b902eb21062e164325825b556" title="Callback function that is called when an upper cut combo change event is received." alt="" coords="476,88,683,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="726,95,684,104,683,99,721,96"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___combo.html#a41e20e5ad032f9641f9878dcdc671fb7" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="244,13,406,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="450,35,407,37,406,32,455,34"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___upper_cut.html#ab894c5d9054703257d6522e11a05986b" title="Called when the upper cut launch event is received." alt="" coords="230,96,420,139"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="458,117,421,120,421,115,463,117"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_ability___upper_cut.html#a5afe3f9a6498322c2bf6727660add9c0" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,96,182,139"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="211,118,182,120,182,115,217,117"/>
+</map>

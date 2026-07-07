@@ -1,0 +1,14 @@
+<map id="ADkCharacterBase::OnCharacterAimingStatusChanged" name="ADkCharacterBase::OnCharacterAimingStatusChanged">
+<area shape="rect" id="Node000001" title="To be overridden by child classes to implement custom logic when the character&#39;s aiming status change..." alt="" coords="1338,29,1554,72"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="1485,13,1471,10,1446,8,1423,10,1408,15,1403,21,1404,30,1400,27,1397,19,1405,10,1422,5,1446,3,1473,5,1490,14"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#ac4f5db6d0ffb7b3ed1969b49816dcb01" title="Updates the character&#39;s aiming state by adjusting the relevant camera and movement properties." alt="" coords="1106,29,1290,72"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="1320,51,1291,53,1291,48,1325,51"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_character_base.html#a955848e814f965a6d756176aafa07aca" title="Callback function that is called whenever the character&#39;s aiming status changes (e...." alt="" coords="841,29,1058,72"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="1087,51,1058,53,1058,48,1092,51"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_character_base.html#ac632aa5d37742aefbe87de0b32e7c158" title="Binds delegates to listen for changes in the character&#39;s gameplay attributes (e.g...." alt="" coords="566,29,793,72"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="823,51,794,53,794,48,829,51"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_character_base.html#a4411828e737c5b31c9b7a1003e0fe39d" title="Sets default values for this character&#39;s properties." alt="" coords="263,37,518,64"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="548,51,519,53,519,48,553,51"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_character_base.html#ae1543fb33c1d38758f9d28e94cab0a57" title="Replicates properties to clients." alt="" coords="5,29,215,72"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="244,51,215,53,215,48,250,51"/>
+</map>

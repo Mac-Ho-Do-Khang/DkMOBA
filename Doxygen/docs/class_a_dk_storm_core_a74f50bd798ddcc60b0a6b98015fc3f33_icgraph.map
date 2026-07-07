@@ -1,0 +1,12 @@
+<map id="ADkStormCore::UpdateTeamWeight" name="ADkStormCore::UpdateTeamWeight">
+<area shape="rect" id="Node000001" title="Updates the core&#39;s weight based on the number of actors from each team in its influence range." alt="" coords="757,39,950,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_storm_core.html#afcbb3bcc606089ad23419d65e22967c7" title="Function called when a new actor enters the core&#39;s influence range." alt="" coords="494,5,709,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="739,45,710,44,710,38,745,45"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_storm_core.html#a7aef922fda1ff4836eec951c8314955c" title="Function called when an actor leaves the core&#39;s influence range." alt="" coords="494,72,709,115"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="745,75,710,82,710,76,739,75"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_storm_core.html#acefb5a98d136bd4993a3b97ece0cf57d" title=" " alt="" coords="239,47,446,73"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="476,43,447,49,446,44,481,42"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_storm_core.html#ae77ac0d5bb2019a7c6ddee25c0bcd022" title=" " alt="" coords="5,39,191,81"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,60,191,63,191,57,226,60"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="476,77,446,76,446,71,481,78"/>
+</map>

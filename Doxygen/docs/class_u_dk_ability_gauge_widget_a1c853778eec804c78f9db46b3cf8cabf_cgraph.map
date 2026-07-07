@@ -1,0 +1,9 @@
+<map id="UDkAbilityGaugeWidget::CreateTooltipWidget" name="UDkAbilityGaugeWidget::CreateTooltipWidget">
+<area shape="rect" id="Node000001" title="Creates and displays the tooltip widget for the currently displayed ability." alt="" coords="5,88,169,131"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a793f8bd3492480d48a18ce8d0ab21ebd" title="Retrieves the raw cooldown duration for the specified ability, which is solely defined in the ability..." alt="" coords="217,5,427,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,85,215,68,211,71,158,90"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#acd640b4b68f95c236830cc13fa94277e" title="Retrieves the raw mana cost for the specified ability, which is solely defined in the ability&#39;s cost ..." alt="" coords="222,88,422,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,107,209,109,204,110,169,112"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_tooltip_widget.html#a31d93f8f2c5cde7b00b68786e0162ead" title=" " alt="" coords="240,155,404,197"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="165,129,232,149,227,150,164,134"/>
+</map>

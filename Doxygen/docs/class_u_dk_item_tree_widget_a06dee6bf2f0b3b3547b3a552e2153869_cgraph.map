@@ -1,0 +1,25 @@
+<map id="UDkItemTreeWidget::DrawTreeFromNode" name="UDkItemTreeWidget::DrawTreeFromNode">
+<area shape="rect" id="Node000001" title="Draws the tree of nodes connected to the specified start node interface." alt="" coords="5,105,155,148"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_tree_widget.html#a7da670aa8022d006122e8a1bd3623c7a" title="Clears all the nodes and connections from the tree." alt="" coords="203,5,352,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,103,222,53,219,58,126,107"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_item_tree_widget.html#af9a21557f470bda92366918ff49ba724" title="Creates a widget for the given node interface and adds it to the tree." alt="" coords="401,64,552,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,114,202,108,387,91,383,95,203,113,156,119"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_item_tree_widget.html#a93bf137e8d520f9528b0589910f77ae1" title="Draws the stream of nodes connected to the start node in either the upper or lower direction." alt="" coords="203,147,352,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="155,140,190,148,185,150,156,145"/>
+<area shape="rect" id="Node000011" href="$class_i_dk_tree_node_interface.html#aa6501dec757844f209ee2f05de89827e" title=" " alt="" coords="203,213,353,256"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="115,146,204,199,215,206,210,206,201,204,114,151"/>
+<area shape="rect" id="Node000004" href="$class_i_dk_tree_node_interface.html#acc2b05e6a4e19b19c6c9def53552b5cd" title=" " alt="" coords="628,64,779,107"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="552,83,615,85,610,86,553,88"/>
+<area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="330,144,412,112,407,114,332,148"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="240,145,238,137,245,128,258,122,278,120,299,122,313,131,308,131,298,128,278,125,259,127,248,132,244,138,245,147"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_item_tree_widget.html#abc34ff1610d3c2f32f67b0321a89112b" title="Creates a connection line between the source and destination widgets." alt="" coords="402,131,552,173"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="352,159,389,159,384,160,353,165"/>
+<area shape="rect" id="Node000009" href="$class_i_dk_tree_node_interface.html#add19c96aaf4aee42cf4dc482b439b173" title=" " alt="" coords="402,197,552,240"/>
+<area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="353,184,389,196,384,196,353,190"/>
+<area shape="rect" id="Node000010" href="$class_i_dk_tree_node_interface.html#a293ea1015e717f285b84ddc4c26193c0" title=" " alt="" coords="402,264,552,307"/>
+<area shape="poly" id="edge11_Node000005_Node000010" title=" " alt="" coords="335,187,355,199,370,212,379,225,388,237,403,250,410,257,405,256,399,254,384,241,375,228,366,216,351,203,334,193"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_spline_widget.html#ace07d0e740c59f423ef0835c94c79cb5" title="Set the style of the spline." alt="" coords="609,131,798,173"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="552,149,596,152,591,152,552,155"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_spline_widget.html#a0d612128ff3584f23efd011d5f3be911" title="Set up the spline with the given parameters." alt="" coords="600,197,807,224"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="552,170,601,183,633,193,628,193,600,188,552,175"/>
+</map>

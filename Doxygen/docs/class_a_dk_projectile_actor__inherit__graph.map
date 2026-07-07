@@ -1,0 +1,7 @@
+<map id="ADkProjectileActor" name="ADkProjectileActor">
+<area shape="rect" id="Node000001" title="Replicated projectile actor launched by gameplay abilities toward a target or along a direction." alt="" coords="43,80,176,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,67,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,41,99,79,94,80,59,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="90,5,278,32"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="163,42,124,82,121,77,158,44"/>
+</map>

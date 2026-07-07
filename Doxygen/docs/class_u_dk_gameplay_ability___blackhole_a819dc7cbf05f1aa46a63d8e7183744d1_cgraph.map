@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Blackhole::UDkGameplayAbility_Blackhole" name="UDkGameplayAbility_Blackhole::UDkGameplayAbility_Blackhole">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,221,89"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a15744a2e83c5e9ad0e84358368186ff1" title="Gets the gameplay tag associated with basic attack abilities." alt="" coords="269,5,447,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,43,256,40,251,41,222,48"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a35d5d48772263671b346432516b1a91a" title="Gets the gameplay tag associated with status of aiming." alt="" coords="273,72,443,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,72,260,80,255,80,221,77"/>
+</map>

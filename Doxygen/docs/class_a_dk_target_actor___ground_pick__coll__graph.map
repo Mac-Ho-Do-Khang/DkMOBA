@@ -1,0 +1,5 @@
+<map id="ADkTargetActor_GroundPick" name="ADkTargetActor_GroundPick">
+<area shape="rect" id="Node000001" title="Gameplay Ability Target Actor that performs a line trace from the camera to pick a point on the groun..." alt="" coords="7,80,196,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,198,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,46,104,81,99,79,100,50"/>
+</map>

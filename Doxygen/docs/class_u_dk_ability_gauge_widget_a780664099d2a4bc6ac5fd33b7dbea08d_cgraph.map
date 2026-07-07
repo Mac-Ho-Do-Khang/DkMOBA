@@ -1,0 +1,13 @@
+<map id="UDkAbilityGaugeWidget::OnAbilitySpecDirtied" name="UDkAbilityGaugeWidget::OnAbilitySpecDirtied">
+<area shape="rect" id="Node000001" title="Callback function that is called when an ability spec associated with this widget is marked dirty due..." alt="" coords="5,72,169,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#ad2d3ee496374934dc1679803211deac9" title="Retrieves the cooldown duration for the specified ability." alt="" coords="217,5,429,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,69,232,51,228,54,166,74"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#af0a48b889653968c74b5d3c15e750d59" title="Retrieves the cooldown duration for the specified ability." alt="" coords="238,72,408,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,91,224,92,219,94,170,96"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_gauge_widget.html#a1d6a4de5964bea4bb6792151715e02e3" title="Updates the display of whether the ability can currently be casted." alt="" coords="228,139,418,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="165,112,232,133,227,135,165,118"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_statics.html#ac067c6276ba3d0770d19da9e3f7f7f9a" title="Returns true if the specified ability can be activated based on its cost, false otherwise." alt="" coords="477,105,647,148"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="418,144,464,140,459,141,418,149"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_ability_gauge_widget.html#aa06a1225401634ac6f3a494ecee49a23" title="Retrieves the gameplay ability spec from based on the currently displayed ability." alt="" coords="480,172,644,215"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="418,171,468,180,463,180,418,176"/>
+</map>

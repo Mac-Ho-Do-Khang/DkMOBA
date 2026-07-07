@@ -1,0 +1,5 @@
+<map id="FDkPlayerBaseStats" name="FDkPlayerBaseStats">
+<area shape="rect" id="Node000001" title="Data table row containing the base stats and growth rates for a specific player character class." alt="" coords="5,80,150,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="19,5,136,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,46,80,80,75,79,76,50"/>
+</map>

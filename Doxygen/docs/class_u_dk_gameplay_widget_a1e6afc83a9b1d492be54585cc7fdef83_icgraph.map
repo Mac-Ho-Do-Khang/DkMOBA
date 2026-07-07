@@ -1,0 +1,12 @@
+<map id="UDkGameplayWidget::SetOwningPawnInputEnabled" name="UDkGameplayWidget::SetOwningPawnInputEnabled">
+<area shape="rect" id="Node000001" title="Enables or disables input for the owning pawn." alt="" coords="683,64,878,107"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_widget.html#aa35fceb9d380574dc579ebcd09975f0a" title="Shows the gameplay menu widget and sets the input mode to focus on both the game and UI." alt="" coords="449,5,635,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="674,60,632,51,632,46,679,60"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_widget.html#ac91d169676115041d2d99c7220f9a8ab" title="Toggles the visibility of the inventory widget." alt="" coords="210,35,401,77"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="665,79,402,65,401,59,670,78"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_widget.html#a251e55f5f720088f42757abc9c946503" title="Toggles the visibility of the shop widget and plays the corresponding pop&#45;up animation." alt="" coords="464,123,620,165"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="679,111,621,127,620,122,674,111"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="431,41,402,47,401,42,436,40"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_widget.html#ae0b3479aa164dda7d32c34f53f4f1220" title="Native construct override." alt="" coords="5,35,162,77"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="191,57,163,59,161,53,196,55"/>
+</map>

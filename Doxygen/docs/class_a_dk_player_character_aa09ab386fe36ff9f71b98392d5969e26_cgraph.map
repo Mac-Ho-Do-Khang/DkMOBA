@@ -1,0 +1,37 @@
+<map id="ADkPlayerCharacter::SetupPlayerInputComponent" name="ADkPlayerCharacter::SetupPlayerInputComponent">
+<area shape="rect" id="Node000001" title="Called to bind functionality to input." alt="" coords="5,333,202,376"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_character.html#a338084508859dc7ee120828bfa822588" title="Handles input for activating abilities." alt="" coords="273,139,414,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,331,170,263,207,225,248,191,260,186,257,190,251,196,210,229,174,266,121,334"/>
+<area shape="rect" id="Node000009" href="$class_a_dk_player_character.html#a954af2a33c7f76bf7889ff155f3bfbb6" title="Handles input for the ability learn chorded action when the input is pressed." alt="" coords="250,205,437,264"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="142,331,248,274,262,269,258,273,251,278,145,335"/>
+<area shape="rect" id="Node000010" href="$class_a_dk_player_character.html#ac63630b7984a48adda53f93028b15b2a" title="Handles input for the ability learn chorded action when the input is released." alt="" coords="250,288,437,347"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="201,337,236,333,232,336,203,342"/>
+<area shape="rect" id="Node000011" href="$class_a_dk_player_character.html#a253fc0ef6359da28a9eb7d398fe89f9f" title="Handles input for looking." alt="" coords="273,371,414,413"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="202,367,260,378,255,380,203,373"/>
+<area shape="rect" id="Node000012" href="$class_a_dk_player_character.html#ad6dad4db9d9082df665c6b6e0577f1f9" title="Handles input for moving." alt="" coords="273,437,414,480"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="147,374,251,423,267,431,262,432,249,428,146,379"/>
+<area shape="rect" id="Node000016" href="$class_a_dk_player_character.html#a893aa18d5d57c4f32bb9248dc95cc303" title="Handles input for using an inventory item." alt="" coords="255,504,432,547"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="123,374,178,432,213,463,251,490,261,497,255,496,248,494,210,467,174,435,122,379"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_character_base.html#a1fe3637d017f8e34a12a591352968006" title="Returns the ability system component associated with this character." alt="" coords="502,5,701,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,136,419,97,484,58,501,52,496,55,486,62,422,101,371,140"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_system_statics.html#a1f876d463bd57c78cac31c328f5abdfa" title="Gets the gameplay tag associated with the input action for pressing the basic attack button." alt="" coords="492,72,711,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="413,139,503,118,499,121,416,144"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_statics.html#add3ab1373be409d4107b298b3dceb4b7" title="Gets the gameplay tag associated with the input action for releasing the basic attack button." alt="" coords="488,139,714,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="414,157,475,159,470,161,415,163"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_character_base.html#abc3fd90c4f4e1860bc2f24a04d11215c" title="Sends a gameplay event with the specified tag and payload to this character&#39;s own ability system comp..." alt="" coords="510,229,692,272"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="406,179,527,223,522,225,407,185"/>
+<area shape="rect" id="Node000008" href="$class_a_dk_character_base.html#a5f9524229d8bec0042c73c76dfbcb34b" title="Upgrades the ability associated with the specified input ID by granting the next level of that abilit..." alt="" coords="770,288,961,331"/>
+<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="414,176,439,191,456,216,462,240,469,262,475,272,487,282,517,299,550,311,620,326,689,330,757,328,752,329,689,335,619,332,548,316,515,303,483,286,471,276,464,265,457,241,451,218,435,195,414,181"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="553,228,551,219,559,210,576,205,601,203,629,205,647,214,641,214,627,210,601,208,577,210,562,215,556,221,558,230"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_character_base.html#acb078e68ea7839746f31eda04edfd9f4" title="Returns the map of active abilities and their corresponding input bindings from the ASC." alt="" coords="765,221,966,264"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="692,245,752,246,747,247,693,251"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="692,268,757,284,752,285,692,273"/>
+<area shape="rect" id="Node000013" href="$class_a_dk_player_character.html#a6167cda836d46a514caef1116cff6391" title="Gets the right direction of the camera&#39;s forward vector, used for movement input." alt="" coords="785,408,946,451"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="414,436,485,423,559,417,635,415,772,421,767,422,635,420,559,422,485,428,415,441"/>
+<area shape="rect" id="Node000014" href="$class_a_dk_player_character.html#afcd1bc2ac3aa60d4f4384687120d37a1" title="Gets the forward direction of the camera&#39;s forward vector, projected onto the ground plane,..." alt="" coords="510,437,692,480"/>
+<area shape="poly" id="edge15_Node000012_Node000014" title=" " alt="" coords="414,456,497,458,492,459,415,461"/>
+<area shape="rect" id="Node000015" href="$class_a_dk_character_base.html#aa8b2849211ceee780a3532497965e960" title="Checks if the character is currently in focus mode (e.g., channeling, aiming, etc...." alt="" coords="485,528,717,555"/>
+<area shape="poly" id="edge17_Node000012_Node000015" title=" " alt="" coords="413,478,545,523,540,523,412,483"/>
+<area shape="poly" id="edge16_Node000014_Node000013" title=" " alt="" coords="692,446,772,440,767,440,693,451"/>
+<area shape="poly" id="edge18_Node000015_Node000015" title=" " alt="" coords="558,527,550,519,556,509,573,503,601,501,632,504,650,514,645,513,631,509,601,507,574,509,559,514,556,519,563,529"/>
+</map>

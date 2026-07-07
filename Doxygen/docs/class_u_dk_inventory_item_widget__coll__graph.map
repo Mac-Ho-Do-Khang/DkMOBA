@@ -1,0 +1,17 @@
+<map id="UDkInventoryItemWidget" name="UDkInventoryItemWidget">
+<area shape="rect" id="Node000001" title="Widget representing a single inventory slot, displaying item icon, stack count, and cooldown informat..." alt="" coords="69,279,239,305"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_widget.html" title="Base widget for displaying a single item icon with tooltip support and mouse&#45;click handling." alt="" coords="24,180,140,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,217,148,278,142,279,99,221"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,81,106,108"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="64,121,81,180,76,180,62,126"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item.html" title="Runtime representation of a shop item held in the player&#39;s inventory." alt="" coords="217,180,345,207"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="255,216,172,280,169,276,250,217"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="130,81,200,108"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="192,116,268,179,263,180,191,121"/>
+<area shape="rect" id="Node000006" href="$struct_f_dk_inventory_item_handle.html" title="Lightweight handle uniquely identifying an inventory item instance within the inventory." alt="" coords="224,81,391,108"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="302,121,286,181,282,178,298,125"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_primary_d_a___shop_item.html" title="Primary Data Asset representing a purchasable item available in the shop." alt="" coords="416,81,591,108"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="463,114,311,182,309,177,458,116"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="434,5,573,32"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="505,45,506,82,501,80,502,49"/>
+</map>

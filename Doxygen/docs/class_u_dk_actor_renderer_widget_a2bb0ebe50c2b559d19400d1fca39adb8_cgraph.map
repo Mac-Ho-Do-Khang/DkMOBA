@@ -1,0 +1,5 @@
+<map id="UDkActorRendererWidget::BeginRenderCapture" name="UDkActorRendererWidget::BeginRenderCapture">
+<area shape="rect" id="Node000001" title="Starts the timer to update the render target at the specified render rate." alt="" coords="5,5,179,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_actor_renderer_widget.html#aba9b8fdd40a82b5c630005c6fc066a61" title="Updates the render target by calling the update function on the render target actor." alt="" coords="227,5,400,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,24,214,26,208,27,179,29"/>
+</map>

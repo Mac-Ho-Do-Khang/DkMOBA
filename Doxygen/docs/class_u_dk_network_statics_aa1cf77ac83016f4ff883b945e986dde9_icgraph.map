@@ -1,0 +1,25 @@
+<map id="UDkNetworkStatics::GetPlayerCountPerTeam" name="UDkNetworkStatics::GetPlayerCountPerTeam">
+<area shape="rect" id="Node000001" title="Returns the number of players per team in the game." alt="" coords="817,139,984,181"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_lobby_widget.html#a3f67a64722bfea43d1982131bd18bf05" title="Clears and populates the team selection slots." alt="" coords="572,5,760,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="862,128,819,95,768,62,744,51,744,46,771,58,822,91,867,129"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_network_statics.html#aa72f24a4b584bfc2c9cabd2bd5e8c586" title=" " alt="" coords="563,72,769,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="806,134,744,118,744,113,811,134"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_player_state.html#a9eb370c3edfffc371ed09c06825b2d35" title="Derives the team ID from the player&#39;s assigned lobby slot." alt="" coords="572,139,760,181"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="799,160,760,163,760,157,804,160"/>
+<area shape="rect" id="Node000011" href="$struct_f_dk_player_selection_information.html#a9837ba8f237486ca087be7a4da016462" title="Returns true if the player information is valid." alt="" coords="565,205,767,248"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="811,185,745,207,743,202,806,187"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_player_team_layout_widget.html#a53c64fb6097b0cd6f18462b2c683a1e6" title=" " alt="" coords="568,272,765,315"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="867,191,822,229,771,262,745,274,744,269,768,258,819,225,862,193"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_lobby_widget.html#a2d10a1253328abe5e4f1c2bb1ad0be8c" title="Initializes the widget and binds necessary events." alt="" coords="288,13,515,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="554,27,516,29,515,24,559,26"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_game_instance.html#a059798b0e1120a1803b85d3b6184a7db" title="Creates a new online session on the server side." alt="" coords="288,80,515,107"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="544,94,516,96,515,91,550,93"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_game_instance.html#af6f9367938bf145275303bc30595f1ab" title="Overrides the base implementation to bind session and login delegates." alt="" coords="43,80,202,107"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="270,95,204,96,202,91,275,92"/>
+<area shape="rect" id="Node000008" href="$class_a_dk_game_mode_base.html#acf2b675e89a5f6bb694e6012c93f0648" title="Gets the team ID for a given player controller." alt="" coords="299,139,504,181"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="554,160,505,163,504,157,560,160"/>
+<area shape="rect" id="Node000009" href="$class_a_dk_game_mode_base.html#ae4cb9aaf0c6cf4e560feb49c238ef1ee" title="Override to spawn the default pawn for a player, using the appropriate start spot." alt="" coords="5,135,240,177"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="281,159,241,160,240,155,286,157"/>
+<area shape="rect" id="Node000010" href="$class_a_dk_game_mode_base.html#a89de7f7a5bd28a622d511b8fffd9b006" title="Override to spawn our custom player controller." alt="" coords="8,201,237,244"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="286,186,221,203,220,198,291,184"/>
+</map>

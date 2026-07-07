@@ -1,0 +1,8 @@
+<map id="ADkCharacterBase::IsInFocusMode" name="ADkCharacterBase::IsInFocusMode">
+<area shape="rect" id="Node000001" title="Checks if the character is currently in focus mode (e.g., channeling, aiming, etc...." alt="" coords="439,29,671,56"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="594,14,582,10,555,8,530,10,517,15,514,20,520,30,515,28,509,21,513,11,529,5,555,3,584,5,600,15"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_character.html#ad6dad4db9d9082df665c6b6e0577f1f9" title="Handles input for moving." alt="" coords="250,21,391,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="421,43,391,45,391,40,426,43"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_character.html#aa09ab386fe36ff9f71b98392d5969e26" title="Called to bind functionality to input." alt="" coords="5,21,202,64"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,43,202,45,202,40,237,42"/>
+</map>

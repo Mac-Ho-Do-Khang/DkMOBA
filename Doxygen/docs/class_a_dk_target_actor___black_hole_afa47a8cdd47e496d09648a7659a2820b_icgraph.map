@@ -1,0 +1,9 @@
+<map id="ADkTargetActor_BlackHole::StopBlackHole" name="ADkTargetActor_BlackHole::StopBlackHole">
+<area shape="rect" id="Node000001" title="Stops the black hole effect, clearing affected actors and visual effects." alt="" coords="257,72,438,115"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#ac20a85814c32ccee5214f019c68b327b" title="Overrides the base implementation to define the logic for canceling targeting and cleaning up any act..." alt="" coords="16,5,198,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,68,187,51,187,46,256,67"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_target_actor___black_hole.html#ad8a5a614ab0a92b01f28392e7bb58fab" title="Overrides the base implementation to define the logic for confirming targeting and continuing with th..." alt="" coords="5,72,209,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="238,94,209,96,209,91,243,93"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_target_actor___black_hole.html#a5a8cc6829f3b392412060fe18babee71" title="Overrides the base implementation to define the logic for starting targeting with this actor." alt="" coords="16,139,198,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="256,119,187,141,186,135,251,120"/>
+</map>

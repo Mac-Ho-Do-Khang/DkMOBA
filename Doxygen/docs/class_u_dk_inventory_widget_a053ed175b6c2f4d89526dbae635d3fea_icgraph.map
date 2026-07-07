@@ -1,0 +1,5 @@
+<map id="UDkInventoryWidget::SpawnContextMenuWidget" name="UDkInventoryWidget::SpawnContextMenuWidget">
+<area shape="rect" id="Node000001" title="Spawns the context menu widget for the inventory item." alt="" coords="197,5,385,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,5,149,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,27,149,29,149,24,184,26"/>
+</map>

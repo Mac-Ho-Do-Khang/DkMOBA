@@ -1,0 +1,5 @@
+<map id="UDkInventoryWidget::UseFocusedItem" name="UDkInventoryWidget::UseFocusedItem">
+<area shape="rect" id="Node000001" title="Uses the currently focused inventory item." alt="" coords="5,5,149,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_widget.html#adb80d13a76ce42e3c46e3e3b5351ef00" title="Sets the visibility of the context menu widget." alt="" coords="197,5,414,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,24,184,26,179,27,149,29"/>
+</map>

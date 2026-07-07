@@ -1,0 +1,5 @@
+<map id="UDkActorRendererWidget::BeginDestroy" name="UDkActorRendererWidget::BeginDestroy">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,179,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_actor_renderer_widget.html#ab9c782dbbf40d416e03b27943b54fe34" title="Stops the timer that updates the render target." alt="" coords="227,5,400,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,24,214,26,208,27,179,29"/>
+</map>

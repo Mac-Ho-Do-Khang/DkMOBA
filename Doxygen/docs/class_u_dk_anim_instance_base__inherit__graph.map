@@ -1,0 +1,5 @@
+<map id="UDkAnimInstanceBase" name="UDkAnimInstanceBase">
+<area shape="rect" id="Node000001" title="Base animation instance providing locomotion state data for character animations." alt="" coords="5,80,164,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="29,5,140,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,46,87,81,82,79,83,50"/>
+</map>

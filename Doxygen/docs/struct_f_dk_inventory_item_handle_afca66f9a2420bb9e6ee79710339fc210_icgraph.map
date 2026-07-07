@@ -1,0 +1,21 @@
+<map id="FDkInventoryItemHandle::InvalidHandle" name="FDkInventoryItemHandle::InvalidHandle">
+<area shape="rect" id="Node000001" title="Retrieves an invalid inventory item handle." alt="" coords="707,139,875,181"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="825,123,813,120,791,117,770,119,757,124,752,130,754,140,749,137,747,129,754,120,769,114,791,112,815,114,831,123"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_widget.html#a2538f55c75f94cbe37329d5ef2fcc7d4" title="Clears the context menu widget from the viewport and resets the pointer." alt="" coords="480,72,659,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="701,134,643,118,643,113,706,134"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item_widget.html#a414447ca40a8f133e694aa33b1199234" title="Gets a handle to the inventory item currently associated with this widget." alt="" coords="484,172,655,215"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="689,175,656,183,656,178,695,174"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_widget.html#a9957155a58da023b79b1c12664801322" title=" " alt="" coords="227,5,402,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="468,68,399,51,399,46,473,67"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_widget.html#a294fafced94054b64ceea5d1f675ed0c" title="Toggles the visibility of the context menu widget." alt="" coords="197,72,432,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="462,94,433,96,432,91,467,93"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,105,149,148"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="179,114,150,119,148,114,183,111"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_widget.html#a8f5a50392022ee6b702d630e88c0097e" title="Handles the drag and drop operation when an inventory item is dropped onto another inventory item wid..." alt="" coords="210,139,418,181"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="466,181,419,176,419,171,471,180"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_inventory_item_widget.html#ad77ccc30357f9cf6c31c9da85823e640" title="Called when the left mouse button is clicked on this inventory item." alt="" coords="220,205,409,248"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="466,207,410,217,409,212,471,206"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_inventory_item_widget.html#a9b337f89ecf29230d72f3c6dfc928aeb" title="Called when the right mouse button is clicked on this inventory item." alt="" coords="215,272,414,315"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="518,221,433,262,400,274,398,269,431,258,512,223"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="192,144,150,139,149,134,197,142"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UDkPassiveGameplayAbility::UDkPassiveGameplayAbility" name="UDkPassiveGameplayAbility::UDkPassiveGameplayAbility">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,204,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_passive_gameplay_ability.html#aa3a960bd5a167e77bad9c5470e9789db" title=" " alt="" coords="252,5,450,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,24,238,26,233,27,204,29"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a9b222888841ade0d0c5527f75a40de51" title="Gets the gameplay tag associated with status of being stunned." alt="" coords="498,5,668,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="450,24,485,27,479,27,450,29"/>
+</map>

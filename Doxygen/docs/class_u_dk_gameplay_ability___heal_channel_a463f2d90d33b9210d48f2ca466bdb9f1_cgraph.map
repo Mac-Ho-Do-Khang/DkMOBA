@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_HealChannel::StartChanneling" name="UDkGameplayAbility_HealChannel::StartChanneling">
+<area shape="rect" id="Node000001" title="Starts continuously consuming mana and periodically healing actors in the zone." alt="" coords="5,39,210,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_task___channel_resource.html#aaa5cd68cb4eb6934757c8bc9c4d36509" title="Creates a task that drains the given consumption effect from the owner while watching the given resou..." alt="" coords="258,5,481,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,44,245,42,240,43,211,50"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___heal_channel.html#a0072dadeea3842abfa4a2ef1fcedd574" title="Applies the heal effect to every friendly actor currently standing in the heal zone." alt="" coords="288,72,451,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="210,70,275,81,269,81,210,76"/>
+</map>

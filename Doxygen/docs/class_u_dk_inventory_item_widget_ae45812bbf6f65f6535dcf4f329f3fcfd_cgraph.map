@@ -1,0 +1,7 @@
+<map id="UDkInventoryItemWidget::ClearCooldown" name="UDkInventoryItemWidget::ClearCooldown">
+<area shape="rect" id="Node000001" title="Resets the cooldown display." alt="" coords="5,5,175,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#a1d47ca60f5ff89e2e4e0786a876b9c4a" title="Called when the cooldown duration has finished." alt="" coords="223,5,392,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,24,210,26,205,27,175,29"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_item_widget.html#ad742f029dd8abaff3762622433ae6e31" title="Gets the image widget representing the item icon." alt="" coords="440,13,635,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="392,24,427,27,422,27,392,29"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="FDkPlayerSelectionInformation" name="FDkPlayerSelectionInformation">
+<area shape="rect" id="Node000001" title="Replicated player&#45;selection payload storing slot, identity, and chosen character definition." alt="" coords="20,180,222,207"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_primary_d_a___character_definition.html" title="Primary Data Asset representing information about a playable character in the game." alt="" coords="5,81,237,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,122,124,181,118,179,119,125"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="52,5,190,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,45,124,82,118,80,120,49"/>
+</map>

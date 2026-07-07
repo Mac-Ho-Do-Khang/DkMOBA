@@ -1,0 +1,14 @@
+<map id="UDkAssetManager::BuildShopItemMaps" name="UDkAssetManager::BuildShopItemMaps">
+<area shape="rect" id="Node000001" title="Builds the maps that associate shop items with their combinations and ingredients for quick lookup." alt="" coords="5,93,205,136"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_asset_manager.html#a594c0e6f244eaab2dd5cebf8196bdfc9" title="Adds a shop item to the combination map for each of its ingredients." alt="" coords="253,72,528,99"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,102,242,100,237,101,206,107"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_asset_manager.html#acaf18f21aa29664aa775ca14258378b9" title="Get all the loaded shop items. Returns false if the shop items haven&#39;t been loaded yet." alt="" coords="289,123,492,165"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="205,122,276,132,271,132,205,128"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_shop_item_collection.html#a29a54e2003fbbe0e676cfff825d2573a" title="Adds a shop item to the collection, with an option to allow or disallow duplicates." alt="" coords="584,5,744,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="456,69,565,48,570,47,457,74"/>
+<area shape="rect" id="Node000004" href="$struct_f_dk_shop_item_collection.html#a018ebad71c8325c03fa8beba03f0f59f" title="Whether the collection contains a specific shop item." alt="" coords="799,35,960,77"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="528,74,786,61,781,62,529,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="744,35,786,43,781,43,744,40"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_primary_d_a___shop_item.html#a7634496f1a155f8f5754010b27730203" title="Returns the primary asset string type for shop items." alt="" coords="576,123,751,165"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="492,141,563,144,558,144,492,147"/>
+</map>

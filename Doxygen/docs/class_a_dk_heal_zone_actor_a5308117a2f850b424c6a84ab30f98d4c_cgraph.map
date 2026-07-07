@@ -1,0 +1,9 @@
+<map id="ADkHealZoneActor::GetLifetimeReplicatedProps" name="ADkHealZoneActor::GetLifetimeReplicatedProps">
+<area shape="rect" id="Node000001" title="Overrides the replication properties." alt="" coords="5,39,215,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_heal_zone_actor.html#a27593ebd39e0155adda925a3ad2df149" title=" " alt="" coords="263,39,458,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,57,249,60,244,60,216,63"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_heal_zone_actor.html#ac98af1154f1cf7983646c3fd38e3186f" title="Called when an actor exits the detection sphere." alt="" coords="520,5,710,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="458,45,507,41,501,42,459,50"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_heal_zone_actor.html#abd5c2e581c4752214f2c96ba08b5c5b7" title="Called when an actor enters the detection sphere." alt="" coords="506,72,723,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="459,70,493,77,488,77,459,76"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="ADkProjectileActor::ADkProjectileActor" name="ADkProjectileActor::ADkProjectileActor">
+<area shape="rect" id="Node000001" title=" " alt="" coords="246,5,386,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_projectile_actor.html#a8888f8924c32469a734c42f59b347073" title="Overrides the to specify which properties should be replicated." alt="" coords="5,5,198,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,27,198,29,198,24,233,26"/>
+</map>

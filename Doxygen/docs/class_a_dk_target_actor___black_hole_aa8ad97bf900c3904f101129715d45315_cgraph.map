@@ -1,0 +1,5 @@
+<map id="ADkTargetActor_BlackHole::OnActorOutOfRange" name="ADkTargetActor_BlackHole::OnActorOutOfRange">
+<area shape="rect" id="Node000001" title="Called when an actor exits the detection sphere." alt="" coords="5,5,187,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#a85daabc036642f61ad16289a6503a329" title="Removes an actor from the list of affected targets and destroys the corresponding pulling visual effe..." alt="" coords="235,5,428,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,24,222,26,216,27,187,29"/>
+</map>

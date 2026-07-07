@@ -1,0 +1,11 @@
+<map id="ADkPlayerCharacter::HandleMoveInput" name="ADkPlayerCharacter::HandleMoveInput">
+<area shape="rect" id="Node000001" title="Handles input for moving." alt="" coords="5,35,147,77"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_character.html#a6167cda836d46a514caef1116cff6391" title="Gets the right direction of the camera&#39;s forward vector, used for movement input." alt="" coords="475,5,636,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,32,194,20,263,13,333,11,462,17,457,19,333,16,264,19,195,25,143,37"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_character.html#afcd1bc2ac3aa60d4f4384687120d37a1" title="Gets the forward direction of the camera&#39;s forward vector, projected onto the ground plane,..." alt="" coords="220,35,402,77"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,53,207,55,202,57,147,59"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_character_base.html#aa8b2849211ceee780a3532497965e960" title="Checks if the character is currently in focus mode (e.g., channeling, aiming, etc...." alt="" coords="195,125,427,152"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="139,75,258,118,254,121,138,81"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="402,42,462,38,457,39,402,48"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="271,124,264,117,269,107,285,101,311,99,339,101,355,111,350,110,338,106,311,104,286,106,273,111,270,116,276,126"/>
+</map>

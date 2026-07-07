@@ -1,0 +1,5 @@
+<map id="UDkAbilitySystemComponent::ApplyFullStatusEffects" name="UDkAbilitySystemComponent::ApplyFullStatusEffects">
+<area shape="rect" id="Node000001" title="Applies the full status effects to the owner after respawning." alt="" coords="5,5,202,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_component.html#af08138d08faba91353122b79f8dc8f89" title="Applies the specified gameplay effect to the owner server&#45;side." alt="" coords="250,5,480,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,24,237,26,231,27,202,29"/>
+</map>

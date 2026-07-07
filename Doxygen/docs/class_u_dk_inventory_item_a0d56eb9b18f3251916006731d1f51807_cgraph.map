@@ -1,0 +1,13 @@
+<map id="UDkInventoryItem::OnManaUpdated" name="UDkInventoryItem::OnManaUpdated">
+<area shape="rect" id="Node000001" title="Callback function that is triggered when the mana attribute is updated." alt="" coords="5,101,191,144"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#ae9bfe9c9c931560d726611d3dbc0de52" title="Checks if the granted ability associated with this inventory item can currently be activated." alt="" coords="239,101,427,144"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,120,226,122,221,123,192,125"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#ac067c6276ba3d0770d19da9e3f7f7f9a" title="Returns true if the specified ability can be activated based on its cost, false otherwise." alt="" coords="496,5,667,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="379,98,474,58,496,53,491,54,476,62,381,103"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_system_statics.html#a2544dc9431e4f01735e0f3f10afb796b" title="Returns true if the specified ability can be activated based on its cooldown, false otherwise." alt="" coords="490,72,674,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="427,109,476,105,471,107,428,114"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_item.html#a8a13cf4ce4ba55262bbca2012fe53fb8" title="Retrieves the shop item data asset associated with this inventory item." alt="" coords="475,139,688,165"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="427,131,462,137,457,138,428,136"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item.html#a609f122584dd74c0ba46fc2f3df1589d" title="Checks if this inventory item grants any ability." alt="" coords="484,189,680,232"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="389,142,476,175,497,184,492,184,474,180,388,147"/>
+</map>

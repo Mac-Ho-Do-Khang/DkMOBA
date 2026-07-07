@@ -1,0 +1,10 @@
+<map id="UDkInventoryComponent::ServerPurchaseShopItem" name="UDkInventoryComponent::ServerPurchaseShopItem">
+<area shape="rect" id="Node000001" title="Validates the purchase and deducts gold from the owner." alt="" coords="741,29,920,72"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="865,13,853,10,830,8,810,10,797,15,792,21,793,30,789,27,787,19,794,10,808,5,831,3,854,5,870,14"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#aaec027e578458c30dad3d6f9e196c6c0" title="Attempts to purchase the specified shop item by checking if the owner has enough gold and then applyi..." alt="" coords="524,29,693,72"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="723,51,694,53,694,48,729,51"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_shop_widget.html#adc265e3b48fe062f43e9bc1ce880b8e4" title="Called when a shop item widget is generated for an item in the tile view." alt="" coords="276,29,476,72"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="506,51,477,53,476,48,511,51"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_shop_widget.html#a9cec027b6a4f96d113e7fadc46e9db47" title="Called when the widget is constructed." alt="" coords="5,37,228,64"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="257,51,228,53,228,48,263,51"/>
+</map>

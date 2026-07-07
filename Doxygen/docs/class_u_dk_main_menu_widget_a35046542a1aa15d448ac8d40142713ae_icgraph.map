@@ -1,0 +1,7 @@
+<map id="UDkMainMenuWidget::CancelSessionCreation" name="UDkMainMenuWidget::CancelSessionCreation">
+<area shape="rect" id="Node000001" title="Callback for when the cancel button in the waiting widget is clicked while creating a session." alt="" coords="465,5,623,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_main_menu_widget.html#a8ba6e080e134f95fd5b256285fdc46fd" title="Callback for when the create session button is clicked." alt="" coords="211,5,417,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="447,27,417,29,417,24,452,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_main_menu_widget.html#a5d5c55ea9f85df43b2b9bbc2a2f4b776" title=" " alt="" coords="5,5,163,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="192,27,163,29,163,24,198,26"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UDkAbilityGaugeWidget::StartCooldownDisplay" name="UDkAbilityGaugeWidget::StartCooldownDisplay">
+<area shape="rect" id="Node000001" title="Updates the cooldown display based on the remaining cooldown time and total cooldown duration." alt="" coords="5,39,169,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_gauge_widget.html#a1967f66ed0e8bbff6e9b19789fdbc335" title="Callback function that is called when the cooldown period for the displayed ability has finished." alt="" coords="217,5,406,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,45,204,42,199,44,170,50"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_gauge_widget.html#a57d71946194a932fba3b6ae3e6e3c3cd" title="Updates the cooldown display based on the remaining cooldown time and total cooldown duration." alt="" coords="225,72,398,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,69,212,78,206,78,169,75"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UDkGameplayWidget::ShowGameplayMenuWidget" name="UDkGameplayWidget::ShowGameplayMenuWidget">
+<area shape="rect" id="Node000001" title="Shows the gameplay menu widget and sets the input mode to focus on both the game and UI." alt="" coords="449,5,635,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_widget.html#ac91d169676115041d2d99c7220f9a8ab" title="Toggles the visibility of the inventory widget." alt="" coords="210,5,401,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="431,27,402,29,401,24,436,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_widget.html#ae0b3479aa164dda7d32c34f53f4f1220" title="Native construct override." alt="" coords="5,5,162,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="191,27,162,29,162,24,197,26"/>
+</map>

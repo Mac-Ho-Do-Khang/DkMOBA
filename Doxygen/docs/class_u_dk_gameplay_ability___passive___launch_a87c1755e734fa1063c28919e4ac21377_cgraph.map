@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Passive_Launch::ActivateAbility" name="UDkGameplayAbility_Passive_Launch::ActivateAbility">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,222,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability_base.html#af306ebef59f5f66f3066b124ede60b74" title="Applies a push to the owning actor in the given direction and strength." alt="" coords="270,5,443,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,24,257,27,251,27,222,29"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability_base.html#aeb78d790128ee54e9c9f1fe3d837287e" title="Caches a pointer to the avatar character for quick access in ability logic." alt="" coords="491,5,681,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="443,24,478,27,473,27,444,29"/>
+</map>

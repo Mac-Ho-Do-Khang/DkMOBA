@@ -1,0 +1,10 @@
+<map id="UDkGameplayAbility_Combo::TryCommitCombo" name="UDkGameplayAbility_Combo::TryCommitCombo">
+<area shape="rect" id="Node000001" title="Helper function that attempts to commit the next combo attack based on the current combo state." alt="" coords="716,5,902,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#aedb31df8d4c8e39882bf505365bd04de" title="Callback function that is called when the player presses the input to continue the combo." alt="" coords="496,5,668,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="698,27,669,29,669,24,703,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___combo.html#a5eb2243d8fd5280a3180c453c4f71a14" title="Helper function to set up a task that waits for the player to press the input to continue the combo." alt="" coords="216,5,448,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="478,36,448,38,448,33,483,35"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="464,15,498,18,493,18,464,20"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___combo.html#a41e20e5ad032f9641f9878dcdc671fb7" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,168,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="197,27,168,29,168,24,203,26"/>
+</map>

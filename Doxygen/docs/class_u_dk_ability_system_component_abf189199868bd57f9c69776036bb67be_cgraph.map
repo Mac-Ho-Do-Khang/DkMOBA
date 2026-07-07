@@ -1,0 +1,21 @@
+<map id="UDkAbilitySystemComponent::UDkAbilitySystemComponent" name="UDkAbilitySystemComponent::UDkAbilitySystemComponent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,272,210,315"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_component.html#a72c6018196bdac07c1a21b7611e48cfe" title="Callback function that is called whenever the owner&#39;s Health attribute changes." alt="" coords="260,139,456,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,269,304,186,302,191,151,274"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_ability_system_component.html#ae8075a55d4d8f45b759fa3d8539a63a3" title="Callback function that is called whenever the owner&#39;s Mana attribute changes." alt="" coords="260,272,456,315"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="210,291,247,293,241,294,211,296"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_ability_system_component.html#a015fc9d97fed1c3f5fb78fc7ef3f34a3" title="Callback function that is called whenever the owner&#39;s Experience attribute changes." alt="" coords="258,339,458,381"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="191,313,263,334,258,335,190,318"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="536,5,706,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="384,136,438,96,505,58,524,52,519,55,507,62,441,101,387,140"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_system_statics.html#a584834223ff8e5559f185cc5794f0981" title="Gets the gameplay tag associated with the empty health status." alt="" coords="528,72,714,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="444,136,522,118,517,120,446,141"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_statics.html#a23423ceb95569a6d205929911bb15e7e" title="Gets the gameplay tag associated with the full health status." alt="" coords="536,139,706,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="456,157,523,159,518,161,457,163"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_ability_system_component.html#af08138d08faba91353122b79f8dc8f89" title="Applies the specified gameplay effect to the owner server&#45;side." alt="" coords="506,205,736,248"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="445,179,522,201,517,201,445,185"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_ability_system_statics.html#a83ee213b1229260a9bb2faf0696e64b0" title="Gets the gameplay tag associated with the empty mana status." alt="" coords="532,272,711,315"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="456,291,519,293,514,294,457,296"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_ability_system_statics.html#a3af5de8211dc8205111b1942db008606" title="Gets the gameplay tag associated with the full mana status." alt="" coords="536,339,706,381"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="445,313,523,335,518,335,445,318"/>
+</map>

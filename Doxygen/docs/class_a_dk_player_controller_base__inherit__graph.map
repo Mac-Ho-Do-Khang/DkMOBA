@@ -1,0 +1,7 @@
+<map id="ADkPlayerControllerBase" name="ADkPlayerControllerBase">
+<area shape="rect" id="Node000001" title="Base player controller that manages team assignment, input setup, and the gameplay HUD widget." alt="" coords="71,80,242,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,129,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,40,144,79,138,80,93,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="153,5,341,32"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,41,173,82,171,77,217,43"/>
+</map>

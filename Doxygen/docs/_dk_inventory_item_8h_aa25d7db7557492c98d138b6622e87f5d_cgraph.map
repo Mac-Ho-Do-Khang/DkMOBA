@@ -1,0 +1,5 @@
+<map id="GetTypeHash" name="GetTypeHash">
+<area shape="rect" id="Node000001" title="Overload hash function for FDkInventoryItemHandle to be used in TMap or TSet." alt="" coords="5,13,107,40"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_inventory_item_handle.html#acebe7892d66d643aeb03eadc24849c8a" title="Retrieves the unique identifier of the inventory item handle." alt="" coords="155,5,322,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,24,142,26,136,27,107,29"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="UDkLobbyWidget::ConfigureGameState" name="UDkLobbyWidget::ConfigureGameState">
+<area shape="rect" id="Node000001" title="Configures the lobby widget based on the current game state." alt="" coords="281,29,469,72"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="415,13,401,10,375,8,351,10,336,15,330,21,331,30,327,27,325,19,333,10,350,5,375,3,402,5,420,14"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_lobby_widget.html#a2d10a1253328abe5e4f1c2bb1ad0be8c" title="Initializes the widget and binds necessary events." alt="" coords="5,37,233,64"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="262,51,233,53,233,48,268,51"/>
+</map>

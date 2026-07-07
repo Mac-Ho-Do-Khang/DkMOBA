@@ -1,0 +1,9 @@
+<map id="UDkAbilitySystemStatics::GetManaCostForAbility" name="UDkAbilitySystemStatics::GetManaCostForAbility">
+<area shape="rect" id="Node000001" title="Retrieves the cooldown duration for the specified ability." alt="" coords="458,39,628,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#a5b9fe7c953d59661bf9f7f9dc1170212" title="Gets the mana cost for activating the granted ability, if any." alt="" coords="217,5,410,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="440,46,411,43,411,38,446,45"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_gauge_widget.html#a780664099d2a4bc6ac5fd33b7dbea08d" title="Callback function that is called when an ability spec associated with this widget is marked dirty due..." alt="" coords="232,72,395,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="446,74,396,84,395,79,440,75"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_gauge_widget.html#a95b68fb13712b9274e5edf58aef08edd" title="Override to perform any necessary setup when the widget is constructed." alt="" coords="5,72,169,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="214,94,169,96,169,91,219,93"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="ADkTargetActor_Line::CheckForTargetsAndReport" name="ADkTargetActor_Line::CheckForTargetsAndReport">
+<area shape="rect" id="Node000001" title="Performs the line trace to check for targets and reports the results back to the ability." alt="" coords="199,5,390,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___line.html#a37f1a689fcc0e7b2fd1c7a74f3198b28" title="Overrides the base implementation to define the logic for starting targeting with this actor." alt="" coords="5,5,151,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,27,151,29,151,24,185,26"/>
+</map>

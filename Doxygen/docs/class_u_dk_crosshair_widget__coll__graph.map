@@ -1,0 +1,5 @@
+<map id="UDkCrosshairWidget" name="UDkCrosshairWidget">
+<area shape="rect" id="Node000001" title="Widget that displays and positions an aiming crosshair based on the player&#39;s current aim target." alt="" coords="5,80,151,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="28,5,128,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,46,81,80,75,79,76,50"/>
+</map>

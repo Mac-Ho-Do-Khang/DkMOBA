@@ -1,0 +1,5 @@
+<map id="ADkGameStateBase::IsCharacterDefinitionSelected" name="ADkGameStateBase::IsCharacterDefinitionSelected">
+<area shape="rect" id="Node000001" title="Checks if a given character definition is already selected by any player." alt="" coords="5,5,225,48"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_player_selection_information.html#aff6ff5e0e50a62ad3a0a46d20ea286d0" title="Returns the character definition selected by the player." alt="" coords="273,5,475,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,24,260,27,255,27,225,29"/>
+</map>

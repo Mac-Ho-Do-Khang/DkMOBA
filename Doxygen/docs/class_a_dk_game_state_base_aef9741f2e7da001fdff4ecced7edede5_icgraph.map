@@ -1,0 +1,5 @@
+<map id="ADkGameStateBase::IsSlotOccupied" name="ADkGameStateBase::IsSlotOccupied">
+<area shape="rect" id="Node000001" title="Checks if a given player slot is occupied." alt="" coords="254,5,439,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_game_state_base.html#a3eece0d53c4a1ab13765e9c1ffbcb67e" title="Handles a request from a player to update their selection." alt="" coords="5,5,206,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,27,206,29,206,24,241,26"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkWaitingWidget" name="UDkWaitingWidget">
+<area shape="rect" id="Node000001" title="Generic waiting&#45;state widget with informational text and optional cancel action." alt="" coords="5,80,138,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="21,5,122,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,46,74,80,69,79,70,50"/>
+</map>

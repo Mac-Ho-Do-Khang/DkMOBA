@@ -1,0 +1,10 @@
+<map id="UDkInventoryItemWidget::StartCooldown" name="UDkInventoryItemWidget::StartCooldown">
+<area shape="rect" id="Node000001" title="Starts the cooldown display for the inventory item." alt="" coords="5,39,175,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#a1d47ca60f5ff89e2e4e0786a876b9c4a" title="Called when the cooldown duration has finished." alt="" coords="223,5,392,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,44,210,41,205,43,176,50"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item_widget.html#a27eb9e4870ce05f498ee2a760b2549e4" title="Called at regular intervals while the item is on cooldown to update the displayed cooldown time." alt="" coords="223,72,392,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="175,70,210,78,205,78,175,76"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_item_widget.html#ad742f029dd8abaff3762622433ae6e31" title="Gets the image widget representing the item icon." alt="" coords="440,47,635,73"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="392,36,429,44,423,44,392,42"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="392,78,423,76,429,76,392,84"/>
+</map>

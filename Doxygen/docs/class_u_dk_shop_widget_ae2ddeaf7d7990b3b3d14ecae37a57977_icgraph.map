@@ -1,0 +1,7 @@
+<map id="UDkShopWidget::ShowShopItemCombinationTree" name="UDkShopWidget::ShowShopItemCombinationTree">
+<area shape="rect" id="Node000001" title="Displays the possible combinations for the selected shop item in the UI." alt="" coords="524,5,740,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_widget.html#adc265e3b48fe062f43e9bc1ce880b8e4" title="Called when a shop item widget is generated for an item in the tile view." alt="" coords="276,5,476,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="506,27,476,29,476,24,511,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_shop_widget.html#a9cec027b6a4f96d113e7fadc46e9db47" title="Called when the widget is constructed." alt="" coords="5,13,228,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,27,228,29,228,24,263,27"/>
+</map>

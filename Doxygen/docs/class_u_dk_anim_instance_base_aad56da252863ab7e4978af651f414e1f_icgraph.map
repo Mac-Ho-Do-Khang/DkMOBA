@@ -1,0 +1,4 @@
+<map id="UDkAnimInstanceBase::GetForwardSpeed" name="UDkAnimInstanceBase::GetForwardSpeed">
+<area shape="rect" id="Node000001" title="Getter for the current forward speed of the owning player character. Negative values indicate moving ..." alt="" coords="5,29,164,72"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="108,14,100,10,84,8,70,10,61,14,58,20,59,29,54,28,52,19,57,11,68,5,85,3,102,5,114,14"/>
+</map>

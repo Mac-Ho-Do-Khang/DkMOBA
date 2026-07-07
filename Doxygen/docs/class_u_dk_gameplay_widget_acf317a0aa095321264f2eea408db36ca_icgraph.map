@@ -1,0 +1,5 @@
+<map id="UDkGameplayWidget::PlayShopWidgetPopUpAnimation" name="UDkGameplayWidget::PlayShopWidgetPopUpAnimation">
+<area shape="rect" id="Node000001" title="Plays the shop widget pop&#45;up animation in the specified direction." alt="" coords="210,5,426,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_widget.html#a251e55f5f720088f42757abc9c946503" title="Toggles the visibility of the shop widget and plays the corresponding pop&#45;up animation." alt="" coords="5,5,162,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,27,162,29,162,24,197,26"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Blackhole::OnBlackHoleTargetsReceived" name="UDkGameplayAbility_Blackhole::OnBlackHoleTargetsReceived">
+<area shape="rect" id="Node000001" title="Callback for when the target data is received from the black hole target actor. Apply damage and effe..." alt="" coords="242,5,455,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#aa3041e8d3d9662fa6256addcd2682058" title="Overrides the base implementation to place the black hole once the target location is confirmed." alt="" coords="5,5,194,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,35,194,37,194,32,229,34"/>
+</map>

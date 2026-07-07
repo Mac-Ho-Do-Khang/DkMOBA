@@ -1,0 +1,8 @@
+<map id="UDkAbilitySystemStatics::IsPlayerCharacter" name="UDkAbilitySystemStatics::IsPlayerCharacter">
+<area shape="rect" id="Node000001" title="Checks if the specified actor is a player character." alt="" coords="424,5,594,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___die.html#addd165ad696b7a35b0a23822d2dd95f3" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,149,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="406,24,376,25,197,25,149,27,149,21,197,20,376,20,411,23"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___die.html#a38df826f01cbc5e7dd087edf096e6b5e" title="Gets the list of actors that should receive rewards for killing this character." alt="" coords="197,35,376,77"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="411,40,377,47,376,42,406,40"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="179,42,149,39,149,34,184,41"/>
+</map>

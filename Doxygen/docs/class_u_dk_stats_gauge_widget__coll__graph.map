@@ -1,0 +1,5 @@
+<map id="UDkStatsGaugeWidget" name="UDkStatsGaugeWidget">
+<area shape="rect" id="Node000001" title="Widget that displays a single gameplay attribute&#39;s current value alongside its icon." alt="" coords="5,80,164,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,5,135,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,46,87,81,82,79,83,50"/>
+</map>

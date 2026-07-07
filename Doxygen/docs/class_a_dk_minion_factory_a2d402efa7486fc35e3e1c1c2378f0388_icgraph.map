@@ -1,0 +1,7 @@
+<map id="ADkMinionFactory::GetNextAvailableMinion" name="ADkMinionFactory::GetNextAvailableMinion">
+<area shape="rect" id="Node000001" title="Gets the next available minion from the pool." alt="" coords="502,5,688,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_minion_factory.html#ac97b07f749df551028d45dea7a5a7e26" title="Spawns a new group of minions at the factory&#39;s spawn spots." alt="" coords="250,5,454,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="484,27,455,29,454,24,489,27"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_minion_factory.html#aa0b125c10d08e4c27a453863fa2aa5a1" title="Called when the game starts or when spawned." alt="" coords="5,13,202,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="231,27,202,29,202,24,237,26"/>
+</map>

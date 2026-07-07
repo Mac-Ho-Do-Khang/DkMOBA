@@ -1,0 +1,7 @@
+<map id="UDkItemWidget::NativeOnMouseButtonUp" name="UDkItemWidget::NativeOnMouseButtonUp">
+<area shape="rect" id="Node000001" title="Called when the mouse button is released on the widget." alt="" coords="5,39,223,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_widget.html#ae4fb26f4e62673819f14bb46f576004c" title="Called when the left mouse button is clicked on the widget." alt="" coords="275,5,476,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,44,262,41,257,42,224,49"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_item_widget.html#a90c7b04b1ff8de90627cbbfc8a7bc106" title="Called when the right mouse button is clicked on the widget." alt="" coords="271,72,481,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,71,258,78,252,78,223,77"/>
+</map>

@@ -1,0 +1,24 @@
+<map id="UDkGameplayAbility_Dash::OnDashStartEventReceived" name="UDkGameplayAbility_Dash::OnDashStartEventReceived">
+<area shape="rect" id="Node000001" title="Callback for when the animation notify event for starting the dash is received." alt="" coords="5,139,238,181"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___around.html#a04b02ee172406348c7d68ce9e914dfb7" title="Configures the detection radius and the team this target actor should treat as hostile." alt="" coords="308,5,470,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,136,212,97,285,58,302,52,298,55,287,62,215,102,155,140"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_base_gameplay_ability.html#a56a2af3be1ee7682e21e4c511f7f60bc" title="Retrieves the team ID of the owning actor for team&#45;based interactions." alt="" coords="302,72,476,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="209,136,289,117,285,120,211,141"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_base_gameplay_ability.html#aead04696797e76f1f26a38ff9c15ccb6" title="Caches a pointer to the avatar character for quick access in ability logic." alt="" coords="294,139,484,181"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="237,157,280,159,275,161,239,163"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_ability___dash.html#a86b98cd643cc7bf3b2bd918f5c81b12c" title="Callback for when the detection volume reports a hit target while dashing. Applies damage and a push." alt="" coords="286,205,492,248"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="210,179,288,200,283,202,210,185"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_gameplay_ability___dash.html#a4a671914bb33ef18de12075ad4e4dd99" title="Pushes the owner forward for one tick, then schedules itself again for the next tick." alt="" coords="317,296,461,339"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="158,179,287,258,337,288,332,288,284,262,157,184"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_target_actor___around.html#ac990c3add9e7b09b536b410b2bdffec5" title="Set the team ID for this actor." alt="" coords="568,5,731,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="470,24,555,26,550,28,471,29"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_base_gameplay_ability.html#a7cfcc0e6092750d395ca2d1fc5ec2571" title="Applies a push to each of the targets specified in the given target data handle, originating from the..." alt="" coords="540,205,759,248"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="492,224,527,226,522,227,493,229"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_base_gameplay_ability.html#a9a1c09e36bcc840d3e39a96e77d8700b" title="Applies a push to each of the given target actors, originating from the given location and in the giv..." alt="" coords="807,205,989,248"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="760,224,794,226,789,227,760,229"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_base_gameplay_ability.html#aaa5b9c52ea171ff3f03ac27f4591cf62" title="Applies a push to the given target actor in the given direction and strength." alt="" coords="1037,205,1210,248"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="989,224,1023,227,1018,227,989,229"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_gameplay_ability___launched.html#ab15dff87d1d36284dd944d2d219e7446" title="Returns the gameplay tag used to trigger this passive launch ability via a gameplay event." alt="" coords="1258,197,1460,256"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1210,224,1245,227,1240,227,1210,229"/>
+<area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="340,294,338,286,346,277,363,271,389,269,417,272,435,281,430,280,415,277,389,275,364,277,349,281,343,287,344,297"/>
+</map>

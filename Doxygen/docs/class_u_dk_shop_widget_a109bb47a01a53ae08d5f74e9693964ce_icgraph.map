@@ -1,0 +1,5 @@
+<map id="UDkShopWidget::LoadShopItems" name="UDkShopWidget::LoadShopItems">
+<area shape="rect" id="Node000001" title="Loads the shop items and populates the tile view." alt="" coords="276,5,494,32"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_widget.html#a9cec027b6a4f96d113e7fadc46e9db47" title="Called when the widget is constructed." alt="" coords="5,5,228,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,19,228,21,228,16,263,19"/>
+</map>

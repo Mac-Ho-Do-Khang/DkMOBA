@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_GroundTargetedAbility::EndAbility" name="UDkGameplayAbility_GroundTargetedAbility::EndAbility">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to remove any active Aiming/Focusing effects when the ability ends." alt="" coords="5,47,162,105"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a81b7c0987554e141c9649f6e0f4ad318" title="Removes the aiming gameplay effect from the player." alt="" coords="214,5,370,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,58,201,52,196,54,163,63"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a577736da78614770b0fdf828bc5bd4e7" title="Removes the focusing gameplay effect from the player." alt="" coords="210,88,375,147"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,89,197,98,191,98,162,94"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="UDkAbilityGaugeWidget::UpdateCanAbilityBeCasted" name="UDkAbilityGaugeWidget::UpdateCanAbilityBeCasted">
+<area shape="rect" id="Node000001" title="Updates the display of whether the ability can currently be casted." alt="" coords="428,39,617,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_gauge_widget.html#a780664099d2a4bc6ac5fd33b7dbea08d" title="Callback function that is called when an ability spec associated with this widget is marked dirty due..." alt="" coords="217,5,380,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="410,44,381,42,381,36,416,44"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_gauge_widget.html#a89b5d652fda197d71dd7a61b5eae0b3e" title="Callback function that is called when the mana attribute changes, used to update the display of wheth..." alt="" coords="217,72,380,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="416,76,381,84,380,79,410,77"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_gauge_widget.html#a95b68fb13712b9274e5edf58aef08edd" title="Override to perform any necessary setup when the widget is constructed." alt="" coords="5,39,169,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,43,170,50,168,45,204,41"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="199,78,169,76,169,70,204,78"/>
+</map>

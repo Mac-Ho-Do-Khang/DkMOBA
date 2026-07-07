@@ -1,0 +1,5 @@
+<map id="UDkLobbyWidget::OnCharacterSelected" name="UDkLobbyWidget::OnCharacterSelected">
+<area shape="rect" id="Node000001" title="Called when a character is selected in the character selection tile view." alt="" coords="281,5,487,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_lobby_widget.html#a2d10a1253328abe5e4f1c2bb1ad0be8c" title="Initializes the widget and binds necessary events." alt="" coords="5,13,233,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="262,27,233,29,233,24,267,27"/>
+</map>

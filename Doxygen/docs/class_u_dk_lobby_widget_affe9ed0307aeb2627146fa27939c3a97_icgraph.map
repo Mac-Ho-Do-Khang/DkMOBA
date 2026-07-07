@@ -1,0 +1,8 @@
+<map id="UDkLobbyWidget::UpdatePlayerSelectionDisplay" name="UDkLobbyWidget::UpdatePlayerSelectionDisplay">
+<area shape="rect" id="Node000001" title="Updates the player selection display based on the current player selections." alt="" coords="517,29,728,72"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_lobby_widget.html#a6207e8104ac0de8e10ddf354049d0b3c" title="Configures the lobby widget based on the current game state." alt="" coords="281,29,469,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="499,51,470,53,470,48,504,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="413,13,400,10,375,8,351,10,337,15,331,21,333,30,328,27,326,19,334,10,350,5,375,3,401,5,419,14"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_lobby_widget.html#a2d10a1253328abe5e4f1c2bb1ad0be8c" title="Initializes the widget and binds necessary events." alt="" coords="5,37,233,64"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="262,51,233,53,233,48,268,51"/>
+</map>

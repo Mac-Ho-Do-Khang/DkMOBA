@@ -1,0 +1,5 @@
+<map id="ADkTargetActor_Line::Tick" name="ADkTargetActor_Line::Tick">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to define the logic for ticking this actor every frame." alt="" coords="5,5,151,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___line.html#a140896d48c8ae3252f3fd2cae1a0a5de" title="Updates the line to stop at the first non&#45;friendly target hit, and updates the position of the visual..." alt="" coords="199,5,344,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,24,186,26,180,27,151,29"/>
+</map>

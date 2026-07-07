@@ -1,0 +1,7 @@
+<map id="UDkInventoryWidget::OnInventoryItemAdded" name="UDkInventoryWidget::OnInventoryItemAdded">
+<area shape="rect" id="Node000001" title="Callback function for when an inventory item is added from the inventory." alt="" coords="5,27,169,69"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#a9c01343d82e6152e76552aa5d9285a22" title="Retrieves the unique handle for this inventory item." alt="" coords="217,5,415,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,35,204,33,199,34,169,40"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_widget.html#a6d6162123e97c63739476537f1629748" title="Retrieves the next available slot in the inventory item list." alt="" coords="239,56,393,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,56,226,65,221,66,169,61"/>
+</map>

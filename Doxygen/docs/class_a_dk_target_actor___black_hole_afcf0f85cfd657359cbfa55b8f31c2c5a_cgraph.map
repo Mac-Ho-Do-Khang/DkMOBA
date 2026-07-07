@@ -1,0 +1,11 @@
+<map id="ADkTargetActor_BlackHole::ADkTargetActor_BlackHole" name="ADkTargetActor_BlackHole::ADkTargetActor_BlackHole">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,39,195,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#aa8ad97bf900c3904f101129715d45315" title="Called when an actor exits the detection sphere." alt="" coords="243,5,424,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,44,230,41,225,42,196,49"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_target_actor___black_hole.html#acfee2fb3816ab5b996e29e8d9db7308b" title="Called when an actor enters the detection sphere." alt="" coords="243,72,424,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="195,71,230,78,225,78,195,76"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_target_actor___black_hole.html#a85daabc036642f61ad16289a6503a329" title="Removes an actor from the list of affected targets and destroys the corresponding pulling visual effe..." alt="" coords="472,5,665,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="424,24,459,26,454,27,425,29"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_target_actor___black_hole.html#af0cc8cf8d587d3e89481239aea8ebd1f" title="Adds an actor to the list of affected targets and spawn the corresponding pulling visual effect." alt="" coords="476,72,662,115"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="425,91,462,93,457,93,425,96"/>
+</map>

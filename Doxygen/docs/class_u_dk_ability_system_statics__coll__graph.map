@@ -1,0 +1,5 @@
+<map id="UDkAbilitySystemStatics" name="UDkAbilitySystemStatics">
+<area shape="rect" id="Node000001" title="Static helper library providing GAS&#45;related query utilities accessible from both C++ and Blueprints." alt="" coords="6,80,176,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,177,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,46,93,81,89,79,89,50"/>
+</map>

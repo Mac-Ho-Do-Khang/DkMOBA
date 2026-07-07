@@ -1,0 +1,7 @@
+<map id="ADkProjectileActor::LaunchProjectile" name="ADkProjectileActor::LaunchProjectile">
+<area shape="rect" id="Node000001" title="Launches the projectile towards with the specified parameters." alt="" coords="5,39,138,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_projectile_actor.html#a5fef3ce7288ab054d9279226f0a52d3a" title="Called when the projectile reaches its maximum range without hitting anything." alt="" coords="186,5,347,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,46,173,42,168,44,139,51"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_projectile_actor.html#afb0abc1a5678fa04e0e2006222bfb196" title="Overrides the team ID setter for team&#45;based interactions." alt="" coords="198,72,335,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="138,69,185,79,180,80,138,74"/>
+</map>

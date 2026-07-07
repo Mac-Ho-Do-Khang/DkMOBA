@@ -1,0 +1,7 @@
+<map id="ADkMenuPlayerController::SpawnMenuWidget" name="ADkMenuPlayerController::SpawnMenuWidget">
+<area shape="rect" id="Node000001" title="Spawns the menu widget and adds it to the viewport." alt="" coords="226,39,398,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_menu_player_controller.html#aa889cbea899878161714324aee1fe440" title="Called when the game starts or when spawned." alt="" coords="5,5,178,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,45,178,42,178,37,213,44"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_menu_player_controller.html#a33e1e879cc50e427cacc13e76bbab71e" title="Called when the PlayerState is replicated." alt="" coords="5,72,178,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,76,178,83,178,78,213,75"/>
+</map>

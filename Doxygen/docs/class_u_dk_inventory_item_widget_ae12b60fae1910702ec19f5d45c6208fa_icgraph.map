@@ -1,0 +1,12 @@
+<map id="UDkInventoryItemWidget::UpdateCanAbilityCastDisplay" name="UDkInventoryItemWidget::UpdateCanAbilityCastDisplay">
+<area shape="rect" id="Node000001" title="Updates the display of whether the granted ability can currently be cast." alt="" coords="914,35,1117,77"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#aa9836987646c5ef1cf9997ce6ea7b577" title="Binds the delegate to listen for changes in whether the granted ability can be cast." alt="" coords="670,5,866,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="895,42,866,41,866,36,901,42"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item_widget.html#af221c73276e1e8f087aaf4671e969cde" title="Updates the widget to display the given inventory item." alt="" coords="453,35,622,77"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="895,59,866,63,670,63,623,62,623,56,670,57,866,57,900,59"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="658,41,623,48,622,43,653,41"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_widget.html#a8f5a50392022ee6b702d630e88c0097e" title="Handles the drag and drop operation when an inventory item is dropped onto another inventory item wid..." alt="" coords="197,35,405,77"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="435,56,406,59,405,53,440,56"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,35,149,77"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="178,56,149,59,149,53,184,56"/>
+</map>

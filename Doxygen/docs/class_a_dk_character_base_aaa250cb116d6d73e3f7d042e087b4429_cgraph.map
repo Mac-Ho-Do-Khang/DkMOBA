@@ -1,0 +1,11 @@
+<map id="ADkCharacterBase::BeginPlay" name="ADkCharacterBase::BeginPlay">
+<area shape="rect" id="Node000001" title="Called when the game starts or when spawned." alt="" coords="5,80,207,107"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a82a08841545428f41eac1d229ed1d3d8" title="Configures the overhead stats widget to display the character&#39;s current attributes." alt="" coords="255,72,453,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,91,242,93,236,94,207,96"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_over_head_stats_gauge_widget.html#ac2a6196db5044b54928b5c4654e8fde6" title="Configure the widget with the given ability system component." alt="" coords="501,5,718,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="438,69,508,53,513,52,439,74"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_character_base.html#af45cbcf8e025e80bbb69584b98d4f04e" title="Checks if this character is locally controlled by the player." alt="" coords="512,72,707,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="453,91,500,93,495,94,454,96"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_character_base.html#af0f4d359eec880dea304297ec0abaa62" title="Updates the visibility of the overhead stats widget based on distance to the player and other factors..." alt="" coords="510,139,709,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="439,113,513,134,508,134,438,118"/>
+</map>

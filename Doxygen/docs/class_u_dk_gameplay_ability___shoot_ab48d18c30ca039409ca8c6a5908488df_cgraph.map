@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Shoot::UDkGameplayAbility_Shoot" name="UDkGameplayAbility_Shoot::UDkGameplayAbility_Shoot">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,205,89"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#aa269934e3414ad0f67670e9b49151152" title="Gets the gameplay tag associated with status of showing crosshair." alt="" coords="253,5,458,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,44,240,42,235,43,206,49"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a35d5d48772263671b346432516b1a91a" title="Gets the gameplay tag associated with status of aiming." alt="" coords="270,72,440,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,71,257,80,252,80,205,76"/>
+</map>

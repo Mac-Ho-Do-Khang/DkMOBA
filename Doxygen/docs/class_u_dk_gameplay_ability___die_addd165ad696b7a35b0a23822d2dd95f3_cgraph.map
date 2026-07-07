@@ -1,0 +1,16 @@
+<map id="UDkGameplayAbility_Die::ActivateAbility" name="UDkGameplayAbility_Die::ActivateAbility">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,105,149,148"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a60ba50a61fe496254a1f549f3ca41ec0" title="Gets the gameplay tag associated with experience attribute, to be used for set&#45;by&#45;caller values in ga..." alt="" coords="197,5,382,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,102,195,58,212,53,208,56,198,62,115,107"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a59e0428c2e35e612b2c8d5583928fbc5" title="Gets the gameplay tag associated with gold attribute, to be used for set&#45;by&#45;caller values in gameplay..." alt="" coords="204,72,374,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,113,191,108,186,110,150,118"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___die.html#a38df826f01cbc5e7dd087edf096e6b5e" title="Gets the list of actors that should receive rewards for killing this character." alt="" coords="200,139,379,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,135,187,143,182,144,150,141"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_statics.html#a1fdcbea66efd4613fcab1f12d5dc2e76" title="Checks if the specified actor is a player character." alt="" coords="430,168,600,211"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="108,146,149,171,197,191,252,201,308,205,417,204,412,204,308,211,251,206,196,196,147,176,107,151"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="379,169,417,176,412,176,380,174"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_ability_system_statics.html#abe17313ad89b7fcc5421dec85d66f202" title="Checks if the specified actor has the given gameplay tag." alt="" coords="648,135,819,177"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="600,174,630,172,635,171,601,179"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_ability_system_statics.html#a14692fc97fd70fdb44660bc99f72db2f" title="Gets the gameplay tag associated with the player role, to distinguish from non&#45;player characters." alt="" coords="648,201,819,244"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="601,200,635,207,630,207,600,205"/>
+</map>

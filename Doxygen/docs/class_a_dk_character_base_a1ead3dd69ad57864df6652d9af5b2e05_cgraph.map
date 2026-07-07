@@ -1,0 +1,19 @@
+<map id="ADkCharacterBase::Respawn" name="ADkCharacterBase::Respawn">
+<area shape="rect" id="Node000001" title="Handles the character&#39;s respawn logic, such as resetting attributes, enabling input,..." alt="" coords="5,97,203,124"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a9c48c4bad886bc347692b2cc99a889d2" title="To be overridden by child classes to implement custom logic when the character respawns." alt="" coords="255,5,484,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,95,184,68,250,41,280,35,275,37,252,47,186,73,132,99"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_character_base.html#a55c5b4f880a1d9e5143b7f8281969f7b" title="Set whether AI can sense this character." alt="" coords="251,56,488,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,96,237,93,233,95,204,101"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_character_base.html#a489564f35b048cb202f5b4398113c83e" title="Sets the visibility of the overhead stats widget." alt="" coords="260,123,478,165"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="203,120,247,128,242,129,203,126"/>
+<area shape="rect" id="Node000009" href="$class_a_dk_character_base.html#ab8db3619e18ce119f3ae1d00df1e2a0d" title="Enables or disables ragdoll physics on the character&#39;s mesh." alt="" coords="266,189,472,232"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="132,122,187,148,252,175,273,184,268,184,250,180,185,153,132,127"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_character_base.html#a82a08841545428f41eac1d229ed1d3d8" title="Configures the overhead stats widget to display the character&#39;s current attributes." alt="" coords="536,123,734,165"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="479,141,523,144,517,144,479,147"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_over_head_stats_gauge_widget.html#ac2a6196db5044b54928b5c4654e8fde6" title="Configure the widget with the given ability system component." alt="" coords="782,56,1000,99"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="719,119,789,104,794,103,720,125"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_character_base.html#af45cbcf8e025e80bbb69584b98d4f04e" title="Checks if this character is locally controlled by the player." alt="" coords="794,123,988,165"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="735,141,781,144,776,144,735,147"/>
+<area shape="rect" id="Node000008" href="$class_a_dk_character_base.html#af0f4d359eec880dea304297ec0abaa62" title="Updates the visibility of the overhead stats widget based on distance to the player and other factors..." alt="" coords="792,189,990,232"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="720,163,794,185,789,185,719,169"/>
+</map>

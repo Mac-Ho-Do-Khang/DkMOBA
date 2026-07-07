@@ -1,0 +1,5 @@
+<map id="ADkPlayerControllerBase::AcknowledgePossession" name="ADkPlayerControllerBase::AcknowledgePossession">
+<area shape="rect" id="Node000001" title="Called server&#45;side only, when the controller unpossesses its current pawn." alt="" coords="5,5,181,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_controller_base.html#a3bef37363b03d8e081a6e2564e17bac4" title="Spawns the gameplay widget and adds it to the viewport." alt="" coords="229,5,399,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,24,215,26,210,27,181,29"/>
+</map>

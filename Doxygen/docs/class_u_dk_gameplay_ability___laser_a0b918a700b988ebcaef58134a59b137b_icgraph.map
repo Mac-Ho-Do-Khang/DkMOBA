@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Laser::GetLaserShootEventTag" name="UDkGameplayAbility_Laser::GetLaserShootEventTag">
+<area shape="rect" id="Node000001" title="Returns the gameplay tag used to trigger the laser shoot event from the animation notify." alt="" coords="206,5,416,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___laser.html#af4c0bc1690a0eb13492dad46cbe804eb" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,158,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,27,158,29,158,24,193,26"/>
+</map>

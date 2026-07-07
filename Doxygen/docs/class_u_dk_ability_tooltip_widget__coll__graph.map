@@ -1,0 +1,5 @@
+<map id="UDkAbilityTooltipWidget" name="UDkAbilityTooltipWidget">
+<area shape="rect" id="Node000001" title="Tooltip widget that displays icon, name, description, cooldown, and mana cost for an ability." alt="" coords="5,80,169,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="37,5,137,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,46,89,81,85,79,85,50"/>
+</map>

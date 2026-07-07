@@ -1,0 +1,5 @@
+<map id="UDkInventoryWidget::OnInventoryItemStackCountChanged" name="UDkInventoryWidget::OnInventoryItemStackCountChanged">
+<area shape="rect" id="Node000001" title="Callback function for when the stack count of an inventory item changes." alt="" coords="197,5,392,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,13,149,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,35,149,37,149,32,184,34"/>
+</map>

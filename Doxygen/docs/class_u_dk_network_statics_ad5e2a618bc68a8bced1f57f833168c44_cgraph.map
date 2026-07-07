@@ -1,0 +1,7 @@
+<map id="UDkNetworkStatics::GetSessionPort" name="UDkNetworkStatics::GetSessionPort">
+<area shape="rect" id="Node000001" title="Returns the session port as an integer for command line arguments." alt="" coords="5,39,152,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_network_statics.html#a63409ed9ac1645c97c09799a48ba95ac" title="Returns the command line arguments as an integer for the specified parameter name." alt="" coords="200,5,384,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,46,187,43,182,44,153,51"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#ad9ffbcf76f50648bfdcdc3396d736584" title="Returns the session port key used for command line arguments." alt="" coords="219,72,365,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,69,206,79,201,80,152,74"/>
+</map>

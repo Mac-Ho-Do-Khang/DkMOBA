@@ -1,0 +1,15 @@
+<map id="ADkPlayerState" name="ADkPlayerState">
+<area shape="rect" id="Node000001" title="Player state extension that mirrors lobby selection info and resolves selected pawn/team data." alt="" coords="172,279,287,305"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,180,104,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,212,208,277,204,280,90,217"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_player_selection_information.html" title="Replicated player&#45;selection payload storing slot, identity, and chosen character definition." alt="" coords="128,180,330,207"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,221,231,280,227,277,227,224"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_primary_d_a___character_definition.html" title="Primary Data Asset representing information about a playable character in the game." alt="" coords="112,81,344,108"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="230,122,231,181,227,179,227,126"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="159,5,297,32"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="229,45,230,82,225,80,227,50"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_game_state_base.html" title="Replicated game state that tracks lobby slot assignments and character selections for all players." alt="" coords="358,180,501,207"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="423,220,414,241,400,257,374,272,345,283,288,293,287,288,344,278,372,268,397,253,410,238,419,223"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="367,81,494,108"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="432,122,432,181,427,178,428,126"/>
+</map>

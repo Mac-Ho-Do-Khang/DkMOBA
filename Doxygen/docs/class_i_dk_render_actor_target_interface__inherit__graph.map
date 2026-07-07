@@ -1,0 +1,9 @@
+<map id="IDkRenderActorTargetInterface" name="IDkRenderActorTargetInterface">
+<area shape="rect" id="Node000001" title="Interface for actors that can serve as rendering targets in the scene capture system." alt="" coords="67,5,270,32"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html" title="Base character class shared by all characters in the game." alt="" coords="101,80,236,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,46,171,81,166,79,167,50"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_a_i_character_minion.html" title="AI&#45;controlled minion character that belongs to a specific team and moves toward a goal." alt="" coords="5,155,161,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="145,116,99,156,96,152,140,117"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_player_character.html" title="Playable character class controlled by a human player." alt="" coords="184,155,326,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="196,114,243,154,237,154,194,119"/>
+</map>

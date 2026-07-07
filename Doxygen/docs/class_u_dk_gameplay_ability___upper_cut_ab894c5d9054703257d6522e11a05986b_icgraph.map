@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_UpperCut::LaunchUpperCut" name="UDkGameplayAbility_UpperCut::LaunchUpperCut">
+<area shape="rect" id="Node000001" title="Called when the upper cut launch event is received." alt="" coords="230,5,420,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___upper_cut.html#a5afe3f9a6498322c2bf6727660add9c0" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,182,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,27,182,29,182,24,217,26"/>
+</map>

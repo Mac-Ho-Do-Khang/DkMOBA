@@ -1,0 +1,5 @@
+<map id="UDkGameInstance::StartGlobalSessionSearch" name="UDkGameInstance::StartGlobalSessionSearch">
+<area shape="rect" id="Node000001" title="Begins polling for publicly available sessions." alt="" coords="283,5,489,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#a88d3e3d3f304374cf47e2a06a8572a64" title="Cancels a pending session creation request." alt="" coords="5,5,235,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="265,27,235,29,235,24,270,27"/>
+</map>

@@ -1,0 +1,27 @@
+<map id="UDkGameplayAbility_Shoot::FindAimTargetActor" name="UDkGameplayAbility_Shoot::FindAimTargetActor">
+<area shape="rect" id="Node000001" title="Finds the actor that the owning actor is currently aiming at and updates the aimed target actor." alt="" coords="5,227,191,269"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#ad1ef7fe68a6f6cba5bfeb39e84a7944b" title="Gets the gameplay tag associated with the event of updating the target for certain abilities." alt="" coords="240,5,432,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,225,127,189,156,144,193,98,237,58,246,54,242,58,240,62,197,102,161,147,132,191,112,227"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_base_gameplay_ability.html#a28b06c0102937eb32cec8cdbb5cc58b1" title="Gets the actor that the owning actor is currently aiming at within the given distance and attitude." alt="" coords="250,72,423,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,225,169,175,202,148,237,124,250,120,246,123,240,129,205,152,172,179,121,228"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_statics.html#a35d5d48772263671b346432516b1a91a" title="Gets the gameplay tag associated with status of aiming." alt="" coords="251,139,422,181"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="157,224,264,185,261,189,159,228"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="733,197,904,240"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="191,242,718,220,717,225,191,247"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_gameplay_ability___shoot.html#ac5478b6757cf4d6f326d840756dc39b9" title="Checks if the currently aimed target actor is valid for shooting." alt="" coords="239,256,434,299"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="191,257,225,262,221,264,192,262"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_gameplay_ability___shoot.html#ae922c2016b3fa25d11c480d93459b9b1" title="Callback for when the currently aimed target actor dies." alt="" coords="243,323,430,365"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="127,267,230,317,226,320,126,273"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_base_gameplay_ability.html#a2608006298b4ad1632c46246416ec02e" title="Sends a gameplay event with the specified tag and payload to the owning actor." alt="" coords="245,389,428,432"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="118,267,171,321,204,350,240,375,250,383,245,382,237,380,201,354,167,325,117,272"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_base_gameplay_ability.html#a0380248865f4dfaa5c778c6ef8c187a3" title="Checks if the given actor has the specified attitude towards the owning actor&#39;s team." alt="" coords="497,72,670,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="423,91,484,92,479,94,424,96"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_ability_system_statics.html#a3a6c5c1757e2805e703c92f4d1c32270" title="Checks if the specified actor is dead." alt="" coords="498,256,669,299"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="434,275,486,277,480,278,435,280"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_gameplay_ability___shoot.html#ae929b9210228d485e2a8df8c24e04eaf" title="Checks if the currently aimed target actor is within the shooting range." alt="" coords="482,323,685,365"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="418,297,490,318,484,318,418,302"/>
+<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="669,253,721,243,715,244,670,259"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_ability_system_statics.html#abe17313ad89b7fcc5421dec85d66f202" title="Checks if the specified actor has the given gameplay tag." alt="" coords="733,264,904,307"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="669,278,720,282,715,282,670,283"/>
+<area shape="poly" id="edge12_Node000011_Node000001" title=" " alt="" coords="297,323,238,301,184,279,184,273,240,296,303,322"/>
+</map>

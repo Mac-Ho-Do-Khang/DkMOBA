@@ -1,0 +1,7 @@
+<map id="ADkCharacterBase::ReviveCharacter" name="ADkCharacterBase::ReviveCharacter">
+<area shape="rect" id="Node000001" title="Revives the character immediately by removing dead gameplay tag." alt="" coords="5,39,189,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a1fe3637d017f8e34a12a591352968006" title="Returns the ability system component associated with this character." alt="" coords="237,5,436,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,45,224,42,219,43,190,50"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="251,72,422,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="189,70,238,79,233,80,189,75"/>
+</map>

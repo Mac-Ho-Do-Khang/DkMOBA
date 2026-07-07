@@ -1,0 +1,5 @@
+<map id="ADkProjectileActor::GetLifetimeReplicatedProps" name="ADkProjectileActor::GetLifetimeReplicatedProps">
+<area shape="rect" id="Node000001" title="Overrides the to specify which properties should be replicated." alt="" coords="5,5,198,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_projectile_actor.html#ab98b14255eae92b24ee6baf94afc8e0d" title=" " alt="" coords="246,5,386,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,24,233,26,227,27,198,29"/>
+</map>

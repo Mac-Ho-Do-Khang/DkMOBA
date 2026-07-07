@@ -1,0 +1,5 @@
+<map id="UDkGameInstance::StopGlobalSessionSearching" name="UDkGameInstance::StopGlobalSessionSearching">
+<area shape="rect" id="Node000001" title="Stops the periodic polling timer for the global session search." alt="" coords="5,5,211,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_network_statics.html#a9d43a885eb326bac1e1e06fae49ee44f" title=" " alt="" coords="259,5,405,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,24,246,27,241,27,211,29"/>
+</map>

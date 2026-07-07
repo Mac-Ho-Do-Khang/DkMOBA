@@ -1,0 +1,17 @@
+<map id="UDkGameInstance::OnEndSessionCompleted" name="UDkGameInstance::OnEndSessionCompleted">
+<area shape="rect" id="Node000001" title="Callback for when the session end process completes." alt="" coords="1239,48,1467,91"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#afb9de7eed2ac8b051ab841ac88aaed5d" title="Ends and destroys the current server session." alt="" coords="993,48,1191,91"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1221,69,1192,72,1191,67,1226,69"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_game_instance.html#a059798b0e1120a1803b85d3b6184a7db" title="Creates a new online session on the server side." alt="" coords="213,5,440,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="975,45,944,43,817,26,717,18,617,16,488,17,441,18,440,13,488,12,617,11,717,12,817,20,945,37,980,45"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_game_instance.html#aeb3b8452ca0513e688e754cd8de455af" title="Callback for when the server&#45;side session creation completes." alt="" coords="488,27,693,69"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="974,65,694,55,694,50,980,64"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_game_instance.html#a85cf3a61cbbebdbc52d86154ad0e3562" title="Called when no players join within the timeout window, triggering session cleanup." alt="" coords="741,77,945,120"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="980,83,945,89,945,84,974,83"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_game_instance.html#ac2dd1c9bfa8ff7ea97c085b44250e0ee" title="Called when a player leaves the active session." alt="" coords="743,144,943,171"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="1033,97,946,135,906,146,905,141,944,129,1028,98"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_game_instance.html#af6f9367938bf145275303bc30595f1ab" title="Overrides the base implementation to bind session and login delegates." alt="" coords="5,5,165,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="195,20,166,21,164,16,199,18"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="470,35,441,34,440,29,475,35"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="723,75,694,71,694,66,729,75"/>
+</map>

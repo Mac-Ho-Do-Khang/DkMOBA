@@ -1,0 +1,17 @@
+<map id="ADkPlayerCharacter::HandleAbilityInput" name="ADkPlayerCharacter::HandleAbilityInput">
+<area shape="rect" id="Node000001" title="Handles input for activating abilities." alt="" coords="5,139,147,181"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a1fe3637d017f8e34a12a591352968006" title="Returns the ability system component associated with this character." alt="" coords="208,5,408,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,137,138,96,193,58,208,53,204,56,196,62,142,101,99,140"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a1f876d463bd57c78cac31c328f5abdfa" title="Gets the gameplay tag associated with the input action for pressing the basic attack button." alt="" coords="198,72,418,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,137,219,118,215,121,148,142"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_system_statics.html#add3ab1373be409d4107b298b3dceb4b7" title="Gets the gameplay tag associated with the input action for releasing the basic attack button." alt="" coords="195,139,421,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="146,157,181,159,177,161,148,163"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_character_base.html#abc3fd90c4f4e1860bc2f24a04d11215c" title="Sends a gameplay event with the specified tag and payload to this character&#39;s own ability system comp..." alt="" coords="217,229,398,272"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="133,179,240,222,235,225,133,185"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_character_base.html#a5f9524229d8bec0042c73c76dfbcb34b" title="Upgrades the ability associated with the specified input ID by granting the next level of that abilit..." alt="" coords="474,288,665,331"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="91,179,134,234,163,261,196,282,260,304,328,317,396,321,455,322,461,322,396,326,328,322,259,310,194,286,159,265,130,237,90,184"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="264,228,262,219,269,210,285,205,308,203,333,205,349,214,344,214,331,210,308,208,286,210,273,215,267,221,269,230"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_character_base.html#acb078e68ea7839746f31eda04edfd9f4" title="Returns the map of active abilities and their corresponding input bindings from the ASC." alt="" coords="469,221,669,264"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="399,245,456,246,451,247,399,251"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="399,268,461,284,455,284,399,274"/>
+</map>

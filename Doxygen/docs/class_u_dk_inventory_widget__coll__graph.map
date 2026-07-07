@@ -1,0 +1,14 @@
+<map id="UDkInventoryWidget" name="UDkInventoryWidget">
+<area shape="rect" id="Node000001" title="Widget displaying the player&#39;s full inventory as a grid of UDkInventoryItemWidget slots." alt="" coords="634,64,778,91"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="20,13,120,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,15,229,7,348,3,480,8,546,17,611,29,651,44,685,64,680,63,648,48,610,34,546,22,480,14,348,8,229,12,136,21"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_context_menu_widget.html" title="Contextual popup widget offering Use and Sell actions for a selected inventory item." alt="" coords="184,39,405,65"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="135,31,186,38,181,41,136,37"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="421,57,637,72,632,74,421,62"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_component.html" title="Actor component managing the player&#39;s inventory of shop items and their associated abilities." alt="" coords="210,91,379,117"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="395,106,499,105,610,97,653,92,658,91,611,103,499,111,395,111"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,91,135,117"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="150,101,212,103,207,105,150,107"/>
+<area shape="rect" id="Node000006" href="$struct_f_dk_inventory_item_handle.html" title="Lightweight handle uniquely identifying an inventory item instance within the inventory." alt="" coords="211,145,378,172"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="394,162,500,158,555,150,609,136,653,114,687,92,692,90,656,119,611,141,557,155,500,163,394,168"/>
+</map>

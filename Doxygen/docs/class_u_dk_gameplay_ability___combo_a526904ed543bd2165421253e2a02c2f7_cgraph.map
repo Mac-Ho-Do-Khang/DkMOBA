@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Combo::OnComboChangedEventReceived" name="UDkGameplayAbility_Combo::OnComboChangedEventReceived">
+<area shape="rect" id="Node000001" title="Callback function that is called when a combo change event is received." alt="" coords="5,5,229,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a60e216e8edd0db1c5e03e059d1575b43" title="Gets the specific gameplay tag associated with combo end events." alt="" coords="277,13,510,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="229,32,263,34,258,35,229,37"/>
+</map>

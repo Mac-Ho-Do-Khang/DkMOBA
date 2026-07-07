@@ -1,0 +1,35 @@
+<map id="UDkInventoryItem::GetHandle" name="UDkInventoryItem::GetHandle">
+<area shape="rect" id="Node000001" title="Retrieves the unique handle for this inventory item." alt="" coords="1733,109,1931,136"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_widget.html#ae8b4f801a8db268da6bee85076e6726b" title="Callback function for when an inventory item is added from the inventory." alt="" coords="1498,9,1661,52"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1776,103,1640,55,1641,50,1781,104"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_component.html#a78ec506058ea0ca1c41aed932751efb4" title="Validates the consumption of the inventory item and applies its consume effects if valid." alt="" coords="1223,72,1426,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1715,116,1427,102,1427,97,1720,116"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_component.html#ae463a40a00cad65d9e47d910f631bbbf" title="Validates the removal of the inventory item and removes its effects if valid." alt="" coords="1481,131,1678,173"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="1720,136,1678,143,1678,138,1714,136"/>
+<area shape="rect" id="Node000014" href="$class_u_dk_inventory_component.html#a1cda00100968cbcb72ecea10182cb10c" title="Attempts to activate the inventory item located in the specified slot number, if any." alt="" coords="1474,197,1685,240"/>
+<area shape="poly" id="edge19_Node000001_Node000014" title=" " alt="" coords="1790,142,1686,188,1653,199,1652,194,1684,183,1784,143"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="1253,5,1396,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1480,29,1397,30,1396,25,1485,29"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_component.html#a1ecf6856cc42f8b12cc395a39233fd95" title="Validates the sale of the inventory item and adds gold to the owner if valid." alt="" coords="987,117,1156,160"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1210,114,1157,126,1156,121,1205,115"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="1109,101,1096,98,1071,96,1049,98,1035,103,1029,109,1031,118,1026,115,1024,107,1032,98,1047,93,1071,91,1097,93,1114,102"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_component.html#a95b04c0128af8163f261cb2b31c21d3e" title="Attempts to sell the inventory item associated with the given handle." alt="" coords="746,111,915,153"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="968,136,916,137,915,132,973,136"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="1467,126,1420,118,1421,113,1472,127"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="1463,149,1156,144,1156,138,1468,149"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_inventory_component.html#a8c1d224bce3e3f2a97d42b357501777f" title="Checks if the new shop item can be combined with any existing items in the inventory,..." alt="" coords="1224,189,1425,232"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="1472,177,1421,191,1420,186,1467,178"/>
+<area shape="poly" id="edge18_Node000008_Node000005" title=" " alt="" coords="1230,184,1149,163,1150,158,1235,185"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_inventory_component.html#a272aaabaa7c30931ccff656c6552317d" title="Grants the purchased shop item to the owner, adding it to the inventory and applying its effects." alt="" coords="968,189,1175,232"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="1206,220,1175,222,1175,217,1211,220"/>
+<area shape="poly" id="edge17_Node000009_Node000008" title=" " alt="" coords="1190,199,1226,202,1221,202,1190,204"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_inventory_component.html#a4e7742b50df1f346d32a9f9f88a92348" title="Validates the purchase and deducts gold from the owner." alt="" coords="741,201,920,244"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="955,217,920,221,920,216,949,217"/>
+<area shape="poly" id="edge13_Node000010_Node000010" title=" " alt="" coords="865,185,853,182,830,180,810,182,797,187,792,193,793,202,789,199,787,191,794,182,808,177,831,175,854,177,870,186"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_inventory_component.html#aaec027e578458c30dad3d6f9e196c6c0" title="Attempts to purchase the specified shop item by checking if the owner has enough gold and then applyi..." alt="" coords="524,201,693,244"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="723,223,694,225,694,220,729,223"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_shop_widget.html#adc265e3b48fe062f43e9bc1ce880b8e4" title="Called when a shop item widget is generated for an item in the tile view." alt="" coords="276,201,476,244"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="506,223,477,225,476,220,511,223"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_shop_widget.html#a9cec027b6a4f96d113e7fadc46e9db47" title="Called when the widget is constructed." alt="" coords="5,209,228,236"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="257,223,228,225,228,220,263,223"/>
+</map>

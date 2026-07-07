@@ -1,0 +1,8 @@
+<map id="UDkOverHeadStatsGaugeWidget" name="UDkOverHeadStatsGaugeWidget">
+<area shape="rect" id="Node000001" title="Overhead widget displaying a character&#39;s current health and mana bars above their head." alt="" coords="5,201,223,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="58,5,159,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,46,116,201,111,200,107,48"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_value_gauge_widget.html" title="Widget displaying a value and its maximum as a progress bar and optional text label." alt="" coords="130,81,290,108"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="138,38,195,80,190,82,138,44"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="193,120,126,203,122,199,187,121"/>
+</map>

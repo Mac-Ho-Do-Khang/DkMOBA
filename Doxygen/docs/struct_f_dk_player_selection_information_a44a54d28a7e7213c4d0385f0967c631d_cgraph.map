@@ -1,0 +1,5 @@
+<map id="FDkPlayerSelectionInformation::IsForPlayer" name="FDkPlayerSelectionInformation::IsForPlayer">
+<area shape="rect" id="Node000001" title="Returns true if the player information is for the given player state." alt="" coords="5,5,208,48"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_player_selection_information.html#a2313005f89c2f1dfe9b13ff7e9148d01" title="Returns the player id." alt="" coords="256,5,458,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,24,243,27,238,27,208,29"/>
+</map>

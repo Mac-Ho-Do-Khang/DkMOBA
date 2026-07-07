@@ -1,0 +1,5 @@
+<map id="UDkPrimaryDA_CharacterDefinition::LoadCharacterIcon" name="UDkPrimaryDA_CharacterDefinition::LoadCharacterIcon">
+<area shape="rect" id="Node000001" title="Gets the character&#39;s portrait icon." alt="" coords="235,5,466,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_player_team_slot_widget.html#ac31be207e20b92c496966afb9e169c08" title=" " alt="" coords="5,5,187,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,27,187,29,187,24,222,26"/>
+</map>

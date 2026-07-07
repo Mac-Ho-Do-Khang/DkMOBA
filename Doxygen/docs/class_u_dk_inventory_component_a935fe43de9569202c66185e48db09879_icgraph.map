@@ -1,0 +1,10 @@
+<map id="UDkInventoryComponent::ServerActivateInventoryItem" name="UDkInventoryComponent::ServerActivateInventoryItem">
+<area shape="rect" id="Node000001" title="Validates the activation of the inventory item and applies its effects if valid." alt="" coords="455,39,650,81"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="592,23,578,20,553,17,529,19,514,24,509,30,510,40,506,37,503,29,511,20,528,14,553,12,579,14,597,23"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#a2aa64422747ab06f4c0b551de2e0a630" title="Attempts to activate the inventory item associated with the given handle, applying its effects if act..." alt="" coords="214,5,390,48"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="437,45,391,41,391,36,442,45"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_component.html#a1cda00100968cbcb72ecea10182cb10c" title="Attempts to activate the inventory item located in the specified slot number, if any." alt="" coords="197,72,407,115"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="442,75,408,82,407,77,437,75"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,5,149,48"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="196,28,150,29,149,24,201,26"/>
+</map>

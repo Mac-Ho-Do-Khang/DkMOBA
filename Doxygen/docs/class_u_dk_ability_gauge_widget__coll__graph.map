@@ -1,0 +1,7 @@
+<map id="UDkAbilityGaugeWidget" name="UDkAbilityGaugeWidget">
+<area shape="rect" id="Node000001" title="List&#45;entry widget that displays an ability&#39;s icon, level, and castability state." alt="" coords="46,80,209,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,106,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,41,118,79,112,80,78,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="129,5,272,32"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="180,42,142,82,139,77,175,44"/>
+</map>

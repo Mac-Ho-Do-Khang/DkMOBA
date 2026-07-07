@@ -1,0 +1,8 @@
+<map id="UDkAssetManager::AddToCombinationMap" name="UDkAssetManager::AddToCombinationMap">
+<area shape="rect" id="Node000001" title="Adds a shop item to the combination map for each of its ingredients." alt="" coords="5,43,281,69"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_shop_item_collection.html#a29a54e2003fbbe0e676cfff825d2573a" title="Adds a shop item to the collection, with an option to allow or disallow duplicates." alt="" coords="329,5,489,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="269,39,316,37,310,38,270,45"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_shop_item_collection.html#a018ebad71c8325c03fa8beba03f0f59f" title="Whether the collection contains a specific shop item." alt="" coords="537,35,697,77"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="281,57,489,57,524,59,518,59,489,63,281,62"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="489,35,524,43,519,42,489,41"/>
+</map>

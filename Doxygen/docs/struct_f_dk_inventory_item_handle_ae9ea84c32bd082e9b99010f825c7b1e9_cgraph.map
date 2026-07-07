@@ -1,0 +1,9 @@
+<map id="FDkInventoryItemHandle::CreateNewHandle" name="FDkInventoryItemHandle::CreateNewHandle">
+<area shape="rect" id="Node000001" title="Creates a new inventory item handle with a unique identifier." alt="" coords="5,39,173,81"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_inventory_item_handle.html#a10baeb77be9fbe7c4d7e8101e72c467f" title=" " alt="" coords="221,5,396,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,45,207,42,202,43,173,50"/>
+<area shape="rect" id="Node000004" href="$struct_f_dk_inventory_item_handle.html#a7635303d9699310d0785cecf50abb3d8" title="Generates the next unique handle ID." alt="" coords="225,72,392,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="173,70,212,78,207,79,173,75"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_inventory_item_handle.html#ae5e234a92f8cf40241529f24497ebdb9" title="Retrieves the invalid handle ID." alt="" coords="444,5,611,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="396,24,431,26,426,27,397,29"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="UDkInventoryItemWidget::NativeConstruct" name="UDkInventoryItemWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title="Called when the widget is constructed." alt="" coords="5,69,175,112"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#a89664fb87d55b9777892c8ac82695f0f" title="Empty the inventory slot, hiding any displayed data and resetting the visual state." alt="" coords="223,69,392,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,88,210,90,205,91,175,93"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item_widget.html#ae45812bbf6f65f6535dcf4f329f3fcfd" title="Resets the cooldown display." alt="" coords="460,9,630,52"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="392,67,448,55,443,56,393,72"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item_widget.html#ab2b24c06277b82916edbd8a316ee6920" title="Sets the item icon texture." alt="" coords="698,72,868,115"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="392,88,685,92,680,94,392,94"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_item_widget.html#a1da8f201f4ddfbb38daf9386f2aa5757" title="Unbinds the delegate for changes in whether the granted ability can be cast." alt="" coords="440,128,650,171"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="392,109,444,124,438,124,392,114"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item_widget.html#a1d47ca60f5ff89e2e4e0786a876b9c4a" title="Called when the cooldown duration has finished." alt="" coords="698,5,868,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="630,27,685,28,680,29,630,32"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_item_widget.html#ad742f029dd8abaff3762622433ae6e31" title="Gets the image widget representing the item icon." alt="" coords="916,47,1111,73"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="868,36,904,44,899,44,868,42"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="867,78,899,76,904,76,868,84"/>
+</map>

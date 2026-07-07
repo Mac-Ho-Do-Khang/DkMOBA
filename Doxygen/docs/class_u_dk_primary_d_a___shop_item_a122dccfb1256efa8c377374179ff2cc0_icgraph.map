@@ -1,0 +1,21 @@
+<map id="UDkPrimaryDA_ShopItem::GetShopItemName" name="UDkPrimaryDA_ShopItem::GetShopItemName">
+<area shape="rect" id="Node000001" title="Returns the name of this shop item." alt="" coords="1111,105,1286,148"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_tooltip_widget.html#a4b71925e29356ca2d32f1daf24b5b69b" title="Sets the item information to be displayed in the tooltip." alt="" coords="910,105,1063,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1093,127,1063,129,1063,124,1098,127"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_item_widget.html#a4c025151f20c3c25f39232f8e604f202" title="Creates and sets the tooltip widget for the given shop item." alt="" coords="680,105,862,148"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="891,127,862,129,862,124,897,127"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_shop_item_widget.html#aa541905b783b82904449ca2f5b4b5e8d" title="Initializes the widget with the given shop item data." alt="" coords="471,72,624,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="662,111,625,107,625,102,667,111"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_inventory_item_widget.html#af221c73276e1e8f087aaf4671e969cde" title="Updates the widget to display the given inventory item." alt="" coords="463,139,632,181"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="668,142,633,150,633,145,662,143"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_shop_item_widget.html#aca409fd00aaf8b329afc7af6275bf930" title="Copies the necessary properties of the source widget to the target widget." alt="" coords="234,5,388,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="454,68,388,51,388,46,459,67"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_shop_item_widget.html#a7e942f206c2c1bb3afdc48c9663a532c" title="Called when the list item object is set." alt="" coords="220,72,402,115"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="453,94,402,96,402,91,458,93"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_shop_item_widget.html#a869f55da9a0c71b513b75babfa3f3432" title=" " alt="" coords="5,5,159,48"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="216,28,160,29,158,24,221,25"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_inventory_widget.html#a8f5a50392022ee6b702d630e88c0097e" title="Handles the drag and drop operation when an inventory item is dropped onto another inventory item wid..." alt="" coords="207,139,415,181"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="445,160,416,163,415,157,450,160"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="10,139,154,181"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="189,160,154,163,154,157,194,160"/>
+</map>

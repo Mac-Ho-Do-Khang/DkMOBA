@@ -1,0 +1,5 @@
+<map id="ADkTargetActor_BlackHole::ConfigureBlackHole" name="ADkTargetActor_BlackHole::ConfigureBlackHole">
+<area shape="rect" id="Node000001" title="Configures the black hole&#39;s parameters." alt="" coords="5,5,187,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#ab3fa773a37225878bd526380ad57dcf8" title="Set the team ID for this actor." alt="" coords="235,5,416,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,24,222,26,217,27,187,29"/>
+</map>

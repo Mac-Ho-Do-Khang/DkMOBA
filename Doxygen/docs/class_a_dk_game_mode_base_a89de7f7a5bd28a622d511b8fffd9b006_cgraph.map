@@ -1,0 +1,13 @@
+<map id="ADkGameModeBase::SpawnPlayerController" name="ADkGameModeBase::SpawnPlayerController">
+<area shape="rect" id="Node000001" title="Override to spawn our custom player controller." alt="" coords="5,39,235,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_game_mode_base.html#a167d9823497def7ec751e15ccedd849b" title="Finds the next available start spot for a given team ID." alt="" coords="283,5,488,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,43,270,41,265,42,236,48"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_game_mode_base.html#acf2b675e89a5f6bb694e6012c93f0648" title="Gets the team ID for a given player controller." alt="" coords="283,72,488,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,72,270,78,265,79,235,77"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_player_state.html#a32de3865a65c07331d5be82bffe38658" title="Returns the pawn class corresponding to the character the player selected in the lobby." alt="" coords="536,39,731,81"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="488,77,523,75,518,76,489,82"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_player_state.html#a9eb370c3edfffc371ed09c06825b2d35" title="Derives the team ID from the player&#39;s assigned lobby slot." alt="" coords="540,105,727,148"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="488,104,527,112,522,112,488,110"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_network_statics.html#aa1cf77ac83016f4ff883b945e986dde9" title="Returns the number of players per team in the game." alt="" coords="779,105,946,148"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="728,124,766,127,761,127,728,129"/>
+</map>

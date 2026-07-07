@@ -1,0 +1,5 @@
+<map id="UDkValueGaugeWidget::OnMaxValueChanged" name="UDkValueGaugeWidget::OnMaxValueChanged">
+<area shape="rect" id="Node000001" title="Callback function for when the attribute max value changes." alt="" coords="257,13,416,56"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_value_gauge_widget.html#acee0051f2b4332cbb7692b705a9c1608" title="Set the gauge value and bind callbacks to a specific attribute changes." alt="" coords="5,5,209,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,35,209,37,209,32,244,34"/>
+</map>

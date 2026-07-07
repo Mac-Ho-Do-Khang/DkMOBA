@@ -1,0 +1,9 @@
+<map id="UDkMatchStatWidget::NativeConstruct" name="UDkMatchStatWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,72,155,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_match_stat_widget.html#aa9d12d69c48eaec96b9a2e3fee04f4c7" title="Handles the end of the match when a team reaches the goal, updating the widget accordingly." alt="" coords="203,5,352,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,69,200,52,195,55,146,74"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_match_stat_widget.html#a2411aea812550edd73c96b843a24152a" title="Updates the match stat widget with the current influence counts for both teams." alt="" coords="203,72,352,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,91,190,92,185,94,155,96"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_match_stat_widget.html#a5ec88a8c9d4f0f692f3600e4d966859f" title="Updates the fill amount of the progress bar based on the current match progress." alt="" coords="203,139,352,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="145,113,200,133,195,134,145,118"/>
+</map>

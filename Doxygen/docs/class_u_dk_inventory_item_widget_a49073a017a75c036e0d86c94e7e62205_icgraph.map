@@ -1,0 +1,18 @@
+<map id="UDkInventoryItemWidget::IsEmpty" name="UDkInventoryItemWidget::IsEmpty">
+<area shape="rect" id="Node000001" title="Whether the widget is currently displaying an item or is empty." alt="" coords="672,109,842,152"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#a414447ca40a8f133e694aa33b1199234" title="Gets a handle to the inventory item currently associated with this widget." alt="" coords="453,109,624,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="654,131,625,133,625,128,659,130"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_widget.html#a8f5a50392022ee6b702d630e88c0097e" title="Handles the drag and drop operation when an inventory item is dropped onto another inventory item wid..." alt="" coords="197,5,405,48"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="696,103,624,77,512,53,406,38,405,33,512,47,625,72,701,103"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_item_widget.html#ad77ccc30357f9cf6c31c9da85823e640" title="Called when the left mouse button is clicked on this inventory item." alt="" coords="206,76,396,119"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="665,105,624,100,506,92,396,94,396,89,506,87,625,95,670,105"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item_widget.html#a9b337f89ecf29230d72f3c6dfc928aeb" title="Called when the right mouse button is clicked on this inventory item." alt="" coords="202,151,400,193"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="669,156,625,167,509,176,401,178,400,173,508,171,624,161,664,157"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_item_widget.html#a2d0c881befabf18958ca4ab79e536c86" title="Called when a drag operation is detected on this widget." alt="" coords="454,227,623,269"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="710,160,626,210,589,229,587,224,623,206,705,161"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="481,102,404,66,366,51,366,46,406,62,486,101"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="435,117,396,113,396,108,440,116"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="435,149,401,157,400,152,440,148"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,5,149,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="179,28,150,29,148,24,183,25"/>
+</map>

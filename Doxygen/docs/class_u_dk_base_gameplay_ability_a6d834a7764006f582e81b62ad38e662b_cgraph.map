@@ -1,0 +1,5 @@
+<map id="UDkBaseGameplayAbility::StopMontageAfterCurrentSection" name="UDkBaseGameplayAbility::StopMontageAfterCurrentSection">
+<area shape="rect" id="Node000001" title="Stops the given montage after it finishes playing the current section, ensuring complete animation." alt="" coords="5,5,227,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#ab8c345cd17111cefdb223644a979067b" title="Helper function to get the owning actor&#39;s anim instance." alt="" coords="275,5,448,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,24,262,27,256,27,227,29"/>
+</map>

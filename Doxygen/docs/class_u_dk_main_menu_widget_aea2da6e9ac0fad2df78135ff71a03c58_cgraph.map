@@ -1,0 +1,5 @@
+<map id="UDkMainMenuWidget::OnJoinSessionFailed" name="UDkMainMenuWidget::OnJoinSessionFailed">
+<area shape="rect" id="Node000001" title="Callback for when joining a session fails." alt="" coords="5,5,163,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_main_menu_widget.html#aab3714fee5bb65929be0d6d800cee7d3" title="Switches the main switcher to the main menu widget." alt="" coords="211,5,368,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,24,198,26,192,27,163,29"/>
+</map>

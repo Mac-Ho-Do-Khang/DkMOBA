@@ -1,0 +1,5 @@
+<map id="UDkInventoryItem::IncrementStackCount" name="UDkInventoryItem::IncrementStackCount">
+<area shape="rect" id="Node000001" title="Increments the stack count by one, if this item is stackable." alt="" coords="5,5,200,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#acaf47bc1eccead0e5e0d9c09aaf9a751" title="Whether this item has reached the maximum stack count defined in the shop item data asset." alt="" coords="248,13,450,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,24,235,26,229,27,200,29"/>
+</map>

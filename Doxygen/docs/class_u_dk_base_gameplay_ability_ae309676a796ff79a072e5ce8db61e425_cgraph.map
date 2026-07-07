@@ -1,0 +1,5 @@
+<map id="UDkBaseGameplayAbility::PushSelf" name="UDkBaseGameplayAbility::PushSelf">
+<area shape="rect" id="Node000001" title="Applies a push to the owning actor in the given direction and strength." alt="" coords="5,5,179,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#aead04696797e76f1f26a38ff9c15ccb6" title="Caches a pointer to the avatar character for quick access in ability logic." alt="" coords="227,5,417,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,24,214,26,208,27,179,29"/>
+</map>

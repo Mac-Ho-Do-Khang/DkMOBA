@@ -1,0 +1,5 @@
+<map id="UDkTeamSelectionWidget::NativeConstruct" name="UDkTeamSelectionWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title="Initializes the widget." alt="" coords="5,5,181,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_team_selection_widget.html#a7ce8b6c5c23e417a5a6ea564923f3762" title="The function to call when the select button is clicked." alt="" coords="229,5,404,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,24,216,26,211,27,181,29"/>
+</map>

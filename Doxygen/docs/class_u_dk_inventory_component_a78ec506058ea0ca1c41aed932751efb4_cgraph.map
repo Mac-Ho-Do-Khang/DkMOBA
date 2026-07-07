@@ -1,0 +1,22 @@
+<map id="UDkInventoryComponent::ServerConsumeInventoryItem" name="UDkInventoryComponent::ServerConsumeInventoryItem">
+<area shape="rect" id="Node000001" title="Validates the consumption of the inventory item and applies its consume effects if valid." alt="" coords="5,208,209,251"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#a467b1ae14aaa62d760f0dc5c5ea9cda7" title="Applies the gameplay effect associated with consuming this inventory item, if any." alt="" coords="257,5,482,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,206,173,133,211,93,255,58,267,53,263,57,258,62,215,97,177,137,124,209"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_component.html#a420ca0e922a4031c98999c6a8c6b1597" title="Callback when the stack count of an inventory item has changed." alt="" coords="263,96,476,155"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,205,256,164,274,159,270,162,258,169,160,210"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item.html#a194d96ca208ee1c1fac2d59d4d5c3068" title="Decrements the stack count by one." alt="" coords="269,179,470,221"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="208,216,256,212,251,214,210,220"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_item.html#a9c01343d82e6152e76552aa5d9285a22" title="Retrieves the unique handle for this inventory item." alt="" coords="530,267,729,293"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="209,236,517,267,513,271,209,242"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item.html#a3e4951d1a5bc778b3f82a8e191545caa" title="Gets the number of items in the stack, if this item is stackable." alt="" coords="274,296,465,339"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="173,249,291,289,287,292,173,254"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_component.html#ae463a40a00cad65d9e47d910f631bbbf" title="Validates the removal of the inventory item and removes its effects if valid." alt="" coords="271,363,468,405"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="130,249,186,299,221,325,258,348,271,356,266,356,255,353,218,330,183,303,129,254"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="319,95,320,85,329,77,345,71,369,69,397,72,415,81,410,82,396,77,369,75,347,77,332,81,324,88,324,97"/>
+<area shape="poly" id="edge10_Node000007_Node000005" title=" " alt="" coords="454,359,481,348,505,331,529,314,565,300,570,298,531,318,508,336,483,353,456,365"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_inventory_component.html#aa816bf994dc35175e510bdedca4e6c6e" title=" " alt="" coords="530,352,729,395"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="468,377,517,378,512,378,468,383"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_inventory_item.html#af79033d3aad69a558d3ffa281263e9da" title="Removes the gameplay effect and revokes the granted ability associated with this inventory item when ..." alt="" coords="537,419,722,461"/>
+<area shape="poly" id="edge11_Node000007_Node000009" title=" " alt="" coords="468,403,525,417,519,417,468,408"/>
+<area shape="poly" id="edge9_Node000008_Node000008" title=" " alt="" coords="581,350,579,342,587,333,604,327,630,325,657,328,676,337,670,336,656,333,630,331,605,333,590,337,584,343,585,353"/>
+</map>

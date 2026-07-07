@@ -1,0 +1,11 @@
+<map id="UDkInventoryItem" name="UDkInventoryItem">
+<area shape="rect" id="Node000001" title="Runtime representation of a shop item held in the player&#39;s inventory." alt="" coords="118,180,247,207"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,75,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,114,166,178,162,181,70,119"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_inventory_item_handle.html" title="Lightweight handle uniquely identifying an inventory item instance within the inventory." alt="" coords="99,81,266,108"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,122,185,181,180,179,181,125"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_primary_d_a___shop_item.html" title="Primary Data Asset representing a purchasable item available in the shop." alt="" coords="291,81,466,108"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="342,115,209,182,207,177,337,115"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="310,5,448,32"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="380,45,381,82,376,80,377,49"/>
+</map>

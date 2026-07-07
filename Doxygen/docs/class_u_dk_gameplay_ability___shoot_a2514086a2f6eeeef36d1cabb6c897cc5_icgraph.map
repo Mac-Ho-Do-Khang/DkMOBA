@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Shoot::GetShootingEventTag" name="UDkGameplayAbility_Shoot::GetShootingEventTag">
+<area shape="rect" id="Node000001" title="Gets the gameplay tag associated with the projectile spawning event, signaled by the animation notify..." alt="" coords="208,5,405,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,160,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,27,160,29,160,24,195,26"/>
+</map>

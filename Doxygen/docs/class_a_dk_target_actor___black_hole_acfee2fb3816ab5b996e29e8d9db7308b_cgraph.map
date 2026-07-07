@@ -1,0 +1,5 @@
+<map id="ADkTargetActor_BlackHole::OnNewActorInRange" name="ADkTargetActor_BlackHole::OnNewActorInRange">
+<area shape="rect" id="Node000001" title="Called when an actor enters the detection sphere." alt="" coords="5,5,187,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#af0cc8cf8d587d3e89481239aea8ebd1f" title="Adds an actor to the list of affected targets and spawn the corresponding pulling visual effect." alt="" coords="235,5,421,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,24,222,26,217,27,187,29"/>
+</map>

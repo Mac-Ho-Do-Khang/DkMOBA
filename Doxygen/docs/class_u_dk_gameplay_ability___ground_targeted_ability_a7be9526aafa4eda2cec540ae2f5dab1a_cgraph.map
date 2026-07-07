@@ -1,0 +1,18 @@
+<map id="UDkGameplayAbility_GroundTargetedAbility::StartGroundPickTargeting" name="UDkGameplayAbility_GroundTargetedAbility::StartGroundPickTargeting">
+<area shape="rect" id="Node000001" title="Plays an optional target montage and spawns a ground&#45;pick target actor configured with the given radi..." alt="" coords="5,261,184,320"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a6fceead5636676e2bb76e3d74a1b7d6f" title="Hook for subclasses to further configure the spawned ground&#45;pick target actor (e.g...." alt="" coords="239,5,459,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,260,123,219,151,169,186,118,230,74,238,70,235,75,233,78,190,121,155,172,128,221,110,262"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_base_gameplay_ability.html#a89481a5474b0f1af7daa28d136244de9" title="Whether debug visuals for traces should be drawn." alt="" coords="249,112,448,155"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="119,259,167,210,198,186,230,164,244,160,240,163,233,169,201,190,171,214,123,263"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#acde85ce0544406f4f0bb91bc6e138f2e" title="Callback for when the ground pick target data is cancelled by the player. Forwards to the correspondi..." alt="" coords="232,179,466,237"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="183,259,244,241,240,244,186,264"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a96b69acb24812f0d0eb3c07a9742a1d6" title="Callback for when the ground pick target data is confirmed by the player. Commits the ability and for..." alt="" coords="247,261,451,320"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="183,288,234,289,229,292,185,293"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_target_actor___ground_pick.html#a3ddf3b27440ff8e04d24fcf5083dabff" title="Configures whether to draw debug visuals for the targeting area and trace." alt="" coords="254,344,444,387"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="184,315,232,329,259,339,254,340,231,335,185,320"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_target_actor___ground_pick.html#a5aecb870038043042b1888cca780d3e8" title="Sets the distance for the trace from the camera view." alt="" coords="254,411,444,453"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="126,318,175,359,233,396,247,404,242,405,230,401,172,363,125,323"/>
+<area shape="rect" id="Node000008" href="$class_a_dk_target_actor___ground_pick.html#a5b9eea9ad72eb198c9d7df770adf31a2" title="Sets the radius of the targeting area." alt="" coords="254,477,444,520"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="112,318,161,392,194,430,233,463,243,471,238,470,230,467,190,434,156,395,110,323"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="301,111,299,102,307,93,324,87,349,85,376,88,394,96,389,97,375,93,349,91,325,93,310,97,304,103,306,112"/>
+</map>

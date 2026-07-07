@@ -1,0 +1,15 @@
+<map id="UDkItemWidget::SetItemIcon" name="UDkItemWidget::SetItemIcon">
+<area shape="rect" id="Node000001" title="Sets the item icon displayed in the widget." alt="" coords="668,113,863,140"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_item_widget.html#aa541905b783b82904449ca2f5b4b5e8d" title="Initializes the widget with the given shop item data." alt="" coords="452,72,605,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="650,111,605,107,605,101,656,111"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item_drag_drop_operation.html#a87db0cae44df806a61e369e0a980efde" title="Sets the inventory item widget being dragged and initializes the visual representation of the dragged..." alt="" coords="436,139,620,181"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="655,142,621,150,620,144,650,143"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_shop_item_widget.html#aca409fd00aaf8b329afc7af6275bf930" title="Copies the necessary properties of the source widget to the target widget." alt="" coords="221,5,374,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="435,68,374,51,374,46,440,67"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_shop_item_widget.html#a7e942f206c2c1bb3afdc48c9663a532c" title="Called when the list item object is set." alt="" coords="207,72,388,115"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="433,94,389,96,388,91,438,93"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_shop_item_widget.html#a869f55da9a0c71b513b75babfa3f3432" title=" " alt="" coords="5,5,159,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="203,28,160,29,158,24,208,25"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_item_widget.html#a2d0c881befabf18958ca4ab79e536c86" title="Called when a drag operation is detected on this widget." alt="" coords="213,139,382,181"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="417,160,382,163,382,157,423,160"/>
+</map>

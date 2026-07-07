@@ -1,0 +1,9 @@
+<map id="UDkActorRendererWidget::NativeConstruct" name="UDkActorRendererWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,39,179,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_actor_renderer_widget.html#a2bb0ebe50c2b559d19400d1fca39adb8" title="Starts the timer to update the render target at the specified render rate." alt="" coords="227,5,400,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,44,214,41,209,43,180,50"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_actor_renderer_widget.html#a6efa003d432ffc292ea97a7d218c5b0c" title="Configures the render target and sets it to the material parameter of the display image." alt="" coords="227,72,400,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="179,70,214,78,208,78,179,76"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_actor_renderer_widget.html#aba9b8fdd40a82b5c630005c6fc066a61" title="Updates the render target by calling the update function on the render target actor." alt="" coords="448,5,621,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,24,435,26,430,27,401,29"/>
+</map>

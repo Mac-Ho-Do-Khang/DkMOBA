@@ -1,0 +1,5 @@
+<map id="UDkLobbyWidget::OnCharactersDefinitionLoaded" name="UDkLobbyWidget::OnCharactersDefinitionLoaded">
+<area shape="rect" id="Node000001" title="Called when the character definitions have finished loading." alt="" coords="5,5,219,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_asset_manager.html#a66da725692684d7e5e275736a6d0b5df" title="Get the singleton instance of the asset manager." alt="" coords="267,13,428,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,24,254,27,248,27,219,29"/>
+</map>

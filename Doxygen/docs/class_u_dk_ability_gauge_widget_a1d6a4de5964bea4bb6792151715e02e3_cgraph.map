@@ -1,0 +1,7 @@
+<map id="UDkAbilityGaugeWidget::UpdateCanAbilityBeCasted" name="UDkAbilityGaugeWidget::UpdateCanAbilityBeCasted">
+<area shape="rect" id="Node000001" title="Updates the display of whether the ability can currently be casted." alt="" coords="5,39,195,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#ac067c6276ba3d0770d19da9e3f7f7f9a" title="Returns true if the specified ability can be activated based on its cost, false otherwise." alt="" coords="243,5,413,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,44,230,41,225,42,195,49"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_gauge_widget.html#aa06a1225401634ac6f3a494ecee49a23" title="Retrieves the gameplay ability spec from based on the currently displayed ability." alt="" coords="246,72,410,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,71,234,79,228,79,195,77"/>
+</map>

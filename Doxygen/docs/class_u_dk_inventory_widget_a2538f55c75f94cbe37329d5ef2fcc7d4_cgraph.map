@@ -1,0 +1,10 @@
+<map id="UDkInventoryWidget::ClearContextMenuWidget" name="UDkInventoryWidget::ClearContextMenuWidget">
+<area shape="rect" id="Node000001" title="Clears the context menu widget from the viewport and resets the pointer." alt="" coords="5,29,185,72"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_inventory_item_handle.html#afca66f9a2420bb9e6ee79710339fc210" title="Retrieves an invalid inventory item handle." alt="" coords="233,29,400,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,48,220,50,214,51,185,53"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="275,27,273,19,280,10,294,5,316,3,340,5,356,14,350,13,338,10,316,8,296,10,283,15,278,21,279,30"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_inventory_item_handle.html#a10baeb77be9fbe7c4d7e8101e72c467f" title=" " alt="" coords="448,29,623,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,48,435,51,430,51,400,53"/>
+<area shape="rect" id="Node000004" href="$struct_f_dk_inventory_item_handle.html#ae5e234a92f8cf40241529f24497ebdb9" title="Retrieves the invalid handle ID." alt="" coords="671,29,839,72"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="624,48,659,51,653,51,624,53"/>
+</map>

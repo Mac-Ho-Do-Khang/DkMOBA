@@ -1,0 +1,7 @@
+<map id="UDkInventoryItemWidget::BindCanCastAbilityDelegate" name="UDkInventoryItemWidget::BindCanCastAbilityDelegate">
+<area shape="rect" id="Node000001" title="Binds the delegate to listen for changes in whether the granted ability can be cast." alt="" coords="5,5,201,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#ae12b60fae1910702ec19f5d45c6208fa" title="Updates the display of whether the granted ability can currently be cast." alt="" coords="249,5,452,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,24,236,26,230,27,201,29"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_item_widget.html#ad742f029dd8abaff3762622433ae6e31" title="Gets the image widget representing the item icon." alt="" coords="500,13,695,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="453,24,487,27,482,27,453,29"/>
+</map>

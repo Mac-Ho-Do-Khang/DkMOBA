@@ -1,0 +1,13 @@
+<map id="ADkTargetActor_BlackHole::GetLifetimeReplicatedProps" name="ADkTargetActor_BlackHole::GetLifetimeReplicatedProps">
+<area shape="rect" id="Node000001" title="Overrides the replication properties." alt="" coords="5,39,198,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#afcf0f85cfd657359cbfa55b8f31c2c5a" title=" " alt="" coords="246,39,435,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,57,233,60,228,60,198,63"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_target_actor___black_hole.html#aa8ad97bf900c3904f101129715d45315" title="Called when an actor exits the detection sphere." alt="" coords="483,5,664,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="435,44,470,41,465,42,436,49"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_target_actor___black_hole.html#acfee2fb3816ab5b996e29e8d9db7308b" title="Called when an actor enters the detection sphere." alt="" coords="483,72,664,115"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="436,71,470,78,465,78,435,76"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_target_actor___black_hole.html#a85daabc036642f61ad16289a6503a329" title="Removes an actor from the list of affected targets and destroys the corresponding pulling visual effe..." alt="" coords="712,5,906,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="665,24,699,26,694,27,665,29"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_target_actor___black_hole.html#af0cc8cf8d587d3e89481239aea8ebd1f" title="Adds an actor to the list of affected targets and spawn the corresponding pulling visual effect." alt="" coords="716,72,902,115"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="665,91,703,93,697,93,665,96"/>
+</map>

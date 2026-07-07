@@ -1,0 +1,13 @@
+<map id="UDkMainMenuWidget::SwitchToWaitingWidget" name="UDkMainMenuWidget::SwitchToWaitingWidget">
+<area shape="rect" id="Node000001" title="Switches the main switcher to the waiting widget and sets the provided text and cancel button visibil..." alt="" coords="465,72,624,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_main_menu_widget.html#a8ba6e080e134f95fd5b256285fdc46fd" title="Callback for when the create session button is clicked." alt="" coords="211,5,417,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,68,390,51,391,46,457,67"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_main_menu_widget.html#ad9257bfe641d8a5ee378e1c662d04993" title="Callback for when the join session button is clicked." alt="" coords="218,72,410,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="447,94,410,96,410,91,452,93"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_main_menu_widget.html#a1c873c295213dfb7a9742d2102e12cda" title="Callback for when the login button is clicked." alt="" coords="235,139,392,181"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="457,119,391,141,390,135,452,120"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_main_menu_widget.html#a5d5c55ea9f85df43b2b9bbc2a2f4b776" title=" " alt="" coords="5,72,163,115"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="222,54,161,74,159,69,226,51"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="200,94,164,96,163,91,206,92"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="221,135,160,118,161,113,226,133"/>
+</map>

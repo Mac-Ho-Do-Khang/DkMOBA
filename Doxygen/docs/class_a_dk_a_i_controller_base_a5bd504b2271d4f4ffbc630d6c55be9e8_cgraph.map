@@ -1,0 +1,9 @@
+<map id="ADkAIControllerBase::OnTargetPerceptionForgotten" name="ADkAIControllerBase::OnTargetPerceptionForgotten">
+<area shape="rect" id="Node000001" title="Callback function that is called when the AI perception component forgets about a target." alt="" coords="5,72,205,115"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_a_i_controller_base.html#acb1477d8c09d10af2bf4a016505ce6aa" title="Retrieves the current target actor from the blackboard." alt="" coords="263,5,410,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,69,251,51,246,53,182,74"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_a_i_controller_base.html#a41d61b2a0c529d5d0b8af0817ac92d0c" title="Retrieves the next hostile actor perceived by the AI perception component." alt="" coords="253,72,420,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,91,240,93,235,94,206,96"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_a_i_controller_base.html#a8e79642d763fea045053d3b9a48493db" title="Sets the current target actor in the blackboard." alt="" coords="263,139,410,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,113,251,134,246,135,181,118"/>
+</map>

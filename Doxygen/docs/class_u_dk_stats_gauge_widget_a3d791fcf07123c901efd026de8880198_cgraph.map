@@ -1,0 +1,5 @@
+<map id="UDkStatsGaugeWidget::OnAttributeValueChanged" name="UDkStatsGaugeWidget::OnAttributeValueChanged">
+<area shape="rect" id="Node000001" title="Callback function that is called when the attribute&#39;s value changes." alt="" coords="5,5,185,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_stats_gauge_widget.html#aefb4af0ca2c06d8c20c53b6c1dd8b761" title="Sets the value of the attribute and updates the widget&#39;s display." alt="" coords="233,5,391,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,24,220,26,214,27,185,29"/>
+</map>

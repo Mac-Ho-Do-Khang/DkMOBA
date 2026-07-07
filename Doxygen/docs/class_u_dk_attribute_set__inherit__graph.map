@@ -1,0 +1,7 @@
+<map id="UDkAttributeSet" name="UDkAttributeSet">
+<area shape="rect" id="Node000001" title="Attribute set containing core gameplay attributes shared by all characters." alt="" coords="24,80,141,107"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_player_attribute_set.html" title="Attribute set extending the base set with player&#45;exclusive progression attributes." alt="" coords="5,155,160,181"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="84,121,85,155,80,153,81,124"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="32,5,133,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,45,85,80,80,79,81,50"/>
+</map>

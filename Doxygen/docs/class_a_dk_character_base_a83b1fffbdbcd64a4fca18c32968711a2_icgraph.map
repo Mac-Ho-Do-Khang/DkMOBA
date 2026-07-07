@@ -1,0 +1,22 @@
+<map id="ADkCharacterBase::IsDead" name="ADkCharacterBase::IsDead">
+<area shape="rect" id="Node000001" title="Checks if the character is currently dead." alt="" coords="1823,77,2007,104"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a09ccd13ccb9408fab85d11da9ce0f56f" title="Callback function that is called whenever the character&#39;s stun status changes (e.g...." alt="" coords="1316,5,1532,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1846,73,1774,60,1649,44,1533,35,1533,29,1650,39,1775,55,1852,73"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_character_base.html#ad2f4a6c20ce22ca75f1e7efc4550a251" title="Callback function that is called when the death montage finishes playing." alt="" coords="1580,69,1775,112"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1804,91,1775,93,1775,88,1810,91"/>
+<area shape="rect" id="Node000010" href="$class_a_dk_player_character.html#a8394770027143a2dd7927117bbc4efde" title="Implements custom logic when the character is no longer stunned." alt="" coords="1607,136,1748,179"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="1853,108,1749,140,1748,135,1847,109"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_character_base.html#ac632aa5d37742aefbe87de0b32e7c158" title="Binds delegates to listen for changes in the character&#39;s gameplay attributes (e.g...." alt="" coords="566,37,793,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1298,32,794,56,794,51,1303,31"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_character_base.html#a4411828e737c5b31c9b7a1003e0fe39d" title="Sets default values for this character&#39;s properties." alt="" coords="263,45,518,72"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="548,59,519,61,518,56,553,58"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_character_base.html#ae1543fb33c1d38758f9d28e94cab0a57" title="Replicates properties to clients." alt="" coords="5,37,215,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="245,59,215,61,214,56,250,58"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_character_base.html#a6c33c09176bb6413f535ae05f9c1eb09" title="Plays the death montage animation when the character dies." alt="" coords="1322,72,1526,115"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1562,92,1527,95,1526,90,1568,92"/>
+<area shape="rect" id="Node000008" href="$class_a_dk_character_base.html#a7e65b5ce1fcfc62b0e397914bd063ec9" title="Handles the character&#39;s death logic, such as playing death animation, disabling input,..." alt="" coords="1106,76,1268,103"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1304,91,1268,93,1268,88,1309,91"/>
+<area shape="rect" id="Node000009" href="$class_a_dk_character_base.html#aac70082355c5b462b22cea2b59b2fc65" title="Callback function that is called whenever the character&#39;s death status changes (e...." alt="" coords="841,67,1058,109"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1087,89,1058,91,1058,86,1093,89"/>
+<area shape="poly" id="edge9_Node000009_Node000003" title=" " alt="" coords="823,75,794,74,794,68,829,75"/>
+</map>

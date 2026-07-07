@@ -1,0 +1,5 @@
+<map id="UDkAbilitySystemStatics::GetAttributeGoldTag" name="UDkAbilitySystemStatics::GetAttributeGoldTag">
+<area shape="rect" id="Node000001" title="Gets the gameplay tag associated with gold attribute, to be used for set&#45;by&#45;caller values in gameplay..." alt="" coords="197,5,367,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___die.html#addd165ad696b7a35b0a23822d2dd95f3" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,149,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,27,149,29,149,24,184,26"/>
+</map>

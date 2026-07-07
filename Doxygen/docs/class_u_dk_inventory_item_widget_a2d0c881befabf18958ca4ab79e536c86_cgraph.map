@@ -1,0 +1,11 @@
+<map id="UDkInventoryItemWidget::NativeOnDragDetected" name="UDkInventoryItemWidget::NativeOnDragDetected">
+<area shape="rect" id="Node000001" title="Called when a drag operation is detected on this widget." alt="" coords="5,39,175,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#a49073a017a75c036e0d86c94e7e62205" title="Whether the widget is currently displaying an item or is empty." alt="" coords="230,5,400,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,45,217,41,212,42,176,50"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item_drag_drop_operation.html#a87db0cae44df806a61e369e0a980efde" title="Sets the inventory item widget being dragged and initializes the visual representation of the dragged..." alt="" coords="223,72,407,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,70,210,77,205,78,175,75"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item_widget.html#a196496b765335f477c1f2e4d180cfaa2" title="Gets the texture to display for the inventory item." alt="" coords="468,43,637,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="407,79,454,76,449,77,408,85"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_item_widget.html#aeef219c013d068df8b18b510a4ad8e1c" title="Sets the item icon displayed in the widget." alt="" coords="455,109,649,136"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="408,102,442,109,437,109,407,107"/>
+</map>

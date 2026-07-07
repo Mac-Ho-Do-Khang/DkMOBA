@@ -1,0 +1,11 @@
+<map id="UDkShopItemWidget::GetInputs" name="UDkShopItemWidget::GetInputs">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,93,159,136"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_item_widget.html#ac9bbb021788e5d61751ce5731226c5ee" title=" " alt="" coords="226,5,428,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,90,206,58,229,52,225,54,208,62,130,95"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_asset_manager.html#a66da725692684d7e5e275736a6d0b5df" title="Get the singleton instance of the asset manager." alt="" coords="247,72,408,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,103,234,95,229,98,160,108"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_asset_manager.html#ac39e2c672a96cfc66790ea53a994b07e" title="Get the possible combinations (i.e., which items can be created using this item as an ingredient) for..." alt="" coords="207,123,448,165"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,121,194,127,188,128,159,126"/>
+<area shape="rect" id="Node000005" href="$struct_f_dk_shop_item_collection.html#ad64c04f55dc8bb580f7fc5eeb7730f08" title="Returns an array of shop items contained in this collection." alt="" coords="247,189,408,232"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="122,134,208,175,236,187,230,187,206,180,121,139"/>
+</map>

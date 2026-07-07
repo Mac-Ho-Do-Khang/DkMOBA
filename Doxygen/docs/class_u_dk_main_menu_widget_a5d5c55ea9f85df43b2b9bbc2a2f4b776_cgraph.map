@@ -1,0 +1,34 @@
+<map id="UDkMainMenuWidget::NativeConstruct" name="UDkMainMenuWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,223,163,265"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_main_menu_widget.html#a1bdf329c489d278fd81cab1ca61e619b" title="Callback for when the login process is completed." alt="" coords="488,5,645,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,222,107,186,133,142,166,99,187,80,209,64,241,48,274,36,343,20,411,14,475,16,470,18,411,20,343,26,275,41,243,53,212,69,190,84,170,103,137,145,112,188,96,224"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_main_menu_widget.html#aab3714fee5bb65929be0d6d800cee7d3" title="Switches the main switcher to the main menu widget." alt="" coords="698,93,856,136"/>
+<area shape="poly" id="edge14_Node000001_Node000003" title=" " alt="" coords="95,221,114,193,140,161,172,131,210,108,270,87,333,74,397,66,462,65,582,73,686,91,681,93,582,78,461,70,398,72,334,79,271,92,212,113,175,135,144,165,118,196,100,223"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_main_menu_widget.html#a8ba6e080e134f95fd5b256285fdc46fd" title="Callback for when the create session button is clicked." alt="" coords="220,123,426,165"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="120,220,210,175,229,169,225,173,212,180,123,224"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_main_menu_widget.html#ad9257bfe641d8a5ee378e1c662d04993" title="Callback for when the join session button is clicked." alt="" coords="227,189,418,232"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="162,231,214,224,210,228,165,235"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_main_menu_widget.html#aea2da6e9ac0fad2df78135ff71a03c58" title="Callback for when joining a session fails." alt="" coords="244,323,402,365"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="121,263,212,308,232,317,227,319,210,313,122,268"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_main_menu_widget.html#a1c873c295213dfb7a9742d2102e12cda" title="Callback for when the login button is clicked." alt="" coords="244,256,402,299"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="162,252,231,263,227,266,164,258"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_main_menu_widget.html#adc3fde47a37d60e3dbf09c71dc5cb86a" title="Callback for when the text in the new session name editable text box changes." alt="" coords="211,389,435,432"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="100,263,147,320,178,350,212,375,222,382,217,383,209,380,174,354,143,323,100,268"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_main_menu_widget.html#a11adfdc97235983b2b221ee9fc3f70ec" title="Updates the displayed lobby list to show all currently available sessions." alt="" coords="244,456,402,499"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="93,263,111,303,136,351,170,400,212,442,232,455,227,456,209,446,166,403,132,354,107,305,93,268"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="620,46,713,86,708,87,620,51"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_main_menu_widget.html#a35046542a1aa15d448ac8d40142713ae" title="Callback for when the cancel button in the waiting widget is clicked while creating a session." alt="" coords="488,123,646,165"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="426,141,474,143,469,145,427,147"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_main_menu_widget.html#a4c90b80bdff846e246c8d44244fcf84e" title="Switches the main switcher to the waiting widget and sets the provided text and cancel button visibil..." alt="" coords="487,189,646,232"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="403,163,474,184,469,186,404,169"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="645,130,686,127,681,129,647,136"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="418,208,474,210,469,212,420,213"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="401,329,458,316,522,298,587,273,649,242,678,220,705,196,749,150,753,147,709,200,682,225,652,246,590,278,524,303,460,321,403,334"/>
+<area shape="poly" id="edge12_Node000009_Node000006" title=" " alt="" coords="401,253,475,235,470,238,403,258"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_network_statics.html#a6615df6ba38fe7c6558c9fc13fa8ec97" title="Returns the session name key used for command line arguments." alt="" coords="493,389,640,432"/>
+<area shape="poly" id="edge16_Node000011_Node000012" title=" " alt="" coords="401,453,475,436,480,434,403,458"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_lobby_entry_widget.html#a96b268a373d8e2ac11f04febe5ab165f" title=" " alt="" coords="489,456,644,499"/>
+<area shape="poly" id="edge17_Node000011_Node000013" title=" " alt="" coords="402,475,476,477,471,478,402,480"/>
+<area shape="rect" id="Node000014" href="$class_u_dk_main_menu_widget.html#ae5ed49f4be4d34c5548afcc0e4973480" title="Callback for when a lobby entry is selected." alt="" coords="483,523,650,565"/>
+<area shape="poly" id="edge18_Node000011_Node000014" title=" " alt="" coords="402,496,474,518,469,518,402,501"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="ADkAIControllerBase" name="ADkAIControllerBase">
+<area shape="rect" id="Node000001" title="Base AI controller that uses sight&#45;based AI perception to track and react to targets." alt="" coords="5,80,152,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="29,5,128,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,46,81,80,76,79,77,50"/>
+</map>

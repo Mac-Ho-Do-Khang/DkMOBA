@@ -1,0 +1,5 @@
+<map id="UDkInventoryWidget" name="UDkInventoryWidget">
+<area shape="rect" id="Node000001" title="Widget displaying the player&#39;s full inventory as a grid of UDkInventoryItemWidget slots." alt="" coords="5,80,149,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="27,5,127,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,46,80,80,74,79,75,50"/>
+</map>

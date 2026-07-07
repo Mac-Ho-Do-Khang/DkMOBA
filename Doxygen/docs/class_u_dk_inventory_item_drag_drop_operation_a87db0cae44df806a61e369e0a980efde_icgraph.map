@@ -1,0 +1,5 @@
+<map id="UDkInventoryItemDragDropOperation::SetDraggedItem" name="UDkInventoryItemDragDropOperation::SetDraggedItem">
+<area shape="rect" id="Node000001" title="Sets the inventory item widget being dragged and initializes the visual representation of the dragged..." alt="" coords="223,5,407,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#a2d0c881befabf18958ca4ab79e536c86" title="Called when a drag operation is detected on this widget." alt="" coords="5,5,175,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,27,175,29,175,24,210,26"/>
+</map>

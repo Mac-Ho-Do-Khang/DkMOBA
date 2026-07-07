@@ -1,0 +1,7 @@
+<map id="FDkPlayerSelectionInformation::GetInvalidSlot" name="FDkPlayerSelectionInformation::GetInvalidSlot">
+<area shape="rect" id="Node000001" title="Returns the invalid slot value." alt="" coords="264,39,466,81"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_player_selection_information.html#a837385c5bf55c5523a2e4938522e0865" title=" " alt="" coords="5,5,216,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,45,216,43,216,38,251,44"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_player_selection_information.html#a9837ba8f237486ca087be7a4da016462" title="Returns true if the player information is valid." alt="" coords="9,72,212,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,76,212,83,212,77,251,75"/>
+</map>

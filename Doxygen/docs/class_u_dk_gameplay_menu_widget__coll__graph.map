@@ -1,0 +1,5 @@
+<map id="UDkGameplayMenuWidget" name="UDkGameplayMenuWidget">
+<area shape="rect" id="Node000001" title="In&#45;game pause and end&#45;screen menu widget providing Resume, Main Menu, and Quit buttons." alt="" coords="5,80,186,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="45,5,146,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,46,98,81,93,79,94,50"/>
+</map>

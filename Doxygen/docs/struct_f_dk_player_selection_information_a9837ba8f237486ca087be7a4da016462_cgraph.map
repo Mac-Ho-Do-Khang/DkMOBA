@@ -1,0 +1,7 @@
+<map id="FDkPlayerSelectionInformation::IsValid" name="FDkPlayerSelectionInformation::IsValid">
+<area shape="rect" id="Node000001" title="Returns true if the player information is valid." alt="" coords="5,39,208,81"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_player_selection_information.html#a37b9d5ef7d4e29659a0988ed8ab32279" title="Returns the invalid slot value." alt="" coords="256,5,458,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,44,243,42,238,43,209,49"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#aa1cf77ac83016f4ff883b945e986dde9" title="Returns the number of players per team in the game." alt="" coords="274,72,440,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,71,261,80,256,80,208,76"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkInventoryItemWidget::UpdateCooldown" name="UDkInventoryItemWidget::UpdateCooldown">
+<area shape="rect" id="Node000001" title="Called at regular intervals while the item is on cooldown to update the displayed cooldown time." alt="" coords="5,5,175,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_widget.html#ad742f029dd8abaff3762622433ae6e31" title="Gets the image widget representing the item icon." alt="" coords="223,13,418,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,24,209,26,204,27,175,29"/>
+</map>

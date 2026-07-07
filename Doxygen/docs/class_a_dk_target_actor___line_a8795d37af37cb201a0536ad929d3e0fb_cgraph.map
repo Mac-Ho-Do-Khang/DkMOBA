@@ -1,0 +1,5 @@
+<map id="ADkTargetActor_Line::CheckForTargetsAndReport" name="ADkTargetActor_Line::CheckForTargetsAndReport">
+<area shape="rect" id="Node000001" title="Performs the line trace to check for targets and reports the results back to the ability." alt="" coords="5,5,197,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___line.html#a5ec16f4885260a5af1cb9d606c60f3aa" title="Determines whether the specified actor should be reported as a target based on team affiliation and o..." alt="" coords="245,5,436,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,24,231,26,226,27,197,29"/>
+</map>

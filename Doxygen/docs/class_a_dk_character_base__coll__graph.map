@@ -1,0 +1,27 @@
+<map id="ADkCharacterBase" name="ADkCharacterBase">
+<area shape="rect" id="Node000001" title="Base character class shared by all characters in the game." alt="" coords="1034,157,1168,184"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="668,5,755,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="770,19,824,26,885,37,950,55,1011,82,1036,98,1059,118,1092,158,1087,156,1055,122,1033,103,1008,86,948,60,884,42,823,31,771,25"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="633,56,790,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="806,76,906,92,1011,120,1048,137,1081,157,1076,156,1045,141,1009,125,905,97,806,81"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="618,107,805,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="821,126,1010,149,1039,157,1034,157,1009,155,821,132"/>
+<area shape="rect" id="Node000005" href="$class_i_dk_render_actor_target_interface.html" title="Interface for actors that can serve as rendering targets in the scene capture system." alt="" coords="610,157,813,184"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="828,168,1036,170,1031,171,828,173"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_ability_system_component.html" title="Custom Ability System Component extending GAS with project&#45;specific initialization,..." alt="" coords="613,208,810,235"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="825,217,916,211,1009,197,1061,185,1066,184,1010,203,916,216,826,222"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="204,147,383,173"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="398,165,490,174,587,188,658,207,653,207,586,193,490,179,398,170"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_primary_d_a___ability_system_generics.html" title="Primary Data Asset that centralizes shared Ability System configuration for all characters." alt="" coords="193,197,393,240"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="408,217,616,220,610,221,409,222"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,205,144,232"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="159,216,195,218,190,220,160,221"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_attribute_set.html" title="Attribute set containing core gameplay attributes shared by all characters." alt="" coords="653,260,770,287"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="786,277,837,277,894,273,952,263,1009,246,1032,232,1054,216,1086,186,1091,183,1058,220,1035,237,1011,250,954,269,894,279,837,282,786,282"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="243,264,343,291"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="359,274,655,273,650,275,359,279"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_context_effect_component.html" title="Plays surface&#45;aware motion sounds and particles (footsteps, landings, etc.) for the owning character." alt="" coords="614,313,809,340"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="807,339,856,341,909,338,960,328,1008,307,1040,280,1065,246,1082,211,1093,186,1097,183,1087,213,1070,248,1044,284,1011,312,962,333,909,344,856,347,807,345"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="228,315,358,341"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="373,325,616,327,611,327,373,330"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="FDkInventoryItemHandle::InvalidHandle" name="FDkInventoryItemHandle::InvalidHandle">
+<area shape="rect" id="Node000001" title="Retrieves an invalid inventory item handle." alt="" coords="5,29,173,72"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="47,28,46,19,53,10,67,5,89,3,113,5,128,13,123,14,111,10,89,8,68,10,56,15,51,21,52,29"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_inventory_item_handle.html#a10baeb77be9fbe7c4d7e8101e72c467f" title=" " alt="" coords="221,29,396,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,48,208,50,202,51,173,53"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_inventory_item_handle.html#ae5e234a92f8cf40241529f24497ebdb9" title="Retrieves the invalid handle ID." alt="" coords="444,29,611,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="396,48,431,51,426,51,397,53"/>
+</map>

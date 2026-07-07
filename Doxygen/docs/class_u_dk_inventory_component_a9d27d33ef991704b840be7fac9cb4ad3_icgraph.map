@@ -1,0 +1,9 @@
+<map id="UDkInventoryComponent::GetInventoryItemByHandle" name="UDkInventoryComponent::GetInventoryItemByHandle">
+<area shape="rect" id="Node000001" title="Retrieves the inventory item instance associated with the given handle." alt="" coords="421,39,608,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#a29390113da9fe4b59b0f295d6e9a87c2" title=" " alt="" coords="200,5,370,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="403,44,370,42,370,36,408,44"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_component.html#a2aa64422747ab06f4c0b551de2e0a630" title="Attempts to activate the inventory item associated with the given handle, applying its effects if act..." alt="" coords="197,72,373,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="409,75,374,83,373,78,403,76"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,72,149,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="179,94,149,96,149,91,184,93"/>
+</map>

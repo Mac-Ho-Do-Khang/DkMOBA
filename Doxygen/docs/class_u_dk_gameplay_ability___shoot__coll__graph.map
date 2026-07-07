@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Shoot" name="UDkGameplayAbility_Shoot">
+<area shape="rect" id="Node000001" title="Gameplay Ability that spawns and fires a projectile from the owning character." alt="" coords="20,155,164,197"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html" title="Base Gameplay Ability class providing shared utility functions for all abilities in the project." alt="" coords="5,80,179,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,120,95,155,89,154,90,124"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="29,5,155,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,45,95,80,89,79,91,50"/>
+</map>

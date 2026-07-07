@@ -1,0 +1,5 @@
+<map id="ADkAICharacterMinion::ApplyMeshBasedOnTeamID" name="ADkAICharacterMinion::ApplyMeshBasedOnTeamID">
+<area shape="rect" id="Node000001" title="Applies the appropriate skin based on the character&#39;s team." alt="" coords="5,5,200,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a848f953a61ea582da7e993fb60765010" title="Returns the team ID of this controller for AI perception and team&#45;based logic." alt="" coords="248,5,456,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,24,235,26,230,27,200,29"/>
+</map>

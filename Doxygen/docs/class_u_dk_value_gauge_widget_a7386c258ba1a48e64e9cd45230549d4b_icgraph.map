@@ -1,0 +1,11 @@
+<map id="UDkValueGaugeWidget::SetValue" name="UDkValueGaugeWidget::SetValue">
+<area shape="rect" id="Node000001" title="Set the value of the gauge." alt="" coords="464,64,623,107"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_value_gauge_widget.html#a7e0059a322c87218ff9647c54138303d" title="Callback function for when the attribute max value changes." alt="" coords="257,5,416,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="449,59,414,51,414,46,454,59"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_value_gauge_widget.html#acee0051f2b4332cbb7692b705a9c1608" title="Set the gauge value and bind callbacks to a specific attribute changes." alt="" coords="5,56,209,115"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="447,88,209,88,209,83,450,83"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_value_gauge_widget.html#a25a1884e7023c95e26a02fab73f86586" title="Callback function for when the attribute value changes." alt="" coords="257,123,416,165"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="454,111,415,125,414,119,449,112"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="239,52,210,62,208,57,244,50"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="239,120,209,114,209,109,245,120"/>
+</map>

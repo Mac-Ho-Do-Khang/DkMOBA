@@ -1,0 +1,45 @@
+<map id="UDkLobbyWidget::NativeConstruct" name="UDkLobbyWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title="Initializes the widget and binds necessary events." alt="" coords="5,405,233,432"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_lobby_widget.html#a3f67a64722bfea43d1982131bd18bf05" title="Clears and populates the team selection slots." alt="" coords="301,81,490,124"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,404,140,355,172,285,218,209,247,173,279,142,300,130,297,134,282,146,250,177,222,212,176,288,145,357,127,406"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_lobby_widget.html#a6207e8104ac0de8e10ddf354049d0b3c" title="Configures the lobby widget based on the current game state." alt="" coords="301,180,490,223"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="127,404,185,327,229,280,279,239,304,227,300,231,282,244,232,284,189,330,131,406"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_asset_manager.html#a66da725692684d7e5e275736a6d0b5df" title="Get the singleton instance of the asset manager." alt="" coords="593,268,754,295"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="129,404,153,376,188,342,231,308,280,283,357,263,437,255,514,256,583,264,578,266,513,262,437,261,358,268,282,288,234,313,191,346,157,380,133,406"/>
+<area shape="rect" id="Node000014" href="$class_u_dk_asset_manager.html#acf3133d22b145896e91ff84391a7ab1b" title="Load all the character definitions asynchronously." alt="" coords="283,364,508,407"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="232,403,270,399,265,402,234,407"/>
+<area shape="rect" id="Node000016" href="$class_u_dk_lobby_widget.html#ad5f48a7d96394ee3e5d588a3e468ef14" title="Called when the character definitions have finished loading." alt="" coords="289,297,502,340"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="149,403,280,350,303,343,299,347,282,354,152,407"/>
+<area shape="rect" id="Node000017" href="$class_u_dk_lobby_widget.html#ab74237586a7a3edc200444a31be4703c" title="Called when a character is selected in the character selection tile view." alt="" coords="292,431,498,473"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="232,430,279,437,275,439,234,435"/>
+<area shape="rect" id="Node000018" href="$class_u_dk_lobby_widget.html#a07d10661e2f1291e58e3753947d25639" title="Called when the start hero selection button is clicked." alt="" coords="293,497,498,540"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="151,430,282,483,304,492,299,493,280,488,151,435"/>
+<area shape="rect" id="Node000019" href="$class_u_dk_lobby_widget.html#afb75892002a66eb0135825014e450f9d" title="Called when the start match button is clicked." alt="" coords="289,564,502,607"/>
+<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="133,430,195,488,237,521,282,550,294,557,289,558,279,554,234,525,191,492,133,435"/>
+<area shape="rect" id="Node000020" href="$class_u_dk_lobby_widget.html#a94f54176c86242b3523c87cc0cee0b35" title="Spawns the character display actor." alt="" coords="281,631,510,673"/>
+<area shape="poly" id="edge21_Node000001_Node000020" title=" " alt="" coords="127,430,151,468,185,518,229,571,255,595,282,616,291,623,286,623,279,621,251,599,225,575,180,521,146,471,127,435"/>
+<area shape="rect" id="Node000021" href="$class_u_dk_lobby_widget.html#a2ef47134ed85ffe9a540a9a1375857ae" title="Switches the lobby widget to the hero selection screen." alt="" coords="302,697,488,740"/>
+<area shape="poly" id="edge22_Node000001_Node000021" title=" " alt="" coords="125,429,144,479,176,547,222,621,250,654,282,683,292,692,286,691,279,687,246,658,218,624,171,550,140,481,124,435"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#aa1cf77ac83016f4ff883b945e986dde9" title="Returns the number of players per team in the game." alt="" coords="590,5,757,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="475,78,580,51,576,54,478,83"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_lobby_widget.html#ad5c6aed2278136b2fb3f8203f9e39656" title="Called when a team selection slot is selected." alt="" coords="562,72,785,99"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="489,94,549,92,544,95,491,99"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_team_selection_widget.html#a4f8bd00e71e4047a2357c6cd47e23317" title="Sets the slot id for this widget." alt="" coords="586,123,761,165"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="489,114,573,128,568,130,491,119"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="343,179,341,170,350,161,368,155,395,153,425,156,444,164,439,165,424,161,395,159,369,161,353,165,346,171,349,180"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_lobby_widget.html#affe9ed0307aeb2627146fa27939c3a97" title="Updates the player selection display based on the current player selections." alt="" coords="568,189,779,232"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="489,202,555,205,550,208,491,207"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_lobby_widget.html#a396c86875c31b5472ca7df1339e874ad" title="Updates the character display based on the currently selected character." alt="" coords="837,189,1069,232"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="779,208,824,210,819,211,781,213"/>
+<area shape="rect" id="Node000009" href="$struct_f_dk_player_selection_information.html#aff6ff5e0e50a62ad3a0a46d20ea286d0" title="Returns the character definition selected by the player." alt="" coords="1131,156,1334,199"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="1069,194,1118,190,1113,192,1070,199"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_primary_d_a___character_definition.html#ad845f8ac1015ee02437a0c9f31404b43" title="Gets the map of ability input IDs to their corresponding gameplay ability classes that are currently ..." alt="" coords="1117,223,1348,265"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="1069,222,1104,228,1099,229,1070,227"/>
+<area shape="rect" id="Node000011" href="$class_a_dk_character_base.html#acb078e68ea7839746f31eda04edfd9f4" title="Returns the map of active abilities and their corresponding input bindings from the ASC." alt="" coords="1412,189,1612,232"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="1348,228,1399,224,1394,225,1349,233"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_primary_d_a___character_definition.html#a848517f136a5f9146e8a40376855934e" title="Gets the character class." alt="" coords="1396,256,1627,299"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="1348,255,1383,261,1378,262,1349,260"/>
+<area shape="rect" id="Node000015" href="$class_u_dk_primary_d_a___character_definition.html#a966922d9f0581fb0b70f29a2d9134168" title="Returns the primary asset string type for character definitions." alt="" coords="558,364,789,407"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="508,383,545,384,540,386,509,388"/>
+<area shape="poly" id="edge17_Node000016_Node000013" title=" " alt="" coords="501,302,580,293,575,295,503,307"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkInventoryItemWidget::UpdateCanAbilityCastDisplay" name="UDkInventoryItemWidget::UpdateCanAbilityCastDisplay">
+<area shape="rect" id="Node000001" title="Updates the display of whether the granted ability can currently be cast." alt="" coords="5,5,209,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_widget.html#ad742f029dd8abaff3762622433ae6e31" title="Gets the image widget representing the item icon." alt="" coords="257,13,452,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,24,244,27,238,27,209,29"/>
+</map>

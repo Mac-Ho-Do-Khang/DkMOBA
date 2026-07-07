@@ -1,0 +1,5 @@
+<map id="UDkAnimInstanceBase::OnOwnerAimingStatusUpdated" name="UDkAnimInstanceBase::OnOwnerAimingStatusUpdated">
+<area shape="rect" id="Node000001" title="Callback function that is called when the owning player character&#39;s aiming status changes (e...." alt="" coords="227,5,438,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_anim_instance_base.html#a21af6bb95c9048fabec30f914a61ac21" title="Called when the animation instance is initialized." alt="" coords="5,5,179,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,27,179,29,179,24,214,26"/>
+</map>

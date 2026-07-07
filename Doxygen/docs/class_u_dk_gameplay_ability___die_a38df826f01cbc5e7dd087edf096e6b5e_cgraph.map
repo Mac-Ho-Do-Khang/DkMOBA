@@ -1,0 +1,9 @@
+<map id="UDkGameplayAbility_Die::GetRewardedTargets" name="UDkGameplayAbility_Die::GetRewardedTargets">
+<area shape="rect" id="Node000001" title="Gets the list of actors that should receive rewards for killing this character." alt="" coords="5,39,185,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a1fdcbea66efd4613fcab1f12d5dc2e76" title="Checks if the specified actor is a player character." alt="" coords="233,39,403,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,57,220,60,214,60,186,63"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#abe17313ad89b7fcc5421dec85d66f202" title="Checks if the specified actor has the given gameplay tag." alt="" coords="451,5,621,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,44,438,42,433,42,404,50"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_system_statics.html#a14692fc97fd70fdb44660bc99f72db2f" title="Gets the gameplay tag associated with the player role, to distinguish from non&#45;player characters." alt="" coords="451,72,621,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="403,70,438,78,433,78,403,76"/>
+</map>

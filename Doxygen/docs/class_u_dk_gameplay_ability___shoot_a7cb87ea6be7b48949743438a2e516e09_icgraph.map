@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Shoot::StartAimTargetUpdateTimer" name="UDkGameplayAbility_Shoot::StartAimTargetUpdateTimer">
+<area shape="rect" id="Node000001" title="Starts a timer to periodically update the aimed target actor while the ability is active." alt="" coords="456,5,655,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___shoot.html#a467f19213ce433f938ea45f5254219a8" title="Handler for the gameplay event that signals the start of shooting." alt="" coords="208,5,408,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,35,409,37,408,32,443,35"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,13,160,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="190,35,160,37,160,32,195,34"/>
+</map>

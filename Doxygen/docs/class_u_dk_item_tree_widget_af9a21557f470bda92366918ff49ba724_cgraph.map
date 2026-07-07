@@ -1,0 +1,5 @@
+<map id="UDkItemTreeWidget::CreateWidgetForNode" name="UDkItemTreeWidget::CreateWidgetForNode">
+<area shape="rect" id="Node000001" title="Creates a widget for the given node interface and adds it to the tree." alt="" coords="5,5,157,48"/>
+<area shape="rect" id="Node000002" href="$class_i_dk_tree_node_interface.html#acc2b05e6a4e19b19c6c9def53552b5cd" title=" " alt="" coords="205,5,355,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,24,192,26,187,27,157,29"/>
+</map>

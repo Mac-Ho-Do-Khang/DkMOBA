@@ -1,0 +1,22 @@
+<map id="UDkGameplayAbility_Blackhole::ActivateAbility" name="UDkGameplayAbility_Blackhole::ActivateAbility">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,228,183,271"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a097eafb91ea85b6c9dbd8ed93e8276a4" title="Applies the aiming gameplay effect to the player." alt="" coords="242,179,398,237"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,231,229,223,224,227,184,235"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a7be9526aafa4eda2cec540ae2f5dab1a" title="Plays an optional target montage and spawns a ground&#45;pick target actor configured with the given radi..." alt="" coords="231,261,409,320"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,263,217,270,213,273,184,268"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a6fceead5636676e2bb76e3d74a1b7d6f" title="Hook for subclasses to further configure the spawned ground&#45;pick target actor (e.g...." alt="" coords="464,5,684,64"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="395,259,407,248,421,226,428,204,429,162,431,119,439,97,455,74,457,76,460,73,459,78,444,99,436,120,435,162,433,205,426,228,411,251,399,263"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_base_gameplay_ability.html#a89481a5474b0f1af7daa28d136244de9" title="Whether debug visuals for traces should be drawn." alt="" coords="474,112,674,155"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="392,259,407,247,423,227,430,206,437,185,455,165,465,161,460,164,459,169,442,188,435,208,427,229,411,251,395,263"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#acde85ce0544406f4f0bb91bc6e138f2e" title="Callback for when the ground pick target data is cancelled by the player. Forwards to the correspondi..." alt="" coords="457,179,691,237"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="408,259,470,242,465,244,411,264"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a96b69acb24812f0d0eb3c07a9742a1d6" title="Callback for when the ground pick target data is confirmed by the player. Commits the ability and for..." alt="" coords="472,261,676,320"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="409,288,459,290,454,291,410,293"/>
+<area shape="rect" id="Node000008" href="$class_a_dk_target_actor___ground_pick.html#a3ddf3b27440ff8e04d24fcf5083dabff" title="Configures whether to draw debug visuals for the targeting area and trace." alt="" coords="480,344,669,387"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="409,315,458,329,485,339,479,340,456,335,410,320"/>
+<area shape="rect" id="Node000009" href="$class_a_dk_target_actor___ground_pick.html#a5aecb870038043042b1888cca780d3e8" title="Sets the distance for the trace from the camera view." alt="" coords="480,411,669,453"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="352,318,400,359,458,396,472,405,467,404,456,401,397,363,351,323"/>
+<area shape="rect" id="Node000010" href="$class_a_dk_target_actor___ground_pick.html#a5b9eea9ad72eb198c9d7df770adf31a2" title="Sets the radius of the targeting area." alt="" coords="480,477,669,520"/>
+<area shape="poly" id="edge10_Node000003_Node000010" title=" " alt="" coords="338,318,386,392,420,430,459,463,468,471,463,470,455,467,416,434,382,395,335,323"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="526,111,524,102,532,93,549,87,574,85,601,88,619,96,614,97,600,93,574,91,550,93,535,97,529,103,531,112"/>
+</map>

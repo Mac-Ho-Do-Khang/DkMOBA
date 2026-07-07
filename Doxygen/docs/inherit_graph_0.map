@@ -1,0 +1,54 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="76,107,137,133"/>
+<area shape="rect" id="Node000001" href="$class_a_dk_actor_renderer.html" title="Actor that captures its surroundings into a render target using a Scene Capture Component." alt="" coords="285,5,416,32"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="142,97,195,68,255,42,292,31,288,34,257,46,197,73,146,100"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_character_display.html" title="World actor used by UI scenes to render a preview mesh for a character definition." alt="" coords="276,56,424,83"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="151,109,284,81,281,85,154,113"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_heal_zone_actor.html" title="Persistent area actor spawned by its owning ability at a picked ground location." alt="" coords="283,208,418,235"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="144,139,197,167,257,194,293,206,288,208,255,198,195,172,145,144"/>
+<area shape="rect" id="Node000024" href="$class_a_dk_minion_factory.html" title="Actor responsible for spawning and managing a pool of AI minions at regular intervals." alt="" coords="286,107,415,133"/>
+<area shape="poly" id="edge5_Node000000_Node000024" title=" " alt="" coords="151,118,287,118,283,122,153,122"/>
+<area shape="rect" id="Node000018" href="$class_a_dk_projectile_actor.html" title="Replicated projectile actor launched by gameplay abilities toward a target or along a direction." alt="" coords="284,157,416,184"/>
+<area shape="poly" id="edge6_Node000000_Node000018" title=" " alt="" coords="151,127,286,155,282,159,153,132"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_skeletal_mesh_actor_renderer.html" title="Specialization of ADkActorRenderer that renders a configurable skeletal mesh with an animation bluepr..." alt="" coords="493,5,703,32"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="430,16,495,17,490,20,432,21"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="63,309,150,336"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_character_base.html" title="Base character class shared by all characters in the game." alt="" coords="283,259,418,285"/>
+<area shape="poly" id="edge7_Node000009_Node000006" title=" " alt="" coords="164,308,285,284,281,288,167,313"/>
+<area shape="rect" id="Node000010" href="$class_a_dk_storm_core.html" title="The central gameplay actor that moves along the map based on team influence, determining the match ou..." alt="" coords="295,309,406,336"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="164,320,297,321,293,324,166,325"/>
+<area shape="rect" id="Node000007" href="$class_a_dk_a_i_character_minion.html" title="AI&#45;controlled minion character that belongs to a specific team and moves toward a goal." alt="" coords="520,284,676,311"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="433,278,522,288,518,290,434,283"/>
+<area shape="rect" id="Node000008" href="$class_a_dk_player_character.html" title="Playable character class controlled by a human player." alt="" coords="528,233,669,260"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="432,261,529,253,525,255,434,266"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="10,436,203,463"/>
+<area shape="rect" id="Node000019" href="$class_a_dk_target_actor___around.html" title="Gameplay Ability Target Actor that continuously detects hostile actors within a radius around itself." alt="" coords="269,360,432,387"/>
+<area shape="poly" id="edge11_Node000020_Node000019" title=" " alt="" coords="159,428,255,396,298,386,293,389,256,401,162,433"/>
+<area shape="rect" id="Node000021" href="$class_a_dk_target_actor___black_hole.html" title="Gameplay Ability Target Actor that represents a black hole effect, which pulls in nearby actors withi..." alt="" coords="260,411,441,437"/>
+<area shape="poly" id="edge12_Node000020_Node000021" title=" " alt="" coords="217,435,261,432,257,435,219,440"/>
+<area shape="rect" id="Node000022" href="$class_a_dk_target_actor___ground_pick.html" title="Gameplay Ability Target Actor that performs a line trace from the camera to pick a point on the groun..." alt="" coords="256,563,445,589"/>
+<area shape="poly" id="edge13_Node000020_Node000022" title=" " alt="" coords="136,470,191,510,257,548,289,562,284,562,255,553,188,515,136,475"/>
+<area shape="rect" id="Node000023" href="$class_a_dk_target_actor___line.html" title="Gameplay Ability Target Actor that performs continuous sphere&#45;trace targeting along a line from the o..." alt="" coords="278,461,423,488"/>
+<area shape="poly" id="edge14_Node000020_Node000023" title=" " alt="" coords="218,458,280,466,275,468,219,464"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="45,563,168,589"/>
+<area shape="rect" id="Node000015" href="$class_a_dk_menu_player_controller.html" title="Base menu player controller that owns and spawns the menu root widget." alt="" coords="264,613,436,640"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="184,589,285,612,280,614,183,595"/>
+<area shape="rect" id="Node000013" href="$class_a_dk_player_controller_base.html" title="Base player controller that manages team assignment, input setup, and the gameplay HUD widget." alt="" coords="265,512,436,539"/>
+<area shape="poly" id="edge18_Node000014_Node000013" title=" " alt="" coords="183,558,285,538,280,541,184,563"/>
+<area shape="rect" id="Node000016" href="$class_a_dk_lobby_player_controller.html" title="Lobby player controller that handles team slot changes, hero selection transition,..." alt="" coords="510,639,686,665"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="452,634,513,643,507,643,452,640"/>
+<area shape="rect" id="Node000017" href="$class_a_dk_main_menu_player_controller.html" title="Main menu player controller used for front&#45;end interaction before entering the lobby." alt="" coords="498,588,698,615"/>
+<area shape="poly" id="edge17_Node000015_Node000017" title=" " alt="" coords="452,614,500,611,495,612,452,619"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="28,259,185,285"/>
+<area shape="poly" id="edge19_Node000011_Node000006" title=" " alt="" coords="199,270,285,270,281,274,202,274"/>
+<area shape="rect" id="Node000012" href="$class_i_dk_render_actor_target_interface.html" title="Interface for actors that can serve as rendering targets in the scene capture system." alt="" coords="5,208,208,235"/>
+<area shape="poly" id="edge20_Node000012_Node000006" title=" " alt="" coords="188,236,285,257,280,260,190,241"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="13,360,200,387"/>
+<area shape="poly" id="edge22_Node000005_Node000004" title=" " alt="" coords="200,350,206,346,217,334,224,322,229,297,235,271,242,257,254,245,285,230,281,233,257,249,246,260,240,272,234,298,229,324,221,337,209,350,204,354"/>
+<area shape="poly" id="edge24_Node000005_Node000018" title=" " alt="" coords="202,350,206,346,220,328,227,310,229,272,231,233,239,213,254,194,286,177,282,181,257,198,243,216,236,234,234,272,232,311,225,331,210,350,206,353"/>
+<area shape="poly" id="edge21_Node000005_Node000006" title=" " alt="" coords="194,352,206,346,221,334,230,321,239,308,254,295,285,283,281,287,257,300,243,312,234,324,225,338,209,350,198,356"/>
+<area shape="poly" id="edge25_Node000005_Node000019" title=" " alt="" coords="215,371,271,372,266,375,217,376"/>
+<area shape="poly" id="edge26_Node000005_Node000021" title=" " alt="" coords="189,388,285,409,280,411,189,393"/>
+<area shape="poly" id="edge27_Node000005_Node000023" title=" " alt="" coords="149,391,209,422,257,447,293,460,288,461,255,452,206,426,149,397"/>
+<area shape="poly" id="edge23_Node000005_Node000013" title=" " alt="" coords="160,391,187,405,210,422,225,443,233,462,241,480,257,498,279,511,274,512,254,502,237,483,228,464,221,445,206,426,184,409,161,396"/>
+</map>

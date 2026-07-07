@@ -1,0 +1,7 @@
+<map id="ADkProjectileActor::LaunchProjectile" name="ADkProjectileActor::LaunchProjectile">
+<area shape="rect" id="Node000001" title="Launches the projectile towards with the specified parameters." alt="" coords="483,5,615,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___shoot.html#a1bcf0a9cf7e786dbf796f2e6eed48abd" title="Handler for the gameplay event that signals the shooting action." alt="" coords="208,5,435,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,27,436,29,436,24,470,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,160,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="189,27,160,29,160,24,194,26"/>
+</map>

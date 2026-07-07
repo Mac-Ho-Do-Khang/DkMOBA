@@ -1,0 +1,13 @@
+<map id="UDkAssetManager::AddToCombinationMap" name="UDkAssetManager::AddToCombinationMap">
+<area shape="rect" id="Node000001" title="Adds a shop item to the combination map for each of its ingredients." alt="" coords="1304,13,1579,40"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_asset_manager.html#a7dfbb67512a2bbcc4bbb18a0d0367d1e" title="Builds the maps that associate shop items with their combinations and ingredients for quick lookup." alt="" coords="1057,5,1256,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1286,27,1256,29,1256,24,1291,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_asset_manager.html#afe4c562beb454899f9e383454156735e" title="Callback for when the shop items have finished loading." alt="" coords="788,5,1009,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1038,27,1009,29,1009,24,1044,27"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_asset_manager.html#a1233687614b9dec3f32ec99a494be16b" title="Load all the shop items asynchronously." alt="" coords="542,5,740,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="770,27,741,29,741,24,775,27"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_shop_widget.html#a109bb47a01a53ae08d5f74e9693964ce" title="Loads the shop items and populates the tile view." alt="" coords="276,13,494,40"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="523,27,495,29,495,24,529,27"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_shop_widget.html#a9cec027b6a4f96d113e7fadc46e9db47" title="Called when the widget is constructed." alt="" coords="5,13,228,40"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="257,27,228,29,228,24,263,27"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="ADkSkeletalMeshActorRenderer" name="ADkSkeletalMeshActorRenderer">
+<area shape="rect" id="Node000001" title="Specialization of ADkActorRenderer that renders a configurable skeletal mesh with an animation bluepr..." alt="" coords="5,155,216,181"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_actor_renderer.html" title="Actor that captures its surroundings into a render target using a Scene Capture Component." alt="" coords="45,80,176,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,121,113,155,108,153,109,124"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="80,5,141,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="112,45,113,80,108,79,109,50"/>
+</map>

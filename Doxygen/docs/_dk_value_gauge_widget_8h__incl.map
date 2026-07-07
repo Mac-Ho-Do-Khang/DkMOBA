@@ -1,0 +1,13 @@
+<map id="D:/DkMOBA/Source/DkMOBA/Private/Widgets/DkValueGaugeWidget.h" name="D:/DkMOBA/Source/DkMOBA/Private/Widgets/DkValueGaugeWidget.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="261,5,471,64"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,112,111,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,67,117,110,116,105,265,62"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="134,112,291,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="319,64,249,106,246,102,314,65"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="315,112,417,139"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="368,62,368,98,364,94,364,66"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="440,112,601,139"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="417,62,488,104,483,104,416,67"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="625,112,846,139"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="471,58,670,108,665,108,471,64"/>
+</map>

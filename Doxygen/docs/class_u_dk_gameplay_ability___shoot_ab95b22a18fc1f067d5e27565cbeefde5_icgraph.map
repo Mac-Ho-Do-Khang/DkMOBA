@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Shoot::OnStopShootingEventReceived" name="UDkGameplayAbility_Shoot::OnStopShootingEventReceived">
+<area shape="rect" id="Node000001" title="Handler for the gameplay event that signals the stop of shooting." alt="" coords="208,31,407,89"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,160,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,44,160,41,160,35,195,42"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___shoot.html#a5ac3fb836cb78ac0d41d76b37c191407" title="Overrides the base implementation to clean up the shooting montage and aim timer when the ability end..." alt="" coords="11,72,154,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,78,155,85,154,80,195,77"/>
+</map>

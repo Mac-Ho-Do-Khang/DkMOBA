@@ -1,0 +1,7 @@
+<map id="ADkGameModeBase::GetTeamIDForPlayer" name="ADkGameModeBase::GetTeamIDForPlayer">
+<area shape="rect" id="Node000001" title="Gets the team ID for a given player controller." alt="" coords="288,39,493,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_game_mode_base.html#ae4cb9aaf0c6cf4e560feb49c238ef1ee" title="Override to spawn the default pawn for a player, using the appropriate start spot." alt="" coords="5,5,240,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="270,46,240,44,240,39,275,45"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_game_mode_base.html#a89de7f7a5bd28a622d511b8fffd9b006" title="Override to spawn our custom player controller." alt="" coords="8,72,237,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="270,75,238,82,237,76,275,74"/>
+</map>

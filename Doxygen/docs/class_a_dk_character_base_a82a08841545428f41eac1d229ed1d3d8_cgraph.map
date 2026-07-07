@@ -1,0 +1,9 @@
+<map id="ADkCharacterBase::ConfigureOverheadStatsWidget" name="ADkCharacterBase::ConfigureOverheadStatsWidget">
+<area shape="rect" id="Node000001" title="Configures the overhead stats widget to display the character&#39;s current attributes." alt="" coords="5,72,204,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_over_head_stats_gauge_widget.html#ac2a6196db5044b54928b5c4654e8fde6" title="Configure the widget with the given ability system component." alt="" coords="252,5,469,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,69,263,51,259,54,190,74"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_character_base.html#af45cbcf8e025e80bbb69584b98d4f04e" title="Checks if this character is locally controlled by the player." alt="" coords="263,72,458,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,91,250,93,245,94,204,96"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_character_base.html#af0f4d359eec880dea304297ec0abaa62" title="Updates the visibility of the overhead stats widget based on distance to the player and other factors..." alt="" coords="261,139,460,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,113,264,134,258,135,189,118"/>
+</map>

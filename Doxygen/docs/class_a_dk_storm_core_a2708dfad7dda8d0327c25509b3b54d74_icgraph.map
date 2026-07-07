@@ -1,0 +1,9 @@
+<map id="ADkStormCore::GoalReached" name="ADkStormCore::GoalReached">
+<area shape="rect" id="Node000001" title="Called when the core reaches a goal." alt="" coords="757,13,955,40"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_storm_core.html#afcbb3bcc606089ad23419d65e22967c7" title="Function called when a new actor enters the core&#39;s influence range." alt="" coords="494,5,709,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="739,27,710,29,710,24,745,27"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_storm_core.html#acefb5a98d136bd4993a3b97ece0cf57d" title=" " alt="" coords="239,13,446,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="476,27,446,29,446,24,481,27"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_storm_core.html#ae77ac0d5bb2019a7c6ddee25c0bcd022" title=" " alt="" coords="5,5,191,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,27,191,29,191,24,226,26"/>
+</map>

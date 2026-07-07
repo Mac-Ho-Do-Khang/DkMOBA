@@ -1,0 +1,5 @@
+<map id="UDkAbilityGaugeWidget::CreateTooltipWidget" name="UDkAbilityGaugeWidget::CreateTooltipWidget">
+<area shape="rect" id="Node000001" title="Creates and displays the tooltip widget for the currently displayed ability." alt="" coords="235,5,398,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_gauge_widget.html#a12a662a080b80c7e7de1d0799642affd" title="Configures the widget&#39;s display based on the provided widget data." alt="" coords="5,5,187,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,27,187,29,187,24,222,26"/>
+</map>

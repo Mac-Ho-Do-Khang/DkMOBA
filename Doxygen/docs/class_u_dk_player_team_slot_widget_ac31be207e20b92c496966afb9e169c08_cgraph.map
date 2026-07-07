@@ -1,0 +1,9 @@
+<map id="UDkPlayerTeamSlotWidget::UpdateSlot" name="UDkPlayerTeamSlotWidget::UpdateSlot">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,72,187,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_primary_d_a___character_definition.html#a7b204b648d9b5b3f97b0aef1d5ba7d3e" title="Gets the character&#39;s display name." alt="" coords="235,5,466,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,69,254,51,249,54,181,74"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_primary_d_a___character_definition.html#aaec3c793307fc6b9c70ac3cccfe0a022" title="Gets the character&#39;s portrait icon." alt="" coords="235,72,466,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,91,222,93,216,94,188,96"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_player_team_slot_widget.html#aa45df098d632bf65aa24579930346877" title="Updates the name text to display either the player&#39;s name or the character&#39;s name based on hover stat..." alt="" coords="260,139,441,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="180,113,254,134,249,135,180,118"/>
+</map>

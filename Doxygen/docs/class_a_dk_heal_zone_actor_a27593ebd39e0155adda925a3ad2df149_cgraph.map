@@ -1,0 +1,7 @@
+<map id="ADkHealZoneActor::ADkHealZoneActor" name="ADkHealZoneActor::ADkHealZoneActor">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,39,201,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_heal_zone_actor.html#ac98af1154f1cf7983646c3fd38e3186f" title="Called when an actor exits the detection sphere." alt="" coords="262,5,452,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,45,249,40,244,42,202,50"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_heal_zone_actor.html#abd5c2e581c4752214f2c96ba08b5c5b7" title="Called when an actor enters the detection sphere." alt="" coords="249,72,466,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,70,236,77,230,77,201,76"/>
+</map>

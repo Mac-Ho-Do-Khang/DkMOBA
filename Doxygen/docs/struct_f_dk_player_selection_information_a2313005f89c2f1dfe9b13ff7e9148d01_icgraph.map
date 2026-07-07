@@ -1,0 +1,9 @@
+<map id="FDkPlayerSelectionInformation::GetPlayerId" name="FDkPlayerSelectionInformation::GetPlayerId">
+<area shape="rect" id="Node000001" title="Returns the player id." alt="" coords="532,39,734,81"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_player_selection_information.html#a44a54d28a7e7213c4d0385f0967c631d" title="Returns true if the player information is for the given player state." alt="" coords="282,39,484,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="514,60,484,63,484,57,519,60"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_game_state_base.html#a3eece0d53c4a1ab13765e9c1ffbcb67e" title="Handles a request from a player to update their selection." alt="" coords="19,5,220,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="263,46,220,42,220,37,269,45"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_game_state_base.html#a44069eebb850069d53557ddcbe7974d8" title="Sets the character selected by a player." alt="" coords="5,72,234,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="264,75,235,81,234,76,269,74"/>
+</map>

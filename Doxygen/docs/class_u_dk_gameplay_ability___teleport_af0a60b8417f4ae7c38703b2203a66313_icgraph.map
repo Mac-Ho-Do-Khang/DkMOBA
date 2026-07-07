@@ -1,0 +1,8 @@
+<map id="UDkGameplayAbility_Teleport::PerformTeleport" name="UDkGameplayAbility_Teleport::PerformTeleport">
+<area shape="rect" id="Node000001" title="Relocates the owner forward and applies effects to any actors caught along the path." alt="" coords="441,5,615,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___teleport.html#a6614b6e02748a0c67b98df6198320169" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,172,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="423,20,393,21,220,21,173,23,172,18,220,16,393,16,428,20"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___teleport.html#a0ff613a79bce085d0948277740a194b8" title="Callback for when the animation notify event for the blink is received." alt="" coords="220,31,393,89"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="428,42,394,50,393,44,423,42"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="202,45,172,42,172,37,207,44"/>
+</map>

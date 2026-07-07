@@ -1,0 +1,10 @@
+<map id="UDkGameInstance::StopAllSessionSearching" name="UDkGameInstance::StopAllSessionSearching">
+<area shape="rect" id="Node000001" title="Stops all ongoing session search timers." alt="" coords="5,39,189,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#aba370055087fb108da4c46ba03541e1d" title="Stops the periodic polling timer for the global session search." alt="" coords="247,5,452,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,45,234,42,229,43,190,51"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_game_instance.html#a2940303300c941f3211f90a521d384bd" title="Stops the periodic polling timer for the created session." alt="" coords="237,72,463,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,69,224,76,219,77,189,75"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#a9d43a885eb326bac1e1e06fae49ee44f" title=" " alt="" coords="511,39,657,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="453,39,498,47,493,48,453,44"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="463,75,493,73,498,72,464,80"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="FDkShopItemCollection::AddShopItem" name="FDkShopItemCollection::AddShopItem">
+<area shape="rect" id="Node000001" title="Adds a shop item to the collection, with an option to allow or disallow duplicates." alt="" coords="5,5,166,48"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_shop_item_collection.html#a018ebad71c8325c03fa8beba03f0f59f" title="Whether the collection contains a specific shop item." alt="" coords="214,5,374,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,24,201,26,195,27,166,29"/>
+</map>

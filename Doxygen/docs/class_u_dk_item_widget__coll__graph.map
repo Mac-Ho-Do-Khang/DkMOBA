@@ -1,0 +1,5 @@
+<map id="UDkItemWidget" name="UDkItemWidget">
+<area shape="rect" id="Node000001" title="Base widget for displaying a single item icon with tooltip support and mouse&#45;click handling." alt="" coords="5,80,121,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="13,5,113,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,46,66,80,60,79,61,50"/>
+</map>

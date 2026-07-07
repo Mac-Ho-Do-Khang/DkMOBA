@@ -1,0 +1,9 @@
+<map id="UDkShopWidget::OnShopItemsLoadFinished" name="UDkShopWidget::OnShopItemsLoadFinished">
+<area shape="rect" id="Node000001" title="Called when the shop items have finished loading." alt="" coords="5,27,213,69"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_asset_manager.html#a66da725692684d7e5e275736a6d0b5df" title="Get the singleton instance of the asset manager." alt="" coords="282,5,443,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,33,269,29,264,30,213,39"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_asset_manager.html#acaf18f21aa29664aa775ca14258378b9" title="Get all the loaded shop items. Returns false if the shop items haven&#39;t been loaded yet." alt="" coords="261,56,464,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,57,248,64,242,64,213,63"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_primary_d_a___shop_item.html#a7634496f1a155f8f5754010b27730203" title="Returns the primary asset string type for shop items." alt="" coords="512,56,687,99"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="464,75,499,77,494,77,465,80"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkShopItemWidget::CopyShopItemWidget" name="UDkShopItemWidget::CopyShopItemWidget">
+<area shape="rect" id="Node000001" title="Copies the necessary properties of the source widget to the target widget." alt="" coords="207,5,360,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_item_widget.html#a869f55da9a0c71b513b75babfa3f3432" title=" " alt="" coords="5,5,159,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,27,159,29,159,24,194,26"/>
+</map>

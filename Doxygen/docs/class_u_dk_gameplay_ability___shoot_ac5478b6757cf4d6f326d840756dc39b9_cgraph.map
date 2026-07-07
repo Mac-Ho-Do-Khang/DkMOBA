@@ -1,0 +1,11 @@
+<map id="UDkGameplayAbility_Shoot::HasValidAimedTarget" name="UDkGameplayAbility_Shoot::HasValidAimedTarget">
+<area shape="rect" id="Node000001" title="Checks if the currently aimed target actor is valid for shooting." alt="" coords="5,72,201,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a3a6c5c1757e2805e703c92f4d1c32270" title="Checks if the specified actor is dead." alt="" coords="265,39,436,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,78,252,73,247,74,202,83"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___shoot.html#ae929b9210228d485e2a8df8c24e04eaf" title="Checks if the currently aimed target actor is within the shooting range." alt="" coords="249,105,452,148"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="201,104,236,111,230,111,201,109"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#abe17313ad89b7fcc5421dec85d66f202" title="Checks if the specified actor has the given gameplay tag." alt="" coords="500,5,670,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="436,45,487,40,482,41,437,50"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="500,72,670,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="436,69,487,79,482,79,436,75"/>
+</map>

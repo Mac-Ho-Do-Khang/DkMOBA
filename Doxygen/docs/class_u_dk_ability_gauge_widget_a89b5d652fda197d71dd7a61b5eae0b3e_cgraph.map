@@ -1,0 +1,9 @@
+<map id="UDkAbilityGaugeWidget::OnManaChanged" name="UDkAbilityGaugeWidget::OnManaChanged">
+<area shape="rect" id="Node000001" title="Callback function that is called when the mana attribute changes, used to update the display of wheth..." alt="" coords="5,39,169,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_gauge_widget.html#a1d6a4de5964bea4bb6792151715e02e3" title="Updates the display of whether the ability can currently be casted." alt="" coords="217,39,406,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,57,204,59,198,61,169,63"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#ac067c6276ba3d0770d19da9e3f7f7f9a" title="Returns true if the specified ability can be activated based on its cost, false otherwise." alt="" coords="454,5,624,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="406,44,441,41,436,42,407,49"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_gauge_widget.html#aa06a1225401634ac6f3a494ecee49a23" title="Retrieves the gameplay ability spec from based on the currently displayed ability." alt="" coords="458,72,621,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="406,71,445,79,440,79,406,77"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkInventoryComponent::TryGetInventoryItemForItem" name="UDkInventoryComponent::TryGetInventoryItemForItem">
+<area shape="rect" id="Node000001" title="Retrieves the inventory item instance associated with the given shop item." alt="" coords="5,5,200,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#a8a13cf4ce4ba55262bbca2012fe53fb8" title="Retrieves the shop item data asset associated with this inventory item." alt="" coords="248,13,461,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,24,235,26,230,27,200,29"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkAssetManager::GetLoadedShopItems" name="UDkAssetManager::GetLoadedShopItems">
+<area shape="rect" id="Node000001" title="Get all the loaded shop items. Returns false if the shop items haven&#39;t been loaded yet." alt="" coords="5,5,209,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_primary_d_a___shop_item.html#a7634496f1a155f8f5754010b27730203" title="Returns the primary asset string type for shop items." alt="" coords="257,5,432,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,24,244,27,238,27,209,29"/>
+</map>

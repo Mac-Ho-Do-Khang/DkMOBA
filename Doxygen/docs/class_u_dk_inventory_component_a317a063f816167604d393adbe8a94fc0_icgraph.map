@@ -1,0 +1,5 @@
+<map id="UDkInventoryComponent::OnAbilityCommitted" name="UDkInventoryComponent::OnAbilityCommitted">
+<area shape="rect" id="Node000001" title="Callback for when an ability is committed, used to handle inventory item activations that are trigger..." alt="" coords="223,5,392,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#af9474fd25d6e54adc9ea09534d4d3021" title="Called when the game starts." alt="" coords="5,5,175,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,27,175,29,175,24,210,26"/>
+</map>

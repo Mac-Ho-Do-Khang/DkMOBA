@@ -1,0 +1,20 @@
+var NAVTREEINDEX8 =
+{
+"struct_f_dk_player_selection_information.html#a6d20bc1bc2e329e80d81bfe543809b22":[7,0,30,1],
+"struct_f_dk_player_selection_information.html#a73cecc017cc066e9c6704b7fe7ec88a1":[7,0,30,14],
+"struct_f_dk_player_selection_information.html#a837385c5bf55c5523a2e4938522e0865":[7,0,30,0],
+"struct_f_dk_player_selection_information.html#a9837ba8f237486ca087be7a4da016462":[7,0,30,8],
+"struct_f_dk_player_selection_information.html#a9f58682f5d1020974e269b0adee9a38e":[7,0,30,13],
+"struct_f_dk_player_selection_information.html#ada790d4cab674f805d8dd3e7d9af0fde":[7,0,30,9],
+"struct_f_dk_player_selection_information.html#ae08ab054a0822d64fe9a1511f927b8e7":[7,0,30,5],
+"struct_f_dk_player_selection_information.html#af4b4146600930a251fb5bdcbb07fc5b2":[7,0,30,6],
+"struct_f_dk_player_selection_information.html#aff6ff5e0e50a62ad3a0a46d20ea286d0":[7,0,30,2],
+"struct_f_dk_shop_item_collection.html":[7,0,31],
+"struct_f_dk_shop_item_collection.html#a018ebad71c8325c03fa8beba03f0f59f":[7,0,31,3],
+"struct_f_dk_shop_item_collection.html#a29a54e2003fbbe0e676cfff825d2573a":[7,0,31,2],
+"struct_f_dk_shop_item_collection.html#a308ede6e3944cbfef1bd774ae69c9bb2":[7,0,31,5],
+"struct_f_dk_shop_item_collection.html#ab653a9887f729369d78b8f7d3e8b82b1":[7,0,31,0],
+"struct_f_dk_shop_item_collection.html#ad64c04f55dc8bb580f7fc5eeb7730f08":[7,0,31,4],
+"struct_f_dk_shop_item_collection.html#ad8913f1657327cae6e533f5e78ea06a2":[7,0,31,1],
+"todo.html":[6]
+};

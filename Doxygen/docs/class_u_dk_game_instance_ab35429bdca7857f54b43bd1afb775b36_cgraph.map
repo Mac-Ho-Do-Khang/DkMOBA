@@ -1,0 +1,28 @@
+<map id="UDkGameInstance::JoinSessionWithSearchResult" name="UDkGameInstance::JoinSessionWithSearchResult">
+<area shape="rect" id="Node000001" title="Joins the session described by the given search result." alt="" coords="5,101,218,144"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_network_statics.html#ad9ffbcf76f50648bfdcdc3396d736584" title="Returns the session port key used for command line arguments." alt="" coords="307,5,454,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,99,265,57,295,49,290,53,267,63,164,103"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#a6615df6ba38fe7c6558c9fc13fa8ec97" title="Returns the session name key used for command line arguments." alt="" coords="307,72,454,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,109,293,101,289,105,219,113"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_network_statics.html#a9d43a885eb326bac1e1e06fae49ee44f" title=" " alt="" coords="1049,277,1195,320"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="218,125,665,152,880,172,956,182,1002,194,1029,208,1054,226,1095,266,1090,265,1050,230,1026,212,1000,198,955,188,879,177,665,158,218,130"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_game_instance.html#a077b00c6b476d70609e7c5768bcad8f8" title="Callback for when the join&#45;session process completes." alt="" coords="266,240,495,283"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="155,142,326,231,321,234,155,147"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="469,237,578,217,712,202,784,200,857,202,931,210,1001,225,1045,243,1084,269,1078,268,1042,248,1000,231,930,216,857,208,784,205,712,208,578,222,470,242"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_network_statics.html#a7519cf90f7a31218231c8ab6cfc3559e" title="Returns the testing URL for local testing purposes." alt="" coords="562,240,708,283"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="495,259,548,261,543,262,496,264"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_network_statics.html#accd56ab01f172cd2ffd2e76ab57582cb" title="Replaces the port in the given URL with the specified new port." alt="" coords="562,307,708,349"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="464,281,549,305,544,305,464,286"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_game_instance.html#af289900d618700d65753a3973d386ab8" title="Stops all ongoing session search timers." alt="" coords="543,373,726,416"/>
+<area shape="poly" id="edge10_Node000005_Node000010" title=" " alt="" coords="413,281,473,319,544,359,558,367,552,367,542,364,471,324,412,286"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_network_statics.html#a5fa4a7926b698c2fab06d185a85dfb2d" title="Returns the command line arguments as a string for the specified parameter name." alt="" coords="786,240,989,283"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="708,259,773,261,768,262,709,264"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_network_statics.html#a33ccb7b4e1605b81b36def0db66043d5" title="Returns the testing URL key used for command line arguments." alt="" coords="814,307,961,349"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="708,278,802,305,797,305,708,283"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_game_instance.html#aba370055087fb108da4c46ba03541e1d" title="Stops the periodic polling timer for the global session search." alt="" coords="785,373,990,416"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="727,392,772,394,766,395,727,397"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_game_instance.html#a2940303300c941f3211f90a521d384bd" title="Stops the periodic polling timer for the created session." alt="" coords="774,440,1001,483"/>
+<area shape="poly" id="edge13_Node000010_Node000012" title=" " alt="" coords="719,414,792,436,787,435,718,419"/>
+<area shape="poly" id="edge12_Node000011_Node000004" title=" " alt="" coords="968,370,1000,359,1067,329,1072,327,1002,364,970,375"/>
+<area shape="poly" id="edge14_Node000012_Node000004" title=" " alt="" coords="977,437,999,426,1028,405,1054,380,1095,334,1100,331,1058,384,1031,409,1002,430,979,442"/>
+</map>

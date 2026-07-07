@@ -1,0 +1,19 @@
+<map id="UDkGameplayWidget::NativeConstruct" name="UDkGameplayWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title="Native construct override." alt="" coords="5,93,162,136"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_widget.html#ac7c821999ed43ded4ce209fe73d47b88" title="Configures the input mode to focus on the game only." alt="" coords="461,5,623,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,90,209,79,332,55,448,39,443,41,333,61,210,84,163,95"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_widget.html#a03e2a925874a7621b1f87b25b80fac60" title="Shows or hides the mouse cursor." alt="" coords="696,193,865,236"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,134,284,176,366,196,449,211,569,219,684,221,678,221,569,225,449,216,365,201,283,181,146,139"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_widget.html#ac91d169676115041d2d99c7220f9a8ab" title="Toggles the visibility of the inventory widget." alt="" coords="210,93,401,136"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,112,197,114,192,116,163,117"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="364,90,471,53,466,55,366,95"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="348,134,396,156,450,175,509,188,569,198,683,211,678,211,568,203,508,193,448,180,394,161,347,139"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_widget.html#a1e6afc83a9b1d492be54585cc7fdef83" title="Enables or disables input for the owning pawn." alt="" coords="683,60,878,103"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="401,105,670,88,666,90,401,111"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_widget.html#aa35fceb9d380574dc579ebcd09975f0a" title="Shows the gameplay menu widget and sets the input mode to focus on both the game and UI." alt="" coords="449,123,635,165"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="401,124,436,130,431,131,402,129"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="617,163,694,188,689,188,616,169"/>
+<area shape="poly" id="edge10_Node000006_Node000005" title=" " alt="" coords="625,119,679,108,685,107,627,125"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_gameplay_widget.html#ac61a0c50c8b488d5f77f4c27ba2097dc" title="Configures the input mode to focus on both the game and UI." alt="" coords="694,127,867,169"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="636,143,681,146,676,146,636,148"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_UpperCut::OnBasicAttackInputPressedEventReceived" name="UDkGameplayAbility_UpperCut::OnBasicAttackInputPressedEventReceived">
+<area shape="rect" id="Node000001" title="Callback function that is called when the input to continue the combo is pressed." alt="" coords="468,5,677,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___upper_cut.html#ab894c5d9054703257d6522e11a05986b" title="Called when the upper cut launch event is received." alt="" coords="230,13,420,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="450,35,421,37,420,32,455,35"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___upper_cut.html#a5afe3f9a6498322c2bf6727660add9c0" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,13,182,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="211,35,182,37,182,32,217,34"/>
+</map>

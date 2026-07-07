@@ -1,0 +1,9 @@
+<map id="UDkMainMenuWidget::UpdateLobbyList" name="UDkMainMenuWidget::UpdateLobbyList">
+<area shape="rect" id="Node000001" title="Updates the displayed lobby list to show all currently available sessions." alt="" coords="5,72,163,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_network_statics.html#a6615df6ba38fe7c6558c9fc13fa8ec97" title="Returns the session name key used for command line arguments." alt="" coords="221,5,368,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,69,213,52,208,55,154,74"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_lobby_entry_widget.html#a96b268a373d8e2ac11f04febe5ab165f" title=" " alt="" coords="217,72,372,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="163,91,203,93,198,94,164,96"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_main_menu_widget.html#ae5ed49f4be4d34c5548afcc0e4973480" title="Callback for when a lobby entry is selected." alt="" coords="211,139,378,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="154,113,213,133,208,134,153,118"/>
+</map>

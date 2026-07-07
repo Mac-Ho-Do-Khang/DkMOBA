@@ -1,0 +1,9 @@
+<map id="ADkGameModeBase::GetTeamIDForPlayer" name="ADkGameModeBase::GetTeamIDForPlayer">
+<area shape="rect" id="Node000001" title="Gets the team ID for a given player controller." alt="" coords="5,39,211,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_state.html#a32de3865a65c07331d5be82bffe38658" title="Returns the pawn class corresponding to the character the player selected in the lobby." alt="" coords="259,5,454,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,44,246,41,241,42,212,49"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_state.html#a9eb370c3edfffc371ed09c06825b2d35" title="Derives the team ID from the player&#39;s assigned lobby slot." alt="" coords="263,72,450,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,71,250,79,244,79,211,76"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_network_statics.html#aa1cf77ac83016f4ff883b945e986dde9" title="Returns the number of players per team in the game." alt="" coords="502,72,668,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="450,91,489,93,484,93,450,96"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="ADkPlayerCharacter::SetInputEnabledForPlayerController" name="ADkPlayerCharacter::SetInputEnabledForPlayerController">
+<area shape="rect" id="Node000001" title="Enables or disables player input for this character." alt="" coords="195,97,376,156"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_character.html#ae2302f728b003f1b2a5b4ea2045f07f2" title="Implements custom logic when the character dies." alt="" coords="5,5,147,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,91,146,62,123,51,122,46,148,58,211,89"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_character.html#a48e277e1d793a365e284349f4c8d2f01" title="Implements custom logic when the character respawns." alt="" coords="5,72,147,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,111,148,107,146,102,182,109"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_player_character.html#afbadd7f63a8116fd24beddd763bccf8e" title="Implements custom logic when the character gets stunned." alt="" coords="5,139,147,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="177,145,148,151,146,146,182,142"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_player_character.html#a8394770027143a2dd7927117bbc4efde" title="Implements custom logic when the character is no longer stunned." alt="" coords="5,205,147,248"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="211,162,148,196,124,207,122,202,146,191,206,164"/>
+</map>

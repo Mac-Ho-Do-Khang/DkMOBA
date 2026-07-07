@@ -1,0 +1,5 @@
+<map id="UDkAbilityTask_ChannelResource::Activate" name="UDkAbilityTask_ChannelResource::Activate">
+<area shape="rect" id="Node000001" title="Applies the consumption effect and begins watching the resource attribute on the authority." alt="" coords="5,5,229,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_task___channel_resource.html#a29c873be7cf4526442be7cdbe64d12fa" title="Callback for when the watched attribute changes; broadcasts depletion once the effect can no longer b..." alt="" coords="277,5,500,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="229,24,264,27,259,27,229,29"/>
+</map>

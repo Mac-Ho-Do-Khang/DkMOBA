@@ -1,0 +1,5 @@
+<map id="IDkTreeNodeInterface" name="IDkTreeNodeInterface">
+<area shape="rect" id="Node000001" title="Interface for objects that can participate as nodes in a tree widget graph." alt="" coords="5,5,156,32"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_item_widget.html" title="List&#45;entry widget representing a purchasable item in the shop tile view." alt="" coords="8,80,153,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,46,83,81,78,79,79,50"/>
+</map>

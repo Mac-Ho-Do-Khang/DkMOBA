@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_UpperCut::GetDamageEffectDefForCurrentCombo" name="UDkGameplayAbility_UpperCut::GetDamageEffectDefForCurrentCombo">
+<area shape="rect" id="Node000001" title="Gets the damage effect definition for the current combo state based on the current combo name." alt="" coords="5,5,202,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#ab8c345cd17111cefdb223644a979067b" title="Helper function to get the owning actor&#39;s anim instance." alt="" coords="250,13,423,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,32,236,34,231,35,202,37"/>
+</map>

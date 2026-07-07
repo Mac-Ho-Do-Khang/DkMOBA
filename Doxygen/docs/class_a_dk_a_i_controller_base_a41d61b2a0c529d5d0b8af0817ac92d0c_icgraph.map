@@ -1,0 +1,7 @@
+<map id="ADkAIControllerBase::GetNextPerceivedActor" name="ADkAIControllerBase::GetNextPerceivedActor">
+<area shape="rect" id="Node000001" title="Retrieves the next hostile actor perceived by the AI perception component." alt="" coords="455,5,622,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_a_i_controller_base.html#a5bd504b2271d4f4ffbc630d6c55be9e8" title="Callback function that is called when the AI perception component forgets about a target." alt="" coords="208,5,407,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="437,27,408,29,407,24,442,27"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_a_i_controller_base.html#a2a6582180464deff844880aebd0b07b0" title=" " alt="" coords="5,5,160,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="189,27,160,29,160,24,195,26"/>
+</map>

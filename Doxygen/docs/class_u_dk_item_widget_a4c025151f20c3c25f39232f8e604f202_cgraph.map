@@ -1,0 +1,13 @@
+<map id="UDkItemWidget::SetTooltipWidget" name="UDkItemWidget::SetTooltipWidget">
+<area shape="rect" id="Node000001" title="Creates and sets the tooltip widget for the given shop item." alt="" coords="5,105,187,148"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_tooltip_widget.html#a4b71925e29356ca2d32f1daf24b5b69b" title="Sets the item information to be displayed in the tooltip." alt="" coords="235,105,388,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,124,222,126,217,128,188,129"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_primary_d_a___shop_item.html#af26c48c754b1172996e31813944f9e99" title="Returns the description of this shop item." alt="" coords="436,5,611,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="349,102,435,58,446,55,451,53,437,62,352,107"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_primary_d_a___shop_item.html#aa48e2efd8a2cf857fd4e140a4c6347dd" title="Returns the icon associated with this shop item." alt="" coords="436,72,611,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="388,112,423,109,418,110,389,117"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_primary_d_a___shop_item.html#a122dccfb1256efa8c377374179ff2cc0" title="Returns the name of this shop item." alt="" coords="436,139,611,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="388,136,423,144,418,144,388,141"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_primary_d_a___shop_item.html#af71269843562acc4761b20eed3b1f458" title="Returns the price of this shop item." alt="" coords="436,205,611,248"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="351,146,437,191,451,199,446,199,435,196,350,151"/>
+</map>

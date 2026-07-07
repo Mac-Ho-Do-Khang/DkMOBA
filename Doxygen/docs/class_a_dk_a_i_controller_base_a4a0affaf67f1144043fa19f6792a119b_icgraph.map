@@ -1,0 +1,8 @@
+<map id="ADkAIControllerBase::DisablePerception" name="ADkAIControllerBase::DisablePerception">
+<area shape="rect" id="Node000001" title="Clears all perceived actors and disables the AI perception component, effectively resetting the AI&#39;s ..." alt="" coords="449,35,595,77"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_a_i_controller_base.html#a84195098732ce9bacbff4114bb6d2ab6" title="Callback function that is called when the pawn&#39;s death status is updated, allowing the AI to react to..." alt="" coords="200,5,401,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="431,44,401,43,401,37,436,44"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_a_i_controller_base.html#a8992b0f0741f47262476e0f335930974" title="Called when the controller possesses a new pawn." alt="" coords="5,35,152,77"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="431,59,401,63,200,63,152,61,152,56,200,57,401,57,436,59"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="182,43,153,49,152,44,187,42"/>
+</map>

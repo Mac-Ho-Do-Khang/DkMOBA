@@ -1,0 +1,8 @@
+<map id="ADkCharacterBase::ServerSendGameplayEventToSelf" name="ADkCharacterBase::ServerSendGameplayEventToSelf">
+<area shape="rect" id="Node000001" title="Sends a gameplay event with the specified tag and payload to this character&#39;s own ability system comp..." alt="" coords="5,39,187,81"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="51,38,49,29,57,20,72,14,96,12,122,14,138,23,133,24,120,20,96,17,73,19,60,24,54,30,56,38"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#acb078e68ea7839746f31eda04edfd9f4" title="Returns the map of active abilities and their corresponding input bindings from the ASC." alt="" coords="235,5,435,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,45,222,42,217,44,188,50"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_character_base.html#a5f9524229d8bec0042c73c76dfbcb34b" title="Upgrades the ability associated with the specified input ID by granting the next level of that abilit..." alt="" coords="239,72,430,115"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="187,70,227,78,221,78,187,75"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="UDkGameplayAbility_Combo::OnInputPressed" name="UDkGameplayAbility_Combo::OnInputPressed">
+<area shape="rect" id="Node000001" title="Callback function that is called when the player presses the input to continue the combo." alt="" coords="5,5,178,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a5eb2243d8fd5280a3180c453c4f71a14" title="Helper function to set up a task that waits for the player to press the input to continue the combo." alt="" coords="226,5,458,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,33,213,35,207,36,178,38"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___combo.html#ad6fb5c3d1cac8e687772d82d5d0b5813" title="Helper function that attempts to commit the next combo attack based on the current combo state." alt="" coords="249,72,434,115"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="175,46,247,67,242,68,174,51"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="223,18,194,20,193,15,228,17"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_base_gameplay_ability.html#ab8c345cd17111cefdb223644a979067b" title="Helper function to get the owning actor&#39;s anim instance." alt="" coords="506,72,679,115"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="435,91,493,93,488,93,435,96"/>
+</map>

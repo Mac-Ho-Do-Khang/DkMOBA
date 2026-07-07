@@ -1,0 +1,9 @@
+<map id="UDkInventoryItem::GetAbilityCooldownDuration" name="UDkInventoryItem::GetAbilityCooldownDuration">
+<area shape="rect" id="Node000001" title="Gets the total cooldown duration for the granted ability, if any." alt="" coords="5,64,199,107"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#ad2d3ee496374934dc1679803211deac9" title="Retrieves the cooldown duration for the specified ability." alt="" coords="247,5,460,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,61,247,51,242,53,197,66"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item.html#a8a13cf4ce4ba55262bbca2012fe53fb8" title="Retrieves the shop item data asset associated with this inventory item." alt="" coords="247,72,460,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,83,234,85,229,86,200,88"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item.html#a609f122584dd74c0ba46fc2f3df1589d" title="Checks if this inventory item grants any ability." alt="" coords="255,123,452,165"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="196,105,247,118,242,119,196,110"/>
+</map>

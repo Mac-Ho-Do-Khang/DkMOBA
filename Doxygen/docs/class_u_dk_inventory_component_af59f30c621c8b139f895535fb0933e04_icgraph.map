@@ -1,0 +1,5 @@
+<map id="UDkInventoryComponent::IsAllSlotsOccupied" name="UDkInventoryComponent::IsAllSlotsOccupied">
+<area shape="rect" id="Node000001" title="Checks if all inventory slots are currently occupied." alt="" coords="244,5,413,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#a184b7bb10668cb8749a94dfe82978b42" title="Checks if the inventory is full for the specified shop item, taking into account stackable items." alt="" coords="5,5,196,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,27,196,29,196,24,230,26"/>
+</map>

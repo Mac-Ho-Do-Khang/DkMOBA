@@ -1,0 +1,5 @@
+<map id="UDkMainMenuWidget::OnLoginButtonClicked" name="UDkMainMenuWidget::OnLoginButtonClicked">
+<area shape="rect" id="Node000001" title="Callback for when the login button is clicked." alt="" coords="5,5,163,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_main_menu_widget.html#a4c90b80bdff846e246c8d44244fcf84e" title="Switches the main switcher to the waiting widget and sets the provided text and cancel button visibil..." alt="" coords="211,5,370,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,24,198,26,193,27,163,29"/>
+</map>

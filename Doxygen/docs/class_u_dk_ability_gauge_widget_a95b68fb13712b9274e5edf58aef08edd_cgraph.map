@@ -1,0 +1,31 @@
+<map id="UDkAbilityGaugeWidget::NativeConstruct" name="UDkAbilityGaugeWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title="Override to perform any necessary setup when the widget is constructed." alt="" coords="5,205,169,248"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_gauge_widget.html#ae601d9bdf94aceaa224bec17cb82af51" title="Callback function that is called when an ability is committed by the owning player." alt="" coords="227,72,390,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,203,260,121,258,125,126,207"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_ability_gauge_widget.html#a780664099d2a4bc6ac5fd33b7dbea08d" title="Callback function that is called when an ability spec associated with this widget is marked dirty due..." alt="" coords="227,172,390,215"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="168,212,214,206,209,209,170,217"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_ability_gauge_widget.html#a89b5d652fda197d71dd7a61b5eae0b3e" title="Callback function that is called when the mana attribute changes, used to update the display of wheth..." alt="" coords="227,239,390,281"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="169,236,214,244,209,246,170,242"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_ability_gauge_widget.html#a4f4767f6c245161e1ea4397243438768" title="Callback function that is called when the upgrade points attribute changes, used to update the displa..." alt="" coords="217,305,401,348"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="127,246,218,291,233,299,228,299,216,296,127,251"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_gauge_widget.html#aa96bc4a132f11509aeee41c1c0e8c5d1" title="Updates the cooldown display based on the remaining cooldown time and total cooldown duration." alt="" coords="474,39,637,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="390,80,460,72,455,74,392,85"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_ability_gauge_widget.html#a1967f66ed0e8bbff6e9b19789fdbc335" title="Callback function that is called when the cooldown period for the displayed ability has finished." alt="" coords="709,5,899,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="637,46,696,41,691,42,638,52"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_gauge_widget.html#a57d71946194a932fba3b6ae3e6e3c3cd" title="Updates the cooldown display based on the remaining cooldown time and total cooldown duration." alt="" coords="717,72,891,115"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="637,68,705,79,700,80,638,74"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_ability_system_statics.html#ad2d3ee496374934dc1679803211deac9" title="Retrieves the cooldown duration for the specified ability." alt="" coords="449,105,661,148"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="389,169,461,152,457,154,391,174"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_ability_system_statics.html#af0a48b889653968c74b5d3c15e750d59" title="Retrieves the cooldown duration for the specified ability." alt="" coords="470,172,640,215"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="390,191,457,193,452,194,391,196"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_ability_gauge_widget.html#a1d6a4de5964bea4bb6792151715e02e3" title="Updates the display of whether the ability can currently be casted." alt="" coords="460,239,650,281"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="390,213,462,234,456,234,390,218"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_ability_system_statics.html#ac067c6276ba3d0770d19da9e3f7f7f9a" title="Returns true if the specified ability can be activated based on its cost, false otherwise." alt="" coords="719,235,889,277"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="650,256,706,257,701,258,651,261"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_ability_gauge_widget.html#aa06a1225401634ac6f3a494ecee49a23" title="Retrieves the gameplay ability spec from based on the currently displayed ability." alt="" coords="722,301,886,344"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="643,279,710,298,705,298,642,285"/>
+<area shape="poly" id="edge12_Node000012_Node000009" title=" " alt="" coords="391,257,448,259,442,261,391,263"/>
+<area shape="poly" id="edge14_Node000013_Node000011" title=" " alt="" coords="402,323,709,323,704,324,402,329"/>
+<area shape="rect" id="Node000014" href="$class_u_dk_ability_system_statics.html#a6f865e8b08eb2385c74dfa4101a3a718" title="Checks if the specified ability has reached its maximum level." alt="" coords="470,360,640,403"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="402,345,458,359,452,359,401,350"/>
+</map>

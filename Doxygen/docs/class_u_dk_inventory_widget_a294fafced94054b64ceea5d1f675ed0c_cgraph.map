@@ -1,0 +1,14 @@
+<map id="UDkInventoryWidget::ToggleContextMenuWidgetVisibility" name="UDkInventoryWidget::ToggleContextMenuWidgetVisibility">
+<area shape="rect" id="Node000001" title="Toggles the visibility of the context menu widget." alt="" coords="5,63,241,105"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_widget.html#a2538f55c75f94cbe37329d5ef2fcc7d4" title="Clears the context menu widget from the viewport and resets the pointer." alt="" coords="308,29,487,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,67,295,63,290,64,242,72"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_widget.html#adb80d13a76ce42e3c46e3e3b5351ef00" title="Sets the visibility of the context menu widget." alt="" coords="289,96,506,139"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="241,96,276,102,271,102,241,101"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_inventory_item_handle.html#afca66f9a2420bb9e6ee79710339fc210" title="Retrieves an invalid inventory item handle." alt="" coords="554,29,721,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="487,48,541,50,536,51,488,53"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="596,27,594,19,601,10,616,5,638,3,661,5,677,14,672,13,660,10,638,8,617,10,604,15,599,21,601,30"/>
+<area shape="rect" id="Node000004" href="$struct_f_dk_inventory_item_handle.html#a10baeb77be9fbe7c4d7e8101e72c467f" title=" " alt="" coords="769,29,945,72"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="721,48,756,50,751,51,722,53"/>
+<area shape="rect" id="Node000005" href="$struct_f_dk_inventory_item_handle.html#ae5e234a92f8cf40241529f24497ebdb9" title="Retrieves the invalid handle ID." alt="" coords="993,29,1160,72"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="945,48,980,51,975,51,945,53"/>
+</map>

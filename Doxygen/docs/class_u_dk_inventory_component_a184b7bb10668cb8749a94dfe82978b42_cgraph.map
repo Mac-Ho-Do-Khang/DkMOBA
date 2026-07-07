@@ -1,0 +1,13 @@
+<map id="UDkInventoryComponent::IsInventoryFullForShopItem" name="UDkInventoryComponent::IsInventoryFullForShopItem">
+<area shape="rect" id="Node000001" title="Checks if the inventory is full for the specified shop item, taking into account stackable items." alt="" coords="5,89,196,132"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#a49058f3bf263d79ea65f861a79927833" title="Retrieves an available inventory item instance that can be stacked with the specified shop item,..." alt="" coords="244,56,456,99"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,95,231,93,225,94,197,101"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_component.html#af59f30c621c8b139f895535fb0933e04" title="Checks if all inventory slots are currently occupied." alt="" coords="265,123,434,165"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="196,121,253,130,247,131,196,126"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item.html#ab653d46c13282049e25f46d1c161c3e8" title="Checks if this inventory item corresponds to the specified shop item data asset." alt="" coords="504,5,726,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="449,53,539,35,534,37,450,58"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_primary_d_a___shop_item.html#a14644f8c518244c0febf51845afbc73f" title="Returns whether this shop item can be stacked in the inventory." alt="" coords="528,56,703,99"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="456,75,515,77,509,78,457,80"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_item.html#acaf47bc1eccead0e5e0d9c09aaf9a751" title="Whether this item has reached the maximum stack count defined in the shop item data asset." alt="" coords="514,123,716,149"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="450,97,539,119,534,119,449,102"/>
+</map>

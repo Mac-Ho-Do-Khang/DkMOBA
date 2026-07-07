@@ -1,0 +1,5 @@
+<map id="UDkMatchStatWidget::OnMatchFinished" name="UDkMatchStatWidget::OnMatchFinished">
+<area shape="rect" id="Node000001" title="Handles the end of the match when a team reaches the goal, updating the widget accordingly." alt="" coords="203,5,352,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_match_stat_widget.html#a42cdf93b44bb4db2d01cf12a616e10e9" title=" " alt="" coords="5,5,155,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,27,155,29,155,24,190,26"/>
+</map>

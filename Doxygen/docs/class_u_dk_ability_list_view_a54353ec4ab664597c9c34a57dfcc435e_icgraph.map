@@ -1,0 +1,5 @@
+<map id="UDkAbilityListView::OnAbilityGaugeGenerated" name="UDkAbilityListView::OnAbilityGaugeGenerated">
+<area shape="rect" id="Node000001" title="Callback function that is called when a new entry widget is generated for an ability item." alt="" coords="229,5,409,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_list_view.html#aef112361e9d3c9ae53f26423019cf19f" title="Configures the ability list view to display the abilities bound to the specified input IDs." alt="" coords="5,5,181,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,27,181,29,181,24,215,26"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="ADkMinionFactory::SpawnNewGroup" name="ADkMinionFactory::SpawnNewGroup">
+<area shape="rect" id="Node000001" title="Spawns a new group of minions at the factory&#39;s spawn spots." alt="" coords="250,29,454,72"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="391,13,377,10,352,8,328,10,314,15,308,21,310,30,305,27,303,19,311,10,327,5,352,3,378,5,396,14"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_minion_factory.html#aa0b125c10d08e4c27a453863fa2aa5a1" title="Called when the game starts or when spawned." alt="" coords="5,37,202,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,51,202,53,202,48,237,50"/>
+</map>

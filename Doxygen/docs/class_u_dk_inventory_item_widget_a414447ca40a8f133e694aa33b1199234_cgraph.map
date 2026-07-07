@@ -1,0 +1,12 @@
+<map id="UDkInventoryItemWidget::GetInventoryItemHandle" name="UDkInventoryItemWidget::GetInventoryItemHandle">
+<area shape="rect" id="Node000001" title="Gets a handle to the inventory item currently associated with this widget." alt="" coords="5,63,177,105"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_inventory_item_handle.html#afca66f9a2420bb9e6ee79710339fc210" title="Retrieves an invalid inventory item handle." alt="" coords="226,29,393,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,68,213,65,208,67,178,74"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_item_widget.html#a49073a017a75c036e0d86c94e7e62205" title="Whether the widget is currently displaying an item or is empty." alt="" coords="225,96,394,139"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="177,94,212,102,207,102,177,100"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="268,28,266,19,273,10,288,5,309,3,333,5,348,14,343,14,331,10,309,8,289,10,276,15,271,21,273,30"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_inventory_item_handle.html#a10baeb77be9fbe7c4d7e8101e72c467f" title=" " alt="" coords="442,29,617,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="393,48,429,50,424,51,394,53"/>
+<area shape="rect" id="Node000004" href="$struct_f_dk_inventory_item_handle.html#ae5e234a92f8cf40241529f24497ebdb9" title="Retrieves the invalid handle ID." alt="" coords="665,29,833,72"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="618,48,653,50,647,51,618,53"/>
+</map>

@@ -1,0 +1,27 @@
+<map id="UDkGameplayAbility_Combo::ActivateAbility" name="UDkGameplayAbility_Combo::ActivateAbility">
+<area shape="rect" id="Node000001" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,163,168,205"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a29f3f38f96cfb97525d9ab74b8e8bd3d" title="Gets the parent gameplay tag associated with combo change events." alt="" coords="216,5,464,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,161,149,109,180,81,214,58,228,53,224,56,217,62,183,85,153,113,107,164"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___combo.html#ab4e182da49493b6fab1a67af0f4202b5" title="Gets the parent gameplay tag associated with combo target location events." alt="" coords="227,72,453,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,160,235,134,231,138,156,164"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___combo.html#a526904ed543bd2165421253e2a02c2f7" title="Callback function that is called when a combo change event is received." alt="" coords="228,155,452,213"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="167,181,215,183,210,185,169,187"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_ability___combo.html#add6b2875c4be425905103171e0362e3b" title="Callback function that is called when combo target location events are received to apply damage." alt="" coords="225,237,454,296"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="154,203,236,231,231,233,154,209"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_gameplay_ability___combo.html#a5eb2243d8fd5280a3180c453c4f71a14" title="Helper function to set up a task that waits for the player to press the input to continue the combo." alt="" coords="224,341,456,384"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="106,203,155,254,217,306,267,335,262,335,214,310,151,258,105,208"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___combo.html#a60e216e8edd0db1c5e03e059d1575b43" title="Gets the specific gameplay tag associated with combo end events." alt="" coords="512,137,745,180"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="451,172,499,169,494,171,452,177"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_base_gameplay_ability.html#add07823f5ce9ab849e521b1f7c34e948" title="Applies a gameplay effect to the target specified in the given hit result." alt="" coords="526,204,731,263"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="455,251,513,246,508,248,456,256"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_gameplay_ability___combo.html#a714cf03db3ad6d41af75769f611cc8a1" title="Gets the appropriate damage gameplay effect class based on the current combo state." alt="" coords="793,267,995,325"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="455,270,780,289,775,291,455,275"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_base_gameplay_ability.html#ab8c345cd17111cefdb223644a979067b" title="Helper function to get the owning actor&#39;s anim instance." alt="" coords="1043,312,1216,355"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="995,309,1030,317,1024,317,995,315"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_gameplay_ability___combo.html#aedb31df8d4c8e39882bf505365bd04de" title="Callback function that is called when the player presses the input to continue the combo." alt="" coords="542,341,715,384"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="456,369,530,371,524,371,456,374"/>
+<area shape="poly" id="edge11_Node000011_Node000010" title=" " alt="" coords="539,354,472,356,471,351,545,354"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_gameplay_ability___combo.html#ad6fb5c3d1cac8e687772d82d5d0b5813" title="Helper function that attempts to commit the next combo attack based on the current combo state." alt="" coords="801,349,987,392"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="715,363,788,367,783,367,715,368"/>
+<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="987,353,1025,350,1030,349,988,359"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="FDkPlayerSelectionInformation::GetCharacterDefinition" name="FDkPlayerSelectionInformation::GetCharacterDefinition">
+<area shape="rect" id="Node000001" title="Returns the character definition selected by the player." alt="" coords="1073,72,1275,115"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_game_state_base.html#a0afacaba2492e380e4d3b7a17bde7fc1" title="Deselects the character for a given player." alt="" coords="807,5,1011,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1069,68,996,51,997,46,1074,68"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_game_state_base.html#a528797c37a59dcdf28c22547afb9634e" title="Checks if a given character definition is already selected by any player." alt="" coords="799,72,1019,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1054,93,1019,96,1019,91,1060,93"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_lobby_widget.html#a396c86875c31b5472ca7df1339e874ad" title="Updates the character display based on the currently selected character." alt="" coords="793,139,1025,181"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1074,119,997,141,996,135,1069,119"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_game_state_base.html#a44069eebb850069d53557ddcbe7974d8" title="Sets the character selected by a player." alt="" coords="517,72,745,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="781,93,746,96,746,91,786,93"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_lobby_widget.html#affe9ed0307aeb2627146fa27939c3a97" title="Updates the player selection display based on the current player selections." alt="" coords="526,139,737,181"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="775,160,737,163,737,157,780,160"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_lobby_widget.html#a6207e8104ac0de8e10ddf354049d0b3c" title="Configures the lobby widget based on the current game state." alt="" coords="281,139,469,181"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="507,160,470,163,470,157,513,160"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="415,123,401,120,375,117,351,119,336,124,330,130,331,140,327,137,325,129,333,120,350,114,375,112,402,114,420,123"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_lobby_widget.html#a2d10a1253328abe5e4f1c2bb1ad0be8c" title="Initializes the widget and binds necessary events." alt="" coords="5,147,233,173"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="262,160,233,163,233,157,268,160"/>
+</map>

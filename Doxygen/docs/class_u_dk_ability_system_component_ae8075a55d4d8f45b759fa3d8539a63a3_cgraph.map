@@ -1,0 +1,7 @@
+<map id="UDkAbilitySystemComponent::OnManaChanged" name="UDkAbilitySystemComponent::OnManaChanged">
+<area shape="rect" id="Node000001" title="Callback function that is called whenever the owner&#39;s Mana attribute changes." alt="" coords="5,39,202,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a83ee213b1229260a9bb2faf0696e64b0" title="Gets the gameplay tag associated with the empty mana status." alt="" coords="250,5,429,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,44,237,41,232,42,203,49"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a3af5de8211dc8205111b1942db008606" title="Gets the gameplay tag associated with the full mana status." alt="" coords="254,72,424,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,71,241,79,236,79,202,77"/>
+</map>

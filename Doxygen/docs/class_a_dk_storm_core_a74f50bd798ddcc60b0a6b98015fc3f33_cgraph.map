@@ -1,0 +1,5 @@
+<map id="ADkStormCore::UpdateTeamWeight" name="ADkStormCore::UpdateTeamWeight">
+<area shape="rect" id="Node000001" title="Updates the core&#39;s weight based on the number of actors from each team in its influence range." alt="" coords="5,5,198,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_storm_core.html#aec19d4bc30853c3c972a094c1f7a0764" title="Updates the core&#39;s goal based on the current team weight." alt="" coords="246,13,433,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,24,233,26,228,27,198,29"/>
+</map>

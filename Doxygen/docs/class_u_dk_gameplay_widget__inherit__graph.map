@@ -1,0 +1,5 @@
+<map id="UDkGameplayWidget" name="UDkGameplayWidget">
+<area shape="rect" id="Node000001" title="Root HUD widget displayed during gameplay, aggregating all player&#45;facing UI panels." alt="" coords="5,80,154,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="29,5,130,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,46,82,80,77,79,78,50"/>
+</map>

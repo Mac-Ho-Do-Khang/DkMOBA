@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Blackhole::EndAbility" name="UDkGameplayAbility_Blackhole::EndAbility">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,43,158,85"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#aba43be7d938eb595413e703a79dafa94" title="Removes the aiming gameplay effect from the player." alt="" coords="206,5,422,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,49,193,46,188,47,159,54"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___blackhole.html#a80be5a186e62a971b8aab1c971b49725" title="Removes the focusing gameplay effect from the player." alt="" coords="216,72,412,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,74,203,83,198,84,158,79"/>
+</map>

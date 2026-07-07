@@ -1,0 +1,11 @@
+<map id="UDkInventoryWidget::SpawnContextMenuWidget" name="UDkInventoryWidget::SpawnContextMenuWidget">
+<area shape="rect" id="Node000001" title="Spawns the context menu widget for the inventory item." alt="" coords="5,64,194,107"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_widget.html#aa071ba4c66fdb649d9be34c931eb4755" title="Sells the currently focused inventory item." alt="" coords="242,5,385,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,61,229,49,224,52,180,66"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_widget.html#adb80d13a76ce42e3c46e3e3b5351ef00" title="Sets the visibility of the context menu widget." alt="" coords="433,64,650,107"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="194,83,419,83,416,88,194,88"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_widget.html#ac67266a81e01550532cdd0ce9012ecc7" title="Uses the currently focused inventory item." alt="" coords="242,123,385,165"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="180,105,229,120,224,121,179,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,42,444,59,439,60,385,48"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="385,123,439,111,444,111,386,128"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Die::GetRewardedTargets" name="UDkGameplayAbility_Die::GetRewardedTargets">
+<area shape="rect" id="Node000001" title="Gets the list of actors that should receive rewards for killing this character." alt="" coords="197,5,376,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___die.html#addd165ad696b7a35b0a23822d2dd95f3" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,149,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,27,149,29,149,24,184,26"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UDkGameplayAbility_Blackhole::AddFocusingEffect" name="UDkGameplayAbility_Blackhole::AddFocusingEffect">
+<area shape="rect" id="Node000001" title="Applies the focusing gameplay effect to the player." alt="" coords="487,13,690,56"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#a6acbfd86a46e41d81e02bac53acdb49e" title="Callback for when the target data is received from the ground pick task. Place the actual black hole." alt="" coords="231,5,439,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="469,35,439,37,439,32,474,35"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___blackhole.html#aa5f12a32743c01149c795c00b5139406" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,13,183,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,35,183,37,183,32,218,34"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_UpperCut::OnUpperCutComboChangedEventReceived" name="UDkGameplayAbility_UpperCut::OnUpperCutComboChangedEventReceived">
+<area shape="rect" id="Node000001" title="Callback function that is called when an upper cut combo change event is received." alt="" coords="5,5,213,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a60e216e8edd0db1c5e03e059d1575b43" title="Gets the specific gameplay tag associated with combo end events." alt="" coords="261,13,494,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,32,248,34,242,35,213,37"/>
+</map>

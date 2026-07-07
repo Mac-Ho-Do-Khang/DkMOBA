@@ -1,0 +1,14 @@
+<map id="UDkBaseGameplayAbility::ApplyGameplayEffectToTargetWithHitResult" name="UDkBaseGameplayAbility::ApplyGameplayEffectToTargetWithHitResult">
+<area shape="rect" id="Node000001" title="Applies a gameplay effect to the target specified in the given hit result." alt="" coords="759,31,965,89"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___upper_cut.html#ab894c5d9054703257d6522e11a05986b" title="Called when the upper cut launch event is received." alt="" coords="230,5,420,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="750,26,711,21,635,14,558,13,421,19,420,14,558,8,635,9,712,16,755,26"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___combo.html#add6b2875c4be425905103171e0362e3b" title="Callback function that is called when combo target location events are received to apply damage." alt="" coords="475,113,704,172"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="751,94,689,115,688,110,746,95"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_ability___upper_cut.html#a6260498d784a32e772143e43c32075cc" title="Callback function that is called when combo target location events are received to apply damage and l..." alt="" coords="468,31,711,89"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="741,60,712,63,711,57,746,60"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___upper_cut.html#a5afe3f9a6498322c2bf6727660add9c0" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,182,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,28,183,29,181,24,217,26"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___combo.html#a41e20e5ad032f9641f9878dcdc671fb7" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="244,121,406,164"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="457,143,406,145,406,140,462,143"/>
+<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="450,43,421,41,420,36,455,42"/>
+</map>

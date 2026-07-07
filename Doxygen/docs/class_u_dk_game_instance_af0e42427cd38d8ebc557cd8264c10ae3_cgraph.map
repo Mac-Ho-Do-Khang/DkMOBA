@@ -1,0 +1,12 @@
+<map id="UDkGameInstance::StartGlobalSessionSearch" name="UDkGameInstance::StartGlobalSessionSearch">
+<area shape="rect" id="Node000001" title="Begins polling for publicly available sessions." alt="" coords="5,35,212,77"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#aeb1c195134cdb4e1a81dd7d6b7d4aef0" title="Performs a single search for all available public sessions." alt="" coords="260,35,479,77"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,53,247,56,242,56,213,59"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#a9d43a885eb326bac1e1e06fae49ee44f" title=" " alt="" coords="775,5,921,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="479,47,762,32,756,32,479,52"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_game_instance.html#ac0ece4a57ef6101ab96376e7cb17d7dc" title="Callback for when the global session search completes." alt="" coords="527,64,726,107"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="479,66,514,72,509,72,479,71"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="709,61,757,50,762,50,710,66"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_network_statics.html#a6615df6ba38fe7c6558c9fc13fa8ec97" title="Returns the session name key used for command line arguments." alt="" coords="774,72,922,115"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="726,86,762,90,757,90,726,92"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="UDkShopItemWidget" name="UDkShopItemWidget">
+<area shape="rect" id="Node000001" title="List&#45;entry widget representing a purchasable item in the shop tile view." alt="" coords="229,180,374,207"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_widget.html" title="Base widget for displaying a single item icon with tooltip support and mouse&#45;click handling." alt="" coords="5,81,121,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,112,272,178,269,181,107,117"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="13,5,113,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="64,45,66,81,60,81,62,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="145,81,288,108"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="239,117,293,180,288,180,236,122"/>
+<area shape="rect" id="Node000005" href="$class_i_dk_tree_node_interface.html" title="Interface for objects that can participate as nodes in a tree widget graph." alt="" coords="312,81,462,108"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="368,119,314,182,311,178,363,121"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_primary_d_a___shop_item.html" title="Primary Data Asset representing a purchasable item available in the shop." alt="" coords="486,81,661,108"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="526,114,338,182,336,177,521,114"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="504,5,643,32"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="575,45,576,83,571,79,572,49"/>
+</map>

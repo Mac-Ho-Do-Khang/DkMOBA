@@ -1,0 +1,5 @@
+<map id="ADkAIControllerBase::ForgetActorIfDead" name="ADkAIControllerBase::ForgetActorIfDead">
+<area shape="rect" id="Node000001" title="Forgets about the specified actor if it is dead, removing it from the AI&#39;s perception and blackboard." alt="" coords="5,5,152,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="200,5,370,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,24,187,26,181,27,152,29"/>
+</map>

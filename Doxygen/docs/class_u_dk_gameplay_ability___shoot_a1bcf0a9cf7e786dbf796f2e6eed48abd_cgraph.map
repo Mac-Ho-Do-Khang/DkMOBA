@@ -1,0 +1,23 @@
+<map id="UDkGameplayAbility_Shoot::OnShootingEventReceived" name="UDkGameplayAbility_Shoot::OnShootingEventReceived">
+<area shape="rect" id="Node000001" title="Handler for the gameplay event that signals the shooting action." alt="" coords="5,80,233,123"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#a56a2af3be1ee7682e21e4c511f7f60bc" title="Retrieves the team ID of the owning actor for team&#45;based interactions." alt="" coords="289,5,462,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,77,287,51,283,55,196,82"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___shoot.html#a2185063297a16e1f4f5eee99dc67b997" title="Returns the currently aimed target actor if it is still valid for shooting, otherwise returns nullptr..." alt="" coords="281,72,470,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="232,99,267,100,262,102,234,104"/>
+<area shape="rect" id="Node000009" href="$class_a_dk_projectile_actor.html#a1d87e49f0035e380845efefc78f4647f" title="Launches the projectile towards with the specified parameters." alt="" coords="309,155,442,197"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="195,121,297,151,292,154,195,126"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___shoot.html#ac5478b6757cf4d6f326d840756dc39b9" title="Checks if the currently aimed target actor is valid for shooting." alt="" coords="518,80,713,123"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="470,99,505,101,500,102,471,104"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_statics.html#a3a6c5c1757e2805e703c92f4d1c32270" title="Checks if the specified actor is dead." alt="" coords="778,47,948,89"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="713,86,765,81,760,82,714,91"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_gameplay_ability___shoot.html#ae929b9210228d485e2a8df8c24e04eaf" title="Checks if the currently aimed target actor is within the shooting range." alt="" coords="761,113,965,156"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="714,112,748,119,743,119,714,117"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_ability_system_statics.html#abe17313ad89b7fcc5421dec85d66f202" title="Checks if the specified actor has the given gameplay tag." alt="" coords="1013,13,1183,56"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="948,53,1000,48,994,49,949,58"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="1013,80,1183,123"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="949,77,1000,87,994,87,949,83"/>
+<area shape="rect" id="Node000010" href="$class_a_dk_projectile_actor.html#a5fef3ce7288ab054d9279226f0a52d3a" title="Called when the projectile reaches its maximum range without hitting anything." alt="" coords="535,151,696,193"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="441,172,522,173,517,174,442,178"/>
+<area shape="rect" id="Node000011" href="$class_a_dk_projectile_actor.html#afb0abc1a5678fa04e0e2006222bfb196" title="Overrides the team ID setter for team&#45;based interactions." alt="" coords="547,217,684,260"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="442,190,535,217,529,217,441,196"/>
+</map>

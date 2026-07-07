@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Blackhole::RemoveFocusingEffect" name="UDkGameplayAbility_Blackhole::RemoveFocusingEffect">
+<area shape="rect" id="Node000001" title="Removes the focusing gameplay effect from the player." alt="" coords="206,5,401,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#a4e6d9a707adcef71dbd08d14d71ee1b2" title=" " alt="" coords="5,13,158,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,35,158,37,158,32,193,34"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="UDkInventoryWidget::ClearContextMenuWidget" name="UDkInventoryWidget::ClearContextMenuWidget">
+<area shape="rect" id="Node000001" title="Clears the context menu widget from the viewport and resets the pointer." alt="" coords="480,39,659,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_widget.html#a9957155a58da023b79b1c12664801322" title=" " alt="" coords="227,5,402,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="462,46,402,41,402,35,467,46"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_widget.html#a294fafced94054b64ceea5d1f675ed0c" title="Toggles the visibility of the context menu widget." alt="" coords="197,72,432,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="467,73,433,81,432,75,462,74"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,72,149,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="178,94,149,96,149,91,184,93"/>
+</map>

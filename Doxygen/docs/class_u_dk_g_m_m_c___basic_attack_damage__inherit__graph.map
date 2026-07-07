@@ -1,0 +1,5 @@
+<map id="UDkGMMC_BasicAttackDamage" name="UDkGMMC_BasicAttackDamage">
+<area shape="rect" id="Node000001" title="Gameplay Mod Magnitude Calculation that computes basic attack damage after applying armor reduction." alt="" coords="17,80,234,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,246,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,46,128,81,123,78,124,50"/>
+</map>

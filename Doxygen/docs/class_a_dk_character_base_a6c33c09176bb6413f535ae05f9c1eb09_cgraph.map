@@ -1,0 +1,13 @@
+<map id="ADkCharacterBase::PlayDeathMontage" name="ADkCharacterBase::PlayDeathMontage">
+<area shape="rect" id="Node000001" title="Plays the death montage animation when the character dies." alt="" coords="5,68,209,111"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#ad2f4a6c20ce22ca75f1e7efc4550a251" title="Callback function that is called when the death montage finishes playing." alt="" coords="257,68,451,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,87,244,89,239,90,209,92"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_character_base.html#a83b1fffbdbcd64a4fca18c32968711a2" title="Checks if the character is currently dead." alt="" coords="510,47,694,73"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="451,75,497,72,492,73,452,80"/>
+<area shape="rect" id="Node000006" href="$class_a_dk_character_base.html#ab8db3619e18ce119f3ae1d00df1e2a0d" title="Enables or disables ragdoll physics on the character&#39;s mesh." alt="" coords="499,97,705,140"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="452,98,486,105,481,105,451,104"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_character_base.html#a1fe3637d017f8e34a12a591352968006" title="Returns the ability system component associated with this character." alt="" coords="753,5,953,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="694,45,735,42,741,42,695,50"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="768,72,938,115"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="695,70,755,80,750,80,695,75"/>
+</map>

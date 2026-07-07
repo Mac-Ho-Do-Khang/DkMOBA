@@ -1,0 +1,6 @@
+<map id="UDkActorRendererWidget" name="UDkActorRendererWidget">
+<area shape="rect" id="Node000001" title="Abstract widget that manages a world&#45;space render actor and displays its output in a UI image." alt="" coords="5,81,179,108"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="195,87,205,95,197,101,179,104,179,99,195,96,200,95,193,93"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="42,5,142,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,45,94,82,90,80,90,49"/>
+</map>

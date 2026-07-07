@@ -1,0 +1,9 @@
+<map id="UDkShopItemWidget::InitializeWithShopItem" name="UDkShopItemWidget::InitializeWithShopItem">
+<area shape="rect" id="Node000001" title="Initializes the widget with the given shop item data." alt="" coords="436,39,589,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_item_widget.html#aca409fd00aaf8b329afc7af6275bf930" title="Copies the necessary properties of the source widget to the target widget." alt="" coords="221,5,374,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="418,46,374,41,374,36,424,46"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_shop_item_widget.html#a7e942f206c2c1bb3afdc48c9663a532c" title="Called when the list item object is set." alt="" coords="207,72,388,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="423,74,389,82,388,77,418,75"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_shop_item_widget.html#a869f55da9a0c71b513b75babfa3f3432" title=" " alt="" coords="5,5,159,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="203,28,159,29,159,24,208,26"/>
+</map>

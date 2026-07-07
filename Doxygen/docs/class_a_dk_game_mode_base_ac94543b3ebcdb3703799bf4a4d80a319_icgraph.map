@@ -1,0 +1,5 @@
+<map id="ADkGameModeBase::GetStormCore" name="ADkGameModeBase::GetStormCore">
+<area shape="rect" id="Node000001" title="Finds and returns a reference to the StormCore actor in the world." alt="" coords="260,5,496,32"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_game_mode_base.html#a568334a82c7f781fd6382f90d9e9ab77" title="Override to perform any necessary setup when the game starts." alt="" coords="5,5,212,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,19,212,21,212,16,247,19"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="ADkCharacterBase::UpdateAimingState" name="ADkCharacterBase::UpdateAimingState">
+<area shape="rect" id="Node000001" title="Updates the character&#39;s aiming state by adjusting the relevant camera and movement properties." alt="" coords="5,29,190,72"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a83da95c1b81b1794e5f5575b0f348e6f" title="To be overridden by child classes to implement custom logic when the character&#39;s aiming status change..." alt="" coords="238,29,454,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,48,225,50,219,51,190,53"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="299,27,297,19,305,10,321,5,346,3,372,5,390,14,385,13,371,10,346,8,322,10,308,15,302,21,304,30"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UDkAssetManager::LoadShopItems" name="UDkAssetManager::LoadShopItems">
+<area shape="rect" id="Node000001" title="Load all the shop items asynchronously." alt="" coords="542,5,740,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_widget.html#a109bb47a01a53ae08d5f74e9693964ce" title="Loads the shop items and populates the tile view." alt="" coords="276,13,494,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="523,27,495,29,495,24,529,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_shop_widget.html#a9cec027b6a4f96d113e7fadc46e9db47" title="Called when the widget is constructed." alt="" coords="5,13,228,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,27,228,29,228,24,263,27"/>
+</map>

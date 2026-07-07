@@ -1,0 +1,10 @@
+<map id="ADkAIControllerBase::GetCurrentTarget" name="ADkAIControllerBase::GetCurrentTarget">
+<area shape="rect" id="Node000001" title="Retrieves the current target actor from the blackboard." alt="" coords="455,39,601,81"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_a_i_controller_base.html#a5bd504b2271d4f4ffbc630d6c55be9e8" title="Callback function that is called when the AI perception component forgets about a target." alt="" coords="208,5,407,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="437,47,407,44,408,39,443,47"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_a_i_controller_base.html#a2210449b4711309901aac30e8a1f26cf" title="Callback function that is called when the AI perception component updates its perception of a target." alt="" coords="211,72,404,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="442,73,405,81,404,76,437,74"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_a_i_controller_base.html#a2a6582180464deff844880aebd0b07b0" title=" " alt="" coords="5,39,160,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="190,45,161,51,160,46,195,43"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="193,77,160,74,160,69,198,76"/>
+</map>

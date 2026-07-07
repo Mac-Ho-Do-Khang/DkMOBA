@@ -1,0 +1,34 @@
+<map id="UDkItemWidget::GetItemIcon" name="UDkItemWidget::GetItemIcon">
+<area shape="rect" id="Node000001" title="Gets the image widget representing the item icon." alt="" coords="1382,140,1578,167"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item_widget.html#a1d47ca60f5ff89e2e4e0786a876b9c4a" title="Called when the cooldown duration has finished." alt="" coords="1165,99,1334,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1366,137,1335,135,1335,130,1371,137"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_inventory_item_widget.html#ab2b24c06277b82916edbd8a316ee6920" title="Sets the item icon texture." alt="" coords="931,32,1100,75"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="1439,132,1391,110,1334,89,1274,76,1212,66,1101,57,1101,52,1213,61,1275,70,1335,84,1393,105,1444,133"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_inventory_item_widget.html#ae12b60fae1910702ec19f5d45c6208fa" title="Updates the display of whether the granted ability can currently be cast." alt="" coords="914,232,1117,275"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="1444,174,1393,201,1335,223,1280,235,1223,244,1118,254,1117,249,1223,239,1279,230,1334,217,1391,197,1439,175"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_inventory_item_widget.html#a27eb9e4870ce05f498ee2a760b2549e4" title="Called at regular intervals while the item is on cooldown to update the displayed cooldown time." alt="" coords="1165,165,1334,208"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="1371,169,1335,177,1335,172,1366,170"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item_widget.html#ae45812bbf6f65f6535dcf4f329f3fcfd" title="Resets the cooldown display." alt="" coords="931,99,1100,141"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1147,120,1101,123,1100,117,1152,120"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_inventory_item_widget.html#ab5f433412503bf52c78a5a197f698ff1" title="Starts the cooldown display for the inventory item." alt="" coords="931,165,1100,208"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="1160,145,1094,167,1093,162,1155,147"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item_widget.html#a89664fb87d55b9777892c8ac82695f0f" title="Empty the inventory slot, hiding any displayed data and resetting the visual state." alt="" coords="683,5,853,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="929,93,913,89,819,51,819,46,915,84,934,93"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item_widget.html#af221c73276e1e8f087aaf4671e969cde" title="Updates the widget to display the given inventory item." alt="" coords="453,140,622,183"/>
+<area shape="poly" id="edge8_Node000003_Node000006" title=" " alt="" coords="912,129,623,157,622,151,918,128"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_item_widget.html#ad32be56ada6855b6d2b727a685f9f7b3" title="Called when the widget is constructed." alt="" coords="453,5,622,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="666,27,623,29,622,24,671,26"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="697,54,672,69,615,106,567,142,564,137,612,101,669,64,692,56"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_widget.html#a8f5a50392022ee6b702d630e88c0097e" title="Handles the drag and drop operation when an inventory item is dropped onto another inventory item wid..." alt="" coords="197,140,405,183"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="435,162,406,164,405,159,440,161"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_inventory_widget.html#a1eb7e057a61bc12a41e8a515f4fa44cc" title="Called when the widget is constructed." alt="" coords="5,140,149,183"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="179,163,150,164,148,159,183,160"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="912,182,623,168,623,163,918,181"/>
+<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="913,43,853,38,853,33,918,42"/>
+<area shape="poly" id="edge13_Node000010_Node000006" title=" " alt="" coords="913,71,798,97,671,125,610,142,609,137,670,120,797,91,918,70"/>
+<area shape="poly" id="edge17_Node000011_Node000006" title=" " alt="" coords="896,231,623,180,623,175,901,230"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_inventory_item_widget.html#aa9836987646c5ef1cf9997ce6ea7b577" title="Binds the delegate to listen for changes in whether the granted ability can be cast." alt="" coords="670,275,866,317"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="901,273,866,282,866,276,895,274"/>
+<area shape="poly" id="edge16_Node000012_Node000006" title=" " alt="" coords="692,268,669,258,612,221,565,186,566,181,615,217,672,254,697,269"/>
+<area shape="poly" id="edge19_Node000013_Node000009" title=" " alt="" coords="1147,187,1101,189,1100,184,1152,187"/>
+</map>

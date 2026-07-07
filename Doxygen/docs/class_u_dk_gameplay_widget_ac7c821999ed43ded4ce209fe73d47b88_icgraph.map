@@ -1,0 +1,10 @@
+<map id="UDkGameplayWidget::FocusInputToGameOnly" name="UDkGameplayWidget::FocusInputToGameOnly">
+<area shape="rect" id="Node000001" title="Configures the input mode to focus on the game only." alt="" coords="449,35,611,77"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_widget.html#ae0b3479aa164dda7d32c34f53f4f1220" title="Native construct override." alt="" coords="5,5,162,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="440,31,401,25,338,20,275,18,162,22,161,17,275,13,339,15,401,20,446,30"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_widget.html#ac91d169676115041d2d99c7220f9a8ab" title="Toggles the visibility of the inventory widget." alt="" coords="210,35,401,77"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="431,56,402,59,401,53,436,56"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_widget.html#a251e55f5f720088f42757abc9c946503" title="Toggles the visibility of the shop widget and plays the corresponding pop&#45;up animation." alt="" coords="227,101,384,144"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="444,82,381,103,379,98,439,83"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="191,42,162,40,162,34,196,40"/>
+</map>

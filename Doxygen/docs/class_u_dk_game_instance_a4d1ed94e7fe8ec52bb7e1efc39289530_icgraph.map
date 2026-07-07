@@ -1,0 +1,11 @@
+<map id="UDkGameInstance::LoadLevelAndListen" name="UDkGameInstance::LoadLevelAndListen">
+<area shape="rect" id="Node000001" title="Loads the specified level and listens for incoming connections." alt="" coords="741,35,942,77"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#aeb3b8452ca0513e688e754cd8de455af" title="Callback for when the server&#45;side session creation completes." alt="" coords="488,5,693,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="723,42,694,41,694,36,729,43"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_game_instance.html#a388ed758ab1130e703145b70ff6924b5" title="Transitions to the game level to start the match." alt="" coords="488,72,693,99"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="729,69,694,76,694,71,723,70"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_game_instance.html#a059798b0e1120a1803b85d3b6184a7db" title="Creates a new online session on the server side." alt="" coords="213,13,440,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="469,27,441,29,440,24,475,26"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_game_instance.html#af6f9367938bf145275303bc30595f1ab" title="Overrides the base implementation to bind session and login delegates." alt="" coords="5,13,165,40"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="194,27,166,29,165,24,200,26"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="UDkInventoryComponent::FindIngredientForItem" name="UDkInventoryComponent::FindIngredientForItem">
+<area shape="rect" id="Node000001" title="Retrieves the inventory item instances that can be used as ingredients for the specified shop item." alt="" coords="5,89,175,132"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_asset_manager.html#a66da725692684d7e5e275736a6d0b5df" title="Get the singleton instance of the asset manager." alt="" coords="255,5,416,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,87,171,63,222,42,249,35,244,38,224,46,174,68,130,91"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_asset_manager.html#ac9653b9a8f0d51794db1fd6a8f33a17a" title="Get the ingredients required to create the specified shop item." alt="" coords="223,56,448,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,97,210,94,205,96,176,102"/>
+<area shape="rect" id="Node000004" href="$struct_f_dk_shop_item_collection.html#ad64c04f55dc8bb580f7fc5eeb7730f08" title="Returns an array of shop items contained in this collection." alt="" coords="255,123,416,165"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="175,120,242,130,237,132,175,125"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_component.html#a3f733c4cd7c74d2aa86be6847f748e65" title="Retrieves the inventory item instance associated with the given shop item." alt="" coords="238,189,432,232"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="130,130,224,175,243,184,238,184,222,180,129,135"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_item.html#a8a13cf4ce4ba55262bbca2012fe53fb8" title="Retrieves the shop item data asset associated with this inventory item." alt="" coords="496,197,709,224"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="433,208,483,211,478,211,433,213"/>
+</map>

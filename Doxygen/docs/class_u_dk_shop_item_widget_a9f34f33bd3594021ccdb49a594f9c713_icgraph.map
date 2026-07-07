@@ -1,0 +1,7 @@
+<map id="UDkShopItemWidget::GetShopItem" name="UDkShopItemWidget::GetShopItem">
+<area shape="rect" id="Node000001" title="Gets the shop item associated with this widget." alt="" coords="408,5,561,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_item_widget.html#aca409fd00aaf8b329afc7af6275bf930" title="Copies the necessary properties of the source widget to the target widget." alt="" coords="207,5,360,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="390,27,360,29,360,24,395,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_shop_item_widget.html#a869f55da9a0c71b513b75babfa3f3432" title=" " alt="" coords="5,5,159,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="189,27,159,29,159,24,194,26"/>
+</map>

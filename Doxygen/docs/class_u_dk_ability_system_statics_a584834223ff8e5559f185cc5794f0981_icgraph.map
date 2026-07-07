@@ -1,0 +1,7 @@
+<map id="UDkAbilitySystemStatics::GetStatusHealthEmptyTag" name="UDkAbilitySystemStatics::GetStatusHealthEmptyTag">
+<area shape="rect" id="Node000001" title="Gets the gameplay tag associated with the empty health status." alt="" coords="502,5,687,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_component.html#a72c6018196bdac07c1a21b7611e48cfe" title="Callback function that is called whenever the owner&#39;s Health attribute changes." alt="" coords="258,5,454,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="483,27,454,29,454,24,489,27"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_component.html#abf189199868bd57f9c69776036bb67be" title=" " alt="" coords="5,5,210,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="239,27,210,29,210,24,244,27"/>
+</map>

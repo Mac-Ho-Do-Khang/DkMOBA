@@ -1,0 +1,13 @@
+<map id="UDkGameplayAbilityBase::PlayMontageLocally" name="UDkGameplayAbilityBase::PlayMontageLocally">
+<area shape="rect" id="Node000001" title="Plays the given montage on the owning actor&#39;s anim instance." alt="" coords="748,55,922,97"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#a6ace635e944f3f5e46062e5c0810c5c0" title="Callback for when the target data is received from the black hole target actor. Apply damage and effe..." alt="" coords="487,5,700,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="730,59,701,56,701,50,736,59"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___shoot.html#a467f19213ce433f938ea45f5254219a8" title="Handler for the gameplay event that signals the start of shooting." alt="" coords="494,88,694,147"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="736,93,695,103,694,97,730,94"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___blackhole.html#a6acbfd86a46e41d81e02bac53acdb49e" title="Callback for when the target data is received from the ground pick task. Place the actual black hole." alt="" coords="231,5,439,64"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="469,35,440,37,439,32,474,34"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___blackhole.html#aa5f12a32743c01149c795c00b5139406" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,13,183,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="212,36,184,37,182,32,217,34"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="258,96,412,139"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="475,117,413,120,412,115,480,117"/>
+</map>

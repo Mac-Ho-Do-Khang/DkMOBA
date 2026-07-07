@@ -1,0 +1,7 @@
+<map id="ADkCharacterBase::IsDead" name="ADkCharacterBase::IsDead">
+<area shape="rect" id="Node000001" title="Checks if the character is currently dead." alt="" coords="5,47,190,73"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a1fe3637d017f8e34a12a591352968006" title="Returns the ability system component associated with this character." alt="" coords="238,5,437,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,45,225,42,220,43,191,50"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#a7295c3835ee684730376393c9cbd523f" title="Gets the gameplay tag associated with status of being dead." alt="" coords="252,72,422,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,70,239,79,234,80,190,76"/>
+</map>

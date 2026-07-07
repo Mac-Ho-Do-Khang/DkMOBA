@@ -1,0 +1,5 @@
+<map id="operator==" name="operator==">
+<area shape="rect" id="Node000001" title="Overload equality operator for FDkInventoryItemHandle to compare two handles." alt="" coords="5,13,90,40"/>
+<area shape="rect" id="Node000002" href="$struct_f_dk_inventory_item_handle.html#acebe7892d66d643aeb03eadc24849c8a" title="Retrieves the unique identifier of the inventory item handle." alt="" coords="138,5,305,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,24,124,26,119,27,90,29"/>
+</map>

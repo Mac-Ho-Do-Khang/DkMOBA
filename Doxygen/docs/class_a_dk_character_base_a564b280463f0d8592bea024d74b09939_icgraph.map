@@ -1,0 +1,5 @@
+<map id="ADkCharacterBase::ServerInit" name="ADkCharacterBase::ServerInit">
+<area shape="rect" id="Node000001" title="Initializes the character&#39;s ability system component and applies initial effects (server&#45;side)." alt="" coords="277,5,475,32"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_character_base.html#a3961e1f7e4ca4cfb4dabc6a681138a34" title="Called only server&#45;side when the character is possessed by a controller (player or AI)." alt="" coords="5,5,229,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,19,229,21,229,16,264,19"/>
+</map>

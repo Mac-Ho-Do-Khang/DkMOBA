@@ -1,0 +1,11 @@
+<map id="UDkPrimaryDA_CharacterDefinition::GetCharacterDefinitionAssetType" name="UDkPrimaryDA_CharacterDefinition::GetCharacterDefinitionAssetType">
+<area shape="rect" id="Node000001" title="Returns the primary asset string type for character definitions." alt="" coords="560,72,791,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_asset_manager.html#ac7628680a64a5cddb31f4b81674d3155" title="Get all the loaded character definitions. Returns false if the character definitions haven&#39;t been loa..." alt="" coords="295,5,498,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="566,68,489,51,489,46,571,68"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_primary_d_a___character_definition.html#a749fa8804789441290fcfe52db0e7ff3" title="Gets the primary asset ID for this character definition, which is then used for identification purpos..." alt="" coords="281,72,512,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="542,94,512,96,512,91,547,93"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_asset_manager.html#acf3133d22b145896e91ff84391a7ab1b" title="Load all the character definitions asynchronously." alt="" coords="284,139,509,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="571,118,489,141,488,135,566,119"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_lobby_widget.html#a2d10a1253328abe5e4f1c2bb1ad0be8c" title="Initializes the widget and binds necessary events." alt="" coords="5,147,233,173"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="265,160,233,163,233,157,271,160"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="ADkCharacterBase::UpgradeAbilityWithInputID" name="ADkCharacterBase::UpgradeAbilityWithInputID">
+<area shape="rect" id="Node000001" title="Upgrades the ability associated with the specified input ID by granting the next level of that abilit..." alt="" coords="668,5,860,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_character.html#a338084508859dc7ee120828bfa822588" title="Handles input for activating abilities." alt="" coords="250,5,391,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="650,13,620,13,530,10,439,13,392,18,391,13,439,8,530,4,620,8,656,13"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_character_base.html#abc3fd90c4f4e1860bc2f24a04d11215c" title="Sends a gameplay event with the specified tag and payload to this character&#39;s own ability system comp..." alt="" coords="439,47,620,89"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="655,46,621,55,621,49,650,47"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_character.html#aa09ab386fe36ff9f71b98392d5969e26" title="Called to bind functionality to input." alt="" coords="5,5,202,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,27,202,29,202,24,237,26"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="421,47,391,43,391,38,427,47"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="562,31,551,28,530,25,510,27,498,32,493,38,494,48,490,44,488,37,495,28,509,22,530,20,552,22,567,31"/>
+</map>

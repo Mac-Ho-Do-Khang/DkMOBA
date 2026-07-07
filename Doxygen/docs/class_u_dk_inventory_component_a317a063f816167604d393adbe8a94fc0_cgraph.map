@@ -1,0 +1,5 @@
+<map id="UDkInventoryComponent::OnAbilityCommitted" name="UDkInventoryComponent::OnAbilityCommitted">
+<area shape="rect" id="Node000001" title="Callback for when an ability is committed, used to handle inventory item activations that are trigger..." alt="" coords="5,5,175,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_item.html#a443b4683562610f81788194df5bc2a5d" title="Checks if an ability is the same as the one granted by this inventory item." alt="" coords="223,5,419,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,24,210,26,204,27,175,29"/>
+</map>

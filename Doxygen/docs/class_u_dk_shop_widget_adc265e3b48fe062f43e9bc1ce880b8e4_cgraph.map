@@ -1,0 +1,79 @@
+<map id="UDkShopWidget::OnShopItemWidgetGenerated" name="UDkShopWidget::OnShopItemWidgetGenerated">
+<area shape="rect" id="Node000001" title="Called when a shop item widget is generated for an item in the tile view." alt="" coords="5,269,206,312"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_shop_widget.html#ae2ddeaf7d7990b3b3d14ecae37a57977" title="Displays the possible combinations for the selected shop item in the UI." alt="" coords="254,236,470,279"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,276,240,272,236,275,208,280"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_component.html#aaec027e578458c30dad3d6f9e196c6c0" title="Attempts to purchase the specified shop item by checking if the owner has enough gold and then applyi..." alt="" coords="277,303,446,345"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,301,264,309,259,312,207,306"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_component.html#a4e7742b50df1f346d32a9f9f88a92348" title="Validates the purchase and deducts gold from the owner." alt="" coords="518,303,696,345"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="446,322,504,323,500,325,448,326"/>
+<area shape="poly" id="edge42_Node000004_Node000004" title=" " alt="" coords="562,301,560,293,567,284,583,278,607,276,633,278,650,287,645,288,632,284,607,281,584,283,570,288,565,294,567,303"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_inventory_component.html#a272aaabaa7c30931ccff656c6552317d" title="Grants the purchased shop item to the owner, adding it to the inventory and applying its effects." alt="" coords="744,303,952,345"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="696,321,731,323,726,325,698,327"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_inventory_component.html#a568c59688b7dd56f0c9079e5ce59cfc0" title="Callback when a new inventory item has been added." alt="" coords="1016,29,1196,72"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="855,301,873,256,904,197,945,135,970,107,998,82,1007,78,1003,82,1001,86,974,110,949,138,908,199,878,258,859,304"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_inventory_component.html#a420ca0e922a4031c98999c6a8c6b1597" title="Callback when the stack count of an inventory item has changed." alt="" coords="1000,120,1212,179"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="867,300,923,246,959,216,998,188,1010,185,1005,188,1001,193,963,220,927,250,871,305"/>
+<area shape="rect" id="Node000008" href="$struct_f_dk_inventory_item_handle.html#ae9ea84c32bd082e9b99010f825c7b1e9" title="Creates a new inventory item handle with a unique identifier." alt="" coords="1022,203,1190,245"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="894,300,999,255,1020,250,1015,252,1001,260,896,305"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_inventory_component.html#a49058f3bf263d79ea65f861a79927833" title="Retrieves an available inventory item instance that can be stacked with the specified shop item,..." alt="" coords="1000,269,1212,312"/>
+<area shape="poly" id="edge13_Node000005_Node000012" title=" " alt="" coords="951,308,987,305,982,307,953,313"/>
+<area shape="rect" id="Node000016" href="$class_u_dk_inventory_item.html#a5917fa4bd05c577e8810744755ce1b41" title="Gets the handle for the granted ability associated with this inventory item, if any." alt="" coords="1004,336,1208,379"/>
+<area shape="poly" id="edge17_Node000005_Node000016" title=" " alt="" coords="952,335,991,342,986,343,952,340"/>
+<area shape="rect" id="Node000017" href="$class_u_dk_inventory_item.html#a24879989db48d3cbf676b8fee1ad7e08" title="Initializes the inventory item with the given handle and associated shop item data asset." alt="" coords="1001,403,1211,429"/>
+<area shape="poly" id="edge18_Node000005_Node000017" title=" " alt="" coords="893,343,945,366,1001,388,1027,398,1022,399,999,393,943,371,893,349"/>
+<area shape="rect" id="Node000025" href="$class_u_dk_inventory_component.html#a8c1d224bce3e3f2a97d42b357501777f" title="Checks if the new shop item can be combined with any existing items in the inventory,..." alt="" coords="1005,555,1206,597"/>
+<area shape="poly" id="edge26_Node000005_Node000025" title=" " alt="" coords="867,343,962,440,1068,544,1063,544,958,444,866,348"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="1057,28,1055,19,1063,10,1080,5,1106,3,1133,5,1151,13,1146,14,1132,10,1106,8,1081,10,1066,15,1060,21,1062,30"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="1056,118,1056,109,1066,101,1082,95,1106,93,1133,96,1151,105,1146,106,1132,101,1106,99,1083,101,1068,105,1061,112,1060,121"/>
+<area shape="rect" id="Node000009" href="$struct_f_dk_inventory_item_handle.html#a10baeb77be9fbe7c4d7e8101e72c467f" title=" " alt="" coords="1310,85,1485,128"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="1188,200,1211,188,1225,176,1234,163,1243,150,1259,138,1297,123,1292,126,1261,142,1247,154,1238,167,1229,180,1213,193,1191,205"/>
+<area shape="rect" id="Node000011" href="$struct_f_dk_inventory_item_handle.html#a7635303d9699310d0785cecf50abb3d8" title="Generates the next unique handle ID." alt="" coords="1314,152,1481,195"/>
+<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="1189,207,1301,190,1296,191,1191,212"/>
+<area shape="rect" id="Node000010" href="$struct_f_dk_inventory_item_handle.html#ae5e234a92f8cf40241529f24497ebdb9" title="Retrieves the invalid handle ID." alt="" coords="1611,85,1779,128"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="1485,104,1598,106,1593,107,1486,109"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_inventory_item.html#ab653d46c13282049e25f46d1c161c3e8" title="Checks if this inventory item corresponds to the specified shop item data asset." alt="" coords="1286,219,1508,245"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="1205,266,1259,255,1306,248,1301,250,1261,260,1207,271"/>
+<area shape="rect" id="Node000014" href="$class_u_dk_primary_d_a___shop_item.html#a14644f8c518244c0febf51845afbc73f" title="Returns whether this shop item can be stacked in the inventory." alt="" coords="1310,269,1485,312"/>
+<area shape="poly" id="edge15_Node000012_Node000014" title=" " alt="" coords="1212,288,1296,290,1291,291,1213,293"/>
+<area shape="rect" id="Node000015" href="$class_u_dk_inventory_item.html#acaf47bc1eccead0e5e0d9c09aaf9a751" title="Whether this item has reached the maximum stack count defined in the shop item data asset." alt="" coords="1296,336,1498,363"/>
+<area shape="poly" id="edge16_Node000012_Node000015" title=" " alt="" coords="1205,310,1261,321,1306,332,1301,333,1259,327,1206,315"/>
+<area shape="rect" id="Node000018" href="$class_u_dk_inventory_item.html#a0ddf5388077687a2aaa6b046b740d68d" title="Applies the gameplay effect and grants the ability associated with this inventory item when equipped." alt="" coords="1260,387,1534,413"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="1211,408,1247,408,1242,409,1212,413"/>
+<area shape="rect" id="Node000019" href="$class_u_dk_inventory_item.html#a0d56eb9b18f3251916006731d1f51807" title="Callback function that is triggered when the mana attribute is updated." alt="" coords="1304,437,1490,480"/>
+<area shape="poly" id="edge20_Node000017_Node000019" title=" " alt="" coords="1201,427,1292,443,1287,443,1202,433"/>
+<area shape="rect" id="Node000020" href="$class_u_dk_inventory_item.html#ae9bfe9c9c931560d726611d3dbc0de52" title="Checks if the granted ability associated with this inventory item can currently be activated." alt="" coords="1601,392,1789,435"/>
+<area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="1490,442,1588,429,1583,431,1491,447"/>
+<area shape="rect" id="Node000021" href="$class_u_dk_ability_system_statics.html#ac067c6276ba3d0770d19da9e3f7f7f9a" title="Returns true if the specified ability can be activated based on its cost, false otherwise." alt="" coords="1877,325,2048,368"/>
+<area shape="poly" id="edge22_Node000020_Node000021" title=" " alt="" coords="1783,389,1865,371,1859,372,1784,394"/>
+<area shape="rect" id="Node000022" href="$class_u_dk_ability_system_statics.html#a2544dc9431e4f01735e0f3f10afb796b" title="Returns true if the specified ability can be activated based on its cooldown, false otherwise." alt="" coords="1870,392,2054,435"/>
+<area shape="poly" id="edge23_Node000020_Node000022" title=" " alt="" coords="1789,411,1858,413,1852,414,1790,416"/>
+<area shape="rect" id="Node000023" href="$class_u_dk_inventory_item.html#a8a13cf4ce4ba55262bbca2012fe53fb8" title="Retrieves the shop item data asset associated with this inventory item." alt="" coords="1856,555,2069,581"/>
+<area shape="poly" id="edge24_Node000020_Node000023" title=" " alt="" coords="1788,433,1809,445,1826,461,1835,478,1843,494,1857,511,1884,530,1913,548,1908,547,1881,535,1854,515,1838,497,1830,480,1822,464,1806,449,1788,438"/>
+<area shape="rect" id="Node000024" href="$class_u_dk_inventory_item.html#a609f122584dd74c0ba46fc2f3df1589d" title="Checks if this inventory item grants any ability." alt="" coords="1864,459,2060,501"/>
+<area shape="poly" id="edge25_Node000020_Node000024" title=" " alt="" coords="1783,433,1862,454,1857,454,1783,438"/>
+<area shape="poly" id="edge36_Node000025_Node000005" title=" " alt="" coords="1085,554,992,460,888,359,889,353,996,456,1090,555"/>
+<area shape="rect" id="Node000026" href="$class_u_dk_inventory_component.html#afa0dd0971b12e975c07dc32fecefb13b" title="Retrieves the inventory item instances that can be used as ingredients for the specified shop item." alt="" coords="1312,555,1482,597"/>
+<area shape="poly" id="edge27_Node000025_Node000026" title=" " alt="" coords="1207,573,1299,576,1294,576,1207,579"/>
+<area shape="rect" id="Node000027" href="$class_u_dk_asset_manager.html#a66da725692684d7e5e275736a6d0b5df" title="Get the singleton instance of the asset manager." alt="" coords="1614,459,1776,485"/>
+<area shape="poly" id="edge33_Node000025_Node000027" title=" " alt="" coords="1203,551,1260,540,1602,485,1597,487,1260,545,1205,557"/>
+<area shape="rect" id="Node000029" href="$struct_f_dk_shop_item_collection.html#ad64c04f55dc8bb580f7fc5eeb7730f08" title="Returns an array of shop items contained in this collection." alt="" coords="1615,643,1775,685"/>
+<area shape="poly" id="edge35_Node000025_Node000029" title=" " alt="" coords="1201,595,1260,607,1441,633,1602,654,1597,655,1440,639,1260,612,1201,601"/>
+<area shape="rect" id="Node000031" href="$class_u_dk_asset_manager.html#ac39e2c672a96cfc66790ea53a994b07e" title="Get the possible combinations (i.e., which items can be created using this item as an ingredient) for..." alt="" coords="1276,672,1518,715"/>
+<area shape="poly" id="edge34_Node000025_Node000031" title=" " alt="" coords="1146,595,1200,623,1261,651,1301,667,1295,667,1259,656,1198,628,1145,600"/>
+<area shape="rect" id="Node000032" href="$class_u_dk_inventory_component.html#ae463a40a00cad65d9e47d910f631bbbf" title="Validates the removal of the inventory item and removes its effects if valid." alt="" coords="1299,755,1495,797"/>
+<area shape="poly" id="edge37_Node000025_Node000032" title=" " alt="" coords="1125,595,1182,659,1220,694,1261,724,1306,749,1301,748,1259,729,1217,698,1179,663,1123,600"/>
+<area shape="poly" id="edge28_Node000026_Node000027" title=" " alt="" coords="1482,554,1533,534,1547,524,1556,515,1566,505,1581,495,1597,491,1602,489,1584,500,1570,509,1560,518,1550,528,1536,538,1483,559"/>
+<area shape="rect" id="Node000028" href="$class_u_dk_asset_manager.html#ac9653b9a8f0d51794db1fd6a8f33a17a" title="Get the ingredients required to create the specified shop item." alt="" coords="1582,509,1808,552"/>
+<area shape="poly" id="edge29_Node000026_Node000028" title=" " alt="" coords="1482,561,1570,550,1565,551,1483,566"/>
+<area shape="poly" id="edge30_Node000026_Node000029" title=" " alt="" coords="1474,595,1535,613,1583,628,1608,638,1603,638,1582,633,1534,619,1473,601"/>
+<area shape="rect" id="Node000030" href="$class_u_dk_inventory_component.html#a3f733c4cd7c74d2aa86be6847f748e65" title="Retrieves the inventory item instance associated with the given shop item." alt="" coords="1598,576,1792,619"/>
+<area shape="poly" id="edge31_Node000026_Node000030" title=" " alt="" coords="1482,579,1585,589,1580,590,1482,585"/>
+<area shape="poly" id="edge32_Node000030_Node000023" title=" " alt="" coords="1792,584,1843,581,1838,582,1793,589"/>
+<area shape="rect" id="Node000033" href="$class_u_dk_inventory_component.html#aa816bf994dc35175e510bdedca4e6c6e" title=" " alt="" coords="1595,733,1795,776"/>
+<area shape="poly" id="edge38_Node000032_Node000033" title=" " alt="" coords="1496,766,1582,763,1577,763,1496,772"/>
+<area shape="rect" id="Node000034" href="$class_u_dk_inventory_item.html#a9c01343d82e6152e76552aa5d9285a22" title="Retrieves the unique handle for this inventory item." alt="" coords="1596,800,1794,827"/>
+<area shape="poly" id="edge40_Node000032_Node000034" title=" " alt="" coords="1496,786,1583,799,1577,799,1496,791"/>
+<area shape="rect" id="Node000035" href="$class_u_dk_inventory_item.html#af79033d3aad69a558d3ffa281263e9da" title="Removes the gameplay effect and revokes the granted ability associated with this inventory item when ..." alt="" coords="1602,851,1788,893"/>
+<area shape="poly" id="edge41_Node000032_Node000035" title=" " alt="" coords="1461,795,1583,836,1607,846,1602,845,1582,841,1460,801"/>
+<area shape="poly" id="edge39_Node000033_Node000033" title=" " alt="" coords="1645,731,1643,723,1651,714,1669,709,1695,707,1723,709,1742,718,1737,717,1722,714,1695,712,1670,714,1654,719,1648,725,1649,734"/>
+</map>

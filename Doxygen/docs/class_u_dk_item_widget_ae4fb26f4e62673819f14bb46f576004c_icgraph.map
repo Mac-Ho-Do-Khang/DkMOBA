@@ -1,0 +1,5 @@
+<map id="UDkItemWidget::OnLeftMouseButtonClicked" name="UDkItemWidget::OnLeftMouseButtonClicked">
+<area shape="rect" id="Node000001" title="Called when the left mouse button is clicked on the widget." alt="" coords="271,5,472,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_widget.html#aea79e95974eb74fd3263446e0fb389d4" title="Called when the mouse button is released on the widget." alt="" coords="5,5,223,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,27,223,29,223,24,258,27"/>
+</map>

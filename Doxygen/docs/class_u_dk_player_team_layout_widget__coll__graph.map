@@ -1,0 +1,5 @@
+<map id="UDkPlayerTeamLayoutWidget" name="UDkPlayerTeamLayoutWidget">
+<area shape="rect" id="Node000001" title="Team layout widget that builds and updates player&#45;slot rows for both teams." alt="" coords="5,80,203,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="54,5,154,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,46,106,81,102,79,102,50"/>
+</map>

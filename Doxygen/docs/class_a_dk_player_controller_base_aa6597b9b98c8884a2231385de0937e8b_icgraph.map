@@ -1,0 +1,8 @@
+<map id="ADkPlayerControllerBase::ShowMatchResult" name="ADkPlayerControllerBase::ShowMatchResult">
+<area shape="rect" id="Node000001" title="Displays the match result (victory or defeat) on the gameplay widget." alt="" coords="442,29,612,72"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_controller_base.html#a99e40cfa6bc6eb3f15dce1f9122a4ec0" title="Client&#45;side handler for when the match finishes, called by the server via RPC." alt="" coords="224,29,394,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="424,51,395,53,395,48,429,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="343,13,331,10,309,8,288,10,276,15,271,21,272,30,268,27,266,19,273,10,287,5,309,3,332,5,348,14"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_controller_base.html#a2f1c6bb1ef21e94dbfa520af185e51d2" title="Handler for when the match finishes, called server&#45;side only by the game mode." alt="" coords="5,29,176,72"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="206,51,176,53,176,48,211,50"/>
+</map>

@@ -1,0 +1,35 @@
+<map id="UDkBaseGameplayAbility::GetShouldDrawDebugTraces" name="UDkBaseGameplayAbility::GetShouldDrawDebugTraces">
+<area shape="rect" id="Node000001" title="Whether debug visuals for traces should be drawn." alt="" coords="979,196,1178,239"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="1121,181,1106,177,1078,175,1053,177,1037,181,1031,187,1033,197,1028,194,1026,186,1034,177,1052,171,1078,169,1108,172,1127,181"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___teleport.html#a929b000151a6caa8b338c622f91f4992" title="Gathers the actors caught within the swept path between the given start and end positions." alt="" coords="699,39,919,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1044,184,994,140,962,116,929,96,905,84,904,79,932,91,965,112,997,135,1049,185"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_ability___upper_cut.html#a6260498d784a32e772143e43c32075cc" title="Callback function that is called when combo target location events are received to apply damage and l..." alt="" coords="687,105,931,164"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="989,191,907,167,907,162,994,191"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_gameplay_ability___blackhole.html#aa3041e8d3d9662fa6256addcd2682058" title="Overrides the base implementation to place the black hole once the target location is confirmed." alt="" coords="715,188,903,247"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="960,218,904,220,903,215,966,217"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_gameplay_ability___laser.html#a341644bd3be115d6a5a6cf5230b74062" title="Callback function for when the animation notify event for shooting the laser is received." alt="" coords="689,271,929,313"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="983,244,931,261,891,273,889,267,930,256,988,243"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a7be9526aafa4eda2cec540ae2f5dab1a" title="Plays an optional target montage and spawns a ground&#45;pick target actor configured with the given radi..." alt="" coords="720,367,898,425"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="1040,247,932,328,865,369,863,364,929,323,1035,249"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___teleport.html#af0a60b8417f4ae7c38703b2203a66313" title="Relocates the owner forward and applies effects to any actors caught along the path." alt="" coords="454,39,629,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="682,61,630,63,628,57,687,59"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___teleport.html#a6614b6e02748a0c67b98df6198320169" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,172,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="461,35,396,21,338,16,279,15,173,20,171,15,279,9,338,11,396,16,466,33"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___teleport.html#a0ff613a79bce085d0948277740a194b8" title="Callback for when the animation notify event for the blink is received." alt="" coords="221,31,394,89"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="437,61,396,62,394,58,441,59"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="204,46,173,42,171,37,208,43"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_gameplay_ability___upper_cut.html#ab894c5d9054703257d6522e11a05986b" title="Called when the upper cut launch event is received." alt="" coords="446,113,637,156"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="669,135,638,137,637,132,674,134"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_gameplay_ability___upper_cut.html#a5afe3f9a6498322c2bf6727660add9c0" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="220,113,396,156"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="428,136,397,137,396,132,433,134"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_gameplay_ability___laser.html#af4c0bc1690a0eb13492dad46cbe804eb" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="466,241,618,284"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="671,278,619,274,618,268,676,277"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_gameplay_ability___blackhole.html#aa5f12a32743c01149c795c00b5139406" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="453,308,630,351"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="702,370,630,354,630,349,707,370"/>
+<area shape="rect" id="Node000014" href="$class_u_dk_gameplay_ability___ground_blast.html#a76ec248ede888282ef867716f337e94b" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="446,375,638,417"/>
+<area shape="poly" id="edge15_Node000012_Node000014" title=" " alt="" coords="702,396,638,399,638,393,707,396"/>
+<area shape="rect" id="Node000015" href="$class_u_dk_gameplay_ability___heal.html#a1e76417adb96bf18bd08a51867b58ec7" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="468,441,615,484"/>
+<area shape="poly" id="edge16_Node000012_Node000015" title=" " alt="" coords="707,421,617,447,615,442,702,423"/>
+<area shape="rect" id="Node000016" href="$class_u_dk_gameplay_ability___heal_channel.html#a9a343ae8f677dd08ea89eacc50662522" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="444,508,639,551"/>
+<area shape="poly" id="edge17_Node000012_Node000016" title=" " alt="" coords="753,433,699,468,640,498,613,510,611,505,638,494,696,464,748,435"/>
+</map>

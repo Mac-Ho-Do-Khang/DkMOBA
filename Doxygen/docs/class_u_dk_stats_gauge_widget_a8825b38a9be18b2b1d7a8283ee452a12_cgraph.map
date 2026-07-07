@@ -1,0 +1,8 @@
+<map id="UDkStatsGaugeWidget::NativeConstruct" name="UDkStatsGaugeWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title="Called when the widget is constructed." alt="" coords="5,35,164,77"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_stats_gauge_widget.html#a3d791fcf07123c901efd026de8880198" title="Callback function that is called when the attribute&#39;s value changes." alt="" coords="212,5,391,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,43,199,40,194,41,164,48"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_stats_gauge_widget.html#aefb4af0ca2c06d8c20c53b6c1dd8b761" title="Sets the value of the attribute and updates the widget&#39;s display." alt="" coords="439,35,597,77"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="164,56,212,57,391,57,426,59,421,59,391,63,212,63,164,62"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="392,36,426,43,421,43,392,42"/>
+</map>

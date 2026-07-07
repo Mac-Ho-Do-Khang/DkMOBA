@@ -1,0 +1,9 @@
+<map id="UDkItemWidget" name="UDkItemWidget">
+<area shape="rect" id="Node000001" title="Base widget for displaying a single item icon with tooltip support and mouse&#45;click handling." alt="" coords="123,80,238,107"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item_widget.html" title="Widget representing a single inventory slot, displaying item icon, stack count, and cooldown informat..." alt="" coords="5,155,175,181"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,116,107,157,104,152,151,117"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_shop_item_widget.html" title="List&#45;entry widget representing a purchasable item in the shop tile view." alt="" coords="199,155,344,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="209,114,258,154,253,154,207,119"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="130,5,231,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,46,183,81,178,79,179,50"/>
+</map>

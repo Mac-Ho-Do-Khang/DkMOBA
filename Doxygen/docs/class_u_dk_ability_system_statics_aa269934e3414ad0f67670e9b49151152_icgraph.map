@@ -1,0 +1,7 @@
+<map id="UDkAbilitySystemStatics::GetStatusAimingCrosshairTag" name="UDkAbilitySystemStatics::GetStatusAimingCrosshairTag">
+<area shape="rect" id="Node000001" title="Gets the gameplay tag associated with status of showing crosshair." alt="" coords="253,43,458,85"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_crosshair_widget.html#a2ac6f2c65ed545364969ea0a54891d7e" title=" " alt="" coords="32,5,178,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,47,178,40,178,35,240,46"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___shoot.html#ab48d18c30ca039409ca8c6a5908488df" title=" " alt="" coords="5,72,205,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="234,82,205,89,204,84,240,81"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="UDkGameplayMenuWidget::NativeConstruct" name="UDkGameplayMenuWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,39,186,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_menu_widget.html#a2cc685c3273cb536f1be8208fda249c7" title="Delegate function for the main menu button click event." alt="" coords="234,5,422,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,44,221,42,216,43,187,50"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_menu_widget.html#acb800fbeeec177fc976d45372a498abc" title="Delegate function for the quit button click event." alt="" coords="238,72,418,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,70,225,78,220,78,186,76"/>
+</map>

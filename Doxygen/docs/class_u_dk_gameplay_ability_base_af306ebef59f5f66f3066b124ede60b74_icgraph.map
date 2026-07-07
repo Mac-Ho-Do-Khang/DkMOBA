@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbilityBase::PushSelf" name="UDkGameplayAbilityBase::PushSelf">
+<area shape="rect" id="Node000001" title="Applies a push to the owning actor in the given direction and strength." alt="" coords="270,5,443,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___passive___launch.html#a87c1755e734fa1063c28919e4ac21377" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,222,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,27,222,29,222,24,257,27"/>
+</map>

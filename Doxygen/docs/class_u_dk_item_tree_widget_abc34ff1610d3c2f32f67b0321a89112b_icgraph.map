@@ -1,0 +1,8 @@
+<map id="UDkItemTreeWidget::CreateConnectionLine" name="UDkItemTreeWidget::CreateConnectionLine">
+<area shape="rect" id="Node000001" title="Creates a connection line between the source and destination widgets." alt="" coords="400,29,550,72"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_item_tree_widget.html#a93bf137e8d520f9528b0589910f77ae1" title="Draws the stream of nodes connected to the start node in either the upper or lower direction." alt="" coords="203,29,352,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="382,51,352,53,352,48,387,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="308,13,297,10,277,8,259,10,248,15,243,21,244,30,240,27,238,19,244,10,258,5,277,3,299,5,313,14"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_item_tree_widget.html#a06dee6bf2f0b3b3547b3a552e2153869" title="Draws the tree of nodes connected to the specified start node interface." alt="" coords="5,29,155,72"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="185,51,155,53,155,48,190,50"/>
+</map>

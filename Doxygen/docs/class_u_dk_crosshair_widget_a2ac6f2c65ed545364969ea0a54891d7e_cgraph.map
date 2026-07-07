@@ -1,0 +1,11 @@
+<map id="UDkCrosshairWidget::NativeConstruct" name="UDkCrosshairWidget::NativeConstruct">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,105,151,148"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#ad1ef7fe68a6f6cba5bfeb39e84a7944b" title="Gets the gameplay tag associated with the event of updating the target for certain abilities." alt="" coords="219,5,411,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,103,152,79,198,58,218,52,213,55,200,62,155,84,115,107"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_ability_system_statics.html#aa269934e3414ad0f67670e9b49151152" title="Gets the gameplay tag associated with status of showing crosshair." alt="" coords="212,72,418,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,114,199,109,194,111,152,119"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_crosshair_widget.html#ac428b637ae5127384694c9448196d864" title="Callback for when the aiming crosshair status changes, to update the visibility of the crosshair imag..." alt="" coords="199,139,431,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,134,186,141,181,142,151,139"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_crosshair_widget.html#a16145c3b0b09958aad016f3d3e1405c8" title="Callback for when the aim target is updated, to update the position of the crosshair image accordingl..." alt="" coords="242,205,388,248"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="114,146,155,169,200,191,230,204,224,204,198,196,152,174,113,151"/>
+</map>

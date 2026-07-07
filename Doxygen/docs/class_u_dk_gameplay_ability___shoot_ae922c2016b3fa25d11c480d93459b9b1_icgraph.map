@@ -1,0 +1,13 @@
+<map id="UDkGameplayAbility_Shoot::OnAimedTargetDied" name="UDkGameplayAbility_Shoot::OnAimedTargetDied">
+<area shape="rect" id="Node000001" title="Callback for when the currently aimed target actor dies." alt="" coords="937,13,1124,56"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___shoot.html#aecdd6712a12cfa9a2889b328693c07dd" title="Finds the actor that the owning actor is currently aiming at and updates the aimed target actor." alt="" coords="703,13,889,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="918,44,889,46,889,41,924,44"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="904,23,939,26,933,26,904,28"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___shoot.html#a467f19213ce433f938ea45f5254219a8" title="Handler for the gameplay event that signals the start of shooting." alt="" coords="208,5,408,64"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="685,28,655,29,456,29,409,31,408,26,456,24,655,24,690,28"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___shoot.html#a7cb87ea6be7b48949743438a2e516e09" title="Starts a timer to periodically update the aimed target actor while the ability is active." alt="" coords="456,39,655,97"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="690,49,656,57,655,52,685,50"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,13,160,56"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="190,35,160,37,160,32,195,34"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="438,53,408,51,408,45,443,53"/>
+</map>

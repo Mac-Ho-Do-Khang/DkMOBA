@@ -1,0 +1,9 @@
+<map id="UDkAbilitySystemStatics::GetBasicAttackInputReleasedTag" name="UDkAbilitySystemStatics::GetBasicAttackInputReleasedTag">
+<area shape="rect" id="Node000001" title="Gets the gameplay tag associated with the input action for releasing the basic attack button." alt="" coords="452,39,678,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="250,5,404,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="434,42,405,40,405,35,439,42"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_character.html#a338084508859dc7ee120828bfa822588" title="Handles input for activating abilities." alt="" coords="256,72,398,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="439,78,398,86,398,81,434,78"/>
+<area shape="rect" id="Node000004" href="$class_a_dk_player_character.html#aa09ab386fe36ff9f71b98392d5969e26" title="Called to bind functionality to input." alt="" coords="5,72,202,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="238,94,202,96,202,91,243,93"/>
+</map>

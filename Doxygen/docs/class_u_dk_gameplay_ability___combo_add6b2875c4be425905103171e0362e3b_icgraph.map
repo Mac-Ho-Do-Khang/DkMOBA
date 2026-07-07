@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived" name="UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived">
+<area shape="rect" id="Node000001" title="Callback function that is called when combo target location events are received to apply damage." alt="" coords="216,5,445,64"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a41e20e5ad032f9641f9878dcdc671fb7" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,13,168,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,35,168,37,168,32,203,34"/>
+</map>

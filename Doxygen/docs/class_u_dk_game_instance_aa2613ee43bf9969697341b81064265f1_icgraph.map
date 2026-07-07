@@ -1,0 +1,5 @@
+<map id="UDkGameInstance::OnSessionCreationRequestCompleted" name="UDkGameInstance::OnSessionCreationRequestCompleted">
+<area shape="rect" id="Node000001" title="HTTP callback for when the backend session creation request completes." alt="" coords="244,5,449,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#a20163b6a66e715432f1c118498ff9c48" title="Requests the backend to create a new session with the given name and then joins it." alt="" coords="5,5,196,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,27,196,29,196,24,231,26"/>
+</map>

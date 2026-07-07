@@ -1,0 +1,9 @@
+<map id="UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived" name="UDkGameplayAbility_Combo::OnComboTargetLocationsEventReceived">
+<area shape="rect" id="Node000001" title="Callback function that is called when combo target location events are received to apply damage." alt="" coords="5,47,235,105"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#add07823f5ce9ab849e521b1f7c34e948" title="Applies a gameplay effect to the target specified in the given hit result." alt="" coords="283,5,488,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,56,270,52,265,54,236,61"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___combo.html#a714cf03db3ad6d41af75769f611cc8a1" title="Gets the appropriate damage gameplay effect class based on the current combo state." alt="" coords="285,88,486,147"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,91,272,99,267,99,235,97"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_base_gameplay_ability.html#ab8c345cd17111cefdb223644a979067b" title="Helper function to get the owning actor&#39;s anim instance." alt="" coords="536,96,709,139"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="486,115,523,117,518,117,487,120"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="UDkInventoryComponent::ServerRemoveInventoryItem" name="UDkInventoryComponent::ServerRemoveInventoryItem">
+<area shape="rect" id="Node000001" title="Validates the removal of the inventory item and removes its effects if valid." alt="" coords="5,88,202,131"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_inventory_component.html#aa816bf994dc35175e510bdedca4e6c6e" title=" " alt="" coords="250,29,449,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,85,245,75,240,77,197,90"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_inventory_item.html#a9c01343d82e6152e76552aa5d9285a22" title="Retrieves the unique handle for this inventory item." alt="" coords="250,96,448,123"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="202,107,237,109,232,110,202,112"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_inventory_item.html#af79033d3aad69a558d3ffa281263e9da" title="Removes the gameplay effect and revokes the granted ability associated with this inventory item when ..." alt="" coords="257,147,442,189"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="196,129,245,142,239,143,196,134"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="303,28,301,19,309,10,325,5,349,3,376,5,393,14,388,14,374,10,349,8,326,10,312,15,306,21,308,30"/>
+</map>

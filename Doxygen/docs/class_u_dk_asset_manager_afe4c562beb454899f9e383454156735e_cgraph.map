@@ -1,0 +1,16 @@
+<map id="UDkAssetManager::OnShopItemsLoadFinished" name="UDkAssetManager::OnShopItemsLoadFinished">
+<area shape="rect" id="Node000001" title="Callback for when the shop items have finished loading." alt="" coords="5,93,226,136"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_asset_manager.html#a7dfbb67512a2bbcc4bbb18a0d0367d1e" title="Builds the maps that associate shop items with their combinations and ingredients for quick lookup." alt="" coords="274,93,473,136"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,112,261,114,256,115,226,117"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_asset_manager.html#a594c0e6f244eaab2dd5cebf8196bdfc9" title="Adds a shop item to the combination map for each of its ingredients." alt="" coords="521,72,796,99"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="473,102,510,101,505,101,474,107"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_asset_manager.html#acaf18f21aa29664aa775ca14258378b9" title="Get all the loaded shop items. Returns false if the shop items haven&#39;t been loaded yet." alt="" coords="557,123,760,165"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="474,122,545,132,539,132,473,128"/>
+<area shape="rect" id="Node000004" href="$struct_f_dk_shop_item_collection.html#a29a54e2003fbbe0e676cfff825d2573a" title="Adds a shop item to the collection, with an option to allow or disallow duplicates." alt="" coords="852,5,1012,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="724,69,834,48,839,47,725,74"/>
+<area shape="rect" id="Node000005" href="$struct_f_dk_shop_item_collection.html#a018ebad71c8325c03fa8beba03f0f59f" title="Whether the collection contains a specific shop item." alt="" coords="1068,35,1228,77"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="797,74,1055,61,1050,62,797,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1013,35,1055,43,1049,43,1013,40"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_primary_d_a___shop_item.html#a7634496f1a155f8f5754010b27730203" title="Returns the primary asset string type for shop items." alt="" coords="844,123,1020,165"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="761,141,832,144,826,144,761,147"/>
+</map>

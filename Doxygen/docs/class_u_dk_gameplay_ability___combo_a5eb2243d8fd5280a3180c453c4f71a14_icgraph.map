@@ -1,0 +1,8 @@
+<map id="UDkGameplayAbility_Combo::SetUpWaitInputPressTask" name="UDkGameplayAbility_Combo::SetUpWaitInputPressTask">
+<area shape="rect" id="Node000001" title="Helper function to set up a task that waits for the player to press the input to continue the combo." alt="" coords="226,72,458,115"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a41e20e5ad032f9641f9878dcdc671fb7" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="10,5,173,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,68,173,51,173,46,247,67"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___combo.html#aedb31df8d4c8e39882bf505365bd04de" title="Callback function that is called when the player presses the input to continue the combo." alt="" coords="5,72,178,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,102,178,105,178,99,213,102"/>
+<area shape="poly" id="edge3_Node000003_Node000001" title=" " alt="" coords="193,82,228,84,222,85,193,87"/>
+</map>

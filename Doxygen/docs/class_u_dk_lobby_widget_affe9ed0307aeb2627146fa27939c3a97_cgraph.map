@@ -1,0 +1,13 @@
+<map id="UDkLobbyWidget::UpdatePlayerSelectionDisplay" name="UDkLobbyWidget::UpdatePlayerSelectionDisplay">
+<area shape="rect" id="Node000001" title="Updates the player selection display based on the current player selections." alt="" coords="5,39,217,81"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_lobby_widget.html#a396c86875c31b5472ca7df1339e874ad" title="Updates the character display based on the currently selected character." alt="" coords="265,39,496,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,57,252,59,246,61,217,63"/>
+<area shape="rect" id="Node000003" href="$struct_f_dk_player_selection_information.html#aff6ff5e0e50a62ad3a0a46d20ea286d0" title="Returns the character definition selected by the player." alt="" coords="558,5,761,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="496,44,545,40,540,41,497,49"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_primary_d_a___character_definition.html#ad845f8ac1015ee02437a0c9f31404b43" title="Gets the map of ability input IDs to their corresponding gameplay ability classes that are currently ..." alt="" coords="544,72,775,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="497,71,531,78,526,78,497,77"/>
+<area shape="rect" id="Node000005" href="$class_a_dk_character_base.html#acb078e68ea7839746f31eda04edfd9f4" title="Returns the map of active abilities and their corresponding input bindings from the ASC." alt="" coords="839,39,1039,81"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="776,77,821,74,826,73,776,82"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_primary_d_a___character_definition.html#a848517f136a5f9146e8a40376855934e" title="Gets the character class." alt="" coords="823,105,1055,148"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="776,105,811,111,805,111,776,110"/>
+</map>

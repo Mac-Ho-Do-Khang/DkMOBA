@@ -1,0 +1,16 @@
+<map id="UDkMainMenuWidget::SwitchToMainWidget" name="UDkMainMenuWidget::SwitchToMainWidget">
+<area shape="rect" id="Node000001" title="Switches the main switcher to the main menu widget." alt="" coords="671,91,829,133"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_main_menu_widget.html#a35046542a1aa15d448ac8d40142713ae" title="Callback for when the cancel button in the waiting widget is clicked while creating a session." alt="" coords="465,5,623,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="680,84,597,51,598,46,685,84"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_main_menu_widget.html#a5d5c55ea9f85df43b2b9bbc2a2f4b776" title=" " alt="" coords="5,93,163,136"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="653,109,623,111,417,109,211,113,164,115,163,109,211,108,417,104,623,105,658,108"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_main_menu_widget.html#a1bdf329c489d278fd81cab1ca61e619b" title="Callback for when the login process is completed." alt="" coords="235,123,392,165"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="653,120,393,141,393,136,659,118"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_main_menu_widget.html#aea2da6e9ac0fad2df78135ff71a03c58" title="Callback for when joining a session fails." alt="" coords="466,179,623,221"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="687,139,597,181,595,176,681,141"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_main_menu_widget.html#a8ba6e080e134f95fd5b256285fdc46fd" title="Callback for when the create session button is clicked." alt="" coords="211,5,417,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="447,27,418,29,417,24,452,26"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="240,56,143,95,141,90,244,52"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="218,133,164,127,163,122,223,131"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="447,203,334,201,271,193,210,180,161,161,119,139,120,134,163,156,211,175,272,188,335,196,452,203"/>
+</map>

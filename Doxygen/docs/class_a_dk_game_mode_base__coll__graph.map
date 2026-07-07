@@ -1,0 +1,5 @@
+<map id="ADkGameModeBase" name="ADkGameModeBase">
+<area shape="rect" id="Node000001" title="Base game mode that handles team&#45;based player spawning and monitors win conditions." alt="" coords="5,80,150,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="14,5,141,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,46,80,80,75,79,76,50"/>
+</map>

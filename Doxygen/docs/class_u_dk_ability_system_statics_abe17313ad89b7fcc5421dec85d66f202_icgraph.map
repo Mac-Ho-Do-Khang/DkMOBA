@@ -1,0 +1,31 @@
+<map id="UDkAbilitySystemStatics::DoesActorHaveTag" name="UDkAbilitySystemStatics::DoesActorHaveTag">
+<area shape="rect" id="Node000001" title="Checks if the specified actor has the given gameplay tag." alt="" coords="1429,189,1600,232"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_ability_system_statics.html#a3a6c5c1757e2805e703c92f4d1c32270" title="Checks if the specified actor is dead." alt="" coords="1211,156,1381,199"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1411,195,1382,193,1382,188,1417,195"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_ability_system_statics.html#a1fdcbea66efd4613fcab1f12d5dc2e76" title="Checks if the specified actor is a player character." alt="" coords="1211,223,1381,265"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="1417,226,1382,234,1382,228,1411,226"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___shoot.html#ac5478b6757cf4d6f326d840756dc39b9" title="Checks if the currently aimed target actor is valid for shooting." alt="" coords="968,156,1163,199"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1193,178,1163,180,1163,175,1198,177"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___shoot.html#aecdd6712a12cfa9a2889b328693c07dd" title="Finds the actor that the owning actor is currently aiming at and updates the aimed target actor." alt="" coords="732,64,918,107"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="991,150,883,110,883,105,996,150"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_gameplay_ability___shoot.html#a2185063297a16e1f4f5eee99dc67b997" title="Returns the currently aimed target actor if it is still valid for shooting, otherwise returns nullptr..." alt="" coords="730,160,920,219"/>
+<area shape="poly" id="edge10_Node000003_Node000009" title=" " alt="" coords="950,183,920,187,920,182,955,183"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_gameplay_ability___shoot.html#ae922c2016b3fa25d11c480d93459b9b1" title="Callback for when the currently aimed target actor dies." alt="" coords="489,5,676,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="714,68,642,51,642,46,720,68"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_gameplay_ability___shoot.html#a467f19213ce433f938ea45f5254219a8" title="Handler for the gameplay event that signals the start of shooting." alt="" coords="221,115,422,173"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="714,90,604,100,483,113,423,124,421,119,483,108,603,95,719,89"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_gameplay_ability___shoot.html#a7cb87ea6be7b48949743438a2e516e09" title="Starts a timer to periodically update the aimed target actor while the ability is active." alt="" coords="483,123,682,181"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="728,112,684,127,682,122,733,111"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="692,41,769,63,764,64,692,47"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,160,160,203"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="203,163,161,172,159,167,208,161"/>
+<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="465,149,422,150,422,144,470,148"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_gameplay_ability___shoot.html#a1bcf0a9cf7e786dbf796f2e6eed48abd" title="Handler for the gameplay event that signals the shooting action." alt="" coords="208,197,435,240"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="712,196,436,215,435,209,718,195"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="190,199,161,196,160,191,195,198"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_gameplay_ability___die.html#addd165ad696b7a35b0a23822d2dd95f3" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="753,255,897,297"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="1198,250,968,268,897,273,897,268,967,263,1193,250"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_gameplay_ability___die.html#a38df826f01cbc5e7dd087edf096e6b5e" title="Gets the list of actors that should receive rewards for killing this character." alt="" coords="976,277,1155,320"/>
+<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="1198,267,1156,280,1155,275,1193,268"/>
+<area shape="poly" id="edge16_Node000013_Node000012" title=" " alt="" coords="957,289,897,285,897,280,963,289"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="UDkGameplayAbility_Laser::OnLaserShootEventReceived" name="UDkGameplayAbility_Laser::OnLaserShootEventReceived">
+<area shape="rect" id="Node000001" title="Callback function for when the animation notify event for shooting the laser is received." alt="" coords="206,5,446,48"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___laser.html#af4c0bc1690a0eb13492dad46cbe804eb" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="5,5,158,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,27,158,29,158,24,192,26"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="ADkStormCore::OnRep_CoreToCapture" name="ADkStormCore::OnRep_CoreToCapture">
+<area shape="rect" id="Node000001" title="Rep notify function for when the core to capture is replicated." alt="" coords="5,5,165,48"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_storm_core.html#a31d63be3ab0b7378d390de73c25fe671" title=" " alt="" coords="213,13,405,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,24,200,26,194,27,165,29"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_storm_core.html#a0692656a35714422034a521c57ad61d2" title="Callback for when when the core expansion animation montage finishes playing." alt="" coords="453,5,660,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="406,24,440,27,435,27,406,29"/>
+</map>

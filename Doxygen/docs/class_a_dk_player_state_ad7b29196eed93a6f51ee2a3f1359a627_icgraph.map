@@ -1,0 +1,7 @@
+<map id="ADkPlayerState::ADkPlayerState" name="ADkPlayerState::ADkPlayerState">
+<area shape="rect" id="Node000001" title=" " alt="" coords="267,27,453,69"/>
+<area shape="rect" id="Node000002" href="$class_a_dk_player_state.html#ac4170814f2978d0c03b7b46116d62576" title="Copies properties to a new player state during seamless travel." alt="" coords="5,5,219,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,36,219,34,219,29,254,35"/>
+<area shape="rect" id="Node000003" href="$class_a_dk_player_state.html#a08fea23a635c80b68ee83319216167f0" title="Replicates the player selection information." alt="" coords="17,56,207,99"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,61,208,69,207,63,254,60"/>
+</map>

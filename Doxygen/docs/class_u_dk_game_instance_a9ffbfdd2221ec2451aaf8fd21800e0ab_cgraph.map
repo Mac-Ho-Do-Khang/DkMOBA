@@ -1,0 +1,31 @@
+<map id="UDkGameInstance::OnSearchCreatedSessionCompleted" name="UDkGameInstance::OnSearchCreatedSessionCompleted">
+<area shape="rect" id="Node000001" title="Callback for when the search for the newly created session completes." alt="" coords="5,285,205,328"/>
+<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#ab35429bdca7857f54b43bd1afb775b36" title="Joins the session described by the given search result." alt="" coords="253,131,465,173"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,283,310,179,308,184,143,287"/>
+<area shape="rect" id="Node000013" href="$class_u_dk_game_instance.html#a2940303300c941f3211f90a521d384bd" title="Stops the periodic polling timer for the created session." alt="" coords="1022,440,1248,483"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="205,324,469,374,791,425,1009,451,1003,451,790,431,468,379,205,329"/>
+<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#ad9ffbcf76f50648bfdcdc3396d736584" title="Returns the session port key used for command line arguments." alt="" coords="554,5,701,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="390,128,445,92,512,58,542,48,537,51,514,62,448,97,393,132"/>
+<area shape="rect" id="Node000004" href="$class_u_dk_network_statics.html#a6615df6ba38fe7c6558c9fc13fa8ec97" title="Returns the session name key used for command line arguments." alt="" coords="554,72,701,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="459,128,541,111,536,114,461,133"/>
+<area shape="rect" id="Node000005" href="$class_u_dk_network_statics.html#a9d43a885eb326bac1e1e06fae49ee44f" title=" " alt="" coords="1296,277,1442,320"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="465,146,654,144,881,147,993,153,1096,162,1183,175,1249,194,1276,207,1302,225,1343,267,1338,265,1298,229,1274,212,1247,198,1182,180,1095,167,993,158,881,152,654,149,466,151"/>
+<area shape="rect" id="Node000006" href="$class_u_dk_game_instance.html#a077b00c6b476d70609e7c5768bcad8f8" title="Callback for when the join&#45;session process completes." alt="" coords="513,240,742,283"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="414,171,562,233,556,234,413,177"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="716,237,825,217,959,202,1031,200,1105,202,1178,210,1249,225,1292,243,1331,269,1326,268,1290,248,1247,231,1177,216,1104,208,1031,205,959,208,826,222,718,242"/>
+<area shape="rect" id="Node000007" href="$class_u_dk_network_statics.html#a7519cf90f7a31218231c8ab6cfc3559e" title="Returns the testing URL for local testing purposes." alt="" coords="809,240,955,283"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="742,259,796,261,790,262,743,264"/>
+<area shape="rect" id="Node000010" href="$class_u_dk_network_statics.html#accd56ab01f172cd2ffd2e76ab57582cb" title="Replaces the port in the given URL with the specified new port." alt="" coords="809,307,955,349"/>
+<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="712,281,797,305,791,305,712,286"/>
+<area shape="rect" id="Node000011" href="$class_u_dk_game_instance.html#af289900d618700d65753a3973d386ab8" title="Stops all ongoing session search timers." alt="" coords="790,373,974,416"/>
+<area shape="poly" id="edge11_Node000006_Node000011" title=" " alt="" coords="661,281,721,319,792,359,805,367,800,367,789,364,718,324,660,286"/>
+<area shape="rect" id="Node000008" href="$class_u_dk_network_statics.html#a5fa4a7926b698c2fab06d185a85dfb2d" title="Returns the command line arguments as a string for the specified parameter name." alt="" coords="1033,240,1236,283"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="955,259,1020,261,1015,262,956,264"/>
+<area shape="rect" id="Node000009" href="$class_u_dk_network_statics.html#a33ccb7b4e1605b81b36def0db66043d5" title="Returns the testing URL key used for command line arguments." alt="" coords="1062,307,1208,349"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="956,278,1049,305,1044,305,956,283"/>
+<area shape="rect" id="Node000012" href="$class_u_dk_game_instance.html#aba370055087fb108da4c46ba03541e1d" title="Stops the periodic polling timer for the global session search." alt="" coords="1032,373,1238,416"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="974,392,1019,395,1014,395,974,397"/>
+<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="966,414,1039,436,1034,435,965,419"/>
+<area shape="poly" id="edge13_Node000012_Node000005" title=" " alt="" coords="1216,370,1247,359,1315,329,1320,327,1249,364,1217,375"/>
+<area shape="poly" id="edge15_Node000013_Node000005" title=" " alt="" coords="1225,437,1247,426,1275,405,1301,380,1342,334,1347,331,1305,384,1279,409,1249,430,1226,442"/>
+</map>

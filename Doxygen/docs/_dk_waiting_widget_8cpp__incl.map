@@ -1,0 +1,16 @@
+<map id="D:/DkMOBA/Source/DkMOBA/Private/Widgets/DkWaitingWidget.cpp" name="D:/DkMOBA/Source/DkMOBA/Private/Widgets/DkWaitingWidget.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="451,5,700,48"/>
+<area shape="rect" id="Node000002" href="$_dk_waiting_widget_8h.html" title=" " alt="" coords="320,96,505,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="536,48,453,91,451,86,531,49"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="534,171,683,197"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="581,46,605,156,600,154,578,50"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="612,96,781,123"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="607,46,668,87,662,87,606,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,171,111,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,126,126,172,125,166,350,121"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="134,171,291,197"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="380,123,263,168,261,162,375,124"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="447,121,563,165,557,165,446,126"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="316,171,510,197"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="415,121,415,157,411,153,411,125"/>
+</map>
