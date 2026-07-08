@@ -21,7 +21,9 @@ ServerDeploy/Server
 *.xcworkspace
 *.pem
 *.zip
+
 *.md
+!Doxygen/**/*.md
 
 __pycache__/
 *.pyc
