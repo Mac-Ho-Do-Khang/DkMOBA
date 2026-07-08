@@ -6,6 +6,7 @@ Build
 Buildz
 LaunchScripts
 ServerDeploy/Server
+Doxygen/docs
 
 .github
 .vscode

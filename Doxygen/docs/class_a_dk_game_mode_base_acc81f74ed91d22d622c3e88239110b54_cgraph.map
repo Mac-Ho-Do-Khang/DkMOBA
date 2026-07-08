@@ -1,5 +1,0 @@
-<map id="ADkGameModeBase::GetDefaultPawnClassForController_Implementation" name="ADkGameModeBase::GetDefaultPawnClassForController_Implementation">
-<area shape="rect" id="Node000001" title="Override to determine the default pawn class based on the player&#39;s team." alt="" coords="5,5,265,48"/>
-<area shape="rect" id="Node000002" href="$class_a_dk_player_state.html#a32de3865a65c07331d5be82bffe38658" title="Returns the pawn class corresponding to the character the player selected in the lobby." alt="" coords="313,5,508,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="265,24,300,27,294,27,265,29"/>
-</map>

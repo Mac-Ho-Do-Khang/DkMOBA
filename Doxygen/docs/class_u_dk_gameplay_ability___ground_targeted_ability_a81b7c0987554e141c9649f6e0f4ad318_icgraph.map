@@ -1,9 +1,0 @@
-<map id="UDkGameplayAbility_GroundTargetedAbility::RemoveAimingEffect" name="UDkGameplayAbility_GroundTargetedAbility::RemoveAimingEffect">
-<area shape="rect" id="Node000001" title="Removes the aiming gameplay effect from the player." alt="" coords="260,88,416,147"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#a98867f63aa8a998a090408d64899bf3d" title="Overrides the base implementation to remove any active Aiming/Focusing effects when the ability ends." alt="" coords="30,5,187,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,85,187,66,187,60,247,83"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___blackhole.html#aa3041e8d3d9662fa6256addcd2682058" title="Overrides the base implementation to place the black hole once the target location is confirmed." alt="" coords="14,88,203,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="242,118,204,120,203,115,247,117"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___heal_channel.html#a1f7a6cfc6dc943124e10a8cd84b0185b" title="Overrides the base implementation to spawn the heal zone and begin channeling once a target location ..." alt="" coords="5,171,212,229"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="248,150,193,173,191,168,243,151"/>
-</map>

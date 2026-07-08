@@ -1,9 +1,0 @@
-<map id="D:/DkMOBA/Source/DkMOBA/Private/Widgets/DkItemWidget.h" name="D:/DkMOBA/Source/DkMOBA/Private/Widgets/DkItemWidget.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="104,5,321,48"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,96,111,123"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,48,97,91,95,86,170,49"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="134,96,291,123"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,47,215,82,210,79,211,51"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="315,96,492,123"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="262,46,362,89,357,90,261,51"/>
-</map>

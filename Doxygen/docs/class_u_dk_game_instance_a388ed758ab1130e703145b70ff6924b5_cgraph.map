@@ -1,5 +1,0 @@
-<map id="UDkGameInstance::StartMatch" name="UDkGameInstance::StartMatch">
-<area shape="rect" id="Node000001" title="Transitions to the game level to start the match." alt="" coords="5,13,211,40"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#a4d1ed94e7fe8ec52bb7e1efc39289530" title="Loads the specified level and listens for incoming connections." alt="" coords="259,5,459,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,24,246,27,240,27,211,29"/>
-</map>

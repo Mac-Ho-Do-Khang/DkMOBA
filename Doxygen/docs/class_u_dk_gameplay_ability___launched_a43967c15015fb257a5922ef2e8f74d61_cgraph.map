@@ -1,9 +1,0 @@
-<map id="UDkGameplayAbility_Launched::UDkGameplayAbility_Launched" name="UDkGameplayAbility_Launched::UDkGameplayAbility_Launched">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,43,220,101"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___launched.html#ab15dff87d1d36284dd944d2d219e7446" title="Returns the gameplay tag used to trigger this passive launch ability via a gameplay event." alt="" coords="268,5,470,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,54,255,51,250,52,221,59"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_passive_gameplay_ability.html#aa3a960bd5a167e77bad9c5470e9789db" title=" " alt="" coords="270,88,468,131"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,85,257,93,252,93,220,90"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_ability_system_statics.html#a9b222888841ade0d0c5527f75a40de51" title="Gets the gameplay tag associated with status of being stunned." alt="" coords="518,88,688,131"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="468,107,505,109,500,109,468,112"/>
-</map>

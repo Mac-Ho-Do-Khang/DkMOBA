@@ -1,9 +1,0 @@
-<map id="UDkAbilitySystemStatics::GetCameraShakeGameplayCueTag" name="UDkAbilitySystemStatics::GetCameraShakeGameplayCueTag">
-<area shape="rect" id="Node000001" title="Gets the gameplay tag associated with the camera shake gameplay cue." alt="" coords="503,55,740,97"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#a6ace635e944f3f5e46062e5c0810c5c0" title="Callback for when the target data is received from the black hole target actor. Apply damage and effe..." alt="" coords="242,5,455,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="485,56,455,53,455,48,490,56"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___ground_blast.html#a818646116e7315fe8fd76f7919d990b8" title="Overrides the base implementation to apply blast damage to the picked targets once confirmed." alt="" coords="247,88,450,147"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="490,96,451,105,450,99,485,97"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___blackhole.html#aa3041e8d3d9662fa6256addcd2682058" title="Overrides the base implementation to place the black hole once the target location is confirmed." alt="" coords="5,5,194,64"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="224,35,195,37,194,32,229,34"/>
-</map>

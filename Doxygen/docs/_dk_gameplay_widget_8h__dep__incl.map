@@ -1,7 +1,0 @@
-<map id="D:/DkMOBA/Source/DkMOBA/Private/Widgets/DkGameplayWidget.h" name="D:/DkMOBA/Source/DkMOBA/Private/Widgets/DkGameplayWidget.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="124,5,374,48"/>
-<area shape="rect" id="Node000002" href="$_dk_player_controller_base_8cpp.html" title=" " alt="" coords="5,96,227,155"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,56,157,98,154,93,206,58"/>
-<area shape="rect" id="Node000003" href="$_dk_gameplay_widget_8cpp.html" title=" " alt="" coords="250,104,515,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="291,55,357,103,351,103,289,60"/>
-</map>

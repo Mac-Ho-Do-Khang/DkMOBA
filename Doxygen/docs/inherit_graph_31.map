@@ -1,9 +1,0 @@
-<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,72,144,99"/>
-<area shape="rect" id="Node000001" href="$class_u_dk_primary_d_a___ability_system_generics.html" title="Primary Data Asset that centralizes shared Ability System configuration for all characters." alt="" coords="207,5,408,48"/>
-<area shape="poly" id="edge110_Node000000_Node000001" title=" " alt="" coords="144,65,222,47,218,50,146,70"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_primary_d_a___character_definition.html" title="Primary Data Asset representing information about a playable character in the game." alt="" coords="192,72,423,99"/>
-<area shape="poly" id="edge111_Node000000_Node000002" title=" " alt="" coords="159,83,194,85,189,86,160,88"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_primary_d_a___shop_item.html" title="Primary Data Asset representing a purchasable item available in the shop." alt="" coords="220,123,395,149"/>
-<area shape="poly" id="edge112_Node000000_Node000003" title=" " alt="" coords="154,100,245,121,240,123,154,105"/>
-</map>

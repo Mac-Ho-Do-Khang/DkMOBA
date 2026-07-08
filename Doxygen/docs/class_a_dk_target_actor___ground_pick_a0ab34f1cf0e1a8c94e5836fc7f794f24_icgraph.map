@@ -1,7 +1,0 @@
-<map id="ADkTargetActor_GroundPick::SetTargetOptions" name="ADkTargetActor_GroundPick::SetTargetOptions">
-<area shape="rect" id="Node000001" title="Configures the targeting options to specify whether hostile and friendly actors should be considered ..." alt="" coords="263,55,452,97"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___heal.html#ac810d3e3f627bbfbb8983068ef9306d1" title="Overrides the base implementation to restrict ground targeting to friendly actors only." alt="" coords="16,5,204,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="245,58,204,53,204,48,250,57"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___heal_channel.html#a94e0b75674f9b2c94c274e6405bebcf6" title="Overrides the base implementation to restrict ground targeting to friendly actors only." alt="" coords="5,88,215,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="245,95,216,102,215,97,250,94"/>
-</map>

@@ -1,7 +1,0 @@
-<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,31,123,57"/>
-<area shape="rect" id="Node000001" href="$struct_f_dk_ability_widget_data.html" title="Defines the data structure for configuring the display of an ability in the ability gauge widget." alt="" coords="171,5,322,32"/>
-<area shape="poly" id="edge35_Node000000_Node000001" title=" " alt="" coords="138,31,173,28,168,30,139,36"/>
-<area shape="rect" id="Node000002" href="$struct_f_dk_player_base_stats.html" title="Data table row containing the base stats and growth rates for a specific player character class." alt="" coords="174,56,318,83"/>
-<area shape="poly" id="edge36_Node000000_Node000002" title=" " alt="" coords="138,52,177,59,171,60,138,57"/>
-</map>

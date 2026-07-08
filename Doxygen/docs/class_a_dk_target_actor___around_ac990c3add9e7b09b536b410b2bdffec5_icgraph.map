@@ -1,9 +1,0 @@
-<map id="ADkTargetActor_Around::SetGenericTeamId" name="ADkTargetActor_Around::SetGenericTeamId">
-<area shape="rect" id="Node000001" title="Set the team ID for this actor." alt="" coords="695,5,858,48"/>
-<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___around.html#a04b02ee172406348c7d68ce9e914dfb7" title="Configures the detection radius and the team this target actor should treat as hostile." alt="" coords="485,5,647,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="677,27,648,29,648,24,683,27"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___dash.html#aa0085ac20e0ad9b04b80a845162c612f" title="Callback for when the animation notify event for starting the dash is received." alt="" coords="205,5,437,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="467,27,438,29,437,24,472,27"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___dash.html#a4f5612e2fcc52bbfc500aee819a1a4e5" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,157,48"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="186,27,157,29,157,24,192,26"/>
-</map>

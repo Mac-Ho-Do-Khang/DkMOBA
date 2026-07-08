@@ -1,7 +1,0 @@
-<map id="ADkLobbyPlayerController" name="ADkLobbyPlayerController">
-<area shape="rect" id="Node000001" title="Lobby player controller that handles team slot changes, hero selection transition,..." alt="" coords="5,155,181,181"/>
-<area shape="rect" id="Node000002" href="$class_a_dk_menu_player_controller.html" title="Base menu player controller that owns and spawns the menu root widget." alt="" coords="7,80,179,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,121,95,155,91,153,91,124"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="31,5,155,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,45,96,80,90,79,92,50"/>
-</map>

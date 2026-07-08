@@ -1,7 +1,0 @@
-<map id="UDkGameplayAbility_Dash" name="UDkGameplayAbility_Dash">
-<area shape="rect" id="Node000001" title="Gameplay Ability that dashes the owner forward, damaging and pushing anyone it passes through." alt="" coords="5,155,187,181"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html" title="Base Gameplay Ability class providing shared utility functions for all abilities in the project." alt="" coords="9,80,183,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,121,98,155,94,153,94,124"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="33,5,159,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,45,99,80,93,79,95,50"/>
-</map>

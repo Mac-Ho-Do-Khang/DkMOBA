@@ -1,7 +1,0 @@
-<map id="UDkGameplayAbility_HealChannel::TickHeal" name="UDkGameplayAbility_HealChannel::TickHeal">
-<area shape="rect" id="Node000001" title="Applies the heal effect to every friendly actor currently standing in the heal zone." alt="" coords="512,13,675,56"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___heal_channel.html#a463f2d90d33b9210d48f2ca466bdb9f1" title="Starts continuously consuming mana and periodically healing actors in the zone." alt="" coords="260,13,464,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="494,35,465,37,464,32,499,35"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___heal_channel.html#a1f7a6cfc6dc943124e10a8cd84b0185b" title="Overrides the base implementation to spawn the heal zone and begin channeling once a target location ..." alt="" coords="5,5,212,64"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="242,35,212,37,212,32,247,34"/>
-</map>

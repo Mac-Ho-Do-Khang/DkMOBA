@@ -1,5 +1,0 @@
-<map id="UDkNetworkStatics::GetCoordinatorURL" name="UDkNetworkStatics::GetCoordinatorURL">
-<area shape="rect" id="Node000001" title="Returns the coordinator URL as a string for command line arguments." alt="" coords="244,5,390,48"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#a20163b6a66e715432f1c118498ff9c48" title="Requests the backend to create a new session with the given name and then joins it." alt="" coords="5,5,196,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,27,196,29,196,24,231,26"/>
-</map>

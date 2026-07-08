@@ -1,5 +1,0 @@
-<map id="UDkGameplayAbility_HealChannel::StartChanneling" name="UDkGameplayAbility_HealChannel::StartChanneling">
-<area shape="rect" id="Node000001" title="Starts continuously consuming mana and periodically healing actors in the zone." alt="" coords="260,13,464,56"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___heal_channel.html#a1f7a6cfc6dc943124e10a8cd84b0185b" title="Overrides the base implementation to spawn the heal zone and begin channeling once a target location ..." alt="" coords="5,5,212,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,35,212,37,212,32,247,34"/>
-</map>

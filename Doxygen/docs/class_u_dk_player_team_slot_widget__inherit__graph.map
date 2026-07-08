@@ -1,5 +1,0 @@
-<map id="UDkPlayerTeamSlotWidget" name="UDkPlayerTeamSlotWidget">
-<area shape="rect" id="Node000001" title="Team&#45;slot widget that shows player name and selected hero icon with hover&#45;state feedback." alt="" coords="5,80,187,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="46,5,146,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,46,98,81,94,79,94,50"/>
-</map>

@@ -1,6 +1,0 @@
-<map id="UDkGameplayAbility_Teleport::GatherActorsAlongPath" name="UDkGameplayAbility_Teleport::GatherActorsAlongPath">
-<area shape="rect" id="Node000001" title="Gathers the actors caught within the swept path between the given start and end positions." alt="" coords="5,29,225,72"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#a89481a5474b0f1af7daa28d136244de9" title="Whether debug visuals for traces should be drawn." alt="" coords="273,29,472,72"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,48,260,51,255,51,225,53"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="324,27,322,19,330,10,347,5,372,3,400,5,418,14,413,13,399,10,372,8,348,10,333,15,327,21,329,30"/>
-</map>

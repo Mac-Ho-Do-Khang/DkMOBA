@@ -1,7 +1,0 @@
-<map id="UDkGameplayAbility_GroundTargetedAbility::AddAimingEffect" name="UDkGameplayAbility_GroundTargetedAbility::AddAimingEffect">
-<area shape="rect" id="Node000001" title="Applies the aiming gameplay effect to the player." alt="" coords="249,31,405,89"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___blackhole.html#aa5f12a32743c01149c795c00b5139406" title="Overrides the base implementation to define the logic for activating this combo ability." alt="" coords="14,5,192,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,47,192,43,192,37,236,46"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___heal_channel.html#a9a343ae8f677dd08ea89eacc50662522" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,72,201,115"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,74,202,81,201,76,236,73"/>
-</map>

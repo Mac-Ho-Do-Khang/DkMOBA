@@ -1,9 +1,0 @@
-<map id="UDkGameplayAbility_Laser::OnTargetReceived" name="UDkGameplayAbility_Laser::OnTargetReceived">
-<area shape="rect" id="Node000001" title="Callback function for when the target data is received from the targeting task, used to apply damage ..." alt="" coords="5,13,182,56"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#a5cfa765d99d06f2be928c6d91c7a9fc9" title="Applies a push to each of the given target actors in the given direction and strength." alt="" coords="230,13,403,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,32,217,34,212,35,182,37"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_base_gameplay_ability.html#aaa5b9c52ea171ff3f03ac27f4591cf62" title="Applies a push to the given target actor in the given direction and strength." alt="" coords="451,13,624,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,32,438,35,433,35,404,37"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___launched.html#ab15dff87d1d36284dd944d2d219e7446" title="Returns the gameplay tag used to trigger this passive launch ability via a gameplay event." alt="" coords="672,5,875,64"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="624,32,659,35,654,35,625,37"/>
-</map>

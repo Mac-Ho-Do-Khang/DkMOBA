@@ -1,7 +1,0 @@
-<map id="ADkLobbyGameMode" name="ADkLobbyGameMode">
-<area shape="rect" id="Node000001" title="Lobby game mode responsible for pre&#45;match flow before transitioning into gameplay." alt="" coords="5,155,155,181"/>
-<area shape="rect" id="Node000002" href="$class_a_dk_game_mode_base.html" title="Base game mode that handles team&#45;based player spawning and monitors win conditions." alt="" coords="8,80,152,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,121,83,155,77,153,78,124"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="16,5,144,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,45,83,80,77,79,79,50"/>
-</map>

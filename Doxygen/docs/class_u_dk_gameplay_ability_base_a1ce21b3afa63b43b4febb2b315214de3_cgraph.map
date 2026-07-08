@@ -1,5 +1,0 @@
-<map id="UDkGameplayAbilityBase::GetAimTargetActor" name="UDkGameplayAbilityBase::GetAimTargetActor">
-<area shape="rect" id="Node000001" title="Gets the actor that the owning actor is currently aiming at within the given distance and attitude." alt="" coords="5,5,179,48"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability_base.html#ab3cf20801d908addcac6ac445fae3007" title="Checks if the given actor has the specified attitude towards the owning actor&#39;s team." alt="" coords="227,5,400,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,24,214,26,208,27,179,29"/>
-</map>

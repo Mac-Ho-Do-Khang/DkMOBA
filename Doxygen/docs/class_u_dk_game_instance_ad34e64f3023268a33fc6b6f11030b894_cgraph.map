@@ -1,7 +1,0 @@
-<map id="UDkGameInstance::OnSearchCreatedSessionTimeoutReached" name="UDkGameInstance::OnSearchCreatedSessionTimeoutReached">
-<area shape="rect" id="Node000001" title="Called when searching for the newly created session times out without finding it." alt="" coords="5,5,219,48"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#a2940303300c941f3211f90a521d384bd" title="Stops the periodic polling timer for the created session." alt="" coords="267,5,493,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,24,254,27,249,27,219,29"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#a9d43a885eb326bac1e1e06fae49ee44f" title=" " alt="" coords="541,5,687,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="494,24,528,27,522,27,494,29"/>
-</map>

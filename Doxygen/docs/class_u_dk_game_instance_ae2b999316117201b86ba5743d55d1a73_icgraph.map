@@ -1,5 +1,0 @@
-<map id="UDkGameInstance::ClientLogin" name="UDkGameInstance::ClientLogin">
-<area shape="rect" id="Node000001" title="Initiates a login request with the specified type and credentials." alt="" coords="277,13,483,40"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#a35050104704dc7949f842d36387f49a9" title="Initiates the account portal login flow for the local player." alt="" coords="5,5,229,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,27,229,29,229,24,263,27"/>
-</map>

@@ -1,9 +1,0 @@
-<map id="UDkBaseGameplayAbility::PushTargetsFromOwnerLocation" name="UDkBaseGameplayAbility::PushTargetsFromOwnerLocation">
-<area shape="rect" id="Node000001" title="Applies a push to each of the targets specified in the given target data handle, originating from the..." alt="" coords="5,13,225,56"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#a9a1c09e36bcc840d3e39a96e77d8700b" title="Applies a push to each of the given target actors, originating from the given location and in the giv..." alt="" coords="273,13,454,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,32,259,34,254,35,225,37"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_base_gameplay_ability.html#aaa5b9c52ea171ff3f03ac27f4591cf62" title="Applies a push to the given target actor in the given direction and strength." alt="" coords="502,13,675,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="455,32,489,35,483,35,455,37"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___launched.html#ab15dff87d1d36284dd944d2d219e7446" title="Returns the gameplay tag used to trigger this passive launch ability via a gameplay event." alt="" coords="723,5,926,64"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="675,32,710,35,705,35,676,37"/>
-</map>

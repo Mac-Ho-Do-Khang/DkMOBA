@@ -1,5 +1,0 @@
-<map id="UDkGameplayAbility_Dash::GetDashStartEventTag" name="UDkGameplayAbility_Dash::GetDashStartEventTag">
-<area shape="rect" id="Node000001" title="Returns the gameplay tag used to trigger the start of the dash from the animation notify." alt="" coords="205,5,407,48"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___dash.html#a4f5612e2fcc52bbfc500aee819a1a4e5" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,157,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,27,157,29,157,24,192,26"/>
-</map>

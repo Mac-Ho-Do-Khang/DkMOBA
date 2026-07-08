@@ -1,9 +1,0 @@
-<map id="UDkBaseGameplayAbility::StopMontageAfterCurrentSection" name="UDkBaseGameplayAbility::StopMontageAfterCurrentSection">
-<area shape="rect" id="Node000001" title="Stops the given montage after it finishes playing the current section, ensuring complete animation." alt="" coords="455,39,676,81"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___shoot.html#ab95b22a18fc1f067d5e27565cbeefde5" title="Handler for the gameplay event that signals the stop of shooting." alt="" coords="208,31,407,89"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="437,60,408,63,407,57,442,60"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___shoot.html#a690070a898fccaa861cfc4557c888bb9" title="Overrides the base implementation to define the logic for activating this ability." alt="" coords="5,5,160,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="190,44,160,41,160,35,195,42"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___shoot.html#a5ac3fb836cb78ac0d41d76b37c191407" title="Overrides the base implementation to clean up the shooting montage and aim timer when the ability end..." alt="" coords="11,72,154,115"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="190,78,155,85,154,80,195,77"/>
-</map>

@@ -1,9 +1,0 @@
-<map id="UDkGameInstance::PlayerLeft" name="UDkGameInstance::PlayerLeft">
-<area shape="rect" id="Node000001" title="Called when a player leaves the active session." alt="" coords="5,47,206,73"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#afb9de7eed2ac8b051ab841ac88aaed5d" title="Ends and destroys the current server session." alt="" coords="254,39,452,81"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,57,241,60,236,60,206,63"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_network_statics.html#a9d43a885eb326bac1e1e06fae49ee44f" title=" " alt="" coords="541,5,687,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="452,45,528,38,523,38,453,50"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_game_instance.html#a66b79b21f937ac6f509135179fa6cd30" title="Callback for when the session end process completes." alt="" coords="500,72,728,115"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="452,70,487,77,482,77,452,75"/>
-</map>

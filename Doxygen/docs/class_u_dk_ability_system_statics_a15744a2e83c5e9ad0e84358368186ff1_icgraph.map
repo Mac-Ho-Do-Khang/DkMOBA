@@ -1,9 +1,0 @@
-<map id="UDkAbilitySystemStatics::GetBasicAttackAbilityTag" name="UDkAbilitySystemStatics::GetBasicAttackAbilityTag">
-<area shape="rect" id="Node000001" title="Gets the gameplay tag associated with basic attack abilities." alt="" coords="304,104,482,147"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___combo.html#a1986cb1dec96ea637fc8a816a07363f8" title=" " alt="" coords="27,5,234,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="315,99,255,79,223,67,222,62,257,73,320,98"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___ground_targeted_ability.html#abcc2a07dbcbb9052d01133cddcdde42b" title=" " alt="" coords="5,88,256,163"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="285,126,257,128,256,123,291,125"/>
-<area shape="rect" id="Node000004" href="$class_u_dk_gameplay_ability___upper_cut.html#adbe257d4b238dbe2deb1b194f958fbdc" title=" " alt="" coords="23,187,238,245"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="320,152,257,177,223,189,222,183,255,172,315,153"/>
-</map>

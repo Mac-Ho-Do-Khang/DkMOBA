@@ -1,7 +1,0 @@
-<map id="ADkHealZoneActor::OnNewActorInRange" name="ADkHealZoneActor::OnNewActorInRange">
-<area shape="rect" id="Node000001" title="Called when an actor enters the detection sphere." alt="" coords="506,5,723,48"/>
-<area shape="rect" id="Node000002" href="$class_a_dk_heal_zone_actor.html#a27593ebd39e0155adda925a3ad2df149" title=" " alt="" coords="263,5,458,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="488,27,459,29,458,24,493,27"/>
-<area shape="rect" id="Node000003" href="$class_a_dk_heal_zone_actor.html#a5308117a2f850b424c6a84ab30f98d4c" title="Overrides the replication properties." alt="" coords="5,5,215,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="245,27,215,29,215,24,250,27"/>
-</map>

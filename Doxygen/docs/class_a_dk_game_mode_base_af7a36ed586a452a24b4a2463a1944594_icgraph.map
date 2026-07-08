@@ -1,5 +1,0 @@
-<map id="ADkGameModeBase::FindNextStartSpotForTeam" name="ADkGameModeBase::FindNextStartSpotForTeam">
-<area shape="rect" id="Node000001" title="Finds the next available start spot for a given team ID." alt="" coords="283,5,488,48"/>
-<area shape="rect" id="Node000002" href="$class_a_dk_game_mode_base.html#a89de7f7a5bd28a622d511b8fffd9b006" title="Override to spawn our custom player controller." alt="" coords="5,5,235,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="264,27,235,29,235,24,269,27"/>
-</map>

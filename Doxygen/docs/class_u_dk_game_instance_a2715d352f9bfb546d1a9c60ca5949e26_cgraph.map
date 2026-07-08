@@ -1,5 +1,0 @@
-<map id="UDkGameInstance::LoginCompleted" name="UDkGameInstance::LoginCompleted">
-<area shape="rect" id="Node000001" title="Callback for when the online subsystem login process completes." alt="" coords="5,13,241,40"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_network_statics.html#a1d06a6dbe75350baf10ef3a4d0da622b" title=" " alt="" coords="289,5,435,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,24,276,27,270,27,241,29"/>
-</map>

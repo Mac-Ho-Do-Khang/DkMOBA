@@ -1,7 +1,0 @@
-<map id="UDkBaseGameplayAbility::PushTargetsFromLocation" name="UDkBaseGameplayAbility::PushTargetsFromLocation">
-<area shape="rect" id="Node000001" title="Applies a push to each of the given target actors, originating from the given location and in the giv..." alt="" coords="5,13,187,56"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_base_gameplay_ability.html#aaa5b9c52ea171ff3f03ac27f4591cf62" title="Applies a push to the given target actor in the given direction and strength." alt="" coords="235,13,408,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,32,221,34,216,35,187,37"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___launched.html#ab15dff87d1d36284dd944d2d219e7446" title="Returns the gameplay tag used to trigger this passive launch ability via a gameplay event." alt="" coords="456,5,658,64"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="408,32,443,35,438,35,408,37"/>
-</map>

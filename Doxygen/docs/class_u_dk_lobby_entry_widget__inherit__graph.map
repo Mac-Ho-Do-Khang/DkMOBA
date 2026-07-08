@@ -1,5 +1,0 @@
-<map id="UDkLobbyEntryWidget" name="UDkLobbyEntryWidget">
-<area shape="rect" id="Node000001" title="Main&#45;menu lobby list entry widget that exposes session selection via a clickable row." alt="" coords="5,80,161,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="33,5,133,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,46,86,81,80,79,81,50"/>
-</map>

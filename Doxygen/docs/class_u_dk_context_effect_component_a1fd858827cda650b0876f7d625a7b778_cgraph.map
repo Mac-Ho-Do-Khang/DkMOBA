@@ -1,5 +1,0 @@
-<map id="UDkContextEffectComponent::PlayContextEffect" name="UDkContextEffectComponent::PlayContextEffect">
-<area shape="rect" id="Node000001" title="Plays the sound/particles configured for the given effect tag at the given socket." alt="" coords="5,5,201,48"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_context_effect_component.html#acc706f725dcad5cc5d79ca7c1c7c3d41" title="Traces down from the given location and returns the mapped context tag for the surface hit,..." alt="" coords="249,5,444,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,24,236,26,231,27,201,29"/>
-</map>

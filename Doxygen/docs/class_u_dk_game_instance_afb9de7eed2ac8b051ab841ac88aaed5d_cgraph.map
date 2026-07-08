@@ -1,7 +1,0 @@
-<map id="UDkGameInstance::TerminateSessionServer" name="UDkGameInstance::TerminateSessionServer">
-<area shape="rect" id="Node000001" title="Ends and destroys the current server session." alt="" coords="5,39,204,81"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_network_statics.html#a9d43a885eb326bac1e1e06fae49ee44f" title=" " alt="" coords="293,5,439,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,45,280,37,275,39,204,50"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_game_instance.html#a66b79b21f937ac6f509135179fa6cd30" title="Callback for when the session end process completes." alt="" coords="252,72,480,115"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,70,239,77,233,77,204,75"/>
-</map>

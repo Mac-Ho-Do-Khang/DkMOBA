@@ -1,7 +1,0 @@
-<map id="UDkGameInstance::LoginCompleted" name="UDkGameInstance::LoginCompleted">
-<area shape="rect" id="Node000001" title="Callback for when the online subsystem login process completes." alt="" coords="531,13,766,40"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_game_instance.html#ae2b999316117201b86ba5743d55d1a73" title="Initiates a login request with the specified type and credentials." alt="" coords="277,13,483,40"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="513,27,484,29,484,24,518,27"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_game_instance.html#a35050104704dc7949f842d36387f49a9" title="Initiates the account portal login flow for the local player." alt="" coords="5,5,229,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="258,27,229,29,229,24,263,27"/>
-</map>

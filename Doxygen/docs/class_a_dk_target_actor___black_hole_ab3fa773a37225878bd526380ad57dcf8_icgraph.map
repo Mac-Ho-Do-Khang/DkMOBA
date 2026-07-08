@@ -1,7 +1,0 @@
-<map id="ADkTargetActor_BlackHole::SetGenericTeamId" name="ADkTargetActor_BlackHole::SetGenericTeamId">
-<area shape="rect" id="Node000001" title="Set the team ID for this actor." alt="" coords="471,13,652,56"/>
-<area shape="rect" id="Node000002" href="$class_a_dk_target_actor___black_hole.html#ab8eae729f7686cac7f6e7befa63ebd96" title="Configures the black hole&#39;s parameters." alt="" coords="242,13,423,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="453,35,423,37,423,32,458,35"/>
-<area shape="rect" id="Node000003" href="$class_u_dk_gameplay_ability___blackhole.html#aa3041e8d3d9662fa6256addcd2682058" title="Overrides the base implementation to place the black hole once the target location is confirmed." alt="" coords="5,5,194,64"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="224,35,194,37,194,32,229,34"/>
-</map>

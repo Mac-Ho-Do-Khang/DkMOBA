@@ -1,5 +1,0 @@
-<map id="UDkGameplayAbility_HealChannel::EndAbility" name="UDkGameplayAbility_HealChannel::EndAbility">
-<area shape="rect" id="Node000001" title="Overrides the base implementation to stop mana consumption and healing, and clean up the heal zone,..." alt="" coords="5,5,176,48"/>
-<area shape="rect" id="Node000002" href="$class_u_dk_gameplay_ability___heal_channel.html#ad4a6a0c2841577e14cef583797efabb4" title="Stops the recurring heal tick." alt="" coords="224,5,427,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,24,211,26,205,27,176,29"/>
-</map>
