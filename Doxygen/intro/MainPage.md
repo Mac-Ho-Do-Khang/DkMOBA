@@ -31,6 +31,14 @@ Here is a short 🎞️ [**walkthrough video**](...) of the latest version.
 
 ## Server Deployment
 
+The multiplayer flow needs a dedicated server host reachable over the internet. Getting one running has three parts: 
+
+- Create a remote Linux instance
+- Configure the instance once with Docker
+- Point this repository's `Scripts/` at it so the deployment pipeline can reach it. 
+
+The steps below use AWS EC2 as the reference host, since that is what this project itself deploys to, but any Linux box reachable over SSH with Docker installed works the same way.
+
 ### Instance Creation
 
 `deploy_server.ps1` needs an actual remote host to deploy to. The pipeline itself is host agnostic (it just needs SSH and Docker on the other end), but here is the <a href="https://ap-southeast-1.console.aws.amazon.com/ec2/home" target="_blank">AWS EC2</a> setup I use, shared as a reference in case you are standing up your own:
@@ -46,8 +54,6 @@ Here is a short 🎞️ [**walkthrough video**](...) of the latest version.
 - **Storage**: 30 GiB gp3 root volume is plenty
 
 AWS only lets you download the private key once, at the moment the instance is created, so grab it right away. The deployment scripts in `Scripts/` expect that key locally: place the downloaded `.pem` file at the path pointed to by `$SSHPemFile` in `Scripts/config.ps1` (by default `Scripts/DkMOBAServerSSHKey.pem`). `deploy_server.ps1` locks down that file's permissions for you before every SSH/SCP call, so no manual chmod is required on Windows.
-
-Once the instance is up, update `$RemoteHost` in `config.ps1` to its public IP, and `build_and_deploy.ps1` or `deploy_server.ps1` can reach it from then on.
 
 ### Instance Configuration
 
@@ -95,6 +101,31 @@ Once connected to the instance over SSH, a few one time steps get it ready to ru
      ```
 
 With these steps done, the instance can run `docker compose build` and `docker compose up`, exactly what `deploy_server.ps1` invokes over SSH after uploading the deployment bundle.
+
+### Pointing Scripts at Your Instance
+
+All of the deployment scripts read their configuration from `Scripts/config.ps1` rather than hardcoding values inline, so this is the only file that needs editing to point the pipeline at your own setup:
+
+- `$UnrealEngineDir` and `$ProjectRoot` are the local Unreal Engine install directory and this repository's checkout path, respectively.
+- The pipeline uses 7-Zip to compress the deployment bundle, so `$SevenZipExe` shall point at your local `7z.exe`.
+- `$RemoteHost` should be your instance's public IP. A plain EC2 public IP changes every time the instance stops and restarts, so allocate an Elastic IP if you want this to stay stable across reboots.
+- `$RemoteUser` and `$RemoteDeployPath` default to Amazon Linux's `ec2-user` and its home directory; adjust them if you are deploying to a different distribution or user.
+- `$SSHPemFile` should point at the private key downloaded during instance creation, as covered above.
+
+### Running the Deployment
+
+With the instance configured and `config.ps1` pointing at it, `build_and_deploy.ps1` runs the full pipeline: 
+
+- Package the client
+- Package the Linux dedicated server
+- Stage the server binaries into `ServerDeploy/`
+- Deploy the bundle to the remote host. 
+
+Pass `-CleanBuildGame` and or `-CleanBuildServer` to force a full rebuild without cache. Packaging the Linux server target requires Unreal's Linux cross compile toolchain to be installed locally; `package_server.ps1` checks for it automatically via UAT Turnkey and will prompt you if it is missing.
+
+If a `ServerDeploy/` bundle is already staged locally and only needs to be pushed out again, `deploy_server.ps1` can be run on its own, skipping the packaging steps.
+
+On the remote end, deployment only ever runs `docker compose build` and `docker compose up coordinator`. The Coordinator container is the one long running process; it spins up the actual per match dedicated server containers on demand, over the Docker socket it is given access to, whenever a client requests a session, so there is nothing else to start manually.
 
 ---
 
