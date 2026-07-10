@@ -24,6 +24,7 @@ Doxygen/docs
 *.zip
 
 *.md
+!CLAUDE.md
 !Doxygen/**/*.md
 
 __pycache__/
