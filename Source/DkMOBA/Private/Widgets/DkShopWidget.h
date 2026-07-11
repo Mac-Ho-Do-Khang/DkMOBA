@@ -48,9 +48,16 @@ private:
 	/** @brief Displays the possible combinations for the selected shop item in the UI. */
 	void ShowShopItemCombinationTree(const UDkShopItemWidget* SelectedShopItemWidget);
 
+	/** @brief Re-applies the selection highlight to the shop item widgets, using the tree's highlight style. */
+	void RefreshSelectedItemHighlight();
+
 	/** @brief A map that associates shop items with their corresponding widgets in the tile view. */
 	UPROPERTY()
-	TMap<const UDkPrimaryDA_ShopItem*, const UDkShopItemWidget*> ShopItemToWidgetMap;
+	TMap<const UDkPrimaryDA_ShopItem*, UDkShopItemWidget*> ShopItemToWidgetMap;
+
+	/** @brief The shop item currently selected (its combination tree is shown and its widget is highlighted). */
+	UPROPERTY()
+	const UDkPrimaryDA_ShopItem* SelectedShopItem;
 
 	/** @brief The inventory component of the owner of this shop widget, used to manage purchases and gold. */
 	UPROPERTY()

@@ -2,6 +2,7 @@
 #include "Components/TileView.h"
 #include "Framework/DkAssetManager.h"
 #include "Inventory/DkInventoryComponent.h"
+#include "Widgets/DkHighlightBorderStyle.h"
 #include "Widgets/DkShopItemWidget.h"
 #include "Widgets/DkItemTreeWidget.h"
 
@@ -47,6 +48,15 @@ void UDkShopWidget::OnShopItemWidgetGenerated(UUserWidget& GeneratedWidget)
 		ShopItemWidget->OnShopItemClicked.AddUObject(this, &UDkShopWidget::ShowShopItemCombinationTree);
 
 		ShopItemToWidgetMap.Add(ShopItemWidget->GetShopItem(), ShopItemWidget);
+
+		// A recycled entry may be generated for the already-selected item, so restore its highlight.
+		if (ShopItemCombinationTree)
+		{
+			ShopItemWidget->SetHighlighted(
+				ShopItemCombinationTree->IsCenterNodeHighlightEnabled() && ShopItemWidget->GetShopItem() == SelectedShopItem,
+				ShopItemCombinationTree->GetCenterNodeHighlightStyle()
+			);
+		}
 	}
 }
 
@@ -55,5 +65,28 @@ void UDkShopWidget::ShowShopItemCombinationTree(const UDkShopItemWidget* Selecte
 	if (ShopItemCombinationTree)
 	{
 		ShopItemCombinationTree->DrawTreeFromNode(SelectedShopItemWidget);
+	}
+
+	SelectedShopItem = SelectedShopItemWidget ? SelectedShopItemWidget->GetShopItem() : nullptr;
+	RefreshSelectedItemHighlight();
+}
+
+void UDkShopWidget::RefreshSelectedItemHighlight()
+{
+	if (!ShopItemCombinationTree)
+	{
+		return;
+	}
+
+	// Reuse the tree's center-node highlight style so the selected shop item is framed identically.
+	const bool bHighlightEnabled{ ShopItemCombinationTree->IsCenterNodeHighlightEnabled() };
+	const FDkHighlightBorderStyle& HighlightStyle{ ShopItemCombinationTree->GetCenterNodeHighlightStyle() };
+
+	for (const TPair<const UDkPrimaryDA_ShopItem*, UDkShopItemWidget*>& ShopItemEntry : ShopItemToWidgetMap)
+	{
+		if (UDkShopItemWidget* ShopItemWidget{ ShopItemEntry.Value })
+		{
+			ShopItemWidget->SetHighlighted(bHighlightEnabled && ShopItemEntry.Key == SelectedShopItem, HighlightStyle);
+		}
 	}
 }

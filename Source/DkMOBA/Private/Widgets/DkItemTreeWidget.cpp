@@ -1,4 +1,6 @@
 #include "Widgets/DkItemTreeWidget.h"
+#include "Blueprint/WidgetTree.h"
+#include "Components/Border.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Widgets/DkSplineWidget.h"
@@ -20,7 +22,11 @@ void UDkItemTreeWidget::DrawTreeFromNode(const IDkTreeNodeInterface* StartNodeIn
 
 	float NextLeafXPosition{ 0.f };
 	UCanvasPanelSlot* CenterNodeWidgetSlot{ nullptr };
-	UUserWidget* CenterNodeWidget{ CreateWidgetForNode(StartNodeInterface, CenterNodeWidgetSlot) };
+	UUserWidget* CenterNodeWidget{
+		bHighlightCenterNode
+			? CreateHighlightedCenterNodeWidget(StartNodeInterface, CenterNodeWidgetSlot)
+			: CreateWidgetForNode(StartNodeInterface, CenterNodeWidgetSlot)
+	};
 	TArray<UCanvasPanelSlot*> LowerStreamSlots, UpperStreamSlots;
 
 	DrawStream(false, StartNodeInterface, CenterNodeWidget, CenterNodeWidgetSlot, 0, NextLeafXPosition, LowerStreamSlots);
@@ -71,6 +77,43 @@ UUserWidget* UDkItemTreeWidget::CreateWidgetForNode(
 		OutCanvasSlot->SetAnchors(FAnchors{ 0.5f });
 		OutCanvasSlot->SetAlignment(FVector2D{ 0.5f });
 		OutCanvasSlot->SetZOrder(1);
+	}
+
+	return NodeWidget;
+}
+
+UUserWidget* UDkItemTreeWidget::CreateHighlightedCenterNodeWidget(
+	const IDkTreeNodeInterface* NodeInterface,
+	UCanvasPanelSlot*&          OutCanvasSlot) const
+{
+	// Create the node widget exactly like any other node, so it stays a direct child of the canvas
+	// and the connection splines keep anchoring to its (parent-relative) geometry. Wrapping the node
+	// inside the border would re-parent it and break that geometry, so the highlight is a sibling.
+	UUserWidget* NodeWidget{ CreateWidgetForNode(NodeInterface, OutCanvasSlot) };
+	if (!NodeWidget)
+	{
+		return nullptr;
+	}
+
+	// Add the highlight border as a separate sibling, centered on the center node (which is always
+	// positioned at the canvas center) and sitting just behind it, so it frames the node without
+	// affecting the node's geometry.
+	UBorder* HighlightBorder{ WidgetTree->ConstructWidget<UBorder>() };
+	HighlightBorder->SetBrush(CenterNodeHighlightStyle.MakeBrush());
+
+	if (UCanvasPanelSlot* HighlightSlot{ RootCanvasPanel->AddChildToCanvas(HighlightBorder) })
+	{
+		const FMargin& HighlightPadding{ CenterNodeHighlightStyle.Padding };
+		const FVector2D HighlightExtent{
+			HighlightPadding.Left + HighlightPadding.Right,
+			HighlightPadding.Top + HighlightPadding.Bottom
+		};
+
+		HighlightSlot->SetSize(NodeSize + HighlightExtent);
+		HighlightSlot->SetAnchors(FAnchors{ 0.5f });
+		HighlightSlot->SetAlignment(FVector2D{ 0.5f });
+		HighlightSlot->SetPosition(FVector2D::Zero()); // The center node is always at the canvas center
+		HighlightSlot->SetZOrder(0);                   // Behind the node so the icon stays on top; the frame extends beyond it
 	}
 
 	return NodeWidget;

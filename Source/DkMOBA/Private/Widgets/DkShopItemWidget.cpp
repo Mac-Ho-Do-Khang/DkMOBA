@@ -2,12 +2,66 @@
 #include "Components/ListView.h"
 #include "Framework/DkAssetManager.h"
 #include "Inventory/DkPrimaryDA_ShopItem.h"
+#include "Widgets/DkHighlightBorderStyle.h"
 
 void UDkShopItemWidget::NativeOnListItemObjectSet(UObject* ListItemObject)
 {
 	IUserObjectListEntry::NativeOnListItemObjectSet(ListItemObject);
 	InitializeWithShopItem(Cast<UDkPrimaryDA_ShopItem>(ListItemObject));
 	ParentListView = Cast<UListView>(IUserObjectListEntry::GetOwningListView());
+
+	// Reset highlight on (re)bind so a recycled entry doesn't inherit the previous item's state;
+	// the shop re-applies the highlight for the selected item after generation.
+	bIsHighlighted = false;
+}
+
+void UDkShopItemWidget::SetHighlighted(bool bInHighlighted, const FDkHighlightBorderStyle& Style)
+{
+	bIsHighlighted = bInHighlighted;
+
+	if (bIsHighlighted)
+	{
+		HighlightBrush = Style.MakeBrush();
+		HighlightPadding = Style.Padding;
+	}
+
+	Invalidate(EInvalidateWidgetReason::Paint);
+}
+
+int32 UDkShopItemWidget::NativePaint(
+	const FPaintArgs&        Args,
+	const FGeometry&         AllottedGeometry,
+	const FSlateRect&        MyCullingRect,
+	FSlateWindowElementList& OutDrawElements,
+	int32                    LayerId,
+	const FWidgetStyle&      InWidgetStyle,
+	bool                     bParentEnabled) const
+{
+	int32 ResultLayerId{
+		Super::NativePaint(Args, AllottedGeometry, MyCullingRect, OutDrawElements, LayerId, InWidgetStyle, bParentEnabled)
+	};
+
+	if (bIsHighlighted)
+	{
+		// Draw the outline inset from the widget's edges so it stays inside the list cell (no clipping).
+		const FVector2D LocalOffset{ HighlightPadding.Left, HighlightPadding.Top };
+		const FVector2D OutlineSize{
+			AllottedGeometry.GetLocalSize() - FVector2D{ HighlightPadding.Left + HighlightPadding.Right, HighlightPadding.Top + HighlightPadding.Bottom }
+		};
+
+		// Tint the draw with the brush's own (transparent) fill color so the box stays hollow and only
+		// the rounded outline shows - passing an opaque tint here would fill the whole item instead.
+		FSlateDrawElement::MakeBox(
+			OutDrawElements,
+			++ResultLayerId,
+			AllottedGeometry.ToPaintGeometry(OutlineSize, FSlateLayoutTransform{ LocalOffset }),
+			&HighlightBrush,
+			ESlateDrawEffect::None,
+			HighlightBrush.TintColor.GetSpecifiedColor() * InWidgetStyle.GetColorAndOpacityTint()
+		);
+	}
+
+	return ResultLayerId;
 }
 
 void UDkShopItemWidget::OnRightMouseButtonClicked()
