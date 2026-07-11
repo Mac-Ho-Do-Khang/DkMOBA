@@ -238,6 +238,9 @@ void UDkInventoryItemWidget::StartCooldown(float CooldownDuration, float Cooldow
 void UDkInventoryItemWidget::OnCooldownFinished()
 {
 	GetWorld()->GetTimerManager().ClearTimer(CooldownTimerHandle);
+	// Also stop the looping updater; otherwise it keeps writing the cooldown sweep into this slot's
+	// material after the cooldown is done or the slot is emptied (e.g. dragging a mid-cooldown item away).
+	GetWorld()->GetTimerManager().ClearTimer(CooldownUpdateTimerHandle);
 	CooldownCountText->SetVisibility(ESlateVisibility::Hidden);
 
 	if (GetItemIcon())
