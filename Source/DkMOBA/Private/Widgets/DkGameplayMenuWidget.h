@@ -19,17 +19,14 @@ class UDkGameplayMenuWidget : public UUserWidget
 
 public:
 
+	/** @brief Called when the widget is constructed; binds the main menu and quit button click events. */
 	virtual void NativeConstruct() override;
 
-	FOnButtonClickedEvent& GetOnResumeButtonClickedEventDelegate();
+// ----------------------------------------------------------------------------
+//						Menu Title
+// ----------------------------------------------------------------------------
 
-	/** @brief Delegate function for the main menu button click event. */
-	UFUNCTION()
-	void OnMainMenuButtonClicked();
-
-	/** @brief Delegate function for the quit button click event. */
-	UFUNCTION()
-	void OnQuitButtonClicked();
+public:
 
 	/** @brief Sets the title text of the menu. */
 	void SetMenuTitleText(const FString& NewTitle);
@@ -40,6 +37,25 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	UTextBlock* MenuTitleText;
 
+// ----------------------------------------------------------------------------
+//						Buttons
+// ----------------------------------------------------------------------------
+
+public:
+
+	/** @brief Returns the resume button's click event delegate so callers can bind their own resume handling. */
+	FOnButtonClickedEvent& GetOnResumeButtonClickedEventDelegate();
+
+	/** @brief Delegate function for the main menu button click event. */
+	UFUNCTION()
+	void OnMainMenuButtonClicked();
+
+	/** @brief Delegate function for the quit button click event. */
+	UFUNCTION()
+	void OnQuitButtonClicked();
+
+private:
+
 	/** @brief The button to resume the game. */
 	UPROPERTY(meta = (BindWidget))
 	UButton* ResumeButton;
@@ -47,7 +63,7 @@ private:
 	/** @brief The button to return to the main menu. */
 	UPROPERTY(meta = (BindWidget))
 	UButton* MainMenuButton;
-	
+
 	/** @brief The button to quit the game. */
 	UPROPERTY(meta = (BindWidget))
 	UButton* QuitButton;
