@@ -261,6 +261,7 @@ private:
 // ----------------------------------------------------------------------------
 
 public:
+
 	/** @brief Returns the team ID of this controller for AI perception and team-based logic */
 	virtual FGenericTeamId GetGenericTeamId() const override;
 
@@ -269,6 +270,12 @@ public:
 
 	/** @brief Replicates properties to clients */
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+protected:
+
+	/** @brief Callback function that is called on clients when the team ID is replicated */
+	UFUNCTION()
+	virtual void OnRep_TeamID();
 
 private:
 
@@ -281,10 +288,6 @@ private:
 	 */
 	UPROPERTY(ReplicatedUsing = OnRep_TeamID)
 	FGenericTeamId TeamID{};
-
-	/** @brief Callback function that is called on clients when the team ID is replicated */
-	UFUNCTION()
-	virtual void OnRep_TeamID() {}
 
 // ----------------------------------------------------------------------------
 //										UI
@@ -308,6 +311,15 @@ private:
 
 	/** @brief Configures the overhead stats widget to display the character's current attributes */
 	void ConfigureOverheadStatsWidget();
+
+	/**
+	 * @brief Returns this character's team attitude relative to the local player's pawn
+	 * (used to color the overhead health bar: ally vs. enemy vs. neutral)
+	 */
+	ETeamAttitude::Type GetAttitudeTowardsLocalPlayer() const;
+
+	/** @brief Re-applies the overhead health bar color based on the current team relationship to the local player */
+	void RefreshOverheadStatsWidgetTeamColor();
 
 	/** @brief The interval (in seconds) at which the overhead stats widget's visibility will be updated */
 	UPROPERTY(VisibleDefaultsOnly, Category = "UI")

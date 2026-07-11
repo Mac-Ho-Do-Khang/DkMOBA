@@ -46,6 +46,7 @@ void ADkAICharacterMinion::ApplyMeshBasedOnTeamID()
 
 void ADkAICharacterMinion::OnRep_TeamID()
 {
+	Super::OnRep_TeamID();
 	ApplyMeshBasedOnTeamID();
 }
 

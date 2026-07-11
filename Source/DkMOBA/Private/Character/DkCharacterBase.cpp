@@ -323,6 +323,13 @@ void ADkCharacterBase::SetGenericTeamId(const FGenericTeamId& NewTeamID)
 	TeamID = NewTeamID;
 }
 
+void ADkCharacterBase::OnRep_TeamID()
+{
+	// The team ID may replicate after the overhead widget is first configured, so refresh
+	// the health bar color once the authoritative team is known on this client.
+	RefreshOverheadStatsWidgetTeamColor();
+}
+
 void ADkCharacterBase::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
@@ -344,13 +351,13 @@ void ADkCharacterBase::ConfigureOverheadStatsWidget()
 		return;
 	}
 
-	UDkOverHeadStatsGaugeWidget* OverheadStatsWidget { 
-		Cast<UDkOverHeadStatsGaugeWidget>(OverheadStatsWidgetComponent->GetUserWidgetObject()) 
+	UDkOverHeadStatsGaugeWidget* OverheadStatsWidget {
+		Cast<UDkOverHeadStatsGaugeWidget>(OverheadStatsWidgetComponent->GetUserWidgetObject())
 	};
 	if (OverheadStatsWidget)
 	{
 		OverheadStatsWidgetComponent->SetHiddenInGame(false);
-		OverheadStatsWidget->ConfigureWithASC(DkAbilitySystemComponent);
+		OverheadStatsWidget->ConfigureWithASC(DkAbilitySystemComponent, GetAttitudeTowardsLocalPlayer());
 
 		GetWorldTimerManager().ClearTimer(OverheadStatsWidgetVisibilityUpdateTimerHandle);
 		GetWorldTimerManager().SetTimer(
@@ -371,6 +378,34 @@ void ADkCharacterBase::UpdateOverheadStatsWidgetVisibility()
 		double DistanceSquared{ FVector::DistSquared(LocalPlayerPawn->GetActorLocation(), GetActorLocation()) };
 		bool bShouldBeHidden{ DistanceSquared > OverheadStatsWidgetVisibilityDistanceSquared };
 		OverheadStatsWidgetComponent->SetHiddenInGame(bShouldBeHidden);
+	}
+}
+
+ETeamAttitude::Type ADkCharacterBase::GetAttitudeTowardsLocalPlayer() const
+{
+	// The overhead widget is only shown on remote characters, so the reference is the local player's pawn.
+	if (APawn* LocalPlayerPawn{ UGameplayStatics::GetPlayerPawn(this, 0) })
+	{
+		if (const IGenericTeamAgentInterface* LocalTeamAgent{ Cast<IGenericTeamAgentInterface>(LocalPlayerPawn) })
+		{
+			return LocalTeamAgent->GetTeamAttitudeTowards(*this);
+		}
+	}
+
+	return ETeamAttitude::Neutral;
+}
+
+void ADkCharacterBase::RefreshOverheadStatsWidgetTeamColor()
+{
+	if (!OverheadStatsWidgetComponent)
+	{
+		return;
+	}
+
+	if (UDkOverHeadStatsGaugeWidget* OverheadStatsWidget{
+			Cast<UDkOverHeadStatsGaugeWidget>(OverheadStatsWidgetComponent->GetUserWidgetObject()) })
+	{
+		OverheadStatsWidget->SetTeamAttitude(GetAttitudeTowardsLocalPlayer());
 	}
 }
 

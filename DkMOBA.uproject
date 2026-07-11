@@ -56,6 +56,10 @@
 		{
 			"Name": "SocketSubsystemEOS",
 			"Enabled": true
+		},
+		{
+			"Name": "AudioInsights",
+			"Enabled": true
 		}
 	]
 }

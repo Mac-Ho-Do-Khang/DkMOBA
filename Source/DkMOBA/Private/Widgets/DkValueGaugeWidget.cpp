@@ -81,6 +81,16 @@ void UDkValueGaugeWidget::SetValueAndBindToGameplayAttribute(
 	);
 }
 
+void UDkValueGaugeWidget::SetBarColor(const FLinearColor& NewColor)
+{
+	BarColor = NewColor;
+
+	if (GaugeBar)
+	{
+		GaugeBar->SetFillColorAndOpacity(BarColor);
+	}
+}
+
 void UDkValueGaugeWidget::OnValueChanged(const FOnAttributeChangeData& ChangedData)
 {
 	SetValue(ChangedData.NewValue, CachedMaxValue);

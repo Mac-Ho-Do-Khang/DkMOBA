@@ -45,6 +45,12 @@ public:
 		const FGameplayAttribute&			MaxAttribute
 	);
 
+	/** @brief Set the fill color of the gauge bar at runtime
+	 *
+	 * @param NewColor The new color to apply to the progress bar fill
+	 */
+	void SetBarColor(const FLinearColor& NewColor);
+
 private:
 
 	/** @brief The color of the gauge bar */
