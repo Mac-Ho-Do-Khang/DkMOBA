@@ -9,6 +9,7 @@ class ADkPlayerCharacter;
 class UDkGameplayWidget;
 class UInputAction;
 class UInputMappingContext;
+enum class EDkGameplayMenuReason : uint8;
 
 /**
  * @brief Base player controller that manages team assignment, input setup, and the gameplay HUD widget.
@@ -127,5 +128,8 @@ private:
 
 	/** @brief Displays the match result (victory or defeat) on the gameplay widget. */
 	void ShowMatchResult();
+
+	/** @brief The menu reason (victory or defeat) to show once the post-match camera blend delay elapses. */
+	EDkGameplayMenuReason PendingMenuReason{};
 
 };

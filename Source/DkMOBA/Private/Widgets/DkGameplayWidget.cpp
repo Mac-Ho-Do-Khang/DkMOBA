@@ -1,7 +1,9 @@
 #include "Widgets/DkGameplayWidget.h"
 #include "AbilitySystemBlueprintLibrary.h"
+#include "Audio/DkMusicSubsystem.h"
 #include "Components/CanvasPanel.h"
 #include "Components/WidgetSwitcher.h"
+#include "Engine/GameInstance.h"
 #include "GAS/DkAbilitySystemComponent.h"
 #include "GAS/DkAttributeSet.h"
 #include "Widgets/DkAbilityListView.h"
@@ -71,18 +73,35 @@ void UDkGameplayWidget::ToggleGameplayMenuWidget()
 {
 	if (MainWidgetSwitcher->GetActiveWidget() == GameplayMenuWidgetRootPanel)
 	{
-		MainWidgetSwitcher->SetActiveWidget(GameplayWidgetRootPanel);
-		SetOwningPawnInputEnabled(true);
-		SetMouseCursorVisibility(false);
-		FocusInputToGameOnly();
+		// Resuming from pause: restore the ducked gameplay music and hand input back to the game.
+		ExitGameplayMenuState();
+
+		if (UDkMusicSubsystem* MusicSubsystem{ GetMusicSubsystem() })
+		{
+			MusicSubsystem->RestoreMusic();
+		}
 	}
 	else
 	{
-		ShowGameplayMenuWidget();
+		ShowGameplayMenu(EDkGameplayMenuReason::Pause);
 	}
 }
 
-void UDkGameplayWidget::ShowGameplayMenuWidget()
+void UDkGameplayWidget::ShowGameplayMenu(EDkGameplayMenuReason Reason)
+{
+	if (GameplayMenuWidget)
+	{
+		GameplayMenuWidget->SetMenuTitleText(GetMenuTitleForReason(Reason));
+
+		// Resuming only makes sense for a pause; the win/lose end screen has no game to return to.
+		GameplayMenuWidget->SetResumeButtonVisibility(Reason == EDkGameplayMenuReason::Pause);
+	}
+
+	ApplyMenuAudio(Reason);
+	EnterGameplayMenuState();
+}
+
+void UDkGameplayWidget::EnterGameplayMenuState()
 {
 	MainWidgetSwitcher->SetActiveWidget(GameplayMenuWidgetRootPanel);
 	SetOwningPawnInputEnabled(false);
@@ -90,9 +109,58 @@ void UDkGameplayWidget::ShowGameplayMenuWidget()
 	FocusInputToGameAndUI();
 }
 
-void UDkGameplayWidget::SetGameplayMenuWidgetTitle(const FString& NewTitle)
+void UDkGameplayWidget::ExitGameplayMenuState()
 {
-	GameplayMenuWidget->SetMenuTitleText(NewTitle);
+	MainWidgetSwitcher->SetActiveWidget(GameplayWidgetRootPanel);
+	SetOwningPawnInputEnabled(true);
+	SetMouseCursorVisibility(false);
+	FocusInputToGameOnly();
+}
+
+FString UDkGameplayWidget::GetMenuTitleForReason(EDkGameplayMenuReason Reason) const
+{
+	switch (Reason)
+	{
+	case EDkGameplayMenuReason::Victory:
+		return VictoryMenuTitle;
+	case EDkGameplayMenuReason::Defeat:
+		return DefeatMenuTitle;
+	case EDkGameplayMenuReason::Pause:
+	default:
+		return PauseMenuTitle;
+	}
+}
+
+void UDkGameplayWidget::ApplyMenuAudio(EDkGameplayMenuReason Reason)
+{
+	UDkMusicSubsystem* MusicSubsystem{ GetMusicSubsystem() };
+	if (!MusicSubsystem)
+	{
+		return;
+	}
+
+	switch (Reason)
+	{
+	case EDkGameplayMenuReason::Pause:
+		MusicSubsystem->DuckMusic(PauseMusicDuckMultiplier); // Lower the ongoing gameplay music.
+		break;
+	case EDkGameplayMenuReason::Victory:
+		MusicSubsystem->PlayMusic(VictoryMusic);
+		break;
+	case EDkGameplayMenuReason::Defeat:
+		MusicSubsystem->PlayMusic(DefeatMusic);
+		break;
+	}
+}
+
+UDkMusicSubsystem* UDkGameplayWidget::GetMusicSubsystem() const
+{
+	if (const UGameInstance* GameInstance{ GetGameInstance() })
+	{
+		return GameInstance->GetSubsystem<UDkMusicSubsystem>();
+	}
+
+	return nullptr;
 }
 
 void UDkGameplayWidget::PlayShopWidgetPopUpAnimation(bool bPlayForward)

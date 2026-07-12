@@ -13,13 +13,29 @@ class UDkCrosshairWidget;
 class UDkGameplayMenuWidget;
 class UDkInventoryWidget;
 class UDkMatchStatWidget;
+class UDkMusicSubsystem;
 class UDkShopWidget;
 class UDkSkeletalMeshActorRendererWidget;
 class UDkStatsGaugeWidget;
 class UDkValueGaugeWidget;
 class UGameplayAbility;
+class USoundBase;
 class UWidgetAnimation;
 class UWidgetSwitcher;
+
+/**
+ * @brief The reason the gameplay menu is being shown, which drives its title, audio, and available buttons.
+ */
+UENUM()
+enum class EDkGameplayMenuReason : uint8
+{
+	/** @brief In-game pause menu; the match keeps running and the player can resume. */
+	Pause,
+	/** @brief End screen shown when the player's team won. */
+	Victory,
+	/** @brief End screen shown when the player's team lost. */
+	Defeat
+};
 
 /**
  * @brief Root HUD widget displayed during gameplay, aggregating all player-facing UI panels.
@@ -39,7 +55,7 @@ public:
 	virtual void NativeConstruct() override;
 
 // ----------------------------------------------------------------------------
-//						Attribute & Stat Gauges
+//							Attribute & Stat Gauges
 // ----------------------------------------------------------------------------
 
 private:
@@ -77,7 +93,7 @@ private:
 	UDkStatsGaugeWidget* StrengthGauge;
 
 // ----------------------------------------------------------------------------
-//						Abilities
+//									Abilities
 // ----------------------------------------------------------------------------
 
 public:
@@ -92,7 +108,7 @@ private:
 	UDkAbilityListView* AbilityListView;
 
 // ----------------------------------------------------------------------------
-//						Shop
+//									Shop
 // ----------------------------------------------------------------------------
 
 public:
@@ -114,7 +130,7 @@ private:
 	void PlayShopWidgetPopUpAnimation(bool bPlayForward);
 
 // ----------------------------------------------------------------------------
-//						Inventory
+//								Inventory
 // ----------------------------------------------------------------------------
 
 private:
@@ -124,20 +140,21 @@ private:
 	UDkInventoryWidget* InventoryWidget;
 
 // ----------------------------------------------------------------------------
-//						Gameplay Menu
+//								Gameplay Menu
 // ----------------------------------------------------------------------------
 
 public:
 
-	/** @brief Toggles the visibility of the gameplay menu widget. */
+	/** @brief Toggles the pause menu: opens it (as a pause) if hidden, or resumes gameplay if shown. */
 	UFUNCTION()
 	void ToggleGameplayMenuWidget();
 
-	/** @brief Shows the gameplay menu widget and sets the input mode to focus on both the game and UI. */
-	void ShowGameplayMenuWidget();
-
-	/** @brief Sets the title text of the gameplay menu widget. */
-	void SetGameplayMenuWidgetTitle(const FString& NewTitle);
+	/**
+	 * @brief Shows the gameplay menu for the given reason, applying the matching title, audio, and buttons.
+	 *
+	 * @param Reason Whether this is a pause, victory, or defeat presentation.
+	 */
+	void ShowGameplayMenu(EDkGameplayMenuReason Reason);
 
 private:
 
@@ -157,8 +174,47 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	UCanvasPanel* GameplayMenuWidgetRootPanel;
 
+	/** @brief The title shown on the pause menu. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu")
+	FString PauseMenuTitle{ TEXT("Paused") };
+
+	/** @brief The title shown on the victory end screen. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu")
+	FString VictoryMenuTitle{ TEXT("Victory!") };
+
+	/** @brief The title shown on the defeat end screen. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu")
+	FString DefeatMenuTitle{ TEXT("Defeat!") };
+
+	/** @brief Music to fade in (replacing the gameplay track) when the victory end screen is shown. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu|Audio")
+	USoundBase* VictoryMusic;
+
+	/** @brief Music to fade in (replacing the gameplay track) when the defeat end screen is shown. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu|Audio")
+	USoundBase* DefeatMusic;
+
+	/** @brief The fraction of normal volume the gameplay music is ducked to while the pause menu is open. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu|Audio", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float PauseMusicDuckMultiplier{ 0.3f };
+
+	/** @brief Switches to the menu panel and hands input to the UI (shared by all menu reasons). */
+	void EnterGameplayMenuState();
+
+	/** @brief Switches back to the HUD panel and returns input to gameplay (used when resuming from pause). */
+	void ExitGameplayMenuState();
+
+	/** @brief Returns the configured menu title for the given reason. */
+	FString GetMenuTitleForReason(EDkGameplayMenuReason Reason) const;
+
+	/** @brief Applies the audio behavior (duck / outcome music) for the given menu reason. */
+	void ApplyMenuAudio(EDkGameplayMenuReason Reason);
+
+	/** @brief Returns the game instance's music subsystem, or null if unavailable (e.g. dedicated server). */
+	UDkMusicSubsystem* GetMusicSubsystem() const;
+
 // ----------------------------------------------------------------------------
-//						Other HUD Widgets
+//								Other HUD Widgets
 // ----------------------------------------------------------------------------
 
 private:
@@ -176,7 +232,7 @@ private:
 	UDkCrosshairWidget* CrosshairWidget;
 
 // ----------------------------------------------------------------------------
-//						Input & Cursor
+//								Input & Cursor
 // ----------------------------------------------------------------------------
 
 private:

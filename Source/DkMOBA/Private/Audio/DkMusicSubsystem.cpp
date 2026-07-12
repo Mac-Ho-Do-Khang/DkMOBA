@@ -47,6 +47,22 @@ void UDkMusicSubsystem::StopMusic(float FadeDuration)
 	CurrentMusic = nullptr;
 }
 
+void UDkMusicSubsystem::DuckMusic(float VolumeMultiplier, float FadeDuration)
+{
+	if (MusicComponent)
+	{
+		MusicComponent->AdjustVolume(FadeDuration, VolumeMultiplier);
+	}
+}
+
+void UDkMusicSubsystem::RestoreMusic(float FadeDuration)
+{
+	if (MusicComponent)
+	{
+		MusicComponent->AdjustVolume(FadeDuration, 1.f);
+	}
+}
+
 void UDkMusicSubsystem::Deinitialize()
 {
 	if (MusicComponent)

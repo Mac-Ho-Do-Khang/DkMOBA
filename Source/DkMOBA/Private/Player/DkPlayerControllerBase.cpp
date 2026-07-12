@@ -45,7 +45,7 @@ void ADkPlayerControllerBase::ShowMatchResult()
 {
 	if (GameplayWidget)
 	{
-		GameplayWidget->ShowGameplayMenuWidget();
+		GameplayWidget->ShowGameplayMenu(PendingMenuReason);
 	}
 }
 
@@ -53,9 +53,10 @@ void ADkPlayerControllerBase::Client_MatchFinished_Implementation(AActor* Focuse
 {
 	SetViewTargetWithBlend(FocusedTarget, MatchFinishCameraBlendTime);
 
-	GameplayWidget->SetGameplayMenuWidgetTitle(
-		(WinningTeamId == TeamID.GetId()) ? TEXT("Victory!") : TEXT("Defeat!")
-	);
+	// Remember the outcome now; the result screen (with its title and audio) is shown after the camera blend.
+	PendingMenuReason = (WinningTeamId == TeamID.GetId())
+		? EDkGameplayMenuReason::Victory
+		: EDkGameplayMenuReason::Defeat;
 
 	FTimerHandle ShowMatchResultTimerHandle;
 	GetWorldTimerManager().SetTimer(

@@ -46,6 +46,9 @@ public:
 	/** @brief Returns the resume button's click event delegate so callers can bind their own resume handling. */
 	FOnButtonClickedEvent& GetOnResumeButtonClickedEventDelegate();
 
+	/** @brief Shows or hides the resume button (e.g. hidden on the win/lose end screen, where there is nothing to resume). */
+	void SetResumeButtonVisibility(bool bVisible);
+
 	/** @brief Delegate function for the main menu button click event. */
 	UFUNCTION()
 	void OnMainMenuButtonClicked();

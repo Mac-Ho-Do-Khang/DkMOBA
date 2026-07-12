@@ -16,6 +16,14 @@ FOnButtonClickedEvent& UDkGameplayMenuWidget::GetOnResumeButtonClickedEventDeleg
 	return ResumeButton->OnClicked;
 }
 
+void UDkGameplayMenuWidget::SetResumeButtonVisibility(bool bVisible)
+{
+	if (ResumeButton)
+	{
+		ResumeButton->SetVisibility(bVisible ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+	}
+}
+
 void UDkGameplayMenuWidget::OnMainMenuButtonClicked()
 {
 	if (UDkGameInstance* DkGameInstance{ GetGameInstance<UDkGameInstance>() })

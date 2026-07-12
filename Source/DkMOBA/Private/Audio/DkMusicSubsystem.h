@@ -34,6 +34,20 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Audio")
 	void StopMusic(float FadeDuration = 1.f);
 
+	/**
+	 * @brief Fades the current track down to a fraction of its volume (e.g. while a menu is open),
+	 * without stopping it. Call RestoreMusic to bring it back.
+	 *
+	 * @param VolumeMultiplier The target volume as a fraction of the track's normal volume (0..1).
+	 * @param FadeDuration     How long the fade takes, in seconds.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Audio")
+	void DuckMusic(float VolumeMultiplier = 0.3f, float FadeDuration = 0.5f);
+
+	/** @brief Fades the current track back up to its normal volume after a DuckMusic call. */
+	UFUNCTION(BlueprintCallable, Category = "Audio")
+	void RestoreMusic(float FadeDuration = 0.5f);
+
 	virtual void Deinitialize() override;
 
 private:
