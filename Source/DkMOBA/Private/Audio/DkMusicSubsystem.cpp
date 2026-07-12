@@ -3,6 +3,16 @@
 #include "Engine/GameInstance.h"
 #include "Kismet/GameplayStatics.h"
 
+UDkMusicSubsystem* UDkMusicSubsystem::Get(const UObject* WorldContextObject)
+{
+	if (UGameInstance* GameInstance{ UGameplayStatics::GetGameInstance(WorldContextObject) })
+	{
+		return GameInstance->GetSubsystem<UDkMusicSubsystem>();
+	}
+
+	return nullptr;
+}
+
 void UDkMusicSubsystem::PlayMusic(USoundBase* Music, float FadeDuration, float VolumeMultiplier)
 {
 	if (!Music || Music == CurrentMusic)

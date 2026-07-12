@@ -18,6 +18,7 @@ class UTileView;
 class UUniformGridPanel;
 class UWidget;
 class UWidgetSwitcher;
+class USoundBase;
 
 /**
  * @brief Lobby root widget coordinating team selection, hero selection, and start-match actions.
@@ -152,5 +153,21 @@ private:
 
 	/** @brief Updates the character display based on the currently selected character. */
 	void UpdateCharacterDisplay(const FDkPlayerSelectionInformation& PlayerSelection);
+
+// ----------------------------------------------------------------------------
+//									Audio
+// ----------------------------------------------------------------------------
+
+private:
+
+	/**
+	 * @brief Music played (looping) while the lobby is shown.
+	 *
+	 * The lobby and main menu share a level, so music is driven by the widget rather than the level.
+	 * Assign the same asset as the main menu's music for continuous playback across the main -> lobby
+	 * swap, or a distinct track to cross-fade.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Audio")
+	USoundBase* LobbyMusic;
 
 };

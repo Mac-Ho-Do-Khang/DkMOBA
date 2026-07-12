@@ -16,6 +16,7 @@ class UScrollBox;
 class UTextBlock;
 class UWidget;
 class UWidgetSwitcher;
+class USoundBase;
 
 /**
  * @brief Main menu root widget handling login state, session creation, and lobby browser UI.
@@ -137,5 +138,21 @@ private:
 
 	/** @brief Switches the main switcher to the waiting widget and sets the provided text and cancel button visibility */
 	FOnButtonClickedEvent& SwitchToWaitingWidget(const FText& WaitInfoText, bool bAllowCancel = false);
+
+// ----------------------------------------------------------------------------
+//									Audio
+// ----------------------------------------------------------------------------
+
+private:
+
+	/**
+	 * @brief Music played (looping) while the main menu is shown.
+	 *
+	 * The main menu and lobby share a level, so music is driven by the widget rather than the level.
+	 * Assign the same asset as the lobby's music for continuous playback across the main -> lobby swap,
+	 * or a distinct track to cross-fade.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Audio")
+	USoundBase* MenuMusic;
 
 };

@@ -6,6 +6,7 @@
 #include "Components/TextBlock.h"
 #include "Components/Widget.h"
 #include "Components/WidgetSwitcher.h"
+#include "Audio/DkMusicSubsystem.h"
 #include "Framework/DkGameInstance.h"
 #include "Network/DkNetworkStatics.h"
 #include "OnlineSessionSettings.h"
@@ -36,6 +37,11 @@ void UDkMainMenuWidget::NativeConstruct()
 	JoinSessionButton->OnClicked.AddDynamic(this, &UDkMainMenuWidget::OnJoinSessionButtonClicked);
 	JoinSessionButton->SetIsEnabled(false);
 	NewSessionNameText->OnTextChanged.AddDynamic(this, &UDkMainMenuWidget::OnNewSessionNameTextChanged);
+
+	if (UDkMusicSubsystem* MusicSubsystem{ UDkMusicSubsystem::Get(this) })
+	{
+		MusicSubsystem->PlayMusic(MenuMusic);
+	}
 }
 
 void UDkMainMenuWidget::SwitchToMainWidget()

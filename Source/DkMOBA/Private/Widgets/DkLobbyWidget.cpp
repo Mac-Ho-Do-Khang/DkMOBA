@@ -1,4 +1,5 @@
 #include "Widgets/DkLobbyWidget.h"
+#include "Audio/DkMusicSubsystem.h"
 #include "Character/DkPrimaryDA_CharacterDefinition.h"
 #include "Components/Button.h"
 #include "Components/TileView.h"
@@ -46,6 +47,11 @@ void UDkLobbyWidget::NativeConstruct()
 	}
 
 	SpawnCharacterDisplay();
+
+	if (UDkMusicSubsystem* MusicSubsystem{ UDkMusicSubsystem::Get(this) })
+	{
+		MusicSubsystem->PlayMusic(LobbyMusic);
+	}
 }
 
 void UDkLobbyWidget::ClearAndPopulateTeamSelectionSlots()

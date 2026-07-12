@@ -41,6 +41,12 @@ void UDkGameplayWidget::NativeConstruct()
 	{
 		GameplayMenuWidget->GetOnResumeButtonClickedEventDelegate().AddDynamic(this, &UDkGameplayWidget::ToggleGameplayMenuWidget);
 	}
+
+	// Start the in-match music; the pause menu ducks this track and win/lose replaces it.
+	if (UDkMusicSubsystem* MusicSubsystem{ GetMusicSubsystem() })
+	{
+		MusicSubsystem->PlayMusic(GameplayMusic);
+	}
 }
 
 void UDkGameplayWidget::ConfigureAbilitiesDisplay(const TMap<EDkAbilityInputID, TSubclassOf<UGameplayAbility>> AbilitiesBindings)
@@ -155,12 +161,7 @@ void UDkGameplayWidget::ApplyMenuAudio(EDkGameplayMenuReason Reason)
 
 UDkMusicSubsystem* UDkGameplayWidget::GetMusicSubsystem() const
 {
-	if (const UGameInstance* GameInstance{ GetGameInstance() })
-	{
-		return GameInstance->GetSubsystem<UDkMusicSubsystem>();
-	}
-
-	return nullptr;
+	return UDkMusicSubsystem::Get(this);
 }
 
 void UDkGameplayWidget::PlayShopWidgetPopUpAnimation(bool bPlayForward)

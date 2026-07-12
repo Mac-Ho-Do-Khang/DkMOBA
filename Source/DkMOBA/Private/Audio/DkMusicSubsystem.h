@@ -21,11 +21,15 @@ class UDkMusicSubsystem : public UGameInstanceSubsystem
 
 public:
 
+	/** @brief Convenience accessor: returns the music subsystem for the given world context, or null if unavailable. */
+	static UDkMusicSubsystem* Get(const UObject* WorldContextObject);
+
 	/**
 	 * @brief Fades in the given track, fading out and replacing any track currently playing.
 	 *
-	 * Does nothing if the requested track is already the current one. The sound asset itself should be
-	 * authored to loop.
+	 * Does nothing if the requested track is already the current one (so re-requesting the same track,
+	 * e.g. across the main-menu -> lobby widget swap on a shared level, plays it continuously). Passing
+	 * null is a no-op. The sound asset itself should be authored to loop.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Audio")
 	void PlayMusic(USoundBase* Music, float FadeDuration = 1.f, float VolumeMultiplier = 1.f);

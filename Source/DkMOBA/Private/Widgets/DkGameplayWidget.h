@@ -54,6 +54,16 @@ public:
 	/** @brief Called when the widget is constructed; binds the health/mana gauges to the owner's attributes and wires the menu's resume button. */
 	virtual void NativeConstruct() override;
 
+private:
+
+	/**
+	 * @brief Music played (looping) during the match, started on construct and ducked while the pause menu is open.
+	 *
+	 * Because the combat map is its own level, this is where the in-match track starts.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Audio")
+	USoundBase* GameplayMusic;
+
 // ----------------------------------------------------------------------------
 //							Attribute & Stat Gauges
 // ----------------------------------------------------------------------------
