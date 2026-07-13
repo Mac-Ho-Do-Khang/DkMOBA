@@ -11,6 +11,7 @@
 
 class FOnlineSessionSearch;
 class FOnlineSessionSearchResult;
+class UDkMenuAudioData;
 
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FDkOnLoginCompletedDelegate, bool /*bWasSuccessful*/, const FString& /*PlayerNickname*/, const FString& /*ErrorMessage*/)
 DECLARE_MULTICAST_DELEGATE(FDkOnJoinSessionFailedDelegate)
@@ -213,5 +214,20 @@ private:
 
 	/** @brief Loads the specified level and listens for incoming connections. */
 	void LoadLevelAndListen(TSoftObjectPtr<UWorld> LevelToLoad);
+
+// ----------------------------------------------------------------------------
+//								Audio
+// ----------------------------------------------------------------------------
+
+public:
+
+	/** @brief Returns the central table of per-menu audio behavior, or null if not assigned. */
+	UDkMenuAudioData* GetMenuAudioData() const { return MenuAudioData; }
+
+private:
+
+	/** @brief Central table of per-menu audio behavior (duck / own track / one-shot cue), looked up by each menu's own tag. */
+	UPROPERTY(EditDefaultsOnly, Category = "Audio")
+	UDkMenuAudioData* MenuAudioData;
 
 };

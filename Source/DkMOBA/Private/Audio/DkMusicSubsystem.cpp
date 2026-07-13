@@ -1,6 +1,8 @@
 #include "Audio/DkMusicSubsystem.h"
+#include "Audio/DkMenuAudioData.h"
 #include "Components/AudioComponent.h"
 #include "Engine/GameInstance.h"
+#include "Framework/DkGameInstance.h"
 #include "Kismet/GameplayStatics.h"
 
 UDkMusicSubsystem* UDkMusicSubsystem::Get(const UObject* WorldContextObject)
@@ -71,6 +73,59 @@ void UDkMusicSubsystem::RestoreMusic(float FadeDuration)
 	{
 		MusicComponent->AdjustVolume(FadeDuration, 1.f);
 	}
+}
+
+void UDkMusicSubsystem::ApplyMenuAudio(FGameplayTag MenuTag)
+{
+	const UDkMenuAudioData* MenuAudioData{ GetMenuAudioData() };
+	const FDkMenuAudioEntry* Entry{ MenuAudioData ? MenuAudioData->FindEntry(MenuTag) : nullptr };
+	if (!Entry)
+	{
+		return;
+	}
+
+	switch (Entry->Behavior)
+	{
+	case EDkMenuAudioBehavior::Duck:
+		DuckMusic(Entry->VolumeMultiplier, Entry->FadeDuration);
+		break;
+	case EDkMenuAudioBehavior::OwnTrack:
+		// Remember what was playing so RevertMenuAudio can bring it back rather than just stopping.
+		PreMenuMusic = CurrentMusic;
+		PlayMusic(Entry->Sound, Entry->FadeDuration, Entry->VolumeMultiplier);
+		break;
+	case EDkMenuAudioBehavior::OneShotSFX:
+		UGameplayStatics::PlaySound2D(this, Entry->Sound, Entry->VolumeMultiplier, Entry->PitchMultiplier);
+		break;
+	}
+}
+
+void UDkMusicSubsystem::RevertMenuAudio(FGameplayTag MenuTag)
+{
+	const UDkMenuAudioData* MenuAudioData{ GetMenuAudioData() };
+	const FDkMenuAudioEntry* Entry{ MenuAudioData ? MenuAudioData->FindEntry(MenuTag) : nullptr };
+	if (!Entry)
+	{
+		return;
+	}
+
+	switch (Entry->Behavior)
+	{
+	case EDkMenuAudioBehavior::Duck:
+		RestoreMusic(Entry->FadeDuration);
+		break;
+	case EDkMenuAudioBehavior::OwnTrack:
+		PlayMusic(PreMenuMusic, Entry->FadeDuration);
+		break;
+	case EDkMenuAudioBehavior::OneShotSFX:
+		break; // Nothing to revert for a one-shot cue.
+	}
+}
+
+UDkMenuAudioData* UDkMusicSubsystem::GetMenuAudioData() const
+{
+	const UDkGameInstance* DkGameInstance{ Cast<UDkGameInstance>(GetGameInstance()) };
+	return DkGameInstance ? DkGameInstance->GetMenuAudioData() : nullptr;
 }
 
 void UDkMusicSubsystem::Deinitialize()

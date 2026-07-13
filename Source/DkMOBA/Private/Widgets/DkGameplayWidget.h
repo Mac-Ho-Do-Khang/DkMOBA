@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "GameplayTagContainer.h"
 #include "GAS/DkGameplayAbilityTypes.h"
 
 #include "DkGameplayWidget.generated.h"
@@ -19,7 +20,6 @@ class UDkSkeletalMeshActorRendererWidget;
 class UDkStatsGaugeWidget;
 class UDkValueGaugeWidget;
 class UGameplayAbility;
-class USoundBase;
 class UWidgetAnimation;
 class UWidgetSwitcher;
 
@@ -57,12 +57,12 @@ public:
 private:
 
 	/**
-	 * @brief Music played (looping) during the match, started on construct and ducked while the pause menu is open.
+	 * @brief Tag identifying the base in-match HUD state to the game instance's menu audio table.
 	 *
 	 * Because the combat map is its own level, this is where the in-match track starts.
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Audio")
-	USoundBase* GameplayMusic;
+	FGameplayTag GameMenuAudioTag{ FGameplayTag::RequestGameplayTag(FName("Menu.Audio.Game")) };
 
 // ----------------------------------------------------------------------------
 //							Attribute & Stat Gauges
@@ -136,6 +136,10 @@ private:
 	UPROPERTY(Transient, meta=(BindWidgetAnim))
 	UWidgetAnimation* ShopWidgetPopUpAnimation;
 
+	/** @brief Tag identifying the shop pop-up to the game instance's menu audio table. */
+	UPROPERTY(EditDefaultsOnly, Category = "Shop|Audio")
+	FGameplayTag ShopMenuAudioTag{ FGameplayTag::RequestGameplayTag(FName("Menu.Audio.Shop")) };
+
 	/** @brief Plays the shop widget pop-up animation in the specified direction. */
 	void PlayShopWidgetPopUpAnimation(bool bPlayForward);
 
@@ -196,17 +200,17 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu")
 	FString DefeatMenuTitle{ TEXT("Defeat!") };
 
-	/** @brief Music to fade in (replacing the gameplay track) when the victory end screen is shown. */
+	/** @brief Tag identifying the pause presentation to the game instance's menu audio table. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu|Audio")
-	USoundBase* VictoryMusic;
+	FGameplayTag PauseMenuAudioTag{ FGameplayTag::RequestGameplayTag(FName("Menu.Audio.Pause")) };
 
-	/** @brief Music to fade in (replacing the gameplay track) when the defeat end screen is shown. */
+	/** @brief Tag identifying the victory presentation to the game instance's menu audio table. */
 	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu|Audio")
-	USoundBase* DefeatMusic;
+	FGameplayTag VictoryMenuAudioTag{ FGameplayTag::RequestGameplayTag(FName("Menu.Audio.Victory")) };
 
-	/** @brief The fraction of normal volume the gameplay music is ducked to while the pause menu is open. */
-	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu|Audio", meta = (ClampMin = "0.0", ClampMax = "1.0"))
-	float PauseMusicDuckMultiplier{ 0.3f };
+	/** @brief Tag identifying the defeat presentation to the game instance's menu audio table. */
+	UPROPERTY(EditDefaultsOnly, Category = "Gameplay Menu|Audio")
+	FGameplayTag DefeatMenuAudioTag{ FGameplayTag::RequestGameplayTag(FName("Menu.Audio.Defeat")) };
 
 	/** @brief Switches to the menu panel and hands input to the UI (shared by all menu reasons). */
 	void EnterGameplayMenuState();
@@ -217,7 +221,10 @@ private:
 	/** @brief Returns the configured menu title for the given reason. */
 	FString GetMenuTitleForReason(EDkGameplayMenuReason Reason) const;
 
-	/** @brief Applies the audio behavior (duck / outcome music) for the given menu reason. */
+	/** @brief Returns the menu audio tag configured for the given reason. */
+	FGameplayTag GetMenuAudioTagForReason(EDkGameplayMenuReason Reason) const;
+
+	/** @brief Applies the audio behavior configured for the given menu reason's tag. */
 	void ApplyMenuAudio(EDkGameplayMenuReason Reason);
 
 	/** @brief Returns the game instance's music subsystem, or null if unavailable (e.g. dedicated server). */

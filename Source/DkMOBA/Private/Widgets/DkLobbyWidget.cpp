@@ -50,7 +50,7 @@ void UDkLobbyWidget::NativeConstruct()
 
 	if (UDkMusicSubsystem* MusicSubsystem{ UDkMusicSubsystem::Get(this) })
 	{
-		MusicSubsystem->PlayMusic(LobbyMusic);
+		MusicSubsystem->ApplyMenuAudio(LobbyMenuAudioTag);
 	}
 }
 

@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/Button.h"
+#include "GameplayTagContainer.h"
 
 #include "DkMainMenuWidget.generated.h"
 
@@ -16,7 +17,6 @@ class UScrollBox;
 class UTextBlock;
 class UWidget;
 class UWidgetSwitcher;
-class USoundBase;
 
 /**
  * @brief Main menu root widget handling login state, session creation, and lobby browser UI.
@@ -146,13 +146,13 @@ private:
 private:
 
 	/**
-	 * @brief Music played (looping) while the main menu is shown.
+	 * @brief Tag identifying the main menu to the game instance's menu audio table.
 	 *
 	 * The main menu and lobby share a level, so music is driven by the widget rather than the level.
-	 * Assign the same asset as the lobby's music for continuous playback across the main -> lobby swap,
-	 * or a distinct track to cross-fade.
+	 * Assign the same track as the lobby's entry for continuous playback across the main -> lobby swap,
+	 * or a distinct one to cross-fade.
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Audio")
-	USoundBase* MenuMusic;
+	FGameplayTag MainMenuAudioTag{ FGameplayTag::RequestGameplayTag(FName("Menu.Audio.MainMenu")) };
 
 };

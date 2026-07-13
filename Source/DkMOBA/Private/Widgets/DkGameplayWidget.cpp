@@ -45,7 +45,7 @@ void UDkGameplayWidget::NativeConstruct()
 	// Start the in-match music; the pause menu ducks this track and win/lose replaces it.
 	if (UDkMusicSubsystem* MusicSubsystem{ GetMusicSubsystem() })
 	{
-		MusicSubsystem->PlayMusic(GameplayMusic);
+		MusicSubsystem->ApplyMenuAudio(GameMenuAudioTag);
 	}
 }
 
@@ -64,6 +64,11 @@ void UDkGameplayWidget::ToggleShopWidget()
 		SetMouseCursorVisibility(true);
 		FocusInputToGameAndUI();
 		ShopWidget->SetFocus();
+
+		if (UDkMusicSubsystem* MusicSubsystem{ GetMusicSubsystem() })
+		{
+			MusicSubsystem->ApplyMenuAudio(ShopMenuAudioTag);
+		}
 	}
 	else
 	{
@@ -79,12 +84,12 @@ void UDkGameplayWidget::ToggleGameplayMenuWidget()
 {
 	if (MainWidgetSwitcher->GetActiveWidget() == GameplayMenuWidgetRootPanel)
 	{
-		// Resuming from pause: restore the ducked gameplay music and hand input back to the game.
+		// Resuming from pause: revert the ducked gameplay music and hand input back to the game.
 		ExitGameplayMenuState();
 
 		if (UDkMusicSubsystem* MusicSubsystem{ GetMusicSubsystem() })
 		{
-			MusicSubsystem->RestoreMusic();
+			MusicSubsystem->RevertMenuAudio(PauseMenuAudioTag);
 		}
 	}
 	else
@@ -137,25 +142,25 @@ FString UDkGameplayWidget::GetMenuTitleForReason(EDkGameplayMenuReason Reason) c
 	}
 }
 
-void UDkGameplayWidget::ApplyMenuAudio(EDkGameplayMenuReason Reason)
+FGameplayTag UDkGameplayWidget::GetMenuAudioTagForReason(EDkGameplayMenuReason Reason) const
 {
-	UDkMusicSubsystem* MusicSubsystem{ GetMusicSubsystem() };
-	if (!MusicSubsystem)
-	{
-		return;
-	}
-
 	switch (Reason)
 	{
-	case EDkGameplayMenuReason::Pause:
-		MusicSubsystem->DuckMusic(PauseMusicDuckMultiplier); // Lower the ongoing gameplay music.
-		break;
 	case EDkGameplayMenuReason::Victory:
-		MusicSubsystem->PlayMusic(VictoryMusic);
-		break;
+		return VictoryMenuAudioTag;
 	case EDkGameplayMenuReason::Defeat:
-		MusicSubsystem->PlayMusic(DefeatMusic);
-		break;
+		return DefeatMenuAudioTag;
+	case EDkGameplayMenuReason::Pause:
+	default:
+		return PauseMenuAudioTag;
+	}
+}
+
+void UDkGameplayWidget::ApplyMenuAudio(EDkGameplayMenuReason Reason)
+{
+	if (UDkMusicSubsystem* MusicSubsystem{ GetMusicSubsystem() })
+	{
+		MusicSubsystem->ApplyMenuAudio(GetMenuAudioTagForReason(Reason));
 	}
 }
 

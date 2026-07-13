@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "GameplayTagContainer.h"
 #include "Player/DkPlayerInformationTypes.h"
 
 #include "DkLobbyWidget.generated.h"
@@ -18,7 +19,6 @@ class UTileView;
 class UUniformGridPanel;
 class UWidget;
 class UWidgetSwitcher;
-class USoundBase;
 
 /**
  * @brief Lobby root widget coordinating team selection, hero selection, and start-match actions.
@@ -161,13 +161,13 @@ private:
 private:
 
 	/**
-	 * @brief Music played (looping) while the lobby is shown.
+	 * @brief Tag identifying the lobby to the game instance's menu audio table.
 	 *
 	 * The lobby and main menu share a level, so music is driven by the widget rather than the level.
-	 * Assign the same asset as the main menu's music for continuous playback across the main -> lobby
-	 * swap, or a distinct track to cross-fade.
+	 * Assign the same track as the main menu's entry for continuous playback across the main -> lobby
+	 * swap, or a distinct one to cross-fade.
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Audio")
-	USoundBase* LobbyMusic;
+	FGameplayTag LobbyMenuAudioTag{ FGameplayTag::RequestGameplayTag(FName("Menu.Audio.Lobby")) };
 
 };

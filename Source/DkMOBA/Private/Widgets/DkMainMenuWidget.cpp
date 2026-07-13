@@ -40,7 +40,7 @@ void UDkMainMenuWidget::NativeConstruct()
 
 	if (UDkMusicSubsystem* MusicSubsystem{ UDkMusicSubsystem::Get(this) })
 	{
-		MusicSubsystem->PlayMusic(MenuMusic);
+		MusicSubsystem->ApplyMenuAudio(MainMenuAudioTag);
 	}
 }
 

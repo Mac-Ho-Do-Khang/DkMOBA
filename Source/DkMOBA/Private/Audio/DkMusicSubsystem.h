@@ -1,11 +1,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameplayTagContainer.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 
 #include "DkMusicSubsystem.generated.h"
 
 class UAudioComponent;
+class UDkMenuAudioData;
 class USoundBase;
 
 /**
@@ -52,9 +54,25 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Audio")
 	void RestoreMusic(float FadeDuration = 0.5f);
 
+	/**
+	 * @brief Applies the audio behavior configured for the given menu tag (duck the current track, play a
+	 * dedicated one, or play a one-shot cue), looked up from the game instance's menu audio table.
+	 *
+	 * Does nothing if the tag has no configured entry.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Audio")
+	void ApplyMenuAudio(FGameplayTag MenuTag);
+
+	/** @brief Reverts the audio behavior applied by a prior ApplyMenuAudio call for the given menu tag. */
+	UFUNCTION(BlueprintCallable, Category = "Audio")
+	void RevertMenuAudio(FGameplayTag MenuTag);
+
 	virtual void Deinitialize() override;
 
 private:
+
+	/** @brief Returns the game instance's menu audio table, or null if unavailable. */
+	UDkMenuAudioData* GetMenuAudioData() const;
 
 	/** @brief The audio component playing the current track, if any. */
 	UPROPERTY()
@@ -63,4 +81,8 @@ private:
 	/** @brief The track currently playing, used to avoid restarting the same music. */
 	UPROPERTY()
 	TObjectPtr<USoundBase> CurrentMusic;
+
+	/** @brief The track that was playing before an OwnTrack menu was applied, restored when that menu is reverted. */
+	UPROPERTY()
+	TObjectPtr<USoundBase> PreMenuMusic;
 };
